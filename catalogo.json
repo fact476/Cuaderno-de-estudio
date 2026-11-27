@@ -1,10 +1,10 @@
 {
   "titulo": "Cuaderno de estudio",
-  "descripcion": "Plan de estudio personal con tutoriales interactivos que se van agregando a medida que se construyen. Por ahora: trading, futuros, IA aplicada y seguridad informática.",
-  "generado": "2026-11-06T01:34:04+00:00",
+  "descripcion": "Plan de estudio personal con tutoriales interactivos que se van agregando a medida que se construyen. Por ahora: trading, futuros, IA aplicada, seguridad informática y hacking ético.",
+  "generado": "2026-11-27T01:38:56+00:00",
   "totales": {
-    "temas": 35,
-    "listos": 35,
+    "temas": 51,
+    "listos": 51,
     "progreso": 0
   },
   "rutas": [
@@ -334,6 +334,141 @@
           "estado": "listo",
           "fecha": "2026-11-05",
           "descripcion": "Las señales de alerta de los fraudes más comunes, un ejercicio para clasificar mensajes de ejemplo, un simulador de esquema Ponzi y cómo verificar una entidad antes de mandarle dinero."
+        }
+      ]
+    },
+    {
+      "id": "hacking-etico",
+      "titulo": "Hacking ético: redes y web",
+      "descripcion": "De los fundamentos de redes a las vulnerabilidades web del OWASP Top 10, con simuladores y laboratorios en tu equipo o en plataformas autorizadas. Incluye el lado defensivo y una ruta de 24 semanas hacia certificaciones.",
+      "temas": [
+        {
+          "titulo": "Qué es el hacking ético: fases, alcance y ley",
+          "archivo": "hacking-etico/que-es-hacking-etico.html",
+          "nivel": "básico",
+          "estado": "listo",
+          "fecha": "2026-11-26",
+          "descripcion": "Cómo trabaja un probador de penetración profesional, qué lo separa de un delincuente y qué dice la Ley 1273 de 2009 en Colombia, con un juego de casos legales y no legales."
+        },
+        {
+          "titulo": "Tu laboratorio propio y aislado",
+          "archivo": "hacking-etico/laboratorio-propio.html",
+          "nivel": "básico",
+          "estado": "listo",
+          "fecha": "2026-11-26",
+          "descripcion": "Cómo montar en tu computador un laboratorio de práctica con máquinas virtuales, una red aislada, instantáneas y aplicaciones vulnerables a propósito, sin exponer nada a internet."
+        },
+        {
+          "titulo": "El modelo de capas: cómo viaja un mensaje",
+          "archivo": "hacking-etico/modelo-de-capas.html",
+          "nivel": "básico",
+          "estado": "listo",
+          "fecha": "2026-11-26",
+          "descripcion": "Modelo OSI y TCP/IP explicado con un simulador de encapsulación: mira cómo cada capa le pone su encabezado a un mensaje y practica ubicar protocolos en su capa."
+        },
+        {
+          "titulo": "Direcciones IP, subredes y CIDR",
+          "archivo": "hacking-etico/ip-y-subredes.html",
+          "nivel": "intermedio",
+          "estado": "listo",
+          "fecha": "2026-11-26",
+          "descripcion": "Calculadora interactiva de subredes en binario: red, difusión, rango de equipos y máscara para cualquier prefijo, con rangos privados y ejercicios para practicar."
+        },
+        {
+          "titulo": "TCP, UDP y puertos",
+          "archivo": "hacking-etico/tcp-udp-puertos.html",
+          "nivel": "intermedio",
+          "estado": "listo",
+          "fecha": "2026-11-26",
+          "descripcion": "El saludo de tres vías paso a paso, la diferencia entre TCP y UDP y un simulador que muestra cómo responde un servidor según el estado de cada puerto y la configuración del firewall."
+        },
+        {
+          "titulo": "DNS, ARP y DHCP: cómo se encuentran los equipos",
+          "archivo": "hacking-etico/dns-arp-dhcp.html",
+          "nivel": "intermedio",
+          "estado": "listo",
+          "fecha": "2026-11-26",
+          "descripcion": "Tres protocolos de confianza ciega: resolución DNS paso a paso, la tabla ARP y por qué se puede envenenar, y el saludo DHCP, cada uno con su defensa y un simulador."
+        },
+        {
+          "titulo": "Leer tráfico de red con un analizador",
+          "archivo": "hacking-etico/leer-trafico.html",
+          "nivel": "intermedio",
+          "estado": "listo",
+          "fecha": "2026-11-26",
+          "descripcion": "Simulador de Wireshark con filtros reales: busca una conversación, sigue una petición HTTP y descubre por qué un inicio de sesión sin cifrar se lee completo mientras que uno con HTTPS no."
+        },
+        {
+          "titulo": "Firewalls, segmentación y detección de intrusos",
+          "archivo": "hacking-etico/firewalls-y-segmentacion.html",
+          "nivel": "avanzado",
+          "estado": "listo",
+          "fecha": "2026-11-26",
+          "descripcion": "Cómo decide un firewall con reglas en orden (la primera que coincide gana), por qué se divide la red en zonas con una DMZ y qué diferencia hay entre un IDS y un IPS, con un simulador de reglas."
+        },
+        {
+          "titulo": "Cómo funciona la web: HTTP, cookies y sesiones",
+          "archivo": "hacking-etico/como-funciona-la-web.html",
+          "nivel": "básico",
+          "estado": "listo",
+          "fecha": "2026-11-26",
+          "descripcion": "Anatomía de una petición y una respuesta HTTP con un constructor interactivo, los códigos de estado que hay que reconocer y un evaluador de cookies de sesión: Secure, HttpOnly y SameSite."
+        },
+        {
+          "titulo": "OWASP Top 10:2025",
+          "archivo": "hacking-etico/owasp-top-10.html",
+          "nivel": "intermedio",
+          "estado": "listo",
+          "fecha": "2026-11-26",
+          "descripcion": "Las diez categorías de riesgo web de la edición 2025 del OWASP Top 10, explicadas con ejemplos sencillos, su defensa principal y un juego para clasificar casos reales en su categoría."
+        },
+        {
+          "titulo": "Inyección SQL: por qué pasa y cómo se cierra",
+          "archivo": "hacking-etico/inyeccion-sql.html",
+          "nivel": "intermedio",
+          "estado": "listo",
+          "fecha": "2026-11-26",
+          "descripcion": "Un simulador muestra cómo la entrada de un usuario cambia la estructura de una consulta cuando se concatena, y por qué una consulta parametrizada la mantiene como simple dato. Con código vulnerable y corregido en Python."
+        },
+        {
+          "titulo": "XSS, política del mismo origen y CSP",
+          "archivo": "hacking-etico/xss-y-mismo-origen.html",
+          "nivel": "intermedio",
+          "estado": "listo",
+          "fecha": "2026-11-26",
+          "descripcion": "Qué es el cross-site scripting, por qué el navegador ejecuta lo que una página le entrega, cómo lo frena la codificación de salida y una política CSP, con un simulador seguro que no ejecuta nada."
+        },
+        {
+          "titulo": "Control de acceso y autenticación",
+          "archivo": "hacking-etico/control-de-acceso.html",
+          "nivel": "avanzado",
+          "estado": "listo",
+          "fecha": "2026-11-26",
+          "descripcion": "La categoría número uno del OWASP: referencias directas inseguras (IDOR), funciones de administrador sin verificar, fuerza bruta frente a límites y doble factor, y tokens JWT cuya firma no se verifica, con tres simuladores."
+        },
+        {
+          "titulo": "Criptografía para la web: hashes, cifrado y TLS",
+          "archivo": "hacking-etico/criptografia-y-tls.html",
+          "nivel": "intermedio",
+          "estado": "listo",
+          "fecha": "2026-11-26",
+          "descripcion": "Codificar, resumir y cifrar no son lo mismo: SHA-256 real en el navegador con efecto avalancha, por qué las contraseñas se guardan con funciones lentas, y cómo TLS 1.3 y los certificados protegen una conexión."
+        },
+        {
+          "titulo": "Detección y respuesta: leer los registros",
+          "archivo": "hacking-etico/deteccion-y-registros.html",
+          "nivel": "avanzado",
+          "estado": "listo",
+          "fecha": "2026-11-26",
+          "descripcion": "El lado azul del hacking ético: analiza un registro de accesos web simulado, encuentra fuerza bruta y búsqueda de rutas, ajusta una regla de alerta sin falsos positivos y repasa las fases de respuesta a incidentes."
+        },
+        {
+          "titulo": "Tu ruta hacia experto: plan, plataformas y certificaciones",
+          "archivo": "hacking-etico/ruta-de-laboratorios.html",
+          "nivel": "básico",
+          "estado": "listo",
+          "fecha": "2026-11-26",
+          "descripcion": "Plan de 24 semanas con énfasis en redes y web, que combina este capítulo con laboratorios guiados en plataformas autorizadas y apunta a certificaciones prácticas. Con registro de avance guardado en tu navegador."
         }
       ]
     }

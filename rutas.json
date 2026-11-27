@@ -1,6 +1,6 @@
 {
   "titulo": "Cuaderno de estudio",
-  "descripcion": "Plan de estudio personal con tutoriales interactivos que se van agregando a medida que se construyen. Por ahora: trading, futuros, IA aplicada y seguridad informática.",
+  "descripcion": "Plan de estudio personal con tutoriales interactivos que se van agregando a medida que se construyen. Por ahora: trading, futuros, IA aplicada, seguridad informática y hacking ético.",
   "rutas": [
     {
       "id": "fundamentos",
@@ -222,6 +222,93 @@
         {
           "titulo": "Phishing y fraudes dirigidos a inversionistas",
           "archivo": "seguridad/fraudes-a-inversionistas.html",
+          "nivel": "básico"
+        }
+      ]
+    },
+    {
+      "id": "hacking-etico",
+      "titulo": "Hacking ético: redes y web",
+      "descripcion": "De los fundamentos de redes a las vulnerabilidades web del OWASP Top 10, con simuladores y laboratorios en tu equipo o en plataformas autorizadas. Incluye el lado defensivo y una ruta de 24 semanas hacia certificaciones.",
+      "temas": [
+        {
+          "titulo": "Qué es el hacking ético: fases, alcance y ley",
+          "archivo": "hacking-etico/que-es-hacking-etico.html",
+          "nivel": "básico"
+        },
+        {
+          "titulo": "Tu laboratorio propio y aislado",
+          "archivo": "hacking-etico/laboratorio-propio.html",
+          "nivel": "básico"
+        },
+        {
+          "titulo": "El modelo de capas: cómo viaja un mensaje",
+          "archivo": "hacking-etico/modelo-de-capas.html",
+          "nivel": "básico"
+        },
+        {
+          "titulo": "Direcciones IP, subredes y CIDR",
+          "archivo": "hacking-etico/ip-y-subredes.html",
+          "nivel": "intermedio"
+        },
+        {
+          "titulo": "TCP, UDP y puertos",
+          "archivo": "hacking-etico/tcp-udp-puertos.html",
+          "nivel": "intermedio"
+        },
+        {
+          "titulo": "DNS, ARP y DHCP: cómo se encuentran los equipos",
+          "archivo": "hacking-etico/dns-arp-dhcp.html",
+          "nivel": "intermedio"
+        },
+        {
+          "titulo": "Leer tráfico de red con un analizador",
+          "archivo": "hacking-etico/leer-trafico.html",
+          "nivel": "intermedio"
+        },
+        {
+          "titulo": "Firewalls, segmentación y detección de intrusos",
+          "archivo": "hacking-etico/firewalls-y-segmentacion.html",
+          "nivel": "avanzado"
+        },
+        {
+          "titulo": "Cómo funciona la web: HTTP, cookies y sesiones",
+          "archivo": "hacking-etico/como-funciona-la-web.html",
+          "nivel": "básico"
+        },
+        {
+          "titulo": "OWASP Top 10:2025",
+          "archivo": "hacking-etico/owasp-top-10.html",
+          "nivel": "intermedio"
+        },
+        {
+          "titulo": "Inyección SQL: por qué pasa y cómo se cierra",
+          "archivo": "hacking-etico/inyeccion-sql.html",
+          "nivel": "intermedio"
+        },
+        {
+          "titulo": "XSS, política del mismo origen y CSP",
+          "archivo": "hacking-etico/xss-y-mismo-origen.html",
+          "nivel": "intermedio"
+        },
+        {
+          "titulo": "Control de acceso y autenticación",
+          "archivo": "hacking-etico/control-de-acceso.html",
+          "nivel": "avanzado"
+        },
+        {
+          "titulo": "Criptografía para la web: hashes, cifrado y TLS",
+          "archivo": "hacking-etico/criptografia-y-tls.html",
+          "nivel": "intermedio"
+        },
+        {
+          "titulo": "Detección y respuesta: leer los registros",
+          "archivo": "hacking-etico/deteccion-y-registros.html",
+          "nivel": "avanzado"
+        },
+        {
+          "titulo": "Tu ruta hacia experto: plan, plataformas y certificaciones",
+          "archivo": "hacking-etico/ruta-de-laboratorios.html",
           "nivel": "básico"
         }
       ]

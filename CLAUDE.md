@@ -32,5 +32,7 @@ Para agregar o reordenar temas del plan, editar `rutas.json`. No editar `catalog
 - Todo en español, con datos simulados y el aviso de que no es asesoría financiera.
 - El repositorio es público: nunca subir IPs, puertos, usuarios, llaves, tokens, números de cuenta,
   posiciones u órdenes reales, ni nombres de sistemas o bots propios. Los ejemplos usan cifras genéricas.
-- Seguridad informática: solo contenido defensivo y práctica en equipos propios.
+- Seguridad informática y hacking ético: contenido conceptual y defensivo (cómo funciona cada falla y cómo se
+  corrige y detecta). Las prácticas van en el laboratorio propio aislado o en plataformas que lo autorizan
+  (PortSwigger Academy, TryHackMe, Hack The Box, OverTheWire). Nada dirigido a sistemas de terceros.
 - Probar en local con `python3 -m http.server 8000` y abrir http://localhost:8000
