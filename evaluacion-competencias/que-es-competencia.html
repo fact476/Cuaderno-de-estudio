@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qué es una competencia y desde dónde se evalúa</title>
+<meta name="description" content="La competencia como saber hacer en contexto según Magalys Ruiz Iglesias: tipos de conocimiento, clasificación de las competencias y los enfoques conductista, funcional y constructivista, con ejercicios de varias áreas.">
+<meta name="tutorial:nivel" content="básico">
+<meta name="tutorial:fecha" content="2026-11-30">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --papel:#edf0ea; --hoja:#f8faf6; --tinta:#17262e; --grafito:#56666b;
+  --regla:#c6d1ca; --cuadro:#dfe6e0; --marcador:#f2cf4a; --marcador-tinta:#2b2400;
+  --alza:#1c6e52; --baja:#b8432f; --azul:#1b62ad; --suave:#e7ece6;
+  --f-titulo:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-texto:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{--papel:#0f1a1d;--hoja:#15242a;--tinta:#e2eae6;--grafito:#93a5a6;--regla:#2b4144;--cuadro:#162a2e;--marcador:#e6c449;--marcador-tinta:#221c00;--alza:#4cc38f;--baja:#f07a63;--azul:#62a6ef;--suave:#1b2f35;color-scheme:dark}
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;color:var(--tinta);font:17px/1.6 var(--f-texto);background-color:var(--papel);
+  background-image:linear-gradient(var(--cuadro) 1px,transparent 1px),linear-gradient(90deg,var(--cuadro) 1px,transparent 1px);background-size:24px 24px;overflow-wrap:break-word}
+:focus-visible{outline:2.5px solid var(--tinta);outline-offset:3px}
+.hoja{max-width:880px;margin:0 auto;padding:16px 16px 64px}
+.volver a,.siguiente a{color:var(--tinta);font-weight:700;text-decoration:none;border-bottom:1.5px solid currentColor}
+h1{font-family:var(--f-titulo);font-weight:800;font-size:clamp(36px,7vw,68px);line-height:.98;letter-spacing:-.03em;margin:28px 0 12px}
+h2{font-family:var(--f-titulo);font-weight:700;font-size:clamp(23px,3vw,30px);line-height:1.15;margin:0 0 10px}
+h3{font-family:var(--f-titulo);font-weight:700;font-size:19px;margin:18px 0 6px}
+p,li{max-width:66ch}
+a{color:var(--tinta)}
+.leccion{background:var(--hoja);border:1px solid var(--regla);border-radius:6px;padding:20px;margin-top:22px}
+@media (max-width:480px){.leccion{padding:16px 14px}body{font-size:16px}}
+.clave{border-left:4px solid var(--marcador);padding-left:12px}
+.aviso{border-left:4px solid var(--baja);padding-left:12px}
+.mono{font-family:var(--f-mono);font-size:.9em}
+code{font-family:var(--f-mono);font-size:.88em;background:var(--suave);padding:1px 5px;border-radius:4px}
+pre{font-family:var(--f-mono);font-size:14px;line-height:1.5;background:var(--suave);border-radius:6px;padding:12px 14px;overflow-x:auto;margin:12px 0}
+pre code{background:none;padding:0;font-size:inherit}
+.caja{background:var(--suave);border-radius:6px;padding:12px 14px;margin:12px 0;overflow-x:auto}
+button{font:inherit;font-size:15px;color:var(--tinta);background:var(--hoja);border:1.5px solid var(--tinta);border-radius:6px;padding:6px 12px;cursor:pointer;touch-action:manipulation}
+button:hover{background:var(--suave)}
+button.on{background:var(--marcador);color:var(--marcador-tinta);border-color:var(--marcador-tinta)}
+select,input[type=number],input[type=text]{font:inherit;font-size:16px;color:var(--tinta);background:var(--hoja);border:1.5px solid var(--regla);border-radius:6px;padding:6px 8px;width:100%;min-width:0}
+input[type=range]{width:100%;accent-color:var(--tinta);margin:0}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--tinta);flex:none;margin-top:3px}
+.ctl{display:grid;grid-template-columns:minmax(110px,auto) minmax(0,1fr) 78px;gap:6px 12px;align-items:center;margin:10px 0;font-size:15px}
+.ctl b{font-family:var(--f-mono);text-align:right;white-space:nowrap}
+@media (max-width:520px){.ctl{grid-template-columns:minmax(0,1fr) 78px}.ctl>span:first-child{grid-column:1 / -1}.ctl input[type=range]{grid-column:1}}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px;margin:12px 0}
+.campos label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--grafito)}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:12px}
+@media (max-width:720px){.dos{grid-template-columns:minmax(0,1fr)}}
+.grafico{display:block;width:100%;height:auto;margin:10px 0}
+svg text{font-family:var(--f-texto)}
+.botones,.seg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.medidores{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.medidor{background:var(--suave);border-radius:6px;padding:8px 12px;min-width:0}
+.medidor span{display:block;font-size:13px;color:var(--grafito)}
+.medidor b{font-family:var(--f-mono);font-size:19px;overflow-wrap:anywhere}
+.medidor b.ok,.ok{color:var(--alza)}
+.medidor b.mal,.mal{color:var(--baja)}
+.ok,.mal{font-weight:700}
+.tabla-scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--regla);vertical-align:top}
+th{font-family:var(--f-titulo);font-weight:700}
+td.n,th.n{text-align:right;font-family:var(--f-mono);white-space:nowrap}
+tr.actual td{background:var(--marcador);color:var(--marcador-tinta)}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.tarjeta{background:var(--hoja);border:1px solid var(--regla);border-radius:6px;padding:12px 14px;min-width:0}
+.tarjeta h3{margin-top:0}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--grafito)}
+.sw{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.lista-chk{list-style:none;padding:0}
+.lista-chk li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--regla)}
+.etiqueta{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:6px;background:var(--suave)}
+.etiqueta.ok{background:var(--alza);color:var(--hoja)}
+.etiqueta.mal{background:var(--baja);color:var(--hoja)}
+.pregunta{margin:16px 0}
+.pregunta .opciones{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.pregunta .opciones button{text-align:left}
+.pregunta .opciones button.bien{background:var(--alza);color:var(--hoja);border-color:var(--alza)}
+.pregunta .opciones button.errada{border-color:var(--baja);color:var(--baja)}
+.retro{font-size:15px;margin-top:6px;min-height:1.6em}
+.siguiente{margin-top:28px;font-size:17px}
+footer{margin-top:28px;color:var(--grafito);font-size:14px}
+
+.flujo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.flujo button.on{background:var(--marcador);color:var(--marcador-tinta);border-color:var(--marcador-tinta)}
+.flujo .f{color:var(--grafito)}
+.item{border-bottom:1px solid var(--regla);padding:10px 0}
+.item p{margin:0 0 6px}
+.item .botones{margin:6px 0 0}
+.item button.bien{background:var(--alza);color:var(--hoja);border-color:var(--alza)}
+.item button.errada{border-color:var(--baja);color:var(--baja)}
+.cita{border-left:4px solid var(--azul);padding-left:12px;font-style:italic}
+.fuente{font-size:14px;color:var(--grafito)}
+.piramide{display:flex;flex-direction:column;align-items:center;gap:6px;margin:12px 0}
+.piramide button{width:100%}
+.resultado{font-family:var(--f-titulo);font-size:26px;font-weight:800}
+.fila-sim{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:center;margin:8px 0}
+@media (max-width:600px){.fila-sim{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fila-sim>*:first-child{grid-column:1 / -1}}
+.fila-sim label{font-size:14px;display:flex;gap:6px;align-items:center;color:var(--grafito)}
+textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--hoja);border:1.5px solid var(--regla);border-radius:6px;padding:6px 8px;width:100%;min-height:64px}
+</style>
+</head>
+<body>
+<div class="hoja">
+<nav class="volver" aria-label="Navegación"><a href="../index.html">← Cuaderno de estudio</a></nav>
+<h1>Qué es una competencia y desde dónde se evalúa</h1>
+<p>Antes de evaluar hay que saber qué se está evaluando. Para la Dra. Magalys Ruiz Iglesias, una competencia no es lo que el estudiante <strong>sabe</strong>, sino lo que <strong>hace con lo que sabe</strong> en una situación. Este primer tema arma esa base, con ejemplos de Tecnología, Matemáticas, Lenguaje, Ciencias, Sociales, Ética, Inglés y Educación Física.</p>
+
+<section class="leccion" aria-labelledby="l1">
+<h2 id="l1">1. Saber hacer en contexto</h2>
+<p>La autora toma del ICFES (2001) la definición que guía toda su propuesta: la competencia es <strong>un saber hacer en contexto</strong>, es decir, resolver problemas usando el conocimiento.</p>
+<p class="cita">La competencia no es «demostrar lo que conoces», sino usar el conocimiento para que no quede inerte.</p>
+<p>También advierte contra dos excesos: verla como una moda o una solución mágica a la mala calidad educativa (se apoya en Bustamante, 2004), y reducirla a la preparación para el mercado laboral, que forma personas eficaces en lo concreto pero frágiles cuando cambian las condiciones.</p>
+<div class="tarjetas">
+<div class="tarjeta"><h3>Sin competencia</h3><p>El estudiante recita la ley de Ohm. El de Lenguaje define qué es una tesis. El de Matemáticas dice qué es una proporción.</p></div>
+<div class="tarjeta"><h3>Con competencia</h3><p>El estudiante calcula la resistencia que necesita un LED y lo monta. El de Lenguaje escribe una carta que sostiene una tesis. El de Matemáticas decide cuál oferta del mercado conviene.</p></div>
+</div>
+<p class="clave">Consecuencia para evaluar: si la competencia es usar el conocimiento, un examen de definiciones solo muestra una parte. El estudiante tiene que <strong>hacer algo</strong> con lo que sabe.</p>
+</section>
+
+<section class="leccion" aria-labelledby="l2">
+<h2 id="l2">2. Tres tipos de conocimiento</h2>
+<p>Una competencia integra tres conocimientos: <strong>declarativo</strong> (qué es), <strong>procedimental</strong> (cómo se hace) y <strong>condicional</strong> (cuándo, dónde y por qué conviene). Clasifica cada ejemplo.</p>
+<div id="conoc"></div>
+<div class="medidores"><div class="medidor"><span>Aciertos al primer intento</span><b id="c-conoc">0</b></div></div>
+<p class="clave">El conocimiento condicional es el que más se olvida al evaluar, y es el que muestra si el estudiante sabe <em>elegir</em>, no solo repetir.</p>
+</section>
+
+<section class="leccion" aria-labelledby="l3">
+<h2 id="l3">3. Básicas, genéricas y específicas</h2>
+<p>La autora clasifica las competencias en tres grupos:</p>
+<ul>
+<li><strong>Básicas:</strong> sirven de base a las demás y se asocian a la capacidad de aprender. Incluyen las cognitivas (interpretativa, argumentativa, propositiva) y las comunicativas.</li>
+<li><strong>Genéricas:</strong> comunes a varias áreas y útiles para adaptarse al cambio.</li>
+<li><strong>Específicas:</strong> propias de un área.</li>
+</ul>
+<div id="clase"></div>
+<div class="medidores"><div class="medidor"><span>Aciertos al primer intento</span><b id="c-clase">0</b></div></div>
+</section>
+
+<section class="leccion" aria-labelledby="l4">
+<h2 id="l4">4. Los enfoques: qué mira cada evaluador</h2>
+<p>Lo que se evalúa depende del enfoque desde el que se entiende la competencia. Elige un enfoque y una tarea para ver qué miraría un evaluador de esa escuela.</p>
+<div class="seg" id="enf"></div>
+<div class="seg" id="tarea"></div>
+<div class="caja" id="enf-info" aria-live="polite"></div>
+<p class="clave">La autora reconoce una tendencia <strong>ecléctica</strong>, de base constructivista. Su propuesta exige las tres miradas a la vez: el resultado, la destreza y la forma en que el estudiante lee la situación y se adapta.</p>
+<p>Referentes del enfoque constructivista que ella retoma: <strong>Vygotsky</strong> (zona de desarrollo próximo, mediación), <strong>Feuerstein</strong> (potencial de aprendizaje), <strong>Coll</strong> (el docente como mediador) y <strong>Le Boterf</strong> (la persona competente dirige y controla su adaptación a las situaciones).</p>
+</section>
+
+<section class="leccion" aria-labelledby="l5">
+<h2 id="l5">5. ¿Tradicional o por competencias?</h2>
+<p>La autora contrasta las dos formas de evaluar. Decide a cuál pertenece cada práctica.</p>
+<div id="trad"></div>
+<div class="medidores"><div class="medidor"><span>Aciertos al primer intento</span><b id="c-trad">0</b></div></div>
+</section>
+
+<section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
+
+<section class="leccion" aria-labelledby="fuentes"><h2 id="fuentes">Para citar</h2><p class="fuente">Fuentes: Ruiz Iglesias, M. (2005), «Enfoque metodológico para la formación de competencias desde el ámbito educativo», <em>Enunciación</em>, Universidad Distrital; Ruiz Iglesias, M. (2008), «La evaluación de competencias»; Ruiz Iglesias, M. (s.f.), «La evaluación basada en competencias»; Ruiz Iglesias, M. (2010), <em>Enseñar en términos de competencias</em>, Trillas.</p></section>
+<nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="modelo-triangular.html">El modelo triangular, los propósitos y la pirámide de Miller</a></nav>
+<footer>Material de estudio personal sobre el planteamiento de la Dra. Magalys Ruiz Iglesias. Los ejemplos por área y las equivalencias con la escala del Decreto 1290 son una adaptación; en cada colegio prevalece su SIEE.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function quiz(id,preguntas){
+  const qz=$(id);if(!qz)return;
+  preguntas.forEach((p,k)=>{
+    const d=document.createElement("div");d.className="pregunta";
+    const t=document.createElement("p");t.style.fontWeight="700";t.style.margin="0";t.textContent=(k+1)+". "+p.q;d.appendChild(t);
+    const op=document.createElement("div");op.className="opciones";
+    const r=document.createElement("div");r.className="retro";r.setAttribute("aria-live","polite");
+    p.o.forEach((txt,j)=>{const b=document.createElement("button");b.textContent=txt;
+      b.addEventListener("click",()=>{op.querySelectorAll("button").forEach(x=>x.classList.remove("bien","errada"));
+        if(j===p.c){b.classList.add("bien");r.innerHTML="<span class='ok'>Correcto.</span> "+p.e}
+        else{b.classList.add("errada");r.innerHTML="<span class='mal'>Todavía no.</span> "+(p.pista||"Repasa la lección y vuelve a intentar.")}});
+      op.appendChild(b)});
+    d.appendChild(op);d.appendChild(r);qz.appendChild(d)});
+}
+/* Clasificador: cada ítem = [texto, índice correcto, explicación]. Cuenta aciertos al primer intento. */
+function clasificar(id,opciones,items,idCont){
+  const cont=$(id);let ok=0,hechos=0;
+  const cuenta=()=>{if(idCont)$(idCont).textContent=ok+" / "+hechos+" de "+items.length};
+  items.forEach(([txt,c,ex])=>{
+    const d=document.createElement("div");d.className="item";
+    const p=document.createElement("p");p.textContent=txt;d.appendChild(p);
+    const bs=document.createElement("div");bs.className="botones";
+    const r=document.createElement("div");r.className="retro";r.setAttribute("aria-live","polite");
+    let primero=true;
+    opciones.forEach((o,j)=>{const b=document.createElement("button");b.textContent=o;
+      b.addEventListener("click",()=>{bs.querySelectorAll("button").forEach(x=>x.classList.remove("bien","errada"));
+        if(primero){primero=false;hechos++;if(j===c)ok++;cuenta()}
+        if(j===c){b.classList.add("bien");r.innerHTML="<span class='ok'>Bien.</span> "+ex}
+        else{b.classList.add("errada");r.innerHTML="<span class='mal'>No es "+esc(o.toLowerCase())+".</span> Vuelve a mirar: "+ex}});
+      bs.appendChild(b)});
+    d.appendChild(bs);d.appendChild(r);cont.appendChild(d)});
+  cuenta();
+}
+/* Flujo de botones que muestra información de cada paso en una caja. */
+function flujo(id,idInfo,pasos){
+  const f=$(id);pasos.forEach((p,i)=>{
+    if(i>0){const s=document.createElement("span");s.className="f";s.textContent="→";f.appendChild(s)}
+    const b=document.createElement("button");b.textContent=p[0];
+    b.addEventListener("click",()=>{f.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$(idInfo).innerHTML=p[1]});
+    f.appendChild(b)});
+  f.querySelector("button").click();
+}
+</script>
+<script>
+(function(){
+
+clasificar("conoc",["Declarativo","Procedimental","Condicional"],[
+ ["Tecnología: saber que un sensor de humedad entrega un valor analógico.",0,"Responde a «qué es»."],
+ ["Tecnología: leer el sensor con analogRead() y guardar el valor en una variable.",1,"Es un «cómo se hace»."],
+ ["Tecnología: decidir que para la huerta conviene un sensor analógico y no uno de solo encendido/apagado.",2,"Es elegir cuándo y por qué conviene una opción."],
+ ["Matemáticas: saber qué es una razón y una proporción.",0,"Es una definición."],
+ ["Matemáticas: resolver una regla de tres paso a paso.",1,"Es un procedimiento."],
+ ["Matemáticas: darse cuenta de que el problema no es proporcional y que la regla de tres no sirve.",2,"Saber cuándo NO aplicar una estrategia también es condicional."],
+ ["Lenguaje: elegir un tono formal porque la carta va dirigida al rector.",2,"Decide según la situación comunicativa."],
+ ["Inglés: conjugar el pasado simple de los verbos regulares.",1,"Es aplicar una regla: procedimental."],
+ ["Ciencias: saber que el agua hierve a 100 °C a nivel del mar.",0,"Es un dato: declarativo."],
+ ["Educación física: escoger un calentamiento distinto para una carrera larga que para un sprint.",2,"Adapta el procedimiento al contexto."]],"c-conoc");
+
+clasificar("clase",["Básica","Genérica","Específica"],[
+ ["Interpretar un texto, una gráfica o una situación.",0,"La interpretativa es una competencia cognitiva básica."],
+ ["Trabajar en equipo.",1,"Sirve en cualquier área y en cualquier trabajo."],
+ ["Programar un microcontrolador.",2,"Es propia de Tecnología."],
+ ["Argumentar una postura con razones.",0,"La argumentativa es básica: sostiene otras competencias."],
+ ["Resolver problemas en situaciones nuevas.",1,"Es transversal a todas las áreas."],
+ ["Ubicar un conflicto en un mapa y analizar a sus actores.",2,"Propia de Ciencias Sociales."],
+ ["Comunicarse por escrito con claridad.",0,"Las comunicativas son básicas."],
+ ["Ejecutar con técnica un lanzamiento en baloncesto.",2,"Propia de Educación Física."]],"c-clase");
+
+const ENF={
+ "Conductista":{
+  d:"Competencia = conducta observable y estandarizada. El juicio es «competente / no competente».",
+  t:{"Arduino":"¿El sistema de riego enciende la bomba? Sí o no.","Ensayo":"¿La carta tiene introducción, tres párrafos y conclusión? Lista de chequeo.","Problema":"¿La respuesta final es correcta? Sí o no."},
+  c:"Crítica de la autora: perfiles muy amplios, construidos sobre modelos del pasado."},
+ "Funcional":{
+  d:"Competencia = resultados y productos que pide el entorno productivo, más los rasgos de la persona (aptitudes, destrezas).",
+  t:{"Arduino":"¿Qué tan bien quedó el producto? ¿Domina la soldadura y el cableado?","Ensayo":"¿El texto cumple su función y está bien escrito?","Problema":"¿Domina el procedimiento y llega al resultado con eficiencia?"},
+  c:"Crítica: aplicado «puro» a la escuela, deja fuera lo intelectual y lo actitudinal."},
+ "Constructivista":{
+  d:"Competencia = actuación del sujeto sobre su realidad, con valores, actitudes y contexto. La persona dirige y controla su adaptación (Le Boterf, 1994).",
+  t:{"Arduino":"¿Cómo leyó la necesidad de la huerta? ¿Qué decidió y por qué? ¿Cómo reaccionó cuando la bomba no arrancó?","Ensayo":"¿Por qué eligió esa tesis? ¿Cómo adaptó sus argumentos al rector? ¿Revisó y corrigió?","Problema":"¿Cómo interpretó la situación de compra? ¿Qué haría si cambian los precios?"},
+  c:"Riesgo: reduccionismo si solo se atiende al contexto."},
+ "Ecléctico":{
+  d:"Integra lo mejor de cada escuela. Es la postura de la autora.",
+  t:{"Arduino":"El sistema funciona (resultado), el montaje es seguro (destreza) y el estudiante explica sus decisiones y su corrección de fallas (actuación en contexto).","Ensayo":"La carta cumple su propósito, está bien escrita y el estudiante justifica sus elecciones.","Problema":"Resultado correcto, procedimiento sólido y capacidad de decidir y transferir."},
+  c:"Es la mirada que exige toda su propuesta de evaluación."}};
+const TAREAS={"Arduino":"Tecnología: sistema de riego","Ensayo":"Lenguaje: carta argumentativa","Problema":"Matemáticas: comparar ofertas"};
+let eSel="Conductista",tSel="Arduino";
+function pintaEnf(){const e=ENF[eSel];$("enf-info").innerHTML="<strong>"+eSel+".</strong> "+e.d+"<br><br><strong>Qué miraría en «"+TAREAS[tSel]+"»:</strong> "+e.t[tSel]+"<br><br><em>"+e.c+"</em>"}
+Object.keys(ENF).forEach(k=>{const b=document.createElement("button");b.textContent=k;b.addEventListener("click",()=>{eSel=k;$("enf").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));pintaEnf()});$("enf").appendChild(b)});
+Object.keys(TAREAS).forEach(k=>{const b=document.createElement("button");b.textContent=TAREAS[k];b.addEventListener("click",()=>{tSel=k;$("tarea").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));pintaEnf()});$("tarea").appendChild(b)});
+$("enf").firstChild.classList.add("on");$("tarea").firstChild.classList.add("on");pintaEnf();
+
+clasificar("trad",["Tradicional","Por competencias"],[
+ ["Los criterios se publican antes de empezar el proyecto.",1,"Criterios acordados y conocidos de antemano."],
+ ["La nota se pone al final y el estudiante no sabe con qué se calificó.",0,"Parámetros fijados solo por el docente, sin criterios claros."],
+ ["El error en el primer montaje sirve para retroalimentar y corregir.",1,"El error es motor del aprendizaje."],
+ ["Un error en el examen resta puntos y no hay oportunidad de mejorar.",0,"Castiga el error y da resultados definitivos."],
+ ["Se reconocen las fortalezas del estudiante además de lo que le falta.",1,"Reconoce logros y fortalezas."],
+ ["Se busca solo saber quién aprueba y quién reprueba.",0,"Esa es la lógica de control externo."],
+ ["La valoración incluye un nivel y un comentario con una acción de mejora.",1,"Retroalimentación cuantitativa y cualitativa."]],"c-trad");
+
+quiz("quiz",[
+ {q:"Para Ruiz Iglesias, la esencia de una competencia es…",o:["Memorizar los contenidos del área","Un saber hacer en contexto","Tener buena actitud en clase"],c:1,e:"Toma esta definición del ICFES (2001): resolver problemas usando el conocimiento."},
+ {q:"Un estudiante sabe hacer una regla de tres, pero la usa en un problema que no es proporcional. ¿Qué conocimiento le falta?",o:["Declarativo","Procedimental","Condicional"],c:2,e:"Le falta saber cuándo conviene esa estrategia."},
+ {q:"¿Qué enfoque evalúa con «competente / no competente» a partir de conductas observables?",o:["Conductista","Constructivista","Ecléctico"],c:0,e:"Es la lógica binaria del enfoque conductista."},
+ {q:"¿En qué enfoque se ubica la propuesta de la autora?",o:["Funcional puro","Ecléctico de base constructivista","Conductista"],c:1,e:"Integra resultado, destreza y actuación en contexto."},
+ {q:"¿Qué autor aporta la idea de que la persona competente dirige y controla su adaptación a las situaciones?",o:["Le Boterf","Miller","Bustamante"],c:0,e:"Le Boterf (1994), citado por la autora para el enfoque constructivista."}]);
+
+})();
+</script>
+</body>
+</html>

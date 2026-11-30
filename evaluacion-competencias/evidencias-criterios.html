@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evidencias, criterios e indicadores</title>
+<meta name="description" content="Multirreferencialidad, los cuatro tipos de evidencias, los niveles interpretativo, argumentativo y propositivo, criterios prioritarios y complementarios e indicadores bien redactados, con ejercicios de varias áreas.">
+<meta name="tutorial:nivel" content="intermedio">
+<meta name="tutorial:fecha" content="2026-11-30">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --papel:#edf0ea; --hoja:#f8faf6; --tinta:#17262e; --grafito:#56666b;
+  --regla:#c6d1ca; --cuadro:#dfe6e0; --marcador:#f2cf4a; --marcador-tinta:#2b2400;
+  --alza:#1c6e52; --baja:#b8432f; --azul:#1b62ad; --suave:#e7ece6;
+  --f-titulo:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-texto:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{--papel:#0f1a1d;--hoja:#15242a;--tinta:#e2eae6;--grafito:#93a5a6;--regla:#2b4144;--cuadro:#162a2e;--marcador:#e6c449;--marcador-tinta:#221c00;--alza:#4cc38f;--baja:#f07a63;--azul:#62a6ef;--suave:#1b2f35;color-scheme:dark}
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;color:var(--tinta);font:17px/1.6 var(--f-texto);background-color:var(--papel);
+  background-image:linear-gradient(var(--cuadro) 1px,transparent 1px),linear-gradient(90deg,var(--cuadro) 1px,transparent 1px);background-size:24px 24px;overflow-wrap:break-word}
+:focus-visible{outline:2.5px solid var(--tinta);outline-offset:3px}
+.hoja{max-width:880px;margin:0 auto;padding:16px 16px 64px}
+.volver a,.siguiente a{color:var(--tinta);font-weight:700;text-decoration:none;border-bottom:1.5px solid currentColor}
+h1{font-family:var(--f-titulo);font-weight:800;font-size:clamp(36px,7vw,68px);line-height:.98;letter-spacing:-.03em;margin:28px 0 12px}
+h2{font-family:var(--f-titulo);font-weight:700;font-size:clamp(23px,3vw,30px);line-height:1.15;margin:0 0 10px}
+h3{font-family:var(--f-titulo);font-weight:700;font-size:19px;margin:18px 0 6px}
+p,li{max-width:66ch}
+a{color:var(--tinta)}
+.leccion{background:var(--hoja);border:1px solid var(--regla);border-radius:6px;padding:20px;margin-top:22px}
+@media (max-width:480px){.leccion{padding:16px 14px}body{font-size:16px}}
+.clave{border-left:4px solid var(--marcador);padding-left:12px}
+.aviso{border-left:4px solid var(--baja);padding-left:12px}
+.mono{font-family:var(--f-mono);font-size:.9em}
+code{font-family:var(--f-mono);font-size:.88em;background:var(--suave);padding:1px 5px;border-radius:4px}
+pre{font-family:var(--f-mono);font-size:14px;line-height:1.5;background:var(--suave);border-radius:6px;padding:12px 14px;overflow-x:auto;margin:12px 0}
+pre code{background:none;padding:0;font-size:inherit}
+.caja{background:var(--suave);border-radius:6px;padding:12px 14px;margin:12px 0;overflow-x:auto}
+button{font:inherit;font-size:15px;color:var(--tinta);background:var(--hoja);border:1.5px solid var(--tinta);border-radius:6px;padding:6px 12px;cursor:pointer;touch-action:manipulation}
+button:hover{background:var(--suave)}
+button.on{background:var(--marcador);color:var(--marcador-tinta);border-color:var(--marcador-tinta)}
+select,input[type=number],input[type=text]{font:inherit;font-size:16px;color:var(--tinta);background:var(--hoja);border:1.5px solid var(--regla);border-radius:6px;padding:6px 8px;width:100%;min-width:0}
+input[type=range]{width:100%;accent-color:var(--tinta);margin:0}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--tinta);flex:none;margin-top:3px}
+.ctl{display:grid;grid-template-columns:minmax(110px,auto) minmax(0,1fr) 78px;gap:6px 12px;align-items:center;margin:10px 0;font-size:15px}
+.ctl b{font-family:var(--f-mono);text-align:right;white-space:nowrap}
+@media (max-width:520px){.ctl{grid-template-columns:minmax(0,1fr) 78px}.ctl>span:first-child{grid-column:1 / -1}.ctl input[type=range]{grid-column:1}}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px;margin:12px 0}
+.campos label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--grafito)}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:12px}
+@media (max-width:720px){.dos{grid-template-columns:minmax(0,1fr)}}
+.grafico{display:block;width:100%;height:auto;margin:10px 0}
+svg text{font-family:var(--f-texto)}
+.botones,.seg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.medidores{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.medidor{background:var(--suave);border-radius:6px;padding:8px 12px;min-width:0}
+.medidor span{display:block;font-size:13px;color:var(--grafito)}
+.medidor b{font-family:var(--f-mono);font-size:19px;overflow-wrap:anywhere}
+.medidor b.ok,.ok{color:var(--alza)}
+.medidor b.mal,.mal{color:var(--baja)}
+.ok,.mal{font-weight:700}
+.tabla-scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--regla);vertical-align:top}
+th{font-family:var(--f-titulo);font-weight:700}
+td.n,th.n{text-align:right;font-family:var(--f-mono);white-space:nowrap}
+tr.actual td{background:var(--marcador);color:var(--marcador-tinta)}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.tarjeta{background:var(--hoja);border:1px solid var(--regla);border-radius:6px;padding:12px 14px;min-width:0}
+.tarjeta h3{margin-top:0}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--grafito)}
+.sw{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.lista-chk{list-style:none;padding:0}
+.lista-chk li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--regla)}
+.etiqueta{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:6px;background:var(--suave)}
+.etiqueta.ok{background:var(--alza);color:var(--hoja)}
+.etiqueta.mal{background:var(--baja);color:var(--hoja)}
+.pregunta{margin:16px 0}
+.pregunta .opciones{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.pregunta .opciones button{text-align:left}
+.pregunta .opciones button.bien{background:var(--alza);color:var(--hoja);border-color:var(--alza)}
+.pregunta .opciones button.errada{border-color:var(--baja);color:var(--baja)}
+.retro{font-size:15px;margin-top:6px;min-height:1.6em}
+.siguiente{margin-top:28px;font-size:17px}
+footer{margin-top:28px;color:var(--grafito);font-size:14px}
+
+.flujo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.flujo button.on{background:var(--marcador);color:var(--marcador-tinta);border-color:var(--marcador-tinta)}
+.flujo .f{color:var(--grafito)}
+.item{border-bottom:1px solid var(--regla);padding:10px 0}
+.item p{margin:0 0 6px}
+.item .botones{margin:6px 0 0}
+.item button.bien{background:var(--alza);color:var(--hoja);border-color:var(--alza)}
+.item button.errada{border-color:var(--baja);color:var(--baja)}
+.cita{border-left:4px solid var(--azul);padding-left:12px;font-style:italic}
+.fuente{font-size:14px;color:var(--grafito)}
+.piramide{display:flex;flex-direction:column;align-items:center;gap:6px;margin:12px 0}
+.piramide button{width:100%}
+.resultado{font-family:var(--f-titulo);font-size:26px;font-weight:800}
+.fila-sim{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:center;margin:8px 0}
+@media (max-width:600px){.fila-sim{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fila-sim>*:first-child{grid-column:1 / -1}}
+.fila-sim label{font-size:14px;display:flex;gap:6px;align-items:center;color:var(--grafito)}
+textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--hoja);border:1.5px solid var(--regla);border-radius:6px;padding:6px 8px;width:100%;min-height:64px}
+</style>
+</head>
+<body>
+<div class="hoja">
+<nav class="volver" aria-label="Navegación"><a href="../index.html">← Cuaderno de estudio</a></nav>
+<h1>Evidencias, criterios e indicadores</h1>
+<p>Para Ruiz Iglesias, evaluar es «un proceso de aportación de evidencias». El juicio sale de contrastar esas evidencias con criterios públicos, hechos observables mediante indicadores. Este tema arma esas tres piezas.</p>
+
+<section class="leccion" aria-labelledby="l1">
+<h2 id="l1">1. Multirreferencialidad: cinco fuentes para un juicio</h2>
+<p>Un juicio sobre la competencia no se apoya en una sola prueba. Toca cada fuente.</p>
+<div class="flujo" id="multi"></div>
+<div class="caja" id="multi-info" aria-live="polite"></div>
+</section>
+
+<section class="leccion" aria-labelledby="l2">
+<h2 id="l2">2. Los cuatro tipos de evidencias</h2>
+<div class="tarjetas">
+<div class="tarjeta"><h3>Conocimiento</h3><p>Muestra que el desempeño no fue casual: comprende conceptos y puede interpretar, argumentar y proponer.</p></div>
+<div class="tarjeta"><h3>Desempeño</h3><p>Domina procedimientos: planifica, decide, persevera, depura, usa bien recursos y tiempo.</p></div>
+<div class="tarjeta"><h3>Producto</h3><p>Lo que el resultado muestra por dentro y si responde al contexto real. Es la base de la rúbrica.</p></div>
+<div class="tarjeta"><h3>Actitud</h3><p>Autocrítica, responsabilidad, cooperación, respeto. La autora advierte que suele quedar fuera aunque regula a las demás.</p></div>
+</div>
+<div id="evid"></div>
+<div class="medidores"><div class="medidor"><span>Aciertos al primer intento</span><b id="c-evid">0</b></div></div>
+<p class="clave">Un producto no es «entregar el ensayo»: es lo que el ensayo demuestra por dentro, como la tesis, los contraargumentos y las conclusiones.</p>
+</section>
+
+<section class="leccion" aria-labelledby="l3">
+<h2 id="l3">3. Interpretativo, argumentativo y propositivo</h2>
+<p>Las evidencias de conocimiento tienen tres niveles: <strong>interpretativo</strong> (identificar, describir, explicar), <strong>argumentativo</strong> (afirmar, refutar, concluir) y <strong>propositivo</strong> (plantear estrategias, hipótesis y alternativas). Clasifica cada pregunta.</p>
+<div id="niv"></div>
+<div class="medidores"><div class="medidor"><span>Aciertos al primer intento</span><b id="c-niv">0</b></div></div>
+</section>
+
+<section class="leccion" aria-labelledby="l4">
+<h2 id="l4">4. Criterios prioritarios y complementarios</h2>
+<p>Los criterios deben ser <strong>pertinentes</strong> (evalúan la competencia, no solo contenidos), <strong>independientes</strong> (fallar en uno no implica fallar en otro), <strong>pocos</strong> y <strong>jerarquizados</strong>: los <strong>prioritarios</strong> determinan el éxito y los <strong>complementarios</strong> influyen en la excelencia. También deben ser públicos: «un estándar es un criterio público».</p>
+<p>Elige un área y marca cada criterio. Luego revisa.</p>
+<div class="seg" id="c-areas"></div>
+<div id="crit"></div>
+<div class="botones"><button id="revisar">Revisar</button></div>
+<div class="caja" id="crit-res" aria-live="polite"></div>
+</section>
+
+<section class="leccion" aria-labelledby="l5">
+<h2 id="l5">5. Indicadores que se pueden observar</h2>
+<p>El indicador es la manifestación observable de un criterio. La autora pide que no sean ambiguos, que se normalicen entre docentes (dos profesores deberían leerlos igual), con metas realistas, y que equilibren indicadores de <strong>resultado</strong> (qué logró) y de <strong>actuación</strong> (cómo lo hizo). Retoma la noción de indicador del MEN (1996).</p>
+<div id="ind"></div>
+<div class="medidores"><div class="medidor"><span>Aciertos al primer intento</span><b id="c-ind">0</b></div></div>
+</section>
+
+<section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
+
+<section class="leccion" aria-labelledby="fuentes"><h2 id="fuentes">Para citar</h2><p class="fuente">Fuentes: Ruiz Iglesias, M. (2005), «Enfoque metodológico para la formación de competencias desde el ámbito educativo», <em>Enunciación</em>, Universidad Distrital; Ruiz Iglesias, M. (2008), «La evaluación de competencias»; Ruiz Iglesias, M. (s.f.), «La evaluación basada en competencias»; Ruiz Iglesias, M. (2010), <em>Enseñar en términos de competencias</em>, Trillas.</p></section>
+<nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="juicio-final.html">El juicio final: competente, competente para o incompetente</a></nav>
+<footer>Material de estudio personal sobre el planteamiento de la Dra. Magalys Ruiz Iglesias. Los ejemplos por área y las equivalencias con la escala del Decreto 1290 son una adaptación; en cada colegio prevalece su SIEE.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function quiz(id,preguntas){
+  const qz=$(id);if(!qz)return;
+  preguntas.forEach((p,k)=>{
+    const d=document.createElement("div");d.className="pregunta";
+    const t=document.createElement("p");t.style.fontWeight="700";t.style.margin="0";t.textContent=(k+1)+". "+p.q;d.appendChild(t);
+    const op=document.createElement("div");op.className="opciones";
+    const r=document.createElement("div");r.className="retro";r.setAttribute("aria-live","polite");
+    p.o.forEach((txt,j)=>{const b=document.createElement("button");b.textContent=txt;
+      b.addEventListener("click",()=>{op.querySelectorAll("button").forEach(x=>x.classList.remove("bien","errada"));
+        if(j===p.c){b.classList.add("bien");r.innerHTML="<span class='ok'>Correcto.</span> "+p.e}
+        else{b.classList.add("errada");r.innerHTML="<span class='mal'>Todavía no.</span> "+(p.pista||"Repasa la lección y vuelve a intentar.")}});
+      op.appendChild(b)});
+    d.appendChild(op);d.appendChild(r);qz.appendChild(d)});
+}
+/* Clasificador: cada ítem = [texto, índice correcto, explicación]. Cuenta aciertos al primer intento. */
+function clasificar(id,opciones,items,idCont){
+  const cont=$(id);let ok=0,hechos=0;
+  const cuenta=()=>{if(idCont)$(idCont).textContent=ok+" / "+hechos+" de "+items.length};
+  items.forEach(([txt,c,ex])=>{
+    const d=document.createElement("div");d.className="item";
+    const p=document.createElement("p");p.textContent=txt;d.appendChild(p);
+    const bs=document.createElement("div");bs.className="botones";
+    const r=document.createElement("div");r.className="retro";r.setAttribute("aria-live","polite");
+    let primero=true;
+    opciones.forEach((o,j)=>{const b=document.createElement("button");b.textContent=o;
+      b.addEventListener("click",()=>{bs.querySelectorAll("button").forEach(x=>x.classList.remove("bien","errada"));
+        if(primero){primero=false;hechos++;if(j===c)ok++;cuenta()}
+        if(j===c){b.classList.add("bien");r.innerHTML="<span class='ok'>Bien.</span> "+ex}
+        else{b.classList.add("errada");r.innerHTML="<span class='mal'>No es "+esc(o.toLowerCase())+".</span> Vuelve a mirar: "+ex}});
+      bs.appendChild(b)});
+    d.appendChild(bs);d.appendChild(r);cont.appendChild(d)});
+  cuenta();
+}
+/* Flujo de botones que muestra información de cada paso en una caja. */
+function flujo(id,idInfo,pasos){
+  const f=$(id);pasos.forEach((p,i)=>{
+    if(i>0){const s=document.createElement("span");s.className="f";s.textContent="→";f.appendChild(s)}
+    const b=document.createElement("button");b.textContent=p[0];
+    b.addEventListener("click",()=>{f.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$(idInfo).innerHTML=p[1]});
+    f.appendChild(b)});
+  f.querySelector("button").click();
+}
+</script>
+<script>
+(function(){
+
+flujo("multi","multi-info",[
+ ["Tarea integradora","La situación donde se pone en juego la competencia. <em>Ejemplo (Sociales): informe y mapa sobre un conflicto por el agua en el barrio.</em>"],
+ ["Acepciones de «juicio»","De ellas se derivan los criterios: qué significa juzgar que el informe «analiza» el conflicto. <em>Ejemplo: reconoce actores, contrasta perspectivas, propone.</em>"],
+ ["Indicadores","Precisan qué se observa. <em>Ejemplo: «nombra al menos tres actores y el interés de cada uno».</em>"],
+ ["Evidencias de entrada","Los criterios de realización: lo que el estudiante hace en el camino. <em>Ejemplo: guion de entrevista, notas de campo, borrador del mapa.</em>"],
+ ["Evidencias de salida","Verifican conocimiento, actitud, desempeño y producto. <em>Ejemplo: informe final, mapa, sustentación y autoevaluación.</em>"]]);
+
+clasificar("evid",["Conocimiento","Desempeño","Producto","Actitud"],[
+ ["Explica por qué el agua se evapora más rápido con viento.",0,"Muestra comprensión del concepto."],
+ ["Detecta que su circuito no funciona, mide y encuentra el cable suelto.",1,"Depura con un procedimiento."],
+ ["La carta al rector tiene una tesis clara sostenida por tres argumentos con datos.",2,"Es lo que el producto demuestra por dentro."],
+ ["Reconoce en la autoevaluación que no revisó la ortografía y se compromete a hacerlo.",3,"Espíritu autocrítico y responsabilidad."],
+ ["Organiza el tiempo del equipo para terminar la maqueta a tiempo.",1,"Planificación y uso del tiempo."],
+ ["El plan de entrenamiento registra cuatro semanas con datos de frecuencia y ajustes.",2,"Es el producto y su coherencia interna."],
+ ["Escucha y respeta la postura de un compañero que piensa distinto en el debate.",3,"Respeto y empatía."],
+ ["Argumenta por qué eligió esa fuente histórica y no otra.",0,"Conocimiento argumentativo."]],"c-evid");
+
+clasificar("niv",["Interpretativo","Argumentativo","Propositivo"],[
+ ["Matemáticas: ¿qué te pide el problema?",0,"Identificar y describir."],
+ ["Matemáticas: ¿por qué tu método es válido?",1,"Sostener con razones."],
+ ["Matemáticas: ¿cómo lo resolverías si los precios cambian cada semana?",2,"Plantear una alternativa."],
+ ["Ética: ¿qué sucede en el dilema?",0,"Describir la situación."],
+ ["Ética: ¿qué principio está en juego y por qué pesa más?",1,"Afirmar y justificar."],
+ ["Ética: ¿qué harías tú y cómo repararías el daño?",2,"Proponer una acción."],
+ ["Ciencias: describe lo que muestra la gráfica de temperatura.",0,"Interpretar un dato."],
+ ["Ciencias: diseña otro experimento para comprobar tu hipótesis.",2,"Plantear una estrategia nueva."]],"c-niv");
+
+const CRIT={
+ "Tecnología":[["El sistema riega cuando el sensor detecta tierra seca",1],["Explica la lógica del código y sus decisiones",1],["El circuito es seguro (resistencias, polaridad, alimentación)",1],["El código está comentado y ordenado",0],["El cableado está organizado y el montaje es estético",0]],
+ "Lenguaje":[["La tesis es clara",1],["Los argumentos sostienen la tesis con evidencias",1],["El texto se ajusta al destinatario (registro formal)",1],["Vocabulario variado",0],["Presentación y caligrafía",0]],
+ "Matemáticas":[["Plantea correctamente la proporción",1],["El cálculo es correcto",1],["La recomendación se justifica con los resultados",1],["Usa tablas o gráficos",0],["Propone un caso adicional",0]],
+ "Ciencias sociales":[["Reconoce a los actores del conflicto",1],["Contrasta al menos dos perspectivas",1],["Usa fuentes primarias (entrevistas, documentos)",0],["El mapa tiene convenciones claras",0],["Propone una salida al conflicto",1]]};
+let crA="Tecnología",marcas=[];
+function pintaCrit(){
+ marcas=CRIT[crA].map(()=>null);$("crit-res").textContent="";
+ $("crit").innerHTML=CRIT[crA].map((c,i)=>"<div class='item'><p>"+esc(c[0])+"</p><div class='botones'><button data-i='"+i+"' data-v='1'>Prioritario</button><button data-i='"+i+"' data-v='0'>Complementario</button></div></div>").join("");
+ $("crit").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.i;marcas[i]=+b.dataset.v;
+  b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))}));
+}
+Object.keys(CRIT).forEach((k,i)=>{const b=document.createElement("button");b.textContent=k;if(i===0)b.classList.add("on");
+ b.addEventListener("click",()=>{crA=k;$("c-areas").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));pintaCrit()});$("c-areas").appendChild(b)});
+$("revisar").addEventListener("click",()=>{
+ if(marcas.some(m=>m===null)){$("crit-res").textContent="Marca todos los criterios antes de revisar.";return}
+ const ok=CRIT[crA].filter((c,i)=>c[1]===marcas[i]).length;
+ const lista=CRIT[crA].map(c=>(c[1]?"<strong>Prioritario:</strong> ":"Complementario: ")+esc(c[0])).join("<br>");
+ $("crit-res").innerHTML="<strong>"+ok+" de "+CRIT[crA].length+" coinciden con la propuesta.</strong> Pregunta guía: si el estudiante falla en este criterio, ¿hay competencia? Si la respuesta es no, es prioritario.<br><br>"+lista;
+});
+pintaCrit();
+
+clasificar("ind",["Indicador útil","Indicador ambiguo"],[
+ ["«El sistema funciona bien.»",1,"¿Qué es «bien»? Dos docentes lo leerían distinto."],
+ ["«El sistema activa la bomba cuando la lectura cruza el umbral definido.»",0,"Se puede observar y verificar."],
+ ["«Demuestra interés por la lectura.»",1,"No dice qué conducta lo muestra."],
+ ["«Sustenta la tesis con al menos dos datos de fuentes citadas.»",0,"Es concreto y verificable."],
+ ["«Comprende la proporcionalidad.»",1,"«Comprende» no se ve: falta la manifestación."],
+ ["«Registra la frecuencia cardíaca antes y después de cada sesión durante cuatro semanas.»",0,"Indicador de actuación claro."]],"c-ind");
+
+quiz("quiz",[
+ {q:"La autora resume la evaluación de competencias como…",o:["Un examen final","Un proceso de aportación de evidencias","Un promedio de notas"],c:1,e:"El juicio sale de contrastar evidencias con criterios."},
+ {q:"¿Qué tipo de evidencia suele quedar por fuera, según la autora, aunque regula a las demás?",o:["Producto","Conocimiento","Actitud"],c:2,e:"Las evidencias de actitud tienden a omitirse en la clasificación triádica."},
+ {q:"Un criterio es prioritario cuando…",o:["Vale más puntos","Determina el éxito de la competencia","Lo exige el rector"],c:1,e:"Los complementarios influyen en la excelencia."},
+ {q:"Que los criterios sean independientes significa que…",o:["Cada docente pone los suyos","Fallar en uno no implica fallar en los otros","No se relacionan con la competencia"],c:1,e:"Así se ve dónde está la dificultad real."},
+ {q:"«Propón otro experimento para comprobar tu hipótesis» corresponde al nivel…",o:["Interpretativo","Argumentativo","Propositivo"],c:2,e:"Plantea estrategias e hipótesis."}]);
+
+})();
+</script>
+</body>
+</html>

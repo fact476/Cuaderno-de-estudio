@@ -1,10 +1,10 @@
 {
   "titulo": "Cuaderno de estudio",
-  "descripcion": "Plan de estudio personal con tutoriales interactivos que se van agregando a medida que se construyen. Por ahora: trading, futuros, IA aplicada, seguridad informática y hacking ético.",
-  "generado": "2026-11-27T01:38:56+00:00",
+  "descripcion": "Plan de estudio personal con tutoriales interactivos que se van agregando a medida que se construyen. Por ahora: trading, futuros, IA aplicada, seguridad informática, hacking ético y evaluación por competencias.",
+  "generado": "2026-11-30T13:03:42+00:00",
   "totales": {
-    "temas": 51,
-    "listos": 51,
+    "temas": 56,
+    "listos": 56,
     "progreso": 0
   },
   "rutas": [
@@ -469,6 +469,53 @@
           "estado": "listo",
           "fecha": "2026-11-26",
           "descripcion": "Plan de 24 semanas con énfasis en redes y web, que combina este capítulo con laboratorios guiados en plataformas autorizadas y apunta a certificaciones prácticas. Con registro de avance guardado en tu navegador."
+        }
+      ]
+    },
+    {
+      "id": "evaluacion-competencias",
+      "titulo": "Evaluación por competencias",
+      "descripcion": "El planteamiento de la Dra. Magalys Ruiz Iglesias aplicado al aula: qué es una competencia, cómo se diseña, qué evidencias y criterios usar y cómo emitir el juicio final sin promediar. Ejemplos para cualquier área.",
+      "temas": [
+        {
+          "titulo": "Qué es una competencia y desde dónde se evalúa",
+          "archivo": "evaluacion-competencias/que-es-competencia.html",
+          "nivel": "básico",
+          "estado": "listo",
+          "fecha": "2026-11-30",
+          "descripcion": "La competencia como saber hacer en contexto según Magalys Ruiz Iglesias: tipos de conocimiento, clasificación de las competencias y los enfoques conductista, funcional y constructivista, con ejercicios de varias áreas."
+        },
+        {
+          "titulo": "El modelo triangular, los propósitos y la pirámide de Miller",
+          "archivo": "evaluacion-competencias/modelo-triangular.html",
+          "nivel": "básico",
+          "estado": "listo",
+          "fecha": "2026-11-30",
+          "descripcion": "Cognición, observación e integración; evaluar para aprender, acreditar o certificar; las dimensiones de la competencia, la pirámide de Miller y los tipos de tarea, con ejemplos de cualquier área."
+        },
+        {
+          "titulo": "Diseñar la competencia y el producto integrador",
+          "archivo": "evaluacion-competencias/disenar-competencia.html",
+          "nivel": "intermedio",
+          "estado": "listo",
+          "fecha": "2026-11-30",
+          "descripcion": "Cómo desagregar una competencia (verbo + objeto + condición), diseñar un producto integrador con sus seis rasgos, pasar del reconocimiento a la evocación y organizar la secuencia didáctica, con un constructor para cualquier área."
+        },
+        {
+          "titulo": "Evidencias, criterios e indicadores",
+          "archivo": "evaluacion-competencias/evidencias-criterios.html",
+          "nivel": "intermedio",
+          "estado": "listo",
+          "fecha": "2026-11-30",
+          "descripcion": "Multirreferencialidad, los cuatro tipos de evidencias, los niveles interpretativo, argumentativo y propositivo, criterios prioritarios y complementarios e indicadores bien redactados, con ejercicios de varias áreas."
+        },
+        {
+          "titulo": "El juicio final: competente, competente para o incompetente",
+          "archivo": "evaluacion-competencias/juicio-final.html",
+          "nivel": "avanzado",
+          "estado": "listo",
+          "fecha": "2026-11-30",
+          "descripcion": "Por qué la valoración definitiva no se promedia, cómo se emite el juicio según Magalys Ruiz Iglesias y cómo se traduce a Bajo, Básico, Alto o Superior, con un simulador, casos de varias áreas y un constructor de retroalimentación."
         }
       ]
     }

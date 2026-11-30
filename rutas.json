@@ -1,6 +1,6 @@
 {
   "titulo": "Cuaderno de estudio",
-  "descripcion": "Plan de estudio personal con tutoriales interactivos que se van agregando a medida que se construyen. Por ahora: trading, futuros, IA aplicada, seguridad informática y hacking ético.",
+  "descripcion": "Plan de estudio personal con tutoriales interactivos que se van agregando a medida que se construyen. Por ahora: trading, futuros, IA aplicada, seguridad informática, hacking ético y evaluación por competencias.",
   "rutas": [
     {
       "id": "fundamentos",
@@ -310,6 +310,38 @@
           "titulo": "Tu ruta hacia experto: plan, plataformas y certificaciones",
           "archivo": "hacking-etico/ruta-de-laboratorios.html",
           "nivel": "básico"
+        }
+      ]
+    },
+    {
+      "id": "evaluacion-competencias",
+      "titulo": "Evaluación por competencias",
+      "descripcion": "El planteamiento de la Dra. Magalys Ruiz Iglesias aplicado al aula: qué es una competencia, cómo se diseña, qué evidencias y criterios usar y cómo emitir el juicio final sin promediar. Ejemplos para cualquier área.",
+      "temas": [
+        {
+          "titulo": "Qué es una competencia y desde dónde se evalúa",
+          "archivo": "evaluacion-competencias/que-es-competencia.html",
+          "nivel": "básico"
+        },
+        {
+          "titulo": "El modelo triangular, los propósitos y la pirámide de Miller",
+          "archivo": "evaluacion-competencias/modelo-triangular.html",
+          "nivel": "básico"
+        },
+        {
+          "titulo": "Diseñar la competencia y el producto integrador",
+          "archivo": "evaluacion-competencias/disenar-competencia.html",
+          "nivel": "intermedio"
+        },
+        {
+          "titulo": "Evidencias, criterios e indicadores",
+          "archivo": "evaluacion-competencias/evidencias-criterios.html",
+          "nivel": "intermedio"
+        },
+        {
+          "titulo": "El juicio final: competente, competente para o incompetente",
+          "archivo": "evaluacion-competencias/juicio-final.html",
+          "nivel": "avanzado"
         }
       ]
     }

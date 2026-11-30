@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diseñar la competencia y el producto integrador</title>
+<meta name="description" content="Cómo desagregar una competencia (verbo + objeto + condición), diseñar un producto integrador con sus seis rasgos, pasar del reconocimiento a la evocación y organizar la secuencia didáctica, con un constructor para cualquier área.">
+<meta name="tutorial:nivel" content="intermedio">
+<meta name="tutorial:fecha" content="2026-11-30">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --papel:#edf0ea; --hoja:#f8faf6; --tinta:#17262e; --grafito:#56666b;
+  --regla:#c6d1ca; --cuadro:#dfe6e0; --marcador:#f2cf4a; --marcador-tinta:#2b2400;
+  --alza:#1c6e52; --baja:#b8432f; --azul:#1b62ad; --suave:#e7ece6;
+  --f-titulo:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-texto:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{--papel:#0f1a1d;--hoja:#15242a;--tinta:#e2eae6;--grafito:#93a5a6;--regla:#2b4144;--cuadro:#162a2e;--marcador:#e6c449;--marcador-tinta:#221c00;--alza:#4cc38f;--baja:#f07a63;--azul:#62a6ef;--suave:#1b2f35;color-scheme:dark}
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;color:var(--tinta);font:17px/1.6 var(--f-texto);background-color:var(--papel);
+  background-image:linear-gradient(var(--cuadro) 1px,transparent 1px),linear-gradient(90deg,var(--cuadro) 1px,transparent 1px);background-size:24px 24px;overflow-wrap:break-word}
+:focus-visible{outline:2.5px solid var(--tinta);outline-offset:3px}
+.hoja{max-width:880px;margin:0 auto;padding:16px 16px 64px}
+.volver a,.siguiente a{color:var(--tinta);font-weight:700;text-decoration:none;border-bottom:1.5px solid currentColor}
+h1{font-family:var(--f-titulo);font-weight:800;font-size:clamp(36px,7vw,68px);line-height:.98;letter-spacing:-.03em;margin:28px 0 12px}
+h2{font-family:var(--f-titulo);font-weight:700;font-size:clamp(23px,3vw,30px);line-height:1.15;margin:0 0 10px}
+h3{font-family:var(--f-titulo);font-weight:700;font-size:19px;margin:18px 0 6px}
+p,li{max-width:66ch}
+a{color:var(--tinta)}
+.leccion{background:var(--hoja);border:1px solid var(--regla);border-radius:6px;padding:20px;margin-top:22px}
+@media (max-width:480px){.leccion{padding:16px 14px}body{font-size:16px}}
+.clave{border-left:4px solid var(--marcador);padding-left:12px}
+.aviso{border-left:4px solid var(--baja);padding-left:12px}
+.mono{font-family:var(--f-mono);font-size:.9em}
+code{font-family:var(--f-mono);font-size:.88em;background:var(--suave);padding:1px 5px;border-radius:4px}
+pre{font-family:var(--f-mono);font-size:14px;line-height:1.5;background:var(--suave);border-radius:6px;padding:12px 14px;overflow-x:auto;margin:12px 0}
+pre code{background:none;padding:0;font-size:inherit}
+.caja{background:var(--suave);border-radius:6px;padding:12px 14px;margin:12px 0;overflow-x:auto}
+button{font:inherit;font-size:15px;color:var(--tinta);background:var(--hoja);border:1.5px solid var(--tinta);border-radius:6px;padding:6px 12px;cursor:pointer;touch-action:manipulation}
+button:hover{background:var(--suave)}
+button.on{background:var(--marcador);color:var(--marcador-tinta);border-color:var(--marcador-tinta)}
+select,input[type=number],input[type=text]{font:inherit;font-size:16px;color:var(--tinta);background:var(--hoja);border:1.5px solid var(--regla);border-radius:6px;padding:6px 8px;width:100%;min-width:0}
+input[type=range]{width:100%;accent-color:var(--tinta);margin:0}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--tinta);flex:none;margin-top:3px}
+.ctl{display:grid;grid-template-columns:minmax(110px,auto) minmax(0,1fr) 78px;gap:6px 12px;align-items:center;margin:10px 0;font-size:15px}
+.ctl b{font-family:var(--f-mono);text-align:right;white-space:nowrap}
+@media (max-width:520px){.ctl{grid-template-columns:minmax(0,1fr) 78px}.ctl>span:first-child{grid-column:1 / -1}.ctl input[type=range]{grid-column:1}}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px;margin:12px 0}
+.campos label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--grafito)}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:12px}
+@media (max-width:720px){.dos{grid-template-columns:minmax(0,1fr)}}
+.grafico{display:block;width:100%;height:auto;margin:10px 0}
+svg text{font-family:var(--f-texto)}
+.botones,.seg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.medidores{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.medidor{background:var(--suave);border-radius:6px;padding:8px 12px;min-width:0}
+.medidor span{display:block;font-size:13px;color:var(--grafito)}
+.medidor b{font-family:var(--f-mono);font-size:19px;overflow-wrap:anywhere}
+.medidor b.ok,.ok{color:var(--alza)}
+.medidor b.mal,.mal{color:var(--baja)}
+.ok,.mal{font-weight:700}
+.tabla-scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--regla);vertical-align:top}
+th{font-family:var(--f-titulo);font-weight:700}
+td.n,th.n{text-align:right;font-family:var(--f-mono);white-space:nowrap}
+tr.actual td{background:var(--marcador);color:var(--marcador-tinta)}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.tarjeta{background:var(--hoja);border:1px solid var(--regla);border-radius:6px;padding:12px 14px;min-width:0}
+.tarjeta h3{margin-top:0}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--grafito)}
+.sw{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.lista-chk{list-style:none;padding:0}
+.lista-chk li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--regla)}
+.etiqueta{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:6px;background:var(--suave)}
+.etiqueta.ok{background:var(--alza);color:var(--hoja)}
+.etiqueta.mal{background:var(--baja);color:var(--hoja)}
+.pregunta{margin:16px 0}
+.pregunta .opciones{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.pregunta .opciones button{text-align:left}
+.pregunta .opciones button.bien{background:var(--alza);color:var(--hoja);border-color:var(--alza)}
+.pregunta .opciones button.errada{border-color:var(--baja);color:var(--baja)}
+.retro{font-size:15px;margin-top:6px;min-height:1.6em}
+.siguiente{margin-top:28px;font-size:17px}
+footer{margin-top:28px;color:var(--grafito);font-size:14px}
+
+.flujo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.flujo button.on{background:var(--marcador);color:var(--marcador-tinta);border-color:var(--marcador-tinta)}
+.flujo .f{color:var(--grafito)}
+.item{border-bottom:1px solid var(--regla);padding:10px 0}
+.item p{margin:0 0 6px}
+.item .botones{margin:6px 0 0}
+.item button.bien{background:var(--alza);color:var(--hoja);border-color:var(--alza)}
+.item button.errada{border-color:var(--baja);color:var(--baja)}
+.cita{border-left:4px solid var(--azul);padding-left:12px;font-style:italic}
+.fuente{font-size:14px;color:var(--grafito)}
+.piramide{display:flex;flex-direction:column;align-items:center;gap:6px;margin:12px 0}
+.piramide button{width:100%}
+.resultado{font-family:var(--f-titulo);font-size:26px;font-weight:800}
+.fila-sim{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:center;margin:8px 0}
+@media (max-width:600px){.fila-sim{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fila-sim>*:first-child{grid-column:1 / -1}}
+.fila-sim label{font-size:14px;display:flex;gap:6px;align-items:center;color:var(--grafito)}
+textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--hoja);border:1.5px solid var(--regla);border-radius:6px;padding:6px 8px;width:100%;min-height:64px}
+</style>
+</head>
+<body>
+<div class="hoja">
+<nav class="volver" aria-label="Navegación"><a href="../index.html">← Cuaderno de estudio</a></nav>
+<h1>Diseñar la competencia y el producto integrador</h1>
+<p>Para Ruiz Iglesias no se puede evaluar bien lo que no se diseñó bien: enseñanza, aprendizaje y evaluación forman una relación triádica. Aquí se arma la competencia por partes, se diseña la tarea que la hace visible y se ordena la secuencia de clase.</p>
+
+<section class="leccion" aria-labelledby="l1">
+<h2 id="l1">1. La competencia, desagregada</h2>
+<p>De arriba hacia abajo, cada nivel sale del anterior. De las evidencias se derivan los contenidos, las actividades y los criterios; los contenidos no se toman del índice de un libro.</p>
+<div class="flujo" id="desag"></div>
+<div class="caja" id="desag-info" aria-live="polite"></div>
+</section>
+
+<section class="leccion" aria-labelledby="l2">
+<h2 id="l2">2. Ejemplos completos por área</h2>
+<p>Elige un área para ver la competencia desagregada y su producto integrador.</p>
+<div class="seg" id="areas"></div>
+<div class="caja" id="area-info" aria-live="polite"></div>
+</section>
+
+<section class="leccion" aria-labelledby="l3">
+<h2 id="l3">3. Constructor: redacta tu unidad de competencia</h2>
+<p>Escribe las tres partes. El constructor arma el enunciado y revisa lo que suele fallar.</p>
+<div class="campos">
+<label>Verbo (en tercera persona)<input type="text" id="v" value="Diseña"></label>
+<label>Objeto<input type="text" id="o" value="un plan de ahorro familiar"></label>
+<label>Condición (contexto, criterio o recurso)<input type="text" id="cd" value="a partir de los gastos reales de su casa, justificando cada decisión"></label>
+</div>
+<div class="caja" id="enun" aria-live="polite"></div>
+<ul class="lista-chk" id="rev"></ul>
+</section>
+
+<section class="leccion" aria-labelledby="l4">
+<h2 id="l4">4. ¿Es un producto integrador?</h2>
+<p>La tarea-problema debe ser <strong>compleja</strong>, <strong>finalizada</strong> (con un objetivo concreto), <strong>interactiva</strong> (el estudiante elige sus recursos), <strong>abierta</strong>, <strong>inédita</strong> (no basta repetir lo visto) y <strong>construida</strong> (apunta a aprender, no a verdades acabadas). La autora insiste en que integrar no es yuxtaponer ni sumar recursos. Elige una tarea y mira qué rasgos cumple.</p>
+<div class="seg" id="cands"></div>
+<ul class="lista-chk" id="rasgos"></ul>
+<div class="caja" id="veredicto" aria-live="polite"></div>
+</section>
+
+<section class="leccion" aria-labelledby="l5">
+<h2 id="l5">5. Del reconocimiento a la evocación</h2>
+<p>En el <strong>contexto de recuperación</strong> el estudiante trae de su memoria lo que necesita. Con <strong>reconocimiento</strong> lo hace gracias a pistas; con <strong>evocación</strong>, por sí mismo. La meta es la evocación, y las <strong>tareas adidácticas</strong> (con pistas poco explícitas) son las que la muestran. Clasifica cada consigna.</p>
+<div id="rec"></div>
+<div class="medidores"><div class="medidor"><span>Aciertos al primer intento</span><b id="c-rec">0</b></div></div>
+</section>
+
+<section class="leccion" aria-labelledby="l6">
+<h2 id="l6">6. La secuencia didáctica</h2>
+<p>La autora organiza las estrategias por momento: <strong>preinstruccionales</strong> (partir de lo que el estudiante sabe), <strong>coinstruccionales</strong> (la información nueva, breve pero esencial) y <strong>posinstruccionales</strong> (consolidar, generalizar y transferir). La secuencia recorre en espiral cinco objetivos: acceso y comprensión, enriquecimiento asociativo, integración, aplicación transformativa guiada y aplicación autónoma.</p>
+<div id="sec"></div>
+<div class="medidores"><div class="medidor"><span>Aciertos al primer intento</span><b id="c-sec">0</b></div></div>
+<p class="aviso">Saltar de afán a la autonomía total no es darle protagonismo al estudiante: la autora lo llama «desasistencia». Entregar el reto final el primer día, sin el recorrido guiado, deja solo al estudiante.</p>
+</section>
+
+<section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
+
+<section class="leccion" aria-labelledby="fuentes"><h2 id="fuentes">Para citar</h2><p class="fuente">Fuentes: Ruiz Iglesias, M. (2005), «Enfoque metodológico para la formación de competencias desde el ámbito educativo», <em>Enunciación</em>, Universidad Distrital; Ruiz Iglesias, M. (2008), «La evaluación de competencias»; Ruiz Iglesias, M. (s.f.), «La evaluación basada en competencias»; Ruiz Iglesias, M. (2010), <em>Enseñar en términos de competencias</em>, Trillas.</p></section>
+<nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="evidencias-criterios.html">Evidencias, criterios e indicadores</a></nav>
+<footer>Material de estudio personal sobre el planteamiento de la Dra. Magalys Ruiz Iglesias. Los ejemplos por área y las equivalencias con la escala del Decreto 1290 son una adaptación; en cada colegio prevalece su SIEE.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function quiz(id,preguntas){
+  const qz=$(id);if(!qz)return;
+  preguntas.forEach((p,k)=>{
+    const d=document.createElement("div");d.className="pregunta";
+    const t=document.createElement("p");t.style.fontWeight="700";t.style.margin="0";t.textContent=(k+1)+". "+p.q;d.appendChild(t);
+    const op=document.createElement("div");op.className="opciones";
+    const r=document.createElement("div");r.className="retro";r.setAttribute("aria-live","polite");
+    p.o.forEach((txt,j)=>{const b=document.createElement("button");b.textContent=txt;
+      b.addEventListener("click",()=>{op.querySelectorAll("button").forEach(x=>x.classList.remove("bien","errada"));
+        if(j===p.c){b.classList.add("bien");r.innerHTML="<span class='ok'>Correcto.</span> "+p.e}
+        else{b.classList.add("errada");r.innerHTML="<span class='mal'>Todavía no.</span> "+(p.pista||"Repasa la lección y vuelve a intentar.")}});
+      op.appendChild(b)});
+    d.appendChild(op);d.appendChild(r);qz.appendChild(d)});
+}
+/* Clasificador: cada ítem = [texto, índice correcto, explicación]. Cuenta aciertos al primer intento. */
+function clasificar(id,opciones,items,idCont){
+  const cont=$(id);let ok=0,hechos=0;
+  const cuenta=()=>{if(idCont)$(idCont).textContent=ok+" / "+hechos+" de "+items.length};
+  items.forEach(([txt,c,ex])=>{
+    const d=document.createElement("div");d.className="item";
+    const p=document.createElement("p");p.textContent=txt;d.appendChild(p);
+    const bs=document.createElement("div");bs.className="botones";
+    const r=document.createElement("div");r.className="retro";r.setAttribute("aria-live","polite");
+    let primero=true;
+    opciones.forEach((o,j)=>{const b=document.createElement("button");b.textContent=o;
+      b.addEventListener("click",()=>{bs.querySelectorAll("button").forEach(x=>x.classList.remove("bien","errada"));
+        if(primero){primero=false;hechos++;if(j===c)ok++;cuenta()}
+        if(j===c){b.classList.add("bien");r.innerHTML="<span class='ok'>Bien.</span> "+ex}
+        else{b.classList.add("errada");r.innerHTML="<span class='mal'>No es "+esc(o.toLowerCase())+".</span> Vuelve a mirar: "+ex}});
+      bs.appendChild(b)});
+    d.appendChild(bs);d.appendChild(r);cont.appendChild(d)});
+  cuenta();
+}
+/* Flujo de botones que muestra información de cada paso en una caja. */
+function flujo(id,idInfo,pasos){
+  const f=$(id);pasos.forEach((p,i)=>{
+    if(i>0){const s=document.createElement("span");s.className="f";s.textContent="→";f.appendChild(s)}
+    const b=document.createElement("button");b.textContent=p[0];
+    b.addEventListener("click",()=>{f.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$(idInfo).innerHTML=p[1]});
+    f.appendChild(b)});
+  f.querySelector("button").click();
+}
+</script>
+<script>
+(function(){
+
+flujo("desag","desag-info",[
+ ["Unidad de competencia","Se redacta como <strong>verbo + objeto + condición</strong>. Ejemplo: <em>Resuelve</em> problemas de proporcionalidad <em>en situaciones de consumo familiar, justificando sus procedimientos</em>."],
+ ["Elementos","Los desempeños previos necesarios para llegar al producto. Ejemplo: identifica magnitudes, plantea la razón, calcula el precio por unidad, compara y comunica."],
+ ["Evidencias","Las acciones concretas que el estudiante debe demostrar, en lo cognitivo, lo afectivo y lo práctico. Ejemplo: tabla de precios recogidos, cálculos, recomendación escrita y sustentación."],
+ ["Criterios","Se derivan de las evidencias y dicen cómo se valora el producto. Ejemplo: la proporción está bien planteada; la recomendación se justifica con los cálculos."]]);
+
+const AREAS={
+ "Tecnología":["<em>Diseña</em> un sistema automatizado con Arduino <em>que resuelva una necesidad real del colegio, usando sensores y actuadores</em>.","Identifica la necesidad; arma el circuito; programa la lógica; prueba y comunica.","Sistema de riego automático para la huerta escolar."],
+ "Matemáticas":["<em>Resuelve</em> problemas de proporcionalidad <em>en situaciones de consumo familiar, justificando sus procedimientos</em>.","Identifica magnitudes; plantea razones; calcula; compara; comunica.","Comparar precios por unidad en tres tiendas del barrio y recomendar la mejor compra del mercado del mes."],
+ "Lenguaje":["<em>Produce</em> textos argumentativos <em>sobre un problema de su comunidad, sosteniendo una tesis con evidencias</em>.","Delimita el problema; formula la tesis; busca evidencias; redacta; revisa.","Carta al rector con una propuesta para reducir el desperdicio de comida."],
+ "Ciencias naturales":["<em>Explica</em> fenómenos de cambio de estado <em>a partir de experimentos que diseña y registra</em>.","Formula una pregunta; diseña el experimento; registra datos; explica con el modelo.","Investigar por qué la ropa se seca más rápido en unos lugares de la casa."],
+ "Ciencias sociales":["<em>Analiza</em> conflictos territoriales <em>de su municipio desde las perspectivas de sus actores</em>.","Ubica el conflicto; identifica actores; contrasta perspectivas; propone.","Informe y mapa sobre un conflicto por el uso del agua o del espacio público del barrio."],
+ "Ética":["<em>Toma</em> decisiones <em>ante dilemas de convivencia, argumentando desde el respeto y la responsabilidad</em>.","Reconoce el dilema; identifica principios; delibera; decide; propone reparación.","Protocolo del curso para resolver un caso de exclusión en el grupo."],
+ "Inglés":["<em>Se comunica</em> oralmente <em>para dar y pedir información en situaciones cotidianas</em>.","Comprende la solicitud; usa el vocabulario; estructura preguntas y respuestas; interactúa.","Video guiando a un visitante extranjero por el centro de la ciudad."],
+ "Educación física":["<em>Diseña</em> un plan de actividad física <em>ajustado a sus necesidades, con registro de su progreso</em>.","Diagnostica su condición; fija metas; planea; ejecuta; registra y ajusta.","Plan personal de cuatro semanas con registro y autoevaluación."]};
+Object.keys(AREAS).forEach((k,i)=>{const b=document.createElement("button");b.textContent=k;
+ b.addEventListener("click",()=>{$("areas").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));const a=AREAS[k];
+  $("area-info").innerHTML="<strong>Unidad de competencia:</strong> "+a[0]+"<br><strong>Elementos:</strong> "+a[1]+"<br><strong>Producto integrador:</strong> "+a[2]});
+ $("areas").appendChild(b);if(i===0)b.click()});
+
+const VAGOS=["conoce","conocer","sabe","saber","aprende","aprender","entiende","entender","comprende","comprender"];
+function revisar(){
+ const v=$("v").value.trim(),o=$("o").value.trim(),c=$("cd").value.trim();
+ $("enun").innerHTML=(v||o||c)?"<em>"+esc(v)+"</em> "+esc(o)+" <em>"+esc(c)+"</em>.":"Escribe las tres partes.";
+ const p1=v.split(/\s+/)[0].toLowerCase();
+ const chk=[
+  [v.length>0&&!/\s/.test(v)||/^se\s\S+$/i.test(v),"El verbo es una sola acción (o «se + verbo»)."],
+  [v.length>0&&!/(ar|er|ir)$/i.test(p1),"El verbo está conjugado (Diseña, Resuelve), no en infinitivo."],
+  [v.length>0&&!VAGOS.includes(p1),"El verbo es observable: «conoce» o «comprende» no se pueden ver; mejor «explica», «diseña», «resuelve»."],
+  [o.length>3,"Hay un objeto concreto sobre el que actúa."],
+  [c.length>10,"Hay una condición: el contexto, el criterio o el recurso que hace la competencia situada."]];
+ $("rev").innerHTML=chk.map(x=>"<li><span class='"+(x[0]?"ok":"mal")+"'>"+(x[0]?"✓":"✗")+"</span><span>"+x[1]+"</span></li>").join("");
+}
+["v","o","cd"].forEach(id=>$(id).addEventListener("input",revisar));revisar();
+
+const RASGOS=["Compleja","Finalizada","Interactiva","Abierta","Inédita","Construida"];
+const CANDS=[
+ ["Cuestionario de 20 preguntas sobre la Independencia",[0,0,0,0,0,0],"Es una tarea escindida: sirve para repasar, no para evaluar la competencia."],
+ ["Repetir en casa el experimento hecho en clase",[0,1,0,0,0,1],"Tiene objetivo, pero no es nueva ni abierta: solo muestra que el estudiante repite."],
+ ["Organizar la feria de la ciencia del grado: presupuesto, horarios y difusión",[1,1,1,1,1,1],"Cumple los seis rasgos: es un producto integrador."],
+ ["Resolver la guía de ejercicios 4 a 12 del libro",[0,1,0,0,0,0],"Tiene un final claro, pero el camino está totalmente definido."],
+ ["Proponer al consejo estudiantil una solución al ruido en el descanso, con datos medidos",[1,1,1,1,1,1],"Integra medición, argumentación y trabajo en equipo en una situación real."]];
+let cSel=2;
+function pintaCand(){
+ const c=CANDS[cSel];
+ $("rasgos").innerHTML=RASGOS.map((r,i)=>"<li><span class='"+(c[1][i]?"ok":"mal")+"'>"+(c[1][i]?"✓":"✗")+"</span><span>"+r+"</span></li>").join("");
+ const n=c[1].reduce((s,x)=>s+x,0);
+ $("veredicto").innerHTML="<strong>"+n+" de 6 rasgos.</strong> "+c[2];
+}
+CANDS.forEach((c,i)=>{const b=document.createElement("button");b.textContent=c[0];if(i===cSel)b.classList.add("on");
+ b.addEventListener("click",()=>{cSel=i;$("cands").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));pintaCand()});$("cands").appendChild(b)});
+pintaCand();
+
+clasificar("rec",["Reconocimiento","Evocación"],[
+ ["«Usa la regla de tres para hallar el precio por kilo.»",0,"La consigna dice qué estrategia usar."],
+ ["«¿Cuál de estas tres ofertas te conviene más?»",1,"El estudiante decide qué necesita."],
+ ["«Identifica la tesis subrayada en el texto.»",0,"La pista está en la consigna."],
+ ["«Convence al rector de cambiar algo del colegio.»",1,"Tarea adidáctica: no dice cómo hacerlo."],
+ ["«Marca el punto de ebullición del agua en la gráfica.»",0,"Reconoce un dato con ayuda visual."],
+ ["«¿Por qué la olla a presión cocina más rápido?»",1,"Debe traer el modelo por su cuenta."],
+ ["«Un turista te pregunta cómo llegar al metro.»",1,"Debe producir la respuesta sin guion."],
+ ["«Completa el diálogo con las palabras del recuadro.»",0,"Las palabras vienen dadas."]],"c-rec");
+
+clasificar("sec",["Preinstruccional","Coinstruccional","Posinstruccional"],[
+ ["Preguntar: «¿Cómo saben ustedes que una planta necesita agua?»",0,"Parte de lo que ya saben."],
+ ["Mini-clase de 15 minutos sobre cómo leer un sensor analógico.",1,"Información nueva, breve y esencial."],
+ ["Aplicar la misma lógica a un sensor de luz para el salón.",2,"Transferir a otra situación."],
+ ["Lluvia de ideas sobre qué es un argumento antes de leer el texto.",0,"Activa conocimientos previos."],
+ ["Escribir una segunda carta, ahora para la alcaldía.",2,"Generaliza lo aprendido."],
+ ["Explicar con un ejemplo resuelto cómo se calcula el precio por unidad.",1,"Presenta el procedimiento nuevo."]],"c-sec");
+
+quiz("quiz",[
+ {q:"¿Cuál es la estructura de una unidad de competencia según la autora?",o:["Tema + subtema + actividad","Verbo + objeto + condición","Objetivo + logro + indicador"],c:1,e:"La condición es la que la sitúa en un contexto."},
+ {q:"«Conoce los tipos de energía» es una competencia débil porque…",o:["Le falta un objeto","El verbo no es observable y no hay condición","Es demasiado larga"],c:1,e:"«Conoce» no se ve; tampoco dice en qué situación."},
+ {q:"Una tarea que el estudiante resuelve repitiendo lo visto en clase con los mismos datos no es…",o:["Finalizada","Inédita","Compleja ni inédita"],c:2,e:"Si solo repite, ni integra recursos ni enfrenta algo nuevo."},
+ {q:"Las tareas adidácticas se caracterizan por…",o:["No tener objetivo","Tener pistas poco explícitas para que el estudiante decida qué necesita","Ser individuales"],c:1,e:"Así se aprecia si hay evocación y transferencia."},
+ {q:"Entregar el reto final el primer día sin recorrido guiado es, para la autora…",o:["Autonomía","Desasistencia","Evaluación formativa"],c:1,e:"Confunde protagonismo del estudiante con dejarlo solo."}]);
+
+})();
+</script>
+</body>
+</html>
