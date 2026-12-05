@@ -275,7 +275,10 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--regla);color:
       var cab = nodo("div", "cap-cab");
       var h = nodo("h3", null, ruta.titulo); h.id = "h-" + ruta.id;
       cab.appendChild(h);
-      cab.appendChild(nodo("span", "avance", listos + " de " + ruta.temas.length + " estudiados"));
+      var dom = window.PROG ? ruta.temas.filter(function (t) { var L = PROG.leccion(t.archivo.replace(/\.html$/, "")); return L && L.completado; }).length : 0;
+      var av = nodo("span", "avance", listos + " de " + ruta.temas.length + " publicados" + (dom ? " · " + dom + " dominados" : ""));
+      if (ruta.id !== "ingles" && listos > 1) { av.appendChild(document.createTextNode(" · ")); var rm = nodo("a", null, "repaso mixto"); rm.href = "repaso/mixto.html?ruta=" + ruta.id; av.appendChild(rm); }
+      cab.appendChild(av);
       cuerpo.appendChild(cab);
       if (ruta.descripcion) cuerpo.appendChild(nodo("p", "cap-desc", ruta.descripcion));
 
@@ -475,6 +478,13 @@ var SESION = (function () {
       e.innerHTML = "<div><p><strong>" + (x.r.id === "ingles" ? "Inglés: " : "Sigue con: ") + "</strong><a href='" + esc(x.sig.archivo) + "'>" + esc(x.sig.titulo) + "</a></p><small>" + esc(x.r.titulo) + (L.visto ? " · ya lo empezaste" + (L.nota ? ", nota " + L.nota + " %" : "") + "; termínalo con 80 % o más" : " · tema nuevo") + "</small></div>";
       ol.appendChild(e);
     });
+    var vistos = Object.keys(PROG.datos.lecciones).filter(function (k) { return k.indexOf("repaso/") && k.indexOf("ingles/"); }).length;
+    var ultMixto = Math.max.apply(null, [0].concat(Object.keys(PROG.datos.lecciones).filter(function (k) { return !k.indexOf("repaso/"); }).map(function (k) { return PROG.datos.lecciones[k].t || 0; })));
+    if (vistos >= 3) {
+      var mx = document.createElement("li"); if (Date.now() - ultMixto < 6 * 864e5) mx.className = "hecho";
+      mx.innerHTML = "<div><p><strong>Repaso mixto semanal:</strong> <a href='repaso/mixto.html?ruta=todo'>12 preguntas de distintos temas</a></p><small>" + (ultMixto ? "Último: " + new Date(ultMixto).toLocaleDateString("es-CO") + ". " : "") + "Una vez por semana: mezclar temas fortalece lo que ya estudiaste.</small></div>";
+      ol.appendChild(mx);
+    }
     var b = $("h-repasar"); if (b) b.addEventListener("click", abrir);
     pintarSinc();
   }

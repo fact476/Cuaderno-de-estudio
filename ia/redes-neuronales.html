@@ -514,6 +514,39 @@ canvas.chart{height:150px}
   </div>
 </section>
 
+<section class="exp" id="repaso-red" aria-labelledby="hqx" style="margin-top:28px">
+<style>
+#repaso-red .pregunta{margin:16px 0}#repaso-red .opciones{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+#repaso-red .opciones button{text-align:left;font:inherit;font-size:15px;padding:7px 12px;border-radius:6px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:.9}
+#repaso-red .opciones button.bien{background:#1c6e52;color:#fff;border-color:#1c6e52;opacity:1}
+#repaso-red .opciones button.errada{border-color:#b8432f;color:#b8432f}
+#repaso-red .retro{font-size:15px;margin-top:6px;min-height:1.4em}
+</style>
+<h2 id="hqx">Comprueba que entendiste</h2>
+<p>Responde sin volver a mirar los experimentos: lo que cuenta es tu primer intento.</p>
+<div id="quiz"></div>
+<script>
+(function(){
+  var P=[
+    {q:"En el experimento 1 pones w₂ en 0. ¿Qué le pasa a la frontera de decisión?",o:["Queda vertical: la neurona deja de mirar a x₂","Se desplaza sin girar","Desaparece","Se vuelve una curva"],c:0,e:"Con w₂ = 0 la salida ya no depende de x₂, así que la frontera solo depende de x₁."},
+    {q:"¿Qué hace el sesgo b?",o:["Desplaza la frontera sin girarla","Gira la frontera","Decide qué entrada importa más","Cambia la función de activación"],c:0,e:"Los pesos giran la recta; el sesgo la mueve de lugar."},
+    {q:"Con la regla w ← w − η·(ŷ − y)·x, si una entrada x vale 0 en un ejemplo, ¿qué pasa con su peso?",o:["No cambia en ese ejemplo","Cambia el doble","Se vuelve 0","Cambia al azar"],c:0,e:"La corrección es proporcional a x: si la entrada no participó, su peso no tuvo culpa del error."},
+    {q:"¿Por qué una sola neurona no puede aprender XOR?",o:["Porque ninguna línea recta separa los puntos de cada clase","Porque necesita más épocas","Porque la tasa de aprendizaje es muy baja","Porque XOR no tiene datos suficientes"],c:0,e:"Una neurona sola traza una recta; XOR necesita combinar al menos dos rectas, y para eso están las capas ocultas."},
+    {q:"Subes la tasa de aprendizaje a 3. ¿Qué es lo más probable?",o:["La pérdida salta sin estabilizarse y los pesos pueden dispararse","Aprende igual pero más lento","Aprende mejor siempre","La red deja de tener capas"],c:0,e:"Correcciones demasiado grandes pasan de largo el mínimo; una tasa muy pequeña, en cambio, aprende lento."},
+    {q:"¿Qué es la retropropagación?",o:["Repartir el error desde la salida hacia las capas anteriores para ajustar cada peso","Pasar los datos de la entrada a la salida","Borrar las neuronas que no sirven","Probar la red con datos nuevos"],c:0,e:"Hacia adelante se predice; hacia atrás se reparte la culpa del error y cada peso se corrige un poco."},
+    {q:"Sin función de activación, ¿a qué equivalen varias capas juntas?",o:["A una sola neurona que traza una recta","A una red más potente","A una red que memoriza todo","A una función escalón"],c:0,e:"Sin la curva de activación, componer sumas ponderadas da otra suma ponderada: todo colapsa en una recta."}
+  ];
+  var qz=document.getElementById("quiz");if(window.CUADERNO)CUADERNO.preguntas(P);
+  P.forEach(function(p,k){var d=document.createElement("div");d.className="pregunta";var t=document.createElement("p");t.style.fontWeight="700";t.style.margin="0";t.textContent=(k+1)+". "+p.q;d.appendChild(t);
+    var op=document.createElement("div");op.className="opciones";var r=document.createElement("div");r.className="retro";r.setAttribute("aria-live","polite");
+    var orden=p.o.map(function(x,j){return j}).sort(function(){return Math.random()-.5});
+    orden.forEach(function(j){var b=document.createElement("button");b.type="button";b.textContent=p.o[j];
+      b.addEventListener("click",function(){if(window.CUADERNO)CUADERNO.respuesta(k,j===p.c);op.querySelectorAll("button").forEach(function(x){x.classList.remove("bien","errada")});
+        if(j===p.c){b.classList.add("bien");r.innerHTML="<strong>Correcto.</strong> "+p.e}else{b.classList.add("errada");r.textContent="Todavía no. Vuelve al experimento correspondiente y prueba de nuevo."}});op.appendChild(b)});
+    d.appendChild(op);d.appendChild(r);qz.appendChild(d)});
+})();
+</script>
+</section>
 <section class="gloss" aria-labelledby="hg">
   <h2 id="hg">Glosario de bolsillo</h2>
   <dl>

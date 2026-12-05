@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repaso mixto</title>
+<meta name="description" content="Preguntas mezcladas de todos los temas de un capítulo: la práctica intercalada que mejor prepara para usar lo aprendido.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<style>
+:root{--papel:#edf0ea;--hoja:#f8faf6;--tinta:#17262e;--grafito:#56666b;--regla:#c6d1ca;--cuadro:#dfe6e0;--marcador:#f2cf4a;--alza:#1c6e52;--baja:#b8432f;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--papel:#0f1a1d;--hoja:#15242a;--tinta:#e2eae6;--grafito:#93a5a6;--regla:#2b4144;--cuadro:#162a2e;--marcador:#e6c449;--alza:#4cc38f;--baja:#f07a63;color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;color:var(--tinta);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;background:var(--papel);background-image:linear-gradient(var(--cuadro) 1px,transparent 1px),linear-gradient(90deg,var(--cuadro) 1px,transparent 1px);background-size:24px 24px}
+.hoja{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+a{color:var(--tinta);font-weight:700}
+h1{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(34px,6vw,54px);line-height:1;letter-spacing:-.03em;margin:22px 0 10px}
+.caja{background:var(--hoja);border:2px solid var(--tinta);border-radius:10px;padding:18px;margin:16px 0}
+.chico{font-size:14.5px;color:var(--grafito)}
+.btn{font:700 15px inherit;font-family:inherit;color:var(--hoja);background:var(--tinta);border:1.5px solid var(--tinta);border-radius:6px;padding:8px 14px;cursor:pointer}
+.btn.sec{color:var(--tinta);background:transparent}
+.caps{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.caps button.on{background:var(--marcador);color:#2b2400;border-color:#2b2400}
+.barra{height:8px;background:var(--regla);border-radius:4px;overflow:hidden;margin:6px 0 14px}.barra i{display:block;height:100%;background:var(--alza)}
+.origen{font-size:13px;color:var(--grafito)}
+.preg{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(20px,3vw,24px);font-weight:700;line-height:1.25;margin:4px 0 12px}
+.ops{display:flex;flex-direction:column;gap:7px}
+.ops button{font:inherit;font-size:16px;text-align:left;color:var(--tinta);background:var(--hoja);border:1.5px solid var(--regla);border-radius:8px;padding:9px 12px;cursor:pointer}
+.ops button.si{background:var(--alza);color:#fff;border-color:var(--alza)}.ops button.no{border-color:var(--baja);color:var(--baja)}
+.fb{margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla)}
+.ok{color:var(--alza);font-weight:700}.mal{color:var(--baja);font-weight:700}
+label.op{display:flex;gap:8px;align-items:center;font-size:15px;margin-top:8px}
+</style>
+<script src="../progreso.js"></script>
+</head>
+<body>
+<div class="hoja">
+<a href="../index.html#hoy">← Cuaderno de estudio</a>
+<h1>Repaso mixto</h1>
+<p>Doce preguntas mezcladas de distintos temas. Cambiar de tema en cada pregunta obliga a decidir qué herramienta usar, igual que en la práctica real. Se siente más difícil que repasar un tema a la vez, y por eso deja un aprendizaje más firme (práctica intercalada).</p>
+<div class="caja" id="elegir">
+<strong>¿Qué quieres mezclar?</strong>
+<div class="caps" id="caps"></div>
+<label class="op"><input type="checkbox" id="solo-vistos" checked> Solo temas que ya abrí</label>
+<p class="chico" id="disp"></p>
+<button class="btn" type="button" id="empezar">Empezar</button>
+</div>
+<div class="caja" id="juego" hidden></div>
+</div>
+<script>
+(function(){
+"use strict";
+var BANCO=null,elegido=new URLSearchParams(location.search).get("ruta")||"todo",cola=[],i=0,res=[];
+function $(id){return document.getElementById(id)}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function azar(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var x=a[k];a[k]=a[j];a[j]=x}return a}
+function idDe(archivo){return archivo.replace(/\.html$/,"")}
+function temas(){var rutas=elegido==="todo"?Object.keys(BANCO):[elegido];var solo=$("solo-vistos").checked,out=[];
+  rutas.forEach(function(r){(BANCO[r]||{temas:[]}).temas.forEach(function(t){if(!solo||PROG.leccion(idDe(t.archivo)))out.push({r:r,t:t})})});return out}
+function pintarElegir(){var c=$("caps");c.innerHTML="";
+  [["todo","Todo el cuaderno"]].concat(Object.keys(BANCO).map(function(k){return [k,BANCO[k].titulo]})).forEach(function(x){
+    var b=document.createElement("button");b.type="button";b.className="btn sec"+(x[0]===elegido?" on":"");b.textContent=x[1];
+    b.addEventListener("click",function(){elegido=x[0];pintarElegir()});c.appendChild(b)});
+  var ts=temas(),n=ts.reduce(function(s,x){return s+x.t.preguntas.length},0);
+  $("disp").textContent=ts.length?ts.length+" temas y "+n+" preguntas disponibles.":"Aún no has abierto temas de esta parte. Desmarca la casilla para practicar con todo.";
+  $("empezar").disabled=!ts.length}
+function armar(){var ts=azar(temas()),porTema=ts.map(function(x){return azar(x.t.preguntas.map(function(p){return {p:p,t:x.t,r:x.r}}))});cola=[];
+  // ronda por ronda: una pregunta de cada tema, así nunca salen dos seguidas del mismo
+  while(cola.length<12&&porTema.some(function(l){return l.length})){porTema.forEach(function(l){if(l.length&&cola.length<12)cola.push(l.shift())})}
+  i=0;res=[]}
+function pintar(){var j=$("juego");
+  if(i>=cola.length){fin();return}
+  var x=cola[i],orden=azar(x.p.o.map(function(o,k){return k}));
+  j.innerHTML="<div class='origen'>Pregunta "+(i+1)+" de "+cola.length+" · "+esc(x.t.titulo)+"</div><div class='barra'><i style='width:"+(i/cola.length*100)+"%'></i></div><div class='preg'>"+esc(x.p.q)+"</div><div class='ops'>"+orden.map(function(k){return "<button type='button' data-k='"+k+"'>"+esc(x.p.o[k])+"</button>"}).join("")+"</div><div class='fb' id='fb' aria-live='polite'></div>";
+  j.querySelector(".ops").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||res[i]!==undefined)return;var ok=+b.dataset.k===x.p.c;res[i]=ok;
+    b.classList.add(ok?"si":"no");if(!ok)j.querySelector("[data-k='"+x.p.c+"']").classList.add("si");
+    j.querySelectorAll(".ops button").forEach(function(z){z.disabled=true});
+    $("fb").innerHTML=(ok?"<span class='ok'>Correcto.</span> ":"<span class='mal'>No.</span> ")+esc(x.p.e||"")+"<p><button class='btn' type='button' id='sig'>"+(i+1<cola.length?"Siguiente":"Ver resultado")+"</button></p>";
+    $("sig").addEventListener("click",function(){i++;pintar()});$("sig").focus()})}
+function fin(){var ok=res.filter(Boolean).length,nota=Math.round(ok/cola.length*100),por={};
+  cola.forEach(function(x,k){var t=x.t.archivo;por[t]=por[t]||{t:x.t,ok:0,n:0};por[t].n++;if(res[k])por[t].ok++});
+  var fall=cola.filter(function(x,k){return !res[k]});
+  PROG.tarjetas(fall.map(function(x){return {id:idDe(x.t.archivo)+"::m::"+x.p.q.slice(0,60),f:x.p.q,b:x.p.o[x.p.c],x:x.p.e}}),"repaso/"+elegido);
+  PROG.completar("repaso/"+elegido,nota,80);
+  var flojos=Object.keys(por).map(function(k){return por[k]}).filter(function(p){return p.ok<p.n});
+  $("juego").innerHTML="<p class='preg'>"+ok+" de "+cola.length+" ("+nota+" %)</p><p>"+(nota>=80?"<span class='ok'>Muy bien:</span> puedes usar lo aprendido aunque los temas lleguen mezclados.":"<span class='mal'>Hay temas por reforzar.</span> Es normal: mezclar es más difícil que repasar por separado.")+"</p>"+
+    (fall.length?"<p class='chico'>Las "+fall.length+" preguntas que fallaste entraron a tu repaso espaciado.</p>":"")+
+    (flojos.length?"<table><tr><th>Tema para volver a estudiar</th><th>Aciertos</th></tr>"+flojos.map(function(p){return "<tr><td><a href='../"+esc(p.t.archivo)+"'>"+esc(p.t.titulo)+"</a></td><td>"+p.ok+" de "+p.n+"</td></tr>"}).join("")+"</table>":"")+
+    "<p><button class='btn' type='button' id='otra'>Otra ronda</button> <a class='btn sec' style='text-decoration:none;display:inline-block' href='../index.html#hoy'>Volver a tu sesión</a></p>";
+  $("otra").addEventListener("click",function(){armar();pintar()})}
+$("solo-vistos").addEventListener("change",pintarElegir);
+$("empezar").addEventListener("click",function(){armar();if(!cola.length)return;$("elegir").hidden=true;$("juego").hidden=false;pintar()});
+fetch("preguntas.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(b){BANCO=b;if(elegido!=="todo"&&!BANCO[elegido])elegido="todo";
+  if(!Object.keys(PROG.datos.lecciones).length)$("solo-vistos").checked=false;pintarElegir()});
+})();
+</script>
+</body>
+</html>

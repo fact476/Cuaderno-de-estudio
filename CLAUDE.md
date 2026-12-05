@@ -37,7 +37,12 @@ Para agregar o reordenar temas del plan, editar `rutas.json`. No editar `catalog
   `CUADERNO.preguntas(lista)` y `CUADERNO.respuesta(i, acierto)`. Para los tutoriales hechos a mano
   esto lo deja listo `python3 scripts/comun/conectar_tutoriales.py` (es idempotente: correrlo
   después de agregar un tema nuevo).
-- La portada (`index.html`) muestra «Tu sesión de hoy»: repaso de tarjetas, siguiente tema y sincronización.
+- La portada (`index.html`) muestra «Tu sesión de hoy»: repaso de tarjetas, siguiente tema, repaso mixto
+  semanal y sincronización.
+- `repaso/mixto.html` mezcla preguntas de varios temas (práctica intercalada). Su banco
+  `repaso/preguntas.json` se regenera con `python3 scripts/comun/extraer_preguntas.py` al agregar temas.
+- Cada cuestionario debería tener al menos 6 preguntas, la mayoría de aplicación (casos, cálculos,
+  decisiones), no de definición.
 
 Capítulo Inglés: los `.html` de `ingles/` se generan con `python3 scripts/ingles/build.py`
 (`ingles.js` motor con voz y micrófono, `paginas/` una lección por archivo con sus datos).

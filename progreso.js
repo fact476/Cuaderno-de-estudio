@@ -33,9 +33,9 @@ var PROG = (function () {
   /* ---------- lecciones y misiones ---------- */
   function leccion(id) { if (!datos.lecciones[id]) datos.lecciones[id] = { visto: 0, completado: 0, nota: 0, intentos: 0, t: 0 }; return datos.lecciones[id]; }
   function visto(id) { var l = leccion(id); l.visto = Date.now(); l.t = Date.now(); guardar(); }
-  function completarLeccion(id, nota) {
+  function completarLeccion(id, nota, umbral) {
     var l = leccion(id), ahora = Date.now(); l.intentos++; l.nota = Math.max(l.nota || 0, Math.round(nota));
-    if (!l.completado && nota >= 80) { l.completado = ahora; dia(hoy()).lec++; }
+    if (!l.completado && nota >= (umbral || 80)) { l.completado = ahora; dia(hoy()).lec++; }
     l.t = ahora; guardar(); return !!l.completado;
   }
   function nota(id, n) { var l = leccion(id); l.nota = Math.max(l.nota || 0, Math.round(n)); l.t = Date.now(); guardar(); }

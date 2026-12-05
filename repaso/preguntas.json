@@ -1,0 +1,3194 @@
+{
+"fundamentos": {
+"titulo": "Fundamentos del mercado",
+"temas": [
+{
+"archivo": "fundamentos/como-funciona-bolsa.html",
+"titulo": "Cómo funciona una bolsa y quién está del otro lado",
+"preguntas": [
+{
+"q": "El libro muestra compra 49,98 y venta 50,02. Si compras ya mismo, ¿a qué precio compras?",
+"o": [
+"49,98",
+"50,00",
+"50,02"
+],
+"c": 2,
+"e": "Para comprar ya aceptas lo que pide el mejor vendedor: la venta (ask)."
+},
+{
+"q": "¿Qué es el spread?",
+"o": [
+"La comisión del bróker",
+"La diferencia entre la mejor venta y la mejor compra",
+"La ganancia de la bolsa"
+],
+"c": 1,
+"e": "Es la brecha entre lo que piden y lo que ofrecen. Cuanto más líquida la acción, más pequeño suele ser."
+},
+{
+"q": "¿Por qué una orden grande a mercado puede salir a un precio promedio peor?",
+"o": [
+"Porque recorre varios niveles del libro",
+"Porque el bróker cobra más",
+"Porque la bolsa la castiga"
+],
+"c": 0,
+"e": "Cuando el primer nivel no alcanza, la orden sigue con los siguientes, que tienen precios peores."
+},
+{
+"q": "¿Quién garantiza que el vendedor entregue y el comprador pague?",
+"o": [
+"El creador de mercado",
+"La cámara de compensación",
+"El otro inversionista"
+],
+"c": 1,
+"e": "La cámara de compensación se pone en medio de cada negocio y lo garantiza."
+}
+]
+},
+{
+"archivo": "fundamentos/tipos-de-ordenes.html",
+"titulo": "Tipos de órdenes: mercado, límite, stop y stop límite",
+"preguntas": [
+{
+"q": "Quieres asegurarte de vender ya mismo, sin importar unos centavos. ¿Qué orden usas?",
+"o": [
+"Límite",
+"Mercado",
+"Stop límite"
+],
+"c": 1,
+"e": "La orden a mercado prioriza la ejecución inmediata."
+},
+{
+"q": "Tienes un stop de venta en 97 y la acción abre en 92 por una mala noticia. ¿Qué pasa?",
+"o": [
+"Vendes a 97",
+"Vendes cerca de 92",
+"La orden se cancela"
+],
+"c": 1,
+"e": "El stop se activa y se convierte en orden a mercado: se ejecuta al primer precio disponible, que es cerca de 92."
+},
+{
+"q": "¿Cuál es el riesgo de un stop límite en una caída brusca?",
+"o": [
+"Que se ejecute demasiado barato",
+"Que no se ejecute y sigas adentro",
+"Que cobre doble comisión"
+],
+"c": 1,
+"e": "Si el precio salta por debajo de tu límite, la orden queda esperando y no te saca."
+},
+{
+"q": "Quieres comprar solo si el precio baja a 95. ¿Qué orden pones?",
+"o": [
+"Límite de compra en 95",
+"Stop de compra en 95",
+"Mercado"
+],
+"c": 0,
+"e": "La orden límite de compra se ejecuta a 95 o más barato. El stop de compra es para niveles por encima del precio actual."
+}
+]
+},
+{
+"archivo": "fundamentos/instrumentos.html",
+"titulo": "Acciones, ETFs y derivados",
+"preguntas": [
+{
+"q": "Si compras acciones de una empresa, ¿qué eres?",
+"o": [
+"Prestamista de la empresa",
+"Dueño de una parte de la empresa",
+"Cliente de la bolsa"
+],
+"c": 1,
+"e": "Una acción es una fracción de la propiedad de la empresa."
+},
+{
+"q": "¿Qué ventaja principal tiene un ETF frente a una sola acción?",
+"o": [
+"Garantiza ganancias",
+"Reparte el riesgo entre muchas empresas",
+"No tiene costos"
+],
+"c": 1,
+"e": "Al tener muchas empresas, una sola mala pesa poco en el resultado total."
+},
+{
+"q": "Con un futuro que controla 10 veces tu capital, el activo cae 10 %. ¿Qué pasa?",
+"o": [
+"Pierdes 10 % de tu capital",
+"Pierdes 1 %",
+"Pierdes todo tu capital"
+],
+"c": 2,
+"e": "10 veces el 10 % es el 100 % de lo que pusiste. Ese es el riesgo del apalancamiento."
+},
+{
+"q": "Al comprar una opción, ¿cuánto es lo máximo que puedes perder?",
+"o": [
+"Lo que pagaste por ella (la prima)",
+"Todo el valor del activo",
+"Nada"
+],
+"c": 0,
+"e": "Quien compra una opción solo arriesga la prima. Quien la vende sí puede perder mucho más."
+}
+]
+},
+{
+"archivo": "fundamentos/costos-de-operar.html",
+"titulo": "Brókers, comisiones y deslizamiento",
+"preguntas": [
+{
+"q": "Tu bróker dice «cero comisiones». ¿Operar es gratis?",
+"o": [
+"Sí, completamente",
+"No, sigues pagando spread, deslizamiento y cambio de moneda",
+"Solo es gratis comprar"
+],
+"c": 1,
+"e": "Los costos escondidos siguen ahí, y el bróker puede ganar con ellos."
+},
+{
+"q": "¿Qué es el deslizamiento?",
+"o": [
+"La diferencia entre el precio esperado y el obtenido",
+"La comisión mensual",
+"El impuesto a la ganancia"
+],
+"c": 0,
+"e": "Pasa sobre todo con órdenes a mercado y stops en mercados rápidos."
+},
+{
+"q": "¿Cuál es la forma más sencilla de reducir los costos de un año?",
+"o": [
+"Operar más para promediar",
+"Operar menos y con razones claras",
+"Usar siempre órdenes a mercado"
+],
+"c": 1,
+"e": "Cada operación cuesta. Menos operaciones, menos costos."
+}
+]
+},
+{
+"archivo": "fundamentos/sesiones-y-huecos.html",
+"titulo": "Sesiones, horarios y huecos de apertura",
+"preguntas": [
+{
+"q": "En noviembre, ¿a qué hora de Bogotá abre la sesión regular de la bolsa de Nueva York?",
+"o": [
+"08:30",
+"09:30",
+"10:30"
+],
+"c": 1,
+"e": "En invierno, Nueva York y Bogotá tienen la misma hora, y la apertura es a las 9:30."
+},
+{
+"q": "¿Qué es un hueco de apertura?",
+"o": [
+"Un día sin operaciones",
+"Cuando el precio abre lejos del cierre anterior",
+"Un error del bróker"
+],
+"c": 1,
+"e": "Lo que pasó con la bolsa cerrada se refleja de golpe en la apertura."
+},
+{
+"q": "Tienes stop en 95 y la acción abre en 88. ¿A qué precio vendes, aproximadamente?",
+"o": [
+"95",
+"88",
+"No vendes"
+],
+"c": 1,
+"e": "El stop se activa y vende al primer precio disponible, que es el de apertura."
+},
+{
+"q": "¿Por qué es más riesgoso operar antes de la apertura?",
+"o": [
+"Hay menos participantes y el spread es más amplio",
+"Las comisiones son el doble",
+"Las órdenes no se registran"
+],
+"c": 0,
+"e": "Con pocos participantes, el libro es delgado y los precios saltan más."
+}
+]
+}
+]
+},
+"analisis-tecnico": {
+"titulo": "Análisis técnico",
+"temas": [
+{
+"archivo": "analisis-tecnico/velas-japonesas.html",
+"titulo": "El lenguaje de las velas",
+"preguntas": [
+{
+"q": "El precio rompe con fuerza una resistencia y luego regresa a ella. ¿Qué suele hacer esa zona?",
+"o": [
+"Funcionar como soporte",
+"Desaparecer del gráfico",
+"Volverse una resistencia más fuerte"
+],
+"c": 0,
+"e": "Es el cambio de polaridad: la resistencia rota tiende a actuar como soporte en el retesteo."
+},
+{
+"q": "Compras a 50, pones el stop en 48 y el objetivo en 56. ¿Cuál es la relación riesgo : beneficio?",
+"o": [
+"1 : 2",
+"1 : 3",
+"1 : 4",
+"3 : 1"
+],
+"c": 1,
+"e": "Arriesgas 2 (de 50 a 48) para ganar 6 (de 50 a 56). 6 ÷ 2 = 3, así que la relación es 1 : 3."
+},
+{
+"q": "El precio supera una resistencia, pero con un volumen por debajo de su promedio. ¿Cómo lo lees?",
+"o": [
+"Con desconfianza: falta participación",
+"Como una confirmación fuerte",
+"El volumen no importa en las rupturas"
+],
+"c": 0,
+"e": "Una ruptura sin volumen tiene poco respaldo y es más fácil de revertir. Conviene esperar confirmación."
+}
+]
+},
+{
+"archivo": "analisis-tecnico/medias-moviles.html",
+"titulo": "Medias móviles, retrocesos y cruces",
+"preguntas": [
+{
+"q": "La media móvil de 5 días de los cierres 10, 11, 12, 13 y 14 es:",
+"o": [
+"12",
+"14",
+"60"
+],
+"c": 0,
+"e": "Suma 60 dividida entre 5 días da 12."
+},
+{
+"q": "¿Qué diferencia a la media exponencial de la simple?",
+"o": [
+"Usa más días",
+"Da más peso a los días recientes",
+"Solo usa máximos"
+],
+"c": 1,
+"e": "Por eso la exponencial gira antes cuando el precio cambia de dirección."
+},
+{
+"q": "¿En qué tipo de mercado fallan más los cruces de medias?",
+"o": [
+"En tendencia fuerte",
+"En mercado de lado",
+"Nunca fallan"
+],
+"c": 1,
+"e": "De lado, el precio cruza las medias muchas veces y genera señales falsas."
+},
+{
+"q": "¿Por qué decimos que las medias móviles «llegan tarde»?",
+"o": [
+"Porque se calculan con datos que ya pasaron",
+"Porque el bróker las envía con retraso",
+"Porque solo se actualizan los lunes"
+],
+"c": 0,
+"e": "Promedian el pasado, así que siempre reaccionan después del precio."
+}
+]
+},
+{
+"archivo": "analisis-tecnico/osciladores.html",
+"titulo": "RSI, MACD y otros osciladores",
+"preguntas": [
+{
+"q": "En los últimos 14 días las subidas sumaron lo mismo que las bajadas. ¿Cuánto vale el RSI?",
+"o": [
+"0",
+"50",
+"100"
+],
+"c": 1,
+"e": "RS = 1, y 100 − 100 ÷ 2 = 50."
+},
+{
+"q": "El RSI está en 78. ¿Qué significa?",
+"o": [
+"Que el precio va a caer pronto",
+"Que las subidas recientes han sido mucho más fuertes que las bajadas",
+"Que hay que comprar"
+],
+"c": 1,
+"e": "Describe el impulso reciente. En tendencia puede quedarse ahí mucho tiempo."
+},
+{
+"q": "¿Qué es la línea MACD?",
+"o": [
+"La media de 12 días menos la de 26",
+"El RSI de 26 días",
+"El volumen promedio"
+],
+"c": 0,
+"e": "Es la distancia entre dos medias exponenciales."
+},
+{
+"q": "El precio hace un máximo más alto, pero el RSI hace uno más bajo. ¿Cómo se llama?",
+"o": [
+"Cruce dorado",
+"Divergencia",
+"Hueco"
+],
+"c": 1,
+"e": "La divergencia muestra que la subida perdió fuerza, sin decir cuándo girará."
+}
+]
+},
+{
+"archivo": "analisis-tecnico/atr-volatilidad.html",
+"titulo": "ATR: medir la volatilidad",
+"preguntas": [
+{
+"q": "Ayer cerró en 100. Hoy abrió en 104, hizo máximo 106 y mínimo 103. ¿Cuál es el rango verdadero?",
+"o": [
+"3",
+"6",
+"4"
+],
+"c": 1,
+"e": "El mayor de 106−103=3, |106−100|=6 y |103−100|=3 es 6."
+},
+{
+"q": "¿Qué mide el ATR?",
+"o": [
+"La dirección de la tendencia",
+"Cuánto se mueve el precio normalmente",
+"El volumen promedio"
+],
+"c": 1,
+"e": "El ATR mide la amplitud del movimiento, no su dirección."
+},
+{
+"q": "Un activo duplica su ATR. Si quieres arriesgar el mismo dinero con un stop a 2 ATR, ¿qué haces?",
+"o": [
+"Compras el doble",
+"Compras la mitad",
+"Compras lo mismo"
+],
+"c": 1,
+"e": "El stop queda el doble de lejos, así que con la mitad de acciones el riesgo en dinero se mantiene."
+}
+]
+},
+{
+"archivo": "analisis-tecnico/volumen.html",
+"titulo": "Volumen y perfil de volumen",
+"preguntas": [
+{
+"q": "Una acción rompe su máximo con un volumen relativo de 0,5. ¿Qué indica?",
+"o": [
+"Una ruptura muy confiable",
+"Poca participación: la ruptura tiene poco respaldo",
+"Que el volumen está mal calculado"
+],
+"c": 1,
+"e": "La mitad del volumen normal sugiere que pocos participantes empujaron la subida."
+},
+{
+"q": "¿Qué es el punto de control en el perfil de volumen?",
+"o": [
+"El precio de cierre",
+"El precio donde más se negoció",
+"El precio más alto del día"
+],
+"c": 1,
+"e": "Es el nivel con más volumen: el que el mercado aceptó como más justo."
+},
+{
+"q": "¿Qué es el VWAP?",
+"o": [
+"El precio promedio ponderado por volumen",
+"El volumen promedio de 20 días",
+"El máximo menos el mínimo"
+],
+"c": 0,
+"e": "Promedia cada precio según cuánto se negoció ahí."
+},
+{
+"q": "El área de valor contiene…",
+"o": [
+"El 100 % del volumen",
+"El 70 % del volumen alrededor del punto de control",
+"Solo el volumen de la apertura"
+],
+"c": 1,
+"e": "Por convención, es la zona que concentra el 70 % del volumen de la sesión."
+}
+]
+}
+]
+},
+"riesgo": {
+"titulo": "Gestión del riesgo",
+"temas": [
+{
+"archivo": "riesgo/tamano-de-posicion.html",
+"titulo": "Tamaño de posición por riesgo fijo",
+"preguntas": [
+{
+"q": "Capital US$ 20.000, riesgo 1 %, entrada 40, stop 38. ¿Cuántas acciones?",
+"o": [
+"50",
+"100",
+"500"
+],
+"c": 1,
+"e": "Riesgo US$ 200 dividido entre 2 dólares por acción da 100 acciones."
+},
+{
+"q": "¿Qué se decide primero?",
+"o": [
+"El tamaño de la posición",
+"El lugar del stop",
+"La ganancia esperada"
+],
+"c": 1,
+"e": "El stop sale del análisis del gráfico; el tamaño se calcula después."
+},
+{
+"q": "¿Por qué conviene arriesgar un porcentaje pequeño en cada operación?",
+"o": [
+"Para ganar más rápido",
+"Para sobrevivir a las rachas perdedoras normales",
+"Porque el bróker lo exige"
+],
+"c": 1,
+"e": "Con riesgo pequeño, una racha de pérdidas no destruye el capital y la estrategia tiene tiempo de funcionar."
+},
+{
+"q": "Tu operación va perdiendo y se acerca al stop. ¿Qué haces?",
+"o": [
+"Mueves el stop más lejos",
+"Respetas el stop",
+"Compras más para promediar"
+],
+"c": 1,
+"e": "Mover el stop cambia el riesgo que calculaste. El stop es la decisión que tomaste con la cabeza fría."
+}
+]
+},
+{
+"archivo": "riesgo/stops-atr-trailing.html",
+"titulo": "Stops por ATR y stops que suben (trailing)",
+"preguntas": [
+{
+"q": "¿Qué ventaja tiene un stop por ATR frente a uno fijo en porcentaje?",
+"o": [
+"Se adapta a qué tan nervioso es el activo",
+"Nunca se activa",
+"Garantiza ganancia"
+],
+"c": 0,
+"e": "El ATR mide el movimiento normal, así que el stop queda más lejos en activos nerviosos y más cerca en tranquilos."
+},
+{
+"q": "El precio subió de 100 a 120 y luego bajó a 115. ¿Qué hace un stop móvil?",
+"o": [
+"Baja con el precio",
+"Se queda donde estaba cuando el precio llegó a 120",
+"Desaparece"
+],
+"c": 1,
+"e": "El stop móvil solo sube. Cuando el precio retrocede, se queda quieto."
+},
+{
+"q": "¿Cuál es el riesgo de un stop demasiado cerca?",
+"o": [
+"Que el ruido normal te saque antes de que la idea funcione",
+"Que pierdas demasiado",
+"Que no se ejecute nunca"
+],
+"c": 0,
+"e": "Una corrección normal lo toca, aunque la tendencia siga intacta."
+}
+]
+},
+{
+"archivo": "riesgo/multiplos-r.html",
+"titulo": "Múltiplos R y expectativa matemática",
+"preguntas": [
+{
+"q": "Arriesgaste US$ 150 y ganaste US$ 450. ¿Cuántas R ganaste?",
+"o": [
+"1 R",
+"3 R",
+"4,5 R"
+],
+"c": 1,
+"e": "450 dividido entre 150 da 3 R."
+},
+{
+"q": "Aciertas 30 %, ganas 3 R cuando aciertas y pierdes 1 R cuando fallas. ¿La estrategia gana a la larga?",
+"o": [
+"Sí: 0,3 × 3 − 0,7 × 1 = +0,2 R",
+"No, porque pierde más veces de las que gana",
+"Empata"
+],
+"c": 0,
+"e": "La expectativa es positiva aunque falle 7 de cada 10."
+},
+{
+"q": "Con ganancias de 1 R y pérdidas de 1 R, ¿qué porcentaje de aciertos necesitas para empatar, sin costos?",
+"o": [
+"33 %",
+"50 %",
+"66 %"
+],
+"c": 1,
+"e": "1 ÷ (1 + 1) = 50 %. Con costos necesitas un poco más."
+},
+{
+"q": "Una estrategia con expectativa positiva tuvo 15 operaciones malas. ¿Qué concluyes?",
+"o": [
+"Que no sirve",
+"Que 15 operaciones son muy pocas para juzgarla",
+"Que hay que duplicar el tamaño"
+],
+"c": 1,
+"e": "Con pocas operaciones la suerte domina. Hacen falta muchas para separar la estrategia del azar."
+}
+]
+},
+{
+"archivo": "riesgo/rachas-y-drawdown.html",
+"titulo": "Rachas perdedoras y caída máxima",
+"preguntas": [
+{
+"q": "Con 50 % de aciertos y 200 operaciones, una racha de 6 pérdidas seguidas es…",
+"o": [
+"Casi imposible",
+"Muy probable",
+"Señal de que el sistema se dañó"
+],
+"c": 1,
+"e": "La probabilidad es de casi 8 en 10: es parte normal de operar."
+},
+{
+"q": "Tu capital llegó a US$ 12.000 y ahora tienes US$ 9.000. ¿Cuál es tu drawdown?",
+"o": [
+"25 %",
+"10 %",
+"33 %"
+],
+"c": 0,
+"e": "Perdiste 3.000 desde el máximo de 12.000: 3.000 ÷ 12.000 = 25 %."
+},
+{
+"q": "Perdiste el 50 % del capital. ¿Cuánto necesitas ganar para volver al inicio?",
+"o": [
+"50 %",
+"75 %",
+"100 %"
+],
+"c": 2,
+"e": "La mitad necesita duplicarse para volver al valor original."
+},
+{
+"q": "Estás en una racha mala. ¿Qué es lo más peligroso?",
+"o": [
+"Reducir el tamaño",
+"Pausar y revisar",
+"Duplicar el tamaño para recuperar"
+],
+"c": 2,
+"e": "Aumentar el riesgo en plena racha puede convertir una caída normal en una ruina."
+}
+]
+},
+{
+"archivo": "riesgo/correlacion.html",
+"titulo": "Correlación y diversificación de la cartera",
+"preguntas": [
+{
+"q": "Dos activos tienen correlación de 0,95. ¿Qué pasa si tienes la mitad del dinero en cada uno?",
+"o": [
+"Reduces mucho el riesgo",
+"Casi no reduces el riesgo",
+"Eliminas el riesgo"
+],
+"c": 1,
+"e": "Se mueven casi igual, así que tener los dos es casi como tener uno."
+},
+{
+"q": "¿Qué significa una correlación de 0?",
+"o": [
+"Que los dos suben siempre",
+"Que no hay relación entre sus movimientos",
+"Que se mueven al contrario"
+],
+"c": 1,
+"e": "Saber qué hizo uno no te dice nada del otro."
+},
+{
+"q": "¿Por qué la diversificación decepciona en las crisis?",
+"o": [
+"Porque las correlaciones suben y todo cae junto",
+"Porque los brókers cierran",
+"Porque las acciones dejan de cotizar"
+],
+"c": 0,
+"e": "En un pánico la gente vende de todo, y activos normalmente independientes se mueven juntos."
+},
+{
+"q": "Tienes cinco acciones de bancos. ¿Cuántas apuestas distintas tienes, en la práctica?",
+"o": [
+"Cinco",
+"Casi una sola, sobre el sector bancario",
+"Ninguna"
+],
+"c": 1,
+"e": "Comparten el mismo riesgo de sector, así que se comportan como una apuesta grande."
+}
+]
+}
+]
+},
+"futuros": {
+"titulo": "Futuros",
+"temas": [
+{
+"archivo": "futuros/que-es-un-futuro.html",
+"titulo": "Qué es un contrato de futuros",
+"preguntas": [
+{
+"q": "Compras un futuro a 10 USD el kilo por 1.000 kilos y al vencer el precio es 8 USD. ¿Qué pasa?",
+"o": [
+"Ganas 2.000 USD",
+"Pierdes 2.000 USD",
+"No pasa nada"
+],
+"c": 1,
+"e": "Estás en el lado comprador: pagas 10 por algo que vale 8. (8 − 10) × 1.000 = −2.000 USD."
+},
+{
+"q": "¿Quién garantiza que el vendedor cobre si el comprador no paga?",
+"o": [
+"El comprador, con su palabra",
+"La cámara de compensación",
+"Nadie, es riesgo del vendedor"
+],
+"c": 1,
+"e": "La cámara se pone en medio de cada operación y responde por los pagos."
+},
+{
+"q": "¿Qué es el margen inicial?",
+"o": [
+"El precio total del contrato",
+"Un depósito de garantía",
+"La comisión del bróker"
+],
+"c": 1,
+"e": "Es una garantía para cubrir pérdidas diarias. No es lo que cuesta el contrato."
+},
+{
+"q": "Cada punto vale 5 USD y el índice cae 40 puntos en un día. ¿Qué pasa con la cuenta del vendedor?",
+"o": [
+"Recibe 200 USD",
+"Paga 200 USD",
+"Recibe 40 USD"
+],
+"c": 0,
+"e": "El vendedor gana cuando el precio baja: 40 × 5 = 200 USD que pasan del comprador al vendedor."
+},
+{
+"q": "¿Por qué casi nadie recibe el producto físico de un futuro?",
+"o": [
+"Porque está prohibido",
+"Porque cierran la posición antes del vencimiento",
+"Porque la bolsa se queda con el producto"
+],
+"c": 1,
+"e": "Como los contratos son estándar, se pueden vender en cualquier momento. La mayoría sale antes y se queda con la diferencia en dinero."
+}
+]
+},
+{
+"archivo": "futuros/micro-e-mini.html",
+"titulo": "Micro E-mini S&P 500: tick, punto y margen",
+"preguntas": [
+{
+"q": "Compras 1 MES en 6.000 y vendes en 6.010. ¿Cuánto ganas?",
+"o": [
+"US$ 10",
+"US$ 50",
+"US$ 500"
+],
+"c": 1,
+"e": "10 puntos × US$ 5 = US$ 50."
+},
+{
+"q": "¿Cuánto vale un tick del MES?",
+"o": [
+"US$ 0,25",
+"US$ 1,25",
+"US$ 5"
+],
+"c": 1,
+"e": "Un tick es 0,25 puntos, y 0,25 × 5 = 1,25 dólares."
+},
+{
+"q": "Vendes en corto 2 MES en 6.050 y recompras en 6.070. ¿Resultado?",
+"o": [
+"+US$ 200",
+"−US$ 200",
+"−US$ 100"
+],
+"c": 1,
+"e": "En corto pierdes si sube: 20 puntos × US$ 5 × 2 contratos = −US$ 200."
+},
+{
+"q": "Con el índice en 6.000, ¿cuánto controla un MES?",
+"o": [
+"US$ 6.000",
+"US$ 30.000",
+"US$ 300.000"
+],
+"c": 1,
+"e": "6.000 × US$ 5 = US$ 30.000. US$ 300.000 sería un ES."
+}
+]
+},
+{
+"archivo": "futuros/apalancamiento-margen.html",
+"titulo": "Apalancamiento y margen de mantenimiento",
+"preguntas": [
+{
+"q": "¿Qué es el margen inicial?",
+"o": [
+"El precio completo del contrato",
+"Un depósito de garantía para abrir la posición",
+"La comisión del bróker"
+],
+"c": 1,
+"e": "No compras el contrato: dejas una garantía mientras está abierto."
+},
+{
+"q": "Tu saldo baja del margen de mantenimiento. ¿Qué pasa?",
+"o": [
+"Nada hasta que cierres",
+"Llamada de margen: depositas o te cierran la posición",
+"La bolsa te devuelve el margen"
+],
+"c": 1,
+"e": "Y muchos brókers cierran solos, al precio del momento."
+},
+{
+"q": "Saldo US$ 6.000, mantenimiento total US$ 3.000, 3 contratos MES. ¿Cuántos puntos en contra aguantas?",
+"o": [
+"200",
+"600",
+"1.000"
+],
+"c": 0,
+"e": "Colchón de US$ 3.000 dividido entre US$ 15 por punto (5 × 3) da 200 puntos."
+},
+{
+"q": "¿Con qué deberías decidir cuántos contratos abrir?",
+"o": [
+"Con el margen disponible",
+"Con el riesgo hasta tu stop",
+"Con lo que ganaste la semana pasada"
+],
+"c": 1,
+"e": "El margen solo dice el máximo que te permiten, no lo que es prudente."
+}
+]
+},
+{
+"archivo": "futuros/vencimientos-rollover.html",
+"titulo": "Vencimientos y cambio de contrato (rollover)",
+"preguntas": [
+{
+"q": "¿Qué letra corresponde al vencimiento de septiembre?",
+"o": [
+"S",
+"U",
+"Z"
+],
+"c": 1,
+"e": "H marzo, M junio, U septiembre, Z diciembre."
+},
+{
+"q": "¿Cuándo suele hacerse el cambio al siguiente contrato?",
+"o": [
+"El día del vencimiento",
+"Unos ocho días antes del vencimiento",
+"Un mes después"
+],
+"c": 1,
+"e": "Desde el jueves ocho días antes del vencimiento, el volumen se concentra en el siguiente."
+},
+{
+"q": "El contrato nuevo cotiza 50 puntos por encima. Tu stop estaba en 5.900 en el viejo. ¿Dónde lo pones en el nuevo?",
+"o": [
+"5.850",
+"5.900",
+"5.950"
+],
+"c": 2,
+"e": "Mueves el stop la misma diferencia para conservar la distancia al precio."
+},
+{
+"q": "¿Ganas o pierdes dinero por la diferencia de precio al rolar?",
+"o": [
+"Ganas siempre",
+"Pierdes siempre",
+"Ninguna de las dos: solo pagas comisiones y spread"
+],
+"c": 2,
+"e": "Cierras uno y abres otro al mismo tiempo; la diferencia no es ganancia ni pérdida."
+}
+]
+},
+{
+"archivo": "futuros/horario-y-riesgo-nocturno.html",
+"titulo": "Mercado casi 24 horas y riesgo nocturno",
+"preguntas": [
+{
+"q": "En invierno de Estados Unidos, ¿a qué hora de Bogotá es la pausa diaria de los futuros del S&P 500?",
+"o": [
+"De 4:00 a 5:00 p. m.",
+"De 5:00 a 6:00 p. m.",
+"No hay pausa"
+],
+"c": 1,
+"e": "La pausa es de 4:00 a 5:00 p. m. de Chicago; en invierno Chicago va una hora detrás de Bogotá."
+},
+{
+"q": "¿Por qué es más riesgoso operar de madrugada?",
+"o": [
+"Hay menos volumen, spreads más amplios y las noticias mueven más el precio",
+"Las comisiones son más altas",
+"La bolsa no registra las operaciones"
+],
+"c": 0,
+"e": "Con pocos participantes, el libro es delgado."
+},
+{
+"q": "¿Qué tienen de especial los fines de semana?",
+"o": [
+"Nada, el mercado sigue abierto",
+"El mercado cierra unas 49 horas y la reapertura puede saltar tu stop",
+"Los precios no cambian"
+],
+"c": 1,
+"e": "Lo que pase en el mundo se refleja de golpe el domingo."
+},
+{
+"q": "Vas a mantener una posición durante la noche. ¿Qué es prudente?",
+"o": [
+"Aumentar el tamaño porque hay menos competencia",
+"Reducir el tamaño y revisar el margen nocturno",
+"Usar órdenes a mercado"
+],
+"c": 1,
+"e": "El riesgo de noche es mayor y el margen suele ser más alto."
+}
+]
+}
+]
+},
+"automatizacion": {
+"titulo": "Automatización y backtesting",
+"temas": [
+{
+"archivo": "automatizacion/datos-con-pandas.html",
+"titulo": "Datos de mercado con Python y pandas",
+"preguntas": [
+{
+"q": "¿Qué hace df[\"close\"].pct_change()?",
+"o": [
+"Calcula el cambio porcentual de cada día frente al anterior",
+"Borra los cierres",
+"Ordena la tabla"
+],
+"c": 0,
+"e": "Divide cada cierre entre el anterior y resta 1."
+},
+{
+"q": "¿Por qué rolling(20).mean() da NaN en las primeras 19 filas?",
+"o": [
+"Porque hay un error en los datos",
+"Porque todavía no hay 20 días para promediar",
+"Porque pandas no calcula medias"
+],
+"c": 1,
+"e": "La ventana necesita 20 valores; antes de eso no hay dato."
+},
+{
+"q": "Quieres pasar datos diarios a semanales. ¿Qué usas?",
+"o": [
+"resample(\"W\")",
+"rolling(7)",
+"head(7)"
+],
+"c": 0,
+"e": "resample agrupa por calendario; rolling hace ventanas móviles fila por fila."
+},
+{
+"q": "El precio cae de 200 a 100 de un día a otro y no hubo noticias. ¿Qué sospechas primero?",
+"o": [
+"Una quiebra",
+"Una división de acciones sin ajustar",
+"Un día festivo"
+],
+"c": 1,
+"e": "Revisa si los precios están ajustados por divisiones antes de sacar conclusiones."
+}
+]
+},
+{
+"archivo": "automatizacion/api-del-broker.html",
+"titulo": "Conectarse a la API de un bróker",
+"preguntas": [
+{
+"q": "¿Qué es un evento en una API de bróker?",
+"o": [
+"Algo que llega sin pedirlo en ese momento, como una ejecución",
+"Una solicitud que envías",
+"Una comisión"
+],
+"c": 0,
+"e": "Precios, ejecuciones y desconexiones llegan cuando ocurren; el programa debe escucharlos."
+},
+{
+"q": "Se cayó la conexión con una orden viva. Al reconectar, ¿qué haces primero?",
+"o": [
+"Envías la orden otra vez",
+"Pides al bróker las órdenes abiertas y las posiciones",
+"Nada, todo sigue igual"
+],
+"c": 1,
+"e": "Reconciliar evita duplicar órdenes o ignorar una ejecución que pasó mientras estabas desconectado."
+},
+{
+"q": "¿Dónde deben estar las llaves de acceso a la API?",
+"o": [
+"En el código, para que sea fácil",
+"En variables de entorno o un gestor de secretos",
+"En el README del repositorio"
+],
+"c": 1,
+"e": "Un secreto en el código termina tarde o temprano en un repositorio o en una copia."
+},
+{
+"q": "¿Para qué sirve el identificador propio de cada orden?",
+"o": [
+"Para pagar menos comisión",
+"Para no duplicarla si hay que reintentar el envío",
+"Para que sea más rápida"
+],
+"c": 1,
+"e": "Si no sabes si la orden llegó, el identificador permite preguntar por ella en vez de enviarla dos veces."
+}
+]
+},
+{
+"archivo": "automatizacion/sesgos-del-backtest.html",
+"titulo": "Backtesting sin engañarse: sesgos comunes",
+"preguntas": [
+{
+"q": "Tu backtest sube casi en línea recta con un precio que debería ser aleatorio. ¿Qué revisas primero?",
+"o": [
+"Si la señal usa datos del futuro",
+"Si el gráfico está bien dibujado",
+"Si el bróker es bueno"
+],
+"c": 0,
+"e": "Una curva demasiado perfecta suele venir de usar información que no existía al momento de decidir."
+},
+{
+"q": "¿Qué es el sesgo de supervivencia?",
+"o": [
+"Probar solo con las empresas que siguen existiendo hoy",
+"Operar con miedo",
+"Tener muchos stops"
+],
+"c": 0,
+"e": "Al excluir a las quebradas, el pasado parece más amable de lo que fue."
+},
+{
+"q": "¿Qué hace df[\"senal\"].shift(1)?",
+"o": [
+"Usa la señal de ayer para el retorno de hoy",
+"Borra la primera señal",
+"Duplica las señales"
+],
+"c": 0,
+"e": "Desplaza la señal un día para que cada decisión cobre el retorno siguiente, como en la vida real."
+}
+]
+},
+{
+"archivo": "automatizacion/sobreajuste.html",
+"titulo": "Sobreajuste y validación fuera de muestra",
+"preguntas": [
+{
+"q": "Una estrategia gana 300 % en el backtest y pierde en datos nuevos. ¿Qué pasó probablemente?",
+"o": [
+"Sobreajuste",
+"Mala suerte del bróker",
+"Que el mercado cerró"
+],
+"c": 0,
+"e": "Se ajustó al ruido de los datos de prueba y ese ruido no se repite."
+},
+{
+"q": "¿Qué son los datos fuera de muestra?",
+"o": [
+"Datos que no se usaron para elegir la estrategia ni sus parámetros",
+"Datos de otro bróker",
+"Datos sin volumen"
+],
+"c": 0,
+"e": "Son el examen nuevo: solo valen si no los miraste al diseñar."
+},
+{
+"q": "El parámetro 14 da excelente resultado, pero 13 y 15 dan pérdidas. ¿Qué concluyes?",
+"o": [
+"Que 14 es mágico",
+"Que probablemente es suerte",
+"Que hay que usar 14,5"
+],
+"c": 1,
+"e": "Un resultado real suele mantenerse en una zona de parámetros vecinos."
+},
+{
+"q": "¿Qué hace el walk-forward?",
+"o": [
+"Optimiza en una ventana, prueba en la siguiente y repite avanzando",
+"Prueba todo de una vez",
+"Elimina los costos"
+],
+"c": 0,
+"e": "El resultado se arma solo con los tramos de prueba, como pasaría en la vida real."
+}
+]
+},
+{
+"archivo": "automatizacion/paper-a-real.html",
+"titulo": "Del paper trading a la cuenta real",
+"preguntas": [
+{
+"q": "¿Por qué el paper trading suele verse mejor que la cuenta real?",
+"o": [
+"Porque ejecuta sin deslizamiento y sin emociones",
+"Porque el bróker regala dinero",
+"Porque usa otros precios"
+],
+"c": 0,
+"e": "La simulación es más amable con las ejecuciones y no te pone nervioso."
+},
+{
+"q": "Tu estrategia gana en promedio 2 ticks por operación. ¿Qué te preocupa más?",
+"o": [
+"El deslizamiento",
+"El color del gráfico",
+"El horario del almuerzo"
+],
+"c": 0,
+"e": "Con una ventaja tan pequeña, un tick de deslizamiento por lado se la come casi entera."
+},
+{
+"q": "Pasas a real por primera vez. ¿Con qué tamaño?",
+"o": [
+"El máximo que permite el margen",
+"El mínimo, aunque puedas más",
+"El doble de lo que usabas en papel"
+],
+"c": 1,
+"e": "Primero se valida que lo real se parezca a lo simulado; el tamaño viene después."
+},
+{
+"q": "La caída real supera la máxima que escribiste. ¿Qué haces?",
+"o": [
+"Duplicas para recuperar",
+"Detienes y revisas",
+"Cambias los criterios para seguir"
+],
+"c": 1,
+"e": "Los criterios escritos antes de empezar existen justo para este momento."
+}
+]
+}
+]
+},
+"ia": {
+"titulo": "IA aplicada",
+"temas": [
+{
+"archivo": "ia/la-neurona.html",
+"titulo": "La neurona, con un ejemplo",
+"preguntas": [
+{
+"q": "Si el peso de la lluvia fuera 0, ¿qué significaría?",
+"o": [
+"Que siempre está lloviendo",
+"Que a la neurona la lluvia no le importa para decidir",
+"Que la neurona nunca se activa"
+],
+"c": 1,
+"e": "Un peso de 0 anula ese dato: multiplicado por 0 no suma ni resta, llueva o no."
+},
+{
+"q": "¿Qué pasa si subes mucho el umbral?",
+"o": [
+"La neurona se activa casi siempre",
+"Los pesos se vuelven negativos",
+"La neurona se vuelve exigente y casi nunca se activa"
+],
+"c": 2,
+"e": "Un umbral alto pide una suma alta, así que solo las mejores combinaciones lo superan."
+},
+{
+"q": "Cuando la neurona aprende, ¿qué es lo que cambia?",
+"o": [
+"Los pesos y el umbral",
+"Las entradas",
+"Lo que hizo Ana"
+],
+"c": 0,
+"e": "Las entradas son los datos y no se tocan. Lo que se ajusta con cada error son los pesos y el umbral."
+},
+{
+"q": "¿Por qué las redes reales prefieren la sigmoide al escalón?",
+"o": [
+"Porque es más rápida de calcular",
+"Porque da una salida suave que permite ajustar los pesos poco a poco",
+"Porque siempre da 1"
+],
+"c": 1,
+"e": "Con el escalón, un cambio pequeño no se nota hasta que salta. La sigmoide refleja cada ajuste, y eso facilita aprender."
+}
+]
+},
+{
+"archivo": "ia/redes-neuronales.html",
+"titulo": "Neurona a neurona",
+"preguntas": [
+{
+"q": "En el experimento 1 pones w₂ en 0. ¿Qué le pasa a la frontera de decisión?",
+"o": [
+"Queda vertical: la neurona deja de mirar a x₂",
+"Se desplaza sin girar",
+"Desaparece",
+"Se vuelve una curva"
+],
+"c": 0,
+"e": "Con w₂ = 0 la salida ya no depende de x₂, así que la frontera solo depende de x₁."
+},
+{
+"q": "¿Qué hace el sesgo b?",
+"o": [
+"Desplaza la frontera sin girarla",
+"Gira la frontera",
+"Decide qué entrada importa más",
+"Cambia la función de activación"
+],
+"c": 0,
+"e": "Los pesos giran la recta; el sesgo la mueve de lugar."
+},
+{
+"q": "Con la regla w ← w − η·(ŷ − y)·x, si una entrada x vale 0 en un ejemplo, ¿qué pasa con su peso?",
+"o": [
+"No cambia en ese ejemplo",
+"Cambia el doble",
+"Se vuelve 0",
+"Cambia al azar"
+],
+"c": 0,
+"e": "La corrección es proporcional a x: si la entrada no participó, su peso no tuvo culpa del error."
+},
+{
+"q": "¿Por qué una sola neurona no puede aprender XOR?",
+"o": [
+"Porque ninguna línea recta separa los puntos de cada clase",
+"Porque necesita más épocas",
+"Porque la tasa de aprendizaje es muy baja",
+"Porque XOR no tiene datos suficientes"
+],
+"c": 0,
+"e": "Una neurona sola traza una recta; XOR necesita combinar al menos dos rectas, y para eso están las capas ocultas."
+},
+{
+"q": "Subes la tasa de aprendizaje a 3. ¿Qué es lo más probable?",
+"o": [
+"La pérdida salta sin estabilizarse y los pesos pueden dispararse",
+"Aprende igual pero más lento",
+"Aprende mejor siempre",
+"La red deja de tener capas"
+],
+"c": 0,
+"e": "Correcciones demasiado grandes pasan de largo el mínimo; una tasa muy pequeña, en cambio, aprende lento."
+},
+{
+"q": "¿Qué es la retropropagación?",
+"o": [
+"Repartir el error desde la salida hacia las capas anteriores para ajustar cada peso",
+"Pasar los datos de la entrada a la salida",
+"Borrar las neuronas que no sirven",
+"Probar la red con datos nuevos"
+],
+"c": 0,
+"e": "Hacia adelante se predice; hacia atrás se reparte la culpa del error y cada peso se corrige un poco."
+},
+{
+"q": "Sin función de activación, ¿a qué equivalen varias capas juntas?",
+"o": [
+"A una sola neurona que traza una recta",
+"A una red más potente",
+"A una red que memoriza todo",
+"A una función escalón"
+],
+"c": 0,
+"e": "Sin la curva de activación, componer sumas ponderadas da otra suma ponderada: todo colapsa en una recta."
+}
+]
+},
+{
+"archivo": "ia/regresion-clasificacion.html",
+"titulo": "Regresión y clasificación con datos de precios",
+"preguntas": [
+{
+"q": "Quieres predecir cuántos puntos se moverá el índice mañana. ¿Qué tipo de problema es?",
+"o": [
+"Regresión",
+"Clasificación",
+"Ninguno"
+],
+"c": 0,
+"e": "La respuesta es un número."
+},
+{
+"q": "El mercado subió el 55 % de los días. Tu modelo acierta el 55 %. ¿Qué concluyes?",
+"o": [
+"Es un modelo excelente",
+"No supera a decir siempre «sube»",
+"Hay que aumentar el umbral"
+],
+"c": 1,
+"e": "Hay que comparar contra la tasa base; igualarla no muestra que haya aprendido algo."
+},
+{
+"q": "¿Qué es la fuga de información?",
+"o": [
+"Usar como variable un dato que solo se conoce después de lo que quieres predecir",
+"Que se caiga internet",
+"Que el modelo sea muy simple"
+],
+"c": 0,
+"e": "Infla los resultados de prueba y falla en la vida real."
+},
+{
+"q": "Un R² de 0,25 significa que la recta…",
+"o": [
+"Explica el 25 % de la variación",
+"Acierta el 25 % de las veces",
+"Tiene pendiente 0,25"
+],
+"c": 0,
+"e": "El R² mide qué fracción de la variación de la respuesta explica el modelo."
+}
+]
+},
+{
+"archivo": "ia/limites-de-la-prediccion.html",
+"titulo": "Por qué un modelo casi nunca predice el precio",
+"preguntas": [
+{
+"q": "Ves un patrón muy claro en un gráfico. ¿Qué prueba eso?",
+"o": [
+"Que el patrón funciona",
+"Nada, hasta probarlo con estadística en muchos casos",
+"Que el precio va a subir"
+],
+"c": 1,
+"e": "El cerebro encuentra patrones incluso en datos aleatorios."
+},
+{
+"q": "Tu modelo acierta el 52 % con movimientos de 4 ticks y costo de 1 tick por operación. ¿Gana dinero?",
+"o": [
+"Sí, porque acierta más de la mitad",
+"No: 0,52 × 4 − 0,48 × 4 − 1 es negativo",
+"Empata"
+],
+"c": 1,
+"e": "La ventaja de 0,16 ticks no alcanza para pagar 1 tick de costo."
+},
+{
+"q": "¿Qué es más predecible con datos de mercado?",
+"o": [
+"La dirección de mañana",
+"La volatilidad",
+"El precio exacto del cierre"
+],
+"c": 1,
+"e": "La volatilidad tiende a agruparse y se predice mucho mejor que la dirección."
+},
+{
+"q": "¿Por qué una señal fácil de encontrar suele desaparecer?",
+"o": [
+"Porque otros también la encuentran y la explotan",
+"Porque la bolsa la prohíbe",
+"Porque los datos se borran"
+],
+"c": 0,
+"e": "Cuando muchos operan la misma señal, el precio se ajusta y la ventaja se va."
+}
+]
+},
+{
+"archivo": "ia/modelos-de-lenguaje.html",
+"titulo": "Modelos de lenguaje como asistentes de investigación",
+"preguntas": [
+{
+"q": "¿Qué hace un modelo de lenguaje al responder?",
+"o": [
+"Busca la respuesta en una base de datos de verdades",
+"Escoge una por una las palabras más plausibles según lo que aprendió",
+"Copia páginas de internet"
+],
+"c": 1,
+"e": "Por eso escribe con fluidez y por eso puede equivocarse con total seguridad."
+},
+{
+"q": "Un asistente te da una cifra del margen de un contrato. ¿Qué haces?",
+"o": [
+"La usas tal cual",
+"La verificas en la fuente oficial o con tu bróker",
+"La redondeas"
+],
+"c": 1,
+"e": "Los datos que cambian con el tiempo, como márgenes y tarifas, siempre se confirman en la fuente."
+},
+{
+"q": "¿Cuál pedido es mejor?",
+"o": [
+"«Hazme un backtest.»",
+"Uno que dice tus datos, la regla exacta, los costos y qué quieres de resultado",
+"«¿Mi estrategia es buena?»"
+],
+"c": 1,
+"e": "Contexto, tarea, formato y límites mejoran mucho la respuesta."
+},
+{
+"q": "¿Qué nunca debes pegar en un chat con un asistente?",
+"o": [
+"Una pregunta de pandas",
+"Llaves de API, contraseñas o números de cuenta",
+"Un resumen de tus resultados"
+],
+"c": 1,
+"e": "Un secreto pegado en cualquier servicio ya no es secreto."
+}
+]
+}
+]
+},
+"seguridad": {
+"titulo": "Seguridad informática",
+"temas": [
+{
+"archivo": "seguridad/contrasenas-y-2fa.html",
+"titulo": "Contraseñas, gestores y doble factor",
+"preguntas": [
+{
+"q": "¿Cuál es más difícil de adivinar si ambas se eligen al azar?",
+"o": [
+"8 caracteres con símbolos",
+"Una frase de 6 palabras",
+"Tu fecha de nacimiento con un signo"
+],
+"c": 1,
+"e": "Seis palabras al azar de una lista de 7.776 dan unos 77 bits, mucho más que 8 caracteres con símbolos."
+},
+{
+"q": "Usas la misma contraseña en un foro y en tu bróker. El foro sufre una filtración. ¿Qué pasa?",
+"o": [
+"Nada, son sitios distintos",
+"Los atacantes la prueban en tu bróker y otros sitios",
+"Solo cambia la contraseña del foro"
+],
+"c": 1,
+"e": "Prueban automáticamente las contraseñas filtradas en muchos servicios."
+},
+{
+"q": "¿Qué tipo de doble factor resiste mejor el phishing?",
+"o": [
+"SMS",
+"Llave física o passkey",
+"Correo"
+],
+"c": 1,
+"e": "La llave física verifica el sitio real, así que no funciona en una página falsa."
+},
+{
+"q": "Alguien que dice ser del bróker te pide por teléfono el código de tu app. ¿Qué haces?",
+"o": [
+"Se lo das para verificar",
+"Cuelgas y no lo das nunca",
+"Le das la mitad"
+],
+"c": 1,
+"e": "Ningún servicio legítimo pide el código del doble factor."
+}
+]
+},
+{
+"archivo": "seguridad/endurecer-vps.html",
+"titulo": "Endurecer un VPS: SSH, firewall y fail2ban",
+"preguntas": [
+{
+"q": "¿Por qué desactivar el inicio de sesión con contraseña en SSH?",
+"o": [
+"Porque las llaves no se pueden adivinar probando combinaciones",
+"Porque es más rápido",
+"Porque lo exige el proveedor"
+],
+"c": 0,
+"e": "Una llave ed25519 es imposible de adivinar por fuerza bruta; una contraseña no."
+},
+{
+"q": "Vas a cambiar la configuración de SSH. ¿Qué haces antes de cerrar la sesión?",
+"o": [
+"Nada",
+"Pruebas en otra terminal que puedes entrar",
+"Reinicias el servidor"
+],
+"c": 1,
+"e": "Si algo quedó mal, todavía tienes la sesión abierta para corregirlo."
+},
+{
+"q": "¿Qué hace fail2ban?",
+"o": [
+"Cifra el disco",
+"Bloquea por un tiempo a las direcciones con muchos intentos fallidos",
+"Actualiza el sistema"
+],
+"c": 1,
+"e": "Lee los registros de fallos y crea reglas de bloqueo temporales."
+},
+{
+"q": "Con el firewall en «denegar todo lo que entra» y solo SSH permitido, una base de datos instalada en el servidor…",
+"o": [
+"Queda abierta a internet",
+"No es accesible desde afuera",
+"Se borra"
+],
+"c": 1,
+"e": "El firewall bloquea su puerto. Aun así, conviene que solo escuche en el propio servidor."
+}
+]
+},
+{
+"archivo": "seguridad/secretos-y-llaves.html",
+"titulo": "Guardar llaves y tokens sin exponerlos",
+"preguntas": [
+{
+"q": "Subiste por error un token a GitHub. ¿Qué es lo primero?",
+"o": [
+"Borrar el archivo y hacer commit",
+"Revocar o rotar el token en el servicio",
+"Hacer el repositorio privado"
+],
+"c": 1,
+"e": "Solo revocarlo lo inutiliza; el historial y las copias ya lo tienen."
+},
+{
+"q": "¿Dónde debe vivir el token de tu bróker?",
+"o": [
+"En el código, en una variable",
+"En un archivo .env ignorado por git o en un gestor de secretos",
+"En el README"
+],
+"c": 1,
+"e": "El código lo lee del entorno y el repositorio nunca lo ve."
+},
+{
+"q": "¿Qué archivo sí puede ir al repositorio?",
+"o": [
+".env",
+"id_ed25519",
+".env.example sin valores"
+],
+"c": 2,
+"e": "La plantilla vacía documenta las variables sin exponer nada."
+},
+{
+"q": "¿Por qué importa limpiar la salida de un cuaderno de Jupyter?",
+"o": [
+"Porque pesa mucho",
+"Porque lo que imprimió, incluso un token, queda guardado en el archivo",
+"Porque GitHub no acepta cuadernos"
+],
+"c": 1,
+"e": "Las salidas son parte del archivo .ipynb."
+}
+]
+},
+{
+"archivo": "seguridad/copias-de-seguridad.html",
+"titulo": "Copias de seguridad y recuperación",
+"preguntas": [
+{
+"q": "¿Qué dice la regla 3-2-1?",
+"o": [
+"3 copias, en 2 medios distintos, 1 fuera de casa",
+"3 discos, 2 nubes, 1 USB",
+"Copiar 3 veces al día"
+],
+"c": 0,
+"e": "Así un solo problema no se lleva todas las copias."
+},
+{
+"q": "Un ransomware cifra tus archivos. ¿Qué copia te salva?",
+"o": [
+"El disco que siempre está conectado",
+"La carpeta sincronizada sin versiones",
+"El disco que desconectas o la nube con versiones"
+],
+"c": 2,
+"e": "Lo conectado se cifra; lo desconectado o con versiones anteriores, no."
+},
+{
+"q": "¿Por qué la sincronización no es una copia de seguridad completa?",
+"o": [
+"Porque es lenta",
+"Porque repite los borrados y daños en todas partes",
+"Porque cuesta mucho"
+],
+"c": 1,
+"e": "Sin historial de versiones, un error se sincroniza igual que un cambio bueno."
+},
+{
+"q": "¿Cómo sabes que tu copia funciona?",
+"o": [
+"Porque el programa dice que terminó",
+"Restaurando un archivo de prueba de vez en cuando",
+"Porque ocupa espacio"
+],
+"c": 1,
+"e": "Solo una restauración real demuestra que la copia sirve."
+}
+]
+},
+{
+"archivo": "seguridad/fraudes-a-inversionistas.html",
+"titulo": "Phishing y fraudes dirigidos a inversionistas",
+"preguntas": [
+{
+"q": "Te ofrecen 3 % mensual garantizado. ¿Qué piensas?",
+"o": [
+"Es una gran oportunidad",
+"Es una señal de alerta: nadie garantiza eso",
+"Es normal en bolsa"
+],
+"c": 1,
+"e": "Un 3 % mensual garantizado es más del 40 % al año sin riesgo: no existe."
+},
+{
+"q": "Llega un correo de «tu bróker» con un enlace para verificar la cuenta. ¿Qué haces?",
+"o": [
+"Haces clic y verificas rápido",
+"Entras por la app oficial, sin usar el enlace",
+"Respondes con tu contraseña"
+],
+"c": 1,
+"e": "Si hay algo real, lo verás dentro de la app."
+},
+{
+"q": "En un esquema Ponzi, ¿de dónde salen los pagos?",
+"o": [
+"De inversiones reales",
+"Del dinero de los que entran después",
+"De la bolsa"
+],
+"c": 1,
+"e": "Por eso colapsa cuando deja de llegar gente nueva."
+},
+{
+"q": "Después de una estafa, alguien ofrece recuperar tu dinero por un pago adelantado. ¿Qué es?",
+"o": [
+"Un servicio legal",
+"Una segunda estafa",
+"Un seguro"
+],
+"c": 1,
+"e": "Es un fraude conocido que apunta a quienes ya fueron víctimas."
+}
+]
+}
+]
+},
+"hacking-etico": {
+"titulo": "Hacking ético: redes y web",
+"temas": [
+{
+"archivo": "hacking-etico/que-es-hacking-etico.html",
+"titulo": "Qué es el hacking ético: fases, alcance y ley",
+"preguntas": [
+{
+"q": "¿Qué convierte una prueba de intrusión en hacking ético?",
+"o": [
+"Que no se dañe nada",
+"El permiso escrito y un alcance acordado",
+"Que se avise después"
+],
+"c": 1,
+"e": "Sin autorización previa la conducta encaja en el 269A, haya o no daño."
+},
+{
+"q": "¿Cuál es el producto principal de un pentest?",
+"o": [
+"Una lista de contraseñas",
+"El informe con hallazgos, riesgo y corrección",
+"Una puerta trasera"
+],
+"c": 1,
+"e": "El cliente paga por saber qué corregir y en qué orden."
+},
+{
+"q": "Tienes contrato para probar un servidor y ves otro servidor vulnerable en la misma red. ¿Qué haces?",
+"o": [
+"Lo pruebas también",
+"Lo anotas y pides ampliar el alcance por escrito",
+"Lo ignoras para siempre"
+],
+"c": 1,
+"e": "Lo que está «por fuera de lo acordado» no se toca sin una nueva autorización."
+},
+{
+"q": "El equipo morado es…",
+"o": [
+"Un grupo de atacantes",
+"Rojo y azul colaborando para convertir técnicas en detecciones",
+"Un tipo de malware"
+],
+"c": 1,
+"e": "Es la forma más eficiente de que las pruebas mejoren la defensa."
+}
+]
+},
+{
+"archivo": "hacking-etico/laboratorio-propio.html",
+"titulo": "Tu laboratorio propio y aislado",
+"preguntas": [
+{
+"q": "¿Qué modo de red nunca debe usar un objetivo vulnerable?",
+"o": [
+"Red interna",
+"Solo anfitrión",
+"Adaptador puente"
+],
+"c": 2,
+"e": "En puente queda expuesto a toda tu red de la casa."
+},
+{
+"q": "¿Para qué sirve una instantánea (snapshot)?",
+"o": [
+"Para copiar la red",
+"Para volver la máquina a un estado limpio en segundos",
+"Para acelerar la máquina"
+],
+"c": 1,
+"e": "En práctica romperás cosas; la instantánea te ahorra reinstalar."
+},
+{
+"q": "¿Por qué publicar Juice Shop en 127.0.0.1:3000 y no en 3000 a secas?",
+"o": [
+"Es más rápido",
+"Así solo tu computador la ve, no el resto de la red",
+"Lo exige Docker"
+],
+"c": 1,
+"e": "Sin la dirección, Docker la abre en todas las interfaces de tu equipo."
+},
+{
+"q": "Kali necesita actualizarse y también llegar a los objetivos. ¿Cómo?",
+"o": [
+"Todo en puente",
+"Dos adaptadores: NAT para salir y solo anfitrión para practicar",
+"Desactivar el firewall"
+],
+"c": 1,
+"e": "Cada adaptador cumple una función sin exponer los objetivos."
+}
+]
+},
+{
+"archivo": "hacking-etico/modelo-de-capas.html",
+"titulo": "El modelo de capas: cómo viaja un mensaje",
+"preguntas": [
+{
+"q": "¿Qué agrega la capa de transporte?",
+"o": [
+"Direcciones MAC",
+"Puertos de origen y destino",
+"El contenido de la página"
+],
+"c": 1,
+"e": "Los puertos dicen a qué programa va el segmento."
+},
+{
+"q": "Un router decide por dónde mandar el paquete mirando…",
+"o": [
+"La dirección IP de destino",
+"La cookie",
+"El puerto"
+],
+"c": 0,
+"e": "Enrutar es trabajo de la capa 3."
+},
+{
+"q": "La suplantación ARP es un problema de la capa…",
+"o": [
+"7",
+"4",
+"2"
+],
+"c": 2,
+"e": "ARP traduce IP a MAC dentro de la red local."
+},
+{
+"q": "¿Por qué crece el tamaño del mensaje al bajar de capa?",
+"o": [
+"Por la compresión",
+"Cada capa agrega su encabezado",
+"Por el cifrado"
+],
+"c": 1,
+"e": "Eso es la encapsulación."
+}
+]
+},
+{
+"archivo": "hacking-etico/ip-y-subredes.html",
+"titulo": "Direcciones IP, subredes y CIDR",
+"preguntas": [
+{
+"q": "¿Cuántos equipos útiles caben en una /26?",
+"o": [
+"64",
+"62",
+"30"
+],
+"c": 1,
+"e": "2^(32−26) = 64 direcciones, menos red y difusión."
+},
+{
+"q": "Un equipo tiene 169.254.12.7. ¿Qué pasó?",
+"o": [
+"Está en internet",
+"No obtuvo dirección por DHCP",
+"Es un servidor"
+],
+"c": 1,
+"e": "Es una dirección autoasignada de emergencia."
+},
+{
+"q": "¿Qué rango es privado?",
+"o": [
+"172.20.0.0",
+"8.8.8.0",
+"200.1.1.0"
+],
+"c": 0,
+"e": "172.16.0.0/12 va de 172.16 a 172.31."
+},
+{
+"q": "En 192.168.56.37/24, ¿qué parte identifica la red?",
+"o": [
+"192.168.56",
+"37",
+"Toda"
+],
+"c": 0,
+"e": "Con /24, los primeros 24 bits (tres octetos) son de red."
+}
+]
+},
+{
+"archivo": "hacking-etico/tcp-udp-puertos.html",
+"titulo": "TCP, UDP y puertos",
+"preguntas": [
+{
+"q": "¿Cuál es el orden del saludo de tres vías?",
+"o": [
+"SYN, ACK, SYN-ACK",
+"SYN, SYN-ACK, ACK",
+"ACK, SYN, FIN"
+],
+"c": 1,
+"e": "El cliente pide, el servidor acepta y propone, el cliente confirma."
+},
+{
+"q": "Un puerto responde RST a un SYN. Está…",
+"o": [
+"Abierto",
+"Cerrado",
+"Filtrado"
+],
+"c": 1,
+"e": "El equipo existe, pero ningún programa escucha en ese puerto."
+},
+{
+"q": "¿Qué logra un firewall con política drop sobre un servicio permitido?",
+"o": [
+"Lo oculta",
+"Nada: si está permitido, sigue abierto",
+"Lo apaga"
+],
+"c": 1,
+"e": "Solo afecta lo que no está permitido."
+},
+{
+"q": "¿Dónde debe escuchar la base de datos de una aplicación web en el mismo servidor?",
+"o": [
+"0.0.0.0",
+"127.0.0.1",
+"En el puerto 80"
+],
+"c": 1,
+"e": "Así solo la aplicación local puede hablarle."
+}
+]
+},
+{
+"archivo": "hacking-etico/dns-arp-dhcp.html",
+"titulo": "DNS, ARP y DHCP: cómo se encuentran los equipos",
+"preguntas": [
+{
+"q": "¿Por qué ARP es fácil de envenenar?",
+"o": [
+"Porque usa cifrado débil",
+"Porque acepta respuestas sin verificar quién las manda",
+"Porque va por internet"
+],
+"c": 1,
+"e": "Se diseñó para redes de confianza."
+},
+{
+"q": "¿Qué protege mejor tus datos si alguien logra ponerse en el medio?",
+"o": [
+"Cambiar la IP",
+"Que la conexión vaya cifrada (HTTPS, SSH)",
+"Apagar el wifi"
+],
+"c": 1,
+"e": "Verá bytes cifrados y no podrá alterarlos sin romper la verificación."
+},
+{
+"q": "DHCP snooping…",
+"o": [
+"Cifra el DNS",
+"Solo acepta ofertas DHCP por el puerto del servidor legítimo",
+"Bloquea ARP"
+],
+"c": 1,
+"e": "Además construye la tabla que usa la inspección ARP dinámica."
+},
+{
+"q": "¿Qué guarda un resolvedor DNS y por cuánto tiempo?",
+"o": [
+"Nada",
+"La respuesta, durante su TTL",
+"Tus contraseñas"
+],
+"c": 1,
+"e": "Por eso una respuesta falsa en caché afecta a muchos usuarios."
+}
+]
+},
+{
+"archivo": "hacking-etico/leer-trafico.html",
+"titulo": "Leer tráfico de red con un analizador",
+"preguntas": [
+{
+"q": "¿Qué filtro muestra solo el tráfico donde participa 192.168.56.40?",
+"o": [
+"ip.src == 192.168.56.40",
+"ip.addr == 192.168.56.40",
+"tcp.port == 40"
+],
+"c": 1,
+"e": "ip.addr coincide si la dirección es origen o destino."
+},
+{
+"q": "En una sesión TLS, ¿qué puede ver todavía quien observa la red?",
+"o": [
+"La contraseña",
+"El nombre del sitio en el Client Hello (SNI) y el tamaño de los datos",
+"Nada en absoluto"
+],
+"c": 1,
+"e": "El contenido va cifrado, pero los metadatos se ven; existe ECH para cifrar también el SNI."
+},
+{
+"q": "¿Por qué el paquete 13 es grave?",
+"o": [
+"Porque es lento",
+"Porque el formulario viaja por HTTP sin cifrar",
+"Porque usa el puerto 51600"
+],
+"c": 1,
+"e": "Cualquiera en el camino lee usuario y contraseña."
+},
+{
+"q": "¿Qué interfaz capturas para ver tráfico hacia 127.0.0.1?",
+"o": [
+"eth0",
+"lo (loopback)",
+"wlan0"
+],
+"c": 1,
+"e": "El tráfico local no sale por la tarjeta de red."
+}
+]
+},
+{
+"archivo": "hacking-etico/firewalls-y-segmentacion.html",
+"titulo": "Firewalls, segmentación y detección de intrusos",
+"preguntas": [
+{
+"q": "Un firewall evalúa reglas en orden. ¿Qué pasa cuando una coincide?",
+"o": [
+"Sigue evaluando todas",
+"Aplica esa y se detiene",
+"Aplica la última"
+],
+"c": 1,
+"e": "Por eso el orden importa tanto."
+},
+{
+"q": "¿Para qué sirve una DMZ?",
+"o": [
+"Para acelerar la red",
+"Para aislar los servicios públicos de la red interna",
+"Para guardar copias"
+],
+"c": 1,
+"e": "Si comprometen la web, el atacante sigue lejos de los equipos internos."
+},
+{
+"q": "Un IDS…",
+"o": [
+"Bloquea siempre",
+"Detecta y alerta, sin bloquear",
+"Cifra el tráfico"
+],
+"c": 1,
+"e": "Un IPS es el que bloquea en línea."
+},
+{
+"q": "¿Qué política por defecto se recomienda para el tráfico entrante?",
+"o": [
+"Permitir",
+"Denegar",
+"Depende del día"
+],
+"c": 1,
+"e": "Solo se abre lo que hace falta, de forma explícita."
+}
+]
+},
+{
+"archivo": "hacking-etico/como-funciona-la-web.html",
+"titulo": "Cómo funciona la web: HTTP, cookies y sesiones",
+"preguntas": [
+{
+"q": "¿Qué parte de una petición controla el usuario?",
+"o": [
+"Solo los formularios",
+"Todo: ruta, parámetros, cabeceras y cookies",
+"Nada"
+],
+"c": 1,
+"e": "Por eso toda validación de seguridad va en el servidor."
+},
+{
+"q": "¿Qué atributo impide que un script de la página lea la cookie?",
+"o": [
+"Secure",
+"HttpOnly",
+"Path"
+],
+"c": 1,
+"e": "HttpOnly la oculta de document.cookie."
+},
+{
+"q": "Tienes sesión y pides borrar un producto; recibes 403. ¿Qué significa?",
+"o": [
+"Que no existe",
+"Que estás autenticado pero sin permiso",
+"Que el servidor falló"
+],
+"c": 1,
+"e": "401 es «no sé quién eres»; 403 es «sé quién eres y no puedes»."
+},
+{
+"q": "¿Qué protege SameSite?",
+"o": [
+"Contra peticiones forzadas desde otros sitios (CSRF)",
+"Contra la fuerza bruta",
+"Contra el robo del disco"
+],
+"c": 0,
+"e": "Controla si la cookie viaja en peticiones originadas en otro sitio."
+}
+]
+},
+{
+"archivo": "hacking-etico/owasp-top-10.html",
+"titulo": "OWASP Top 10:2025",
+"preguntas": [
+{
+"q": "¿Qué categoría encabeza el OWASP Top 10:2025?",
+"o": [
+"Inyección",
+"Pérdida de control de acceso",
+"Fallas criptográficas"
+],
+"c": 1,
+"e": "Se mantiene en el primer lugar e incluye ahora la SSRF."
+},
+{
+"q": "¿Cuál es nueva en 2025?",
+"o": [
+"Fallas en la cadena de suministro de software",
+"Inyección",
+"Diseño inseguro"
+],
+"c": 0,
+"e": "La otra nueva es el manejo inadecuado de condiciones excepcionales."
+},
+{
+"q": "«Fallar cerrado» significa…",
+"o": [
+"Ante un error, negar el acceso y registrarlo",
+"Cerrar la aplicación",
+"Apagar el servidor"
+],
+"c": 0,
+"e": "Es la defensa de A10."
+},
+{
+"q": "¿En qué categoría cae XSS?",
+"o": [
+"A05 Inyección",
+"A02 Configuración",
+"A09 Registro"
+],
+"c": 0,
+"e": "Es código inyectado que el navegador interpreta."
+}
+]
+},
+{
+"archivo": "hacking-etico/inyeccion-sql.html",
+"titulo": "Inyección SQL: por qué pasa y cómo se cierra",
+"preguntas": [
+{
+"q": "¿Cuál es la causa raíz de la inyección SQL?",
+"o": [
+"Usar SQL",
+"Mezclar texto del usuario con el código de la consulta",
+"No tener firewall"
+],
+"c": 1,
+"e": "La base de datos ya no puede separar código y datos."
+},
+{
+"q": "¿Cuál es la defensa principal?",
+"o": [
+"Quitar comillas",
+"Consultas parametrizadas",
+"Un WAF"
+],
+"c": 1,
+"e": "Estructura y valores viajan por separado."
+},
+{
+"q": "¿Por qué conviene no mostrar los errores de SQL al usuario?",
+"o": [
+"Porque se ven feos",
+"Porque revelan la consulta y guían a quien prueba",
+"Porque son lentos"
+],
+"c": 1,
+"e": "Además, deben registrarse para detectar intentos."
+},
+{
+"q": "La aplicación usa un usuario de base de datos que solo puede leer la tabla de productos. Esto…",
+"o": [
+"Elimina la inyección",
+"Limita el daño si hay una",
+"No sirve"
+],
+"c": 1,
+"e": "Es el principio de menor privilegio."
+}
+]
+},
+{
+"archivo": "hacking-etico/xss-y-mismo-origen.html",
+"titulo": "XSS, política del mismo origen y CSP",
+"preguntas": [
+{
+"q": "En un XSS, ¿quién ejecuta el código inyectado?",
+"o": [
+"El servidor",
+"El navegador de la víctima",
+"La base de datos"
+],
+"c": 1,
+"e": "Por eso corre con la sesión y el origen de la víctima."
+},
+{
+"q": "¿Cuál es la defensa principal contra XSS?",
+"o": [
+"Codificar la salida según el contexto",
+"Usar HTTPS",
+"Cambiar el puerto"
+],
+"c": 0,
+"e": "CSP y HttpOnly son capas adicionales."
+},
+{
+"q": "¿Qué tipo de XSS le llega a cualquiera que abra la página?",
+"o": [
+"Reflejado",
+"Almacenado",
+"Ninguno"
+],
+"c": 1,
+"e": "Queda guardado en el servidor."
+},
+{
+"q": "¿Qué hace inútil buena parte de una CSP contra XSS?",
+"o": [
+"object-src 'none'",
+"script-src 'unsafe-inline'",
+"frame-ancestors 'none'"
+],
+"c": 1,
+"e": "Permite de nuevo los scripts en línea."
+}
+]
+},
+{
+"archivo": "hacking-etico/control-de-acceso.html",
+"titulo": "Control de acceso y autenticación",
+"preguntas": [
+{
+"q": "¿Qué es un IDOR?",
+"o": [
+"Un tipo de cifrado",
+"Acceder a un recurso ajeno cambiando su identificador porque el servidor no verifica el dueño",
+"Un ataque de red"
+],
+"c": 1,
+"e": "Es la forma más común de pérdida de control de acceso."
+},
+{
+"q": "¿Esconder el botón de administrador en la interfaz protege la función?",
+"o": [
+"Sí",
+"No: la ruta del servidor debe verificar el rol",
+"Solo en celulares"
+],
+"c": 1,
+"e": "La interfaz es del usuario; la decisión debe ser del servidor."
+},
+{
+"q": "¿Cuál es la defensa más fuerte contra el robo de contraseñas por fuerza bruta?",
+"o": [
+"Cambiar el puerto",
+"Doble factor",
+"Ocultar el formulario"
+],
+"c": 1,
+"e": "Sin el segundo factor, la contraseña sola no sirve."
+},
+{
+"q": "El contenido de un JWT…",
+"o": [
+"Va cifrado",
+"Se puede leer; la firma impide modificarlo si el servidor la verifica",
+"No se puede ver"
+],
+"c": 1,
+"e": "Nunca pongas secretos dentro de un JWT."
+}
+]
+},
+{
+"archivo": "hacking-etico/criptografia-y-tls.html",
+"titulo": "Criptografía para la web: hashes, cifrado y TLS",
+"preguntas": [
+{
+"q": "Una contraseña guardada en base64 está…",
+"o": [
+"Cifrada",
+"Codificada: cualquiera la revierte",
+"Resumida"
+],
+"c": 1,
+"e": "Base64 solo cambia la representación."
+},
+{
+"q": "¿Por qué se usa bcrypt o Argon2id para contraseñas y no SHA-256?",
+"o": [
+"Porque son más cortos",
+"Porque son lentos a propósito y llevan sal",
+"Porque son más nuevos"
+],
+"c": 1,
+"e": "Cada intento del atacante sale caro."
+},
+{
+"q": "¿Qué prueba el certificado en TLS?",
+"o": [
+"Que el sitio es seguro en todo",
+"Que el servidor controla el dominio al que te conectas",
+"Que no tiene virus"
+],
+"c": 1,
+"e": "Un sitio malicioso también puede tener certificado de su propio dominio."
+},
+{
+"q": "Cambias una letra del texto y el SHA-256 cambia en unos 128 bits. Eso es…",
+"o": [
+"Un error",
+"El efecto avalancha",
+"Compresión"
+],
+"c": 1,
+"e": "Un buen resumen no deja adivinar entradas parecidas."
+}
+]
+},
+{
+"archivo": "hacking-etico/deteccion-y-registros.html",
+"titulo": "Detección y respuesta: leer los registros",
+"preguntas": [
+{
+"q": "Muchos 401 desde una IP y luego un 302 en /login sugieren…",
+"o": [
+"Un usuario despistado",
+"Fuerza bruta que finalmente acertó",
+"Un error del servidor"
+],
+"c": 1,
+"e": "El 302 es la redirección tras un inicio de sesión exitoso."
+},
+{
+"q": "Peticiones a /.env, /backup.zip y /.git/config indican…",
+"o": [
+"Navegación normal",
+"Alguien buscando archivos de configuración expuestos",
+"Un buscador indexando"
+],
+"c": 1,
+"e": "Por eso esos archivos nunca deben estar en la carpeta pública."
+},
+{
+"q": "¿Qué se hace primero al confirmar un incidente?",
+"o": [
+"Formatear el servidor",
+"Contener y guardar evidencia",
+"Publicarlo"
+],
+"c": 1,
+"e": "Formatear destruye la evidencia y no quita la causa."
+},
+{
+"q": "Un umbral de alerta muy bajo produce…",
+"o": [
+"Más falsos positivos",
+"Menos alertas",
+"Nada"
+],
+"c": 0,
+"e": "Y un equipo que se acostumbra a ignorar alertas."
+}
+]
+},
+{
+"archivo": "hacking-etico/ruta-de-laboratorios.html",
+"titulo": "Tu ruta hacia experto: plan, plataformas y certificaciones",
+"preguntas": [
+{
+"q": "¿Qué plataforma es gratuita y la más completa para seguridad web?",
+"o": [
+"PortSwigger Web Security Academy",
+"Una red ajena",
+"Ninguna"
+],
+"c": 0,
+"e": "Teoría y laboratorios guiados de cada vulnerabilidad."
+},
+{
+"q": "¿Qué certificación es especialista en web?",
+"o": [
+"BSCP",
+"Security+",
+"CCNA"
+],
+"c": 0,
+"e": "Burp Suite Certified Practitioner, de PortSwigger."
+},
+{
+"q": "¿Qué secciones de tus notas te separan de alguien que solo sigue tutoriales?",
+"o": [
+"Fecha y plataforma",
+"Causa raíz, corrección y detección",
+"El nombre de la máquina"
+],
+"c": 1,
+"e": "Son las que un cliente necesita en el informe."
+},
+{
+"q": "¿Por qué es legal atacar las máquinas de Hack The Box?",
+"o": [
+"Porque son viejas",
+"Porque la plataforma te autoriza expresamente",
+"Porque nadie se entera"
+],
+"c": 1,
+"e": "La autorización es lo que separa el hacking ético del delito."
+}
+]
+}
+]
+},
+"evaluacion-competencias": {
+"titulo": "Evaluación por competencias",
+"temas": [
+{
+"archivo": "evaluacion-competencias/que-es-competencia.html",
+"titulo": "Qué es una competencia y desde dónde se evalúa",
+"preguntas": [
+{
+"q": "Para Ruiz Iglesias, la esencia de una competencia es…",
+"o": [
+"Memorizar los contenidos del área",
+"Un saber hacer en contexto",
+"Tener buena actitud en clase"
+],
+"c": 1,
+"e": "Toma esta definición del ICFES (2001): resolver problemas usando el conocimiento."
+},
+{
+"q": "Un estudiante sabe hacer una regla de tres, pero la usa en un problema que no es proporcional. ¿Qué conocimiento le falta?",
+"o": [
+"Declarativo",
+"Procedimental",
+"Condicional"
+],
+"c": 2,
+"e": "Le falta saber cuándo conviene esa estrategia."
+},
+{
+"q": "¿Qué enfoque evalúa con «competente / no competente» a partir de conductas observables?",
+"o": [
+"Conductista",
+"Constructivista",
+"Ecléctico"
+],
+"c": 0,
+"e": "Es la lógica binaria del enfoque conductista."
+},
+{
+"q": "¿En qué enfoque se ubica la propuesta de la autora?",
+"o": [
+"Funcional puro",
+"Ecléctico de base constructivista",
+"Conductista"
+],
+"c": 1,
+"e": "Integra resultado, destreza y actuación en contexto."
+},
+{
+"q": "¿Qué autor aporta la idea de que la persona competente dirige y controla su adaptación a las situaciones?",
+"o": [
+"Le Boterf",
+"Miller",
+"Bustamante"
+],
+"c": 0,
+"e": "Le Boterf (1994), citado por la autora para el enfoque constructivista."
+}
+]
+},
+{
+"archivo": "evaluacion-competencias/modelo-triangular.html",
+"titulo": "El modelo triangular, los propósitos y la pirámide de Miller",
+"preguntas": [
+{
+"q": "¿Qué vértice del modelo triangular se apoya en la autorregulación y la metacognición?",
+"o": [
+"Cognición",
+"Observación",
+"Integración"
+],
+"c": 1,
+"e": "La observación sigue el proceso para detectar oportunidades de mejora."
+},
+{
+"q": "Según la autora, «acreditado» en el boletín…",
+"o": [
+"Es lo mismo que competente",
+"No equivale a competente, pero debe ser coherente con las evidencias",
+"No tiene relación con las evidencias"
+],
+"c": 1,
+"e": "Son propósitos distintos, pero la acreditación se revisa a la luz de las evidencias."
+},
+{
+"q": "Un estudiante resuelve bien los ejercicios del docente, pero nunca usa el porcentaje por su cuenta en una situación real. ¿En qué nivel de Miller está?",
+"o": [
+"Sabe",
+"Demuestra cómo",
+"Hace"
+],
+"c": 1,
+"e": "Lo demuestra en condiciones controladas; aún no lo hace solo."
+},
+{
+"q": "¿Qué tipo de tarea permite emitir un juicio sobre la competencia?",
+"o": [
+"Escindida",
+"Semintegrada",
+"Integrada"
+],
+"c": 2,
+"e": "Solo la integrada articula conocimientos, saber hacer y actitud."
+},
+{
+"q": "La dimensión de «autocompetencia» se refiere a…",
+"o": [
+"Conocer conceptos",
+"Tomar decisiones creativas para resolver problemas",
+"Trabajar con otros"
+],
+"c": 1,
+"e": "Es la capacidad de decidir y crear ante lo nuevo."
+}
+]
+},
+{
+"archivo": "evaluacion-competencias/disenar-competencia.html",
+"titulo": "Diseñar la competencia y el producto integrador",
+"preguntas": [
+{
+"q": "¿Cuál es la estructura de una unidad de competencia según la autora?",
+"o": [
+"Tema + subtema + actividad",
+"Verbo + objeto + condición",
+"Objetivo + logro + indicador"
+],
+"c": 1,
+"e": "La condición es la que la sitúa en un contexto."
+},
+{
+"q": "«Conoce los tipos de energía» es una competencia débil porque…",
+"o": [
+"Le falta un objeto",
+"El verbo no es observable y no hay condición",
+"Es demasiado larga"
+],
+"c": 1,
+"e": "«Conoce» no se ve; tampoco dice en qué situación."
+},
+{
+"q": "Una tarea que el estudiante resuelve repitiendo lo visto en clase con los mismos datos no es…",
+"o": [
+"Finalizada",
+"Inédita",
+"Compleja ni inédita"
+],
+"c": 2,
+"e": "Si solo repite, ni integra recursos ni enfrenta algo nuevo."
+},
+{
+"q": "Las tareas adidácticas se caracterizan por…",
+"o": [
+"No tener objetivo",
+"Tener pistas poco explícitas para que el estudiante decida qué necesita",
+"Ser individuales"
+],
+"c": 1,
+"e": "Así se aprecia si hay evocación y transferencia."
+},
+{
+"q": "Entregar el reto final el primer día sin recorrido guiado es, para la autora…",
+"o": [
+"Autonomía",
+"Desasistencia",
+"Evaluación formativa"
+],
+"c": 1,
+"e": "Confunde protagonismo del estudiante con dejarlo solo."
+}
+]
+},
+{
+"archivo": "evaluacion-competencias/evidencias-criterios.html",
+"titulo": "Evidencias, criterios e indicadores",
+"preguntas": [
+{
+"q": "La autora resume la evaluación de competencias como…",
+"o": [
+"Un examen final",
+"Un proceso de aportación de evidencias",
+"Un promedio de notas"
+],
+"c": 1,
+"e": "El juicio sale de contrastar evidencias con criterios."
+},
+{
+"q": "¿Qué tipo de evidencia suele quedar por fuera, según la autora, aunque regula a las demás?",
+"o": [
+"Producto",
+"Conocimiento",
+"Actitud"
+],
+"c": 2,
+"e": "Las evidencias de actitud tienden a omitirse en la clasificación triádica."
+},
+{
+"q": "Un criterio es prioritario cuando…",
+"o": [
+"Vale más puntos",
+"Determina el éxito de la competencia",
+"Lo exige el rector"
+],
+"c": 1,
+"e": "Los complementarios influyen en la excelencia."
+},
+{
+"q": "Que los criterios sean independientes significa que…",
+"o": [
+"Cada docente pone los suyos",
+"Fallar en uno no implica fallar en los otros",
+"No se relacionan con la competencia"
+],
+"c": 1,
+"e": "Así se ve dónde está la dificultad real."
+},
+{
+"q": "«Propón otro experimento para comprobar tu hipótesis» corresponde al nivel…",
+"o": [
+"Interpretativo",
+"Argumentativo",
+"Propositivo"
+],
+"c": 2,
+"e": "Plantea estrategias e hipótesis."
+}
+]
+},
+{
+"archivo": "evaluacion-competencias/juicio-final.html",
+"titulo": "El juicio final: competente, competente para o incompetente",
+"preguntas": [
+{
+"q": "¿Cuáles son los tres resultados posibles del juicio según la autora?",
+"o": [
+"Excelente, bueno, malo",
+"Competente, competente para, incompetente",
+"Aprobado, aplazado, reprobado"
+],
+"c": 1,
+"e": "«Competente para» reconoce un dominio parcial."
+},
+{
+"q": "Alto, Alto y Bajo, con el Bajo en una competencia complementaria. La valoración más coherente es…",
+"o": [
+"Alto",
+"Básico",
+"Bajo"
+],
+"c": 1,
+"e": "El núcleo está logrado, pero queda una competencia sin alcanzar."
+},
+{
+"q": "¿Por qué no se promedia?",
+"o": [
+"Porque es difícil calcular",
+"Porque la competencia es integración, no suma, y los criterios están jerarquizados",
+"Porque el Decreto 1290 lo prohíbe"
+],
+"c": 1,
+"e": "Son los principios de la autora; el decreto deja la regla al SIEE."
+},
+{
+"q": "Una retroalimentación completa incluye…",
+"o": [
+"Solo la nota",
+"Nivel, fortalezas, aspecto pendiente y acción verificable",
+"Solo los errores"
+],
+"c": 1,
+"e": "Es cuantitativa y cualitativa a la vez."
+},
+{
+"q": "Si el SIEE del colegio define pesos para cada competencia…",
+"o": [
+"Se ignora y se usa esta regla",
+"Prevalece el SIEE",
+"Se promedian ambos"
+],
+"c": 1,
+"e": "El Decreto 1290 le da esa facultad a cada institución."
+}
+]
+}
+]
+},
+"linux": {
+"titulo": "Linux en consola",
+"temas": [
+{
+"archivo": "linux/moverse-por-el-sistema.html",
+"titulo": "Moverse por el sistema de archivos",
+"preguntas": [
+{
+"q": "El prompt dice root@debian-lab:/etc#. ¿Qué sabes?",
+"o": [
+"Eres un usuario normal en tu carpeta personal",
+"Eres el administrador y estás en /etc",
+"Estás conectado a un equipo llamado root"
+],
+"c": 1,
+"e": "El # indica root, y lo que va después de los dos puntos es la carpeta actual."
+},
+{
+"q": "Estás en /home/estudiante. ¿Cuál de estas es una ruta relativa?",
+"o": [
+"/home/estudiante/Documentos",
+"Documentos/informe.txt",
+"/etc/hosts"
+],
+"c": 1,
+"e": "No empieza con /, así que se interpreta desde donde estás."
+},
+{
+"q": "¿Qué hace mv informe.txt final.txt?",
+"o": [
+"Copia el archivo",
+"Lo renombra",
+"Lo borra y crea uno vacío"
+],
+"c": 1,
+"e": "mv mueve; mover a otro nombre en la misma carpeta es renombrar."
+},
+{
+"q": "¿Por qué falla rm carpeta?",
+"o": [
+"Porque rm solo borra archivos si no le dices -r",
+"Porque necesitas sudo",
+"Porque la carpeta está abierta"
+],
+"c": 0,
+"e": "Para borrar directorios con su contenido hay que pedirlo con -r. Es una protección."
+},
+{
+"q": "¿Dónde buscarías la configuración del servidor SSH?",
+"o": [
+"/home",
+"/etc/ssh",
+"/tmp"
+],
+"c": 1,
+"e": "La configuración del sistema vive en /etc; la de SSH en /etc/ssh/sshd_config."
+},
+{
+"q": "¿Qué tecla te ahorra escribir nombres largos y evita errores de tipeo?",
+"o": [
+"Tab",
+"Esc",
+"F1"
+],
+"c": 0,
+"e": "Tab completa órdenes y rutas; si hay varias opciones, púlsalo dos veces para verlas."
+}
+]
+},
+{
+"archivo": "linux/usuarios-y-permisos.html",
+"titulo": "Usuarios, grupos y permisos",
+"preguntas": [
+{
+"q": "Un archivo muestra -rwxr-x---. ¿Qué puede hacer alguien que no es el dueño ni está en el grupo?",
+"o": [
+"Leerlo",
+"Ejecutarlo",
+"Nada"
+],
+"c": 2,
+"e": "Los últimos tres caracteres (---) son para otros: sin permisos."
+},
+{
+"q": "¿Cuál es el número de rw-r--r--?",
+"o": [
+"644",
+"755",
+"466"
+],
+"c": 0,
+"e": "rw- = 4+2 = 6; r-- = 4; r-- = 4."
+},
+{
+"q": "Agregaste a ana al grupo docker con usermod -aG, pero ella sigue sin poder usarlo. ¿Lo más probable?",
+"o": [
+"Falta reiniciar el equipo",
+"Ana debe cerrar sesión y volver a entrar",
+"Hay que usar chmod 777"
+],
+"c": 1,
+"e": "Los grupos se cargan al iniciar sesión; una sesión abierta no ve los cambios."
+},
+{
+"q": "¿Qué pasa si escribes usermod -G proyecto ana (sin la -a)?",
+"o": [
+"Nada, es igual",
+"Ana queda SOLO en proyecto y pierde sus otros grupos",
+"Da error"
+],
+"c": 1,
+"e": "Sin -a, -G reemplaza la lista completa de grupos complementarios."
+},
+{
+"q": "¿Qué permiso necesitas en una carpeta para poder entrar con cd?",
+"o": [
+"r",
+"w",
+"x"
+],
+"c": 2,
+"e": "En carpetas, x significa poder atravesarlas."
+},
+{
+"q": "Un script da 'Permiso denegado' al hacer ./script.sh, pero bash script.sh funciona. ¿Qué falta?",
+"o": [
+"Permiso de ejecución",
+"Permiso de lectura",
+"Ser root"
+],
+"c": 0,
+"e": "bash solo necesita leerlo; ejecutarlo directamente requiere la x: chmod +x script.sh."
+}
+]
+},
+{
+"archivo": "linux/paquetes-y-procesos.html",
+"titulo": "Paquetes y procesos",
+"preguntas": [
+{
+"q": "Corriste sudo apt update. ¿Qué se instaló?",
+"o": [
+"Todas las actualizaciones",
+"Nada: solo se renovó la lista de paquetes",
+"El núcleo nuevo"
+],
+"c": 1,
+"e": "update refresca la lista; upgrade es el que instala."
+},
+{
+"q": "¿Qué diferencia a remove de purge?",
+"o": [
+"purge también borra la configuración",
+"remove es más rápido",
+"purge borra los archivos de los usuarios"
+],
+"c": 0,
+"e": "remove deja los archivos de configuración por si reinstalas; purge los quita."
+},
+{
+"q": "Un proceso ignora kill PID. ¿Qué haces?",
+"o": [
+"Reiniciar el equipo",
+"kill -9 PID",
+"sudo apt remove"
+],
+"c": 1,
+"e": "La señal 9 (KILL) no se puede ignorar; el núcleo lo termina."
+},
+{
+"q": "free -h muestra poca memoria libre pero mucha disponible. ¿Hay problema?",
+"o": [
+"Sí, falta RAM",
+"No, Linux usa la RAM sobrante como caché y la libera si hace falta",
+"Sí, hay un virus"
+],
+"c": 1,
+"e": "La columna que importa es disponible."
+},
+{
+"q": "¿Qué hace sudo apt update && sudo apt upgrade?",
+"o": [
+"Las dos a la vez en paralelo",
+"La segunda solo si la primera terminó bien",
+"La segunda solo si la primera falló"
+],
+"c": 1,
+"e": "&& encadena: sigue solo si la orden anterior salió con éxito."
+},
+{
+"q": "¿Qué orden te dice cuánto ocupa la carpeta /var/log?",
+"o": [
+"df -h /var/log",
+"du -sh /var/log",
+"free -h"
+],
+"c": 1,
+"e": "du mide carpetas; df mide discos completos."
+}
+]
+},
+{
+"archivo": "linux/texto-y-tuberias.html",
+"titulo": "Texto, tuberías y redirecciones",
+"preguntas": [
+{
+"q": "¿Qué diferencia hay entre > y >>?",
+"o": [
+"Ninguna",
+"> reemplaza el contenido; >> agrega al final",
+"> es para errores"
+],
+"c": 1,
+"e": "Con un solo > pierdes lo que tenía el archivo."
+},
+{
+"q": "¿Por qué se pone sort antes de uniq -c?",
+"o": [
+"Por estética",
+"uniq solo junta líneas iguales que estén seguidas",
+"Porque uniq no lee archivos"
+],
+"c": 1,
+"e": "Si las repetidas están dispersas, uniq las cuenta por separado."
+},
+{
+"q": "¿Qué hace 2>/dev/null?",
+"o": [
+"Borra el archivo",
+"Descarta los mensajes de error",
+"Guarda los errores en un archivo llamado null"
+],
+"c": 1,
+"e": "El canal 2 (errores) va a /dev/null, que lo descarta."
+},
+{
+"q": "En awk '{print $3}', ¿qué es $3?",
+"o": [
+"La tercera línea",
+"La tercera columna de cada línea",
+"El tercer archivo"
+],
+"c": 1,
+"e": "awk divide cada línea en campos; $3 es el tercero y $0 la línea completa."
+},
+{
+"q": "¿Qué muestra grep -v 200 acceso.log?",
+"o": [
+"Las líneas con 200",
+"Las líneas que NO contienen 200",
+"Cuántas líneas tienen 200"
+],
+"c": 1,
+"e": "-v invierte el filtro."
+},
+{
+"q": "¿Cuál orden cambia el archivo original?",
+"o": [
+"sed 's/a/b/g' f.txt",
+"sed -i 's/a/b/g' f.txt",
+"sed -n 'p' f.txt"
+],
+"c": 1,
+"e": "Sin -i, sed solo muestra el resultado en pantalla."
+}
+]
+},
+{
+"archivo": "linux/servicios-y-registros.html",
+"titulo": "Servicios con systemd y registros",
+"preguntas": [
+{
+"q": "Un servicio está 'enabled' pero 'inactive'. ¿Qué significa?",
+"o": [
+"Corre ahora pero no al encender",
+"No corre ahora, pero arrancará al encender",
+"Está roto"
+],
+"c": 1,
+"e": "enable controla el arranque; start/stop, el momento presente."
+},
+{
+"q": "Creaste un .service nuevo y systemctl start dice 'Unit not found'. ¿Qué falta?",
+"o": [
+"sudo systemctl daemon-reload",
+"Reiniciar el equipo",
+"chmod 777 al archivo"
+],
+"c": 0,
+"e": "systemd lee las unidades al cargar; daemon-reload le avisa que hay cambios."
+},
+{
+"q": "¿Qué orden muestra solo los errores del journal?",
+"o": [
+"journalctl -f",
+"journalctl -p err",
+"journalctl -b"
+],
+"c": 1,
+"e": "-p filtra por prioridad: err y las más graves."
+},
+{
+"q": "¿Para qué sirve Restart=always?",
+"o": [
+"Reinicia el equipo cada noche",
+"Si el proceso muere, systemd lo vuelve a arrancar",
+"Arranca el servicio más rápido"
+],
+"c": 1,
+"e": "Es lo que mantiene vivo un bot o un servidor aunque se caiga."
+},
+{
+"q": "Tu script de servicio termina enseguida (no tiene ciclo) y tiene Restart=always. ¿Qué pasa?",
+"o": [
+"Queda corriendo",
+"systemd lo reinicia muchas veces y lo marca como fallido",
+"Nada"
+],
+"c": 1,
+"e": "Un servicio debe quedarse corriendo; si termina en bucle, systemd lo frena con start-limit-hit."
+},
+{
+"q": "¿Qué target arranca un servidor sin escritorio?",
+"o": [
+"graphical.target",
+"multi-user.target",
+"rescue.target"
+],
+"c": 1,
+"e": "multi-user.target es consola y servicios, sin entorno gráfico."
+}
+]
+},
+{
+"archivo": "linux/redes-ssh-y-firewall.html",
+"titulo": "Redes, SSH y cortafuegos",
+"preguntas": [
+{
+"q": "ping 1.1.1.1 responde, pero ping debian.org dice 'Nombre o servicio desconocido'. ¿Qué falla?",
+"o": [
+"El cable",
+"El DNS",
+"El router"
+],
+"c": 1,
+"e": "Si llegas por número pero no por nombre, la traducción de nombres (DNS) es el problema."
+},
+{
+"q": "¿Qué parte de un par de llaves SSH se copia al servidor?",
+"o": [
+"La privada (id_ed25519)",
+"La pública (id_ed25519.pub)",
+"Las dos"
+],
+"c": 1,
+"e": "La privada nunca sale de tu equipo; la pública se agrega a authorized_keys del servidor."
+},
+{
+"q": "¿Qué debes hacer ANTES de sudo ufw enable en un servidor remoto?",
+"o": [
+"sudo ufw allow ssh",
+"Reiniciar",
+"Desinstalar nginx"
+],
+"c": 0,
+"e": "Si activas el cortafuegos sin permitir SSH, cortas tu propia conexión."
+},
+{
+"q": "En sshd_config dice '#PasswordAuthentication no'. ¿Están desactivadas las contraseñas?",
+"o": [
+"Sí",
+"No, la línea está comentada",
+"Solo para root"
+],
+"c": 1,
+"e": "El # convierte la línea en comentario; hay que quitarlo y reiniciar ssh."
+},
+{
+"q": "ss -tulpn muestra 127.0.0.1:5432. ¿Desde dónde se puede conectar?",
+"o": [
+"Desde cualquier equipo",
+"Solo desde la misma máquina",
+"Solo desde el router"
+],
+"c": 1,
+"e": "127.0.0.1 es la propia máquina; nadie de afuera llega a ese puerto."
+},
+{
+"q": "¿Qué es la puerta de enlace?",
+"o": [
+"El equipo por el que sale el tráfico a otras redes, normalmente el router",
+"El servidor DNS",
+"El puerto 22"
+],
+"c": 0,
+"e": "ip r la muestra en la línea default via."
+}
+]
+},
+{
+"archivo": "linux/scripts-y-cron.html",
+"titulo": "Scripts de bash y tareas programadas",
+"preguntas": [
+{
+"q": "¿Por qué falla nombre = \"Ana\" en bash?",
+"o": [
+"Faltan comillas simples",
+"No debe haber espacios alrededor del =",
+"nombre es una palabra reservada"
+],
+"c": 1,
+"e": "Con espacios, bash cree que 'nombre' es una orden y '=' su argumento."
+},
+{
+"q": "¿Qué imprime echo '$HOME'?",
+"o": [
+"/home/estudiante",
+"$HOME",
+"Nada"
+],
+"c": 1,
+"e": "Las comillas simples no expanden variables; las dobles sí."
+},
+{
+"q": "Una orden terminó bien. ¿Qué vale $??",
+"o": [
+"1",
+"0",
+"true"
+],
+"c": 1,
+"e": "0 es éxito; cualquier otro número indica error."
+},
+{
+"q": "¿Qué significa 0 7 * * 1-5?",
+"o": [
+"Cada 7 minutos",
+"De lunes a viernes a las 7:00",
+"El día 7 de cada mes"
+],
+"c": 1,
+"e": "Minuto 0, hora 7, cualquier día del mes, cualquier mes, días 1 a 5 (lunes a viernes)."
+},
+{
+"q": "Tu script funciona a mano pero no desde cron. ¿Lo más probable?",
+"o": [
+"cron está apagado siempre",
+"Usa rutas relativas o depende de tu PATH",
+"Falta sudo"
+],
+"c": 1,
+"e": "cron corre con un entorno mínimo y desde tu carpeta personal; usa rutas completas."
+},
+{
+"q": "¿Qué hace [ -d \"$1\" ]?",
+"o": [
+"Borra el directorio $1",
+"Es verdadero si $1 es un directorio que existe",
+"Descarga $1"
+],
+"c": 1,
+"e": "-d prueba si la ruta existe y es una carpeta."
+}
+]
+},
+{
+"archivo": "linux/proyecto-servidor.html",
+"titulo": "Proyecto final: tu propio servidor",
+"preguntas": [
+{
+"q": "¿Por qué crear un usuario admin en vez de usar siempre root?",
+"o": [
+"Porque root es más lento",
+"Cada acción queda a nombre de alguien y sudo obliga a pensar antes de lo peligroso",
+"Porque Debian no tiene root"
+],
+"c": 1,
+"e": "Trabajar sin privilegios por defecto reduce errores graves y deja rastro de quién hizo qué."
+},
+{
+"q": "Instalaste nginx pero desde tu portátil no carga la página y ufw está activo. ¿Qué revisas primero?",
+"o": [
+"sudo ufw status: que el 80 esté permitido",
+"Reinstalar nginx",
+"Cambiar la IP"
+],
+"c": 0,
+"e": "Si curl localhost funciona pero desde afuera no, el bloqueo está en el camino: el cortafuegos."
+},
+{
+"q": "¿Qué orden revisa la configuración de SSH antes de reiniciar el servicio?",
+"o": [
+"sudo sshd -t",
+"ssh -v",
+"systemctl cat ssh"
+],
+"c": 0,
+"e": "Si hay un error, sshd -t lo muestra y evitas dejar el servidor sin SSH."
+},
+{
+"q": "Tu monitor se detiene cada vez que falla un comando interno. ¿Qué línea de la unidad lo mantiene vivo?",
+"o": [
+"WantedBy=multi-user.target",
+"Restart=always",
+"After=network.target"
+],
+"c": 1,
+"e": "Restart=always le pide a systemd que lo reinicie siempre que termine."
+},
+{
+"q": "¿Dónde debe ir un respaldo que lee /var/www y escribe en /var/backups?",
+"o": [
+"En el crontab de un usuario sin privilegios",
+"En el crontab de root (sudo crontab -e)",
+"En ~/.bashrc"
+],
+"c": 1,
+"e": "/var/backups solo lo puede escribir root."
+}
+]
+}
+]
+}
+}

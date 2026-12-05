@@ -21,13 +21,15 @@ var CUADERNO = (function () {
     if (Object.keys(primeras).length >= preguntas.length && preguntas.length) cerrarCuestionario();
     pintarEstado();
   }
+  // con cuestionarios cortos (4 preguntas o menos) se permite un error: 3 de 4 domina
+  function umbral() { return preguntas.length <= 4 ? 75 : 80; }
   function notaActual() { var n = Object.keys(primeras).length; if (!n) return 0; return Math.round(Object.keys(primeras).filter(function (k) { return primeras[k]; }).length / preguntas.length * 100); }
   function cerrarCuestionario() {
     var nota = notaActual();
     // las preguntas pasan al repaso; las falladas primero (se agregan antes)
     var orden = preguntas.map(function (p, k) { return { p: p, k: k }; }).sort(function (a, b) { return (primeras[a.k] ? 1 : 0) - (primeras[b.k] ? 1 : 0); });
     PROG.tarjetas(orden.map(function (x) { return { id: id + "::q" + x.k, f: x.p.q, b: x.p.o[x.p.c], x: x.p.e }; }), id);
-    if (!requisito || requisito.fn()) PROG.completar(id, nota); else PROG.nota(id, nota);
+    if (!requisito || requisito.fn()) PROG.completar(id, nota, umbral()); else PROG.nota(id, nota);
   }
 
   /* ---------- interfaz ---------- */
@@ -53,7 +55,10 @@ var CUADERNO = (function () {
     var k = preguntas.length > 2 ? 1 : 0, p = preguntas[k];
     caja = el("aside", "cdn-caja"); caja.id = "cdn-previa"; caja.setAttribute("aria-labelledby", "cdn-previa-h");
     var previa = PROG.texto(id + "#previa");
-    caja.innerHTML = "<span class='cdn-et'>Antes de empezar · 30 segundos</span><h3 id='cdn-previa-h'>¿Qué crees?</h3>" +
+    var meta = (document.querySelector("meta[name=description]") || {}).content || "";
+    caja.innerHTML = (meta ? "<p style='margin:0 0 10px'><span class='cdn-et'>Lo que vas a lograr</span><br>" + esc(meta) + "</p>" : "") +
+      "<p class='cdn-chico' style='margin:0 0 10px'>Tu ruta: <strong>1</strong> adivina la pregunta de abajo · <strong>2</strong> estudia y juega con los simuladores · <strong>3</strong> responde el cuestionario sin mirar · <strong>4</strong> resume con tus palabras · <strong>5</strong> repasa en los días siguientes.</p>" +
+      "<span class='cdn-et'>Antes de empezar · 30 segundos</span><h3 id='cdn-previa-h'>¿Qué crees?</h3>" +
       "<p class='cdn-chico'>Intenta responder aunque no sepas: adivinar antes de estudiar hace que recuerdes mejor la respuesta cuando la encuentres.</p><p><strong>" + esc(p.q) + "</strong></p>";
     var op = el("div", "cdn-op"), fb = el("p", "cdn-chico");
     p.o.forEach(function (t, j) {
@@ -94,8 +99,8 @@ var CUADERNO = (function () {
       if (n < tot) html += "<p>Responde el cuestionario de arriba. <strong>Cuenta tu primer intento</strong> en cada pregunta: " + n + " de " + tot + " respondidas.</p><div class='cdn-barra'><i style='width:" + Math.round(n / tot * 100) + "%'></i></div>";
       else {
         var ok = Object.keys(primeras).filter(function (k) { return primeras[k]; }).length;
-        html += "<p>Primer intento: <strong>" + ok + " de " + tot + "</strong> (" + nota + " %). " + (nota >= 80 ? "<span class='cdn-ok'>Dominado.</span>" : "<span class='cdn-mal'>Aún no dominado.</span>") + "</p>";
-        html += nota >= 80 ? "<p class='cdn-chico'>Las preguntas entraron a tu repaso espaciado: volverán en 1, 4, 10… días para que no se te olviden.</p>" :
+        html += "<p>Primer intento: <strong>" + ok + " de " + tot + "</strong> (" + nota + " %). " + (nota >= umbral() ? "<span class='cdn-ok'>Dominado.</span>" : "<span class='cdn-mal'>Aún no dominado.</span>") + "</p>";
+        html += nota >= umbral() ? "<p class='cdn-chico'>Las preguntas entraron a tu repaso espaciado: volverán en 1, 4, 10… días para que no se te olviden.</p>" :
           "<p class='cdn-chico'>Repasa las partes donde fallaste. Las preguntas ya están en tu repaso; mañana vuelve a intentarlo y sube tu nota.</p>";
         var pv = PROG.texto(id + "#previa"), k = preguntas.length > 2 ? 1 : 0;
         if (pv !== "" && !opciones.sinPrevia) html += "<p class='cdn-chico'>Tu respuesta antes de empezar fue " + (String(preguntas[k].c) === pv ? "<span class='cdn-ok'>correcta</span>" : "<span class='cdn-mal'>otra</span>: la correcta es «" + esc(preguntas[k].o[preguntas[k].c]) + "»") + ".</p>";
@@ -119,6 +124,6 @@ var CUADERNO = (function () {
     id: id, preguntas: registrar, respuesta: respuesta, actualizar: pintarEstado,
     requisito: function (fn, texto) { requisito = { fn: fn, texto: texto }; },
     opciones: function (o) { for (var k in o) opciones[k] = o[k]; },
-    completarSiListo: function () { if (preguntas.length && Object.keys(primeras).length >= preguntas.length && (!requisito || requisito.fn())) PROG.completar(id, notaActual()); pintarEstado(); }
+    completarSiListo: function () { if (preguntas.length && Object.keys(primeras).length >= preguntas.length && (!requisito || requisito.fn())) PROG.completar(id, notaActual(), umbral()); pintarEstado(); }
   };
 })();
