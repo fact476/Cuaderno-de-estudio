@@ -122,6 +122,48 @@ a{color:inherit}
 .aviso{margin-top:32px;padding:16px 18px;border:1.5px solid var(--tinta);border-radius:6px;background:var(--hoja);max-width:66ch}
 .aviso code{font-size:15px}
 footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--regla);color:var(--grafito);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+/* Tu sesión de hoy */
+.hoy{margin-top:28px;background:var(--hoja);border:2px solid var(--tinta);border-radius:8px;padding:18px}
+.hoy h2{font-family:var(--f-titulo);font-weight:800;font-size:clamp(24px,3vw,30px);margin:0 0 4px;letter-spacing:-.02em}
+.hoy-sub{margin:0 0 14px;color:var(--grafito);font-size:15px}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 16px}
+.cifra{background:var(--papel);border-radius:6px;padding:8px 12px}
+.cifra span{display:block;font-size:13px;color:var(--grafito)}
+.cifra b{font-family:var(--f-titulo);font-size:26px;line-height:1.1}
+.pasos-hoy{list-style:none;padding:0;margin:0;counter-reset:p}
+.pasos-hoy li{counter-increment:p;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;padding:10px 0;border-top:1px solid var(--regla);align-items:center}
+.pasos-hoy li::before{content:counter(p);width:30px;height:30px;border-radius:50%;background:var(--tinta);color:var(--hoja);display:grid;place-items:center;font-weight:700;font-family:var(--f-titulo)}
+.pasos-hoy li.hecho::before{content:"✓";background:#1c6e52}
+.pasos-hoy p{margin:0}.pasos-hoy small{color:var(--grafito);display:block;font-size:14px}
+.btn{font:700 15px var(--f-texto);color:var(--hoja);background:var(--tinta);border:0;border-radius:6px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.sec{background:transparent;color:var(--tinta);border:1.5px solid var(--tinta)}
+.btn:disabled{opacity:.45;cursor:default}
+.sinc{margin-top:14px;border-top:1px solid var(--regla);padding-top:10px;font-size:15px}
+.sinc summary{cursor:pointer;color:var(--grafito)}
+.sinc .campos{display:grid;gap:8px;margin:10px 0;max-width:560px}
+.sinc label{display:flex;flex-direction:column;gap:3px;font-size:14px;color:var(--grafito)}
+.sinc input{font:16px var(--f-texto);color:var(--tinta);background:var(--papel);border:1.5px solid var(--regla);border-radius:6px;padding:7px 9px}
+.sinc .acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:10px;background:var(--papel)}
+.chip.ok{background:#1c6e52;color:#fff}.chip.mal{background:#b8432f;color:#fff}
+/* repaso */
+.repaso{position:fixed;inset:0;z-index:60;background:var(--papel);display:none;flex-direction:column;align-items:center;overflow-y:auto;padding:16px}
+.repaso.abierto{display:flex}
+.rep-cab{width:100%;max-width:640px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.rep-barra{flex:1;height:8px;background:var(--regla);border-radius:4px;overflow:hidden}.rep-barra i{display:block;height:100%;background:var(--tinta)}
+.rep-tarjeta{width:100%;max-width:640px;background:var(--hoja);border:2px solid var(--tinta);border-radius:10px;padding:22px 20px;min-height:260px;display:flex;flex-direction:column;gap:12px}
+.rep-origen{font-size:13px;color:var(--grafito)}
+.rep-frente{font-family:var(--f-titulo);font-size:clamp(21px,3.4vw,28px);line-height:1.25;font-weight:700}
+.rep-reverso{border-top:2px dashed var(--regla);padding-top:12px;font-size:19px}
+.rep-reverso small{display:block;font-size:15px;color:var(--grafito);margin-top:6px}
+.rep-botones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:640px;margin-top:12px}
+.rep-botones button{font:700 15px var(--f-texto);border-radius:8px;padding:10px 4px;border:2px solid var(--tinta);background:var(--hoja);color:var(--tinta);cursor:pointer}
+.rep-botones button small{display:block;font-weight:400;font-size:12.5px;color:var(--grafito)}
+.rep-botones button.r0{border-color:#b8432f}.rep-botones button.r3{border-color:#1c6e52}
+.rep-ayuda{max-width:640px;font-size:14px;color:var(--grafito);margin-top:10px}
+.audio{font:inherit;border:1.5px solid var(--regla);background:var(--papel);border-radius:6px;padding:3px 9px;cursor:pointer;color:var(--tinta)}
+.marca{font-size:13px;font-weight:700;margin-left:8px;color:#1c6e52;white-space:nowrap}
+.marca.parcial{color:#b8432f}
 </style>
 </head>
 <body>
@@ -130,6 +172,34 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--regla);color:
     <h1 id="titulo">Cuaderno de estudio</h1>
     <p id="lema">Plan de estudio personal con tutoriales interactivos que se van agregando a medida que se construyen. Por ahora: trading, futuros, IA aplicada, seguridad informática y hacking ético.</p>
   </header>
+
+  <section class="hoy" id="hoy" aria-labelledby="hoy-h">
+    <h2 id="hoy-h">Tu sesión de hoy</h2>
+    <p class="hoy-sub">Unos 25 minutos: primero repasar lo que toca (práctica espaciada), luego avanzar un tema nuevo.</p>
+    <div class="cifras">
+      <div class="cifra"><span>Racha</span><b id="h-racha">0</b> <span>días seguidos</span></div>
+      <div class="cifra"><span>Hoy</span><b id="h-min">0</b> <span>minutos</span></div>
+      <div class="cifra"><span>Por repasar</span><b id="h-rep">0</b> <span>tarjetas</span></div>
+      <div class="cifra"><span>Dominados</span><b id="h-dom">0</b> <span>temas</span></div>
+    </div>
+    <ol class="pasos-hoy" id="h-pasos"></ol>
+    <details class="sinc" id="sinc">
+      <summary>Sincronizar entre dispositivos: <span class="chip" id="s-estado">solo este navegador</span></summary>
+      <p>Tu progreso se guarda en este navegador. Para tenerlo igual en el celular y en el computador, conéctalo a tu Google Drive con una aplicación de Apps Script: <a href="sincronizar.html">guía paso a paso</a>.</p>
+      <div class="campos">
+        <label>Dirección de la aplicación web (termina en /exec)<input id="s-url" type="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label>
+        <label>Clave secreta<input id="s-clave" type="password" autocomplete="off"></label>
+      </div>
+      <div class="acciones">
+        <button class="btn" type="button" id="s-conectar">Conectar y sincronizar</button>
+        <button class="btn sec" type="button" id="s-ahora">Sincronizar ahora</button>
+        <button class="btn sec" type="button" id="s-exportar">Exportar respaldo</button>
+        <label class="btn sec" style="display:inline-block">Importar respaldo<input type="file" id="s-importar" accept="application/json,.json" hidden></label>
+        <button class="btn sec" type="button" id="s-quitar">Desconectar</button>
+      </div>
+      <p id="s-msg" aria-live="polite"></p>
+    </details>
+  </section>
 
   <section class="curva" aria-labelledby="curva-h">
     <div class="curva-cab">
@@ -151,12 +221,20 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--regla);color:
 
   <main id="indice"></main>
 
+  <div class="repaso" id="repaso" role="dialog" aria-modal="true" aria-label="Repaso espaciado">
+    <div class="rep-cab"><button class="btn sec" type="button" id="r-salir">Salir</button><div class="rep-barra"><i id="r-barra" style="width:0"></i></div><span id="r-cuenta"></span></div>
+    <div class="rep-tarjeta" id="r-tarjeta"></div>
+    <div class="rep-botones" id="r-botones"></div>
+    <p class="rep-ayuda" id="r-ayuda">Primero intenta recordar la respuesta sin mirar. Después, sé honesto con el botón: así el repaso te la muestra justo antes de que la olvides.</p>
+  </div>
+
   <footer>
     <span>Material de estudio personal. No es asesoría financiera.</span>
     <span id="actualizado"></span>
   </footer>
 </div>
 
+<script src="progreso.js"></script>
 <script>
 (function () {
   "use strict";
@@ -223,6 +301,8 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--regla);color:
           for (var k = 1; k <= 3; k++) nv.appendChild(nodo("i", k <= NIVEL[t.nivel] ? "on" : ""));
           tit.appendChild(nv);
         }
+        var L = window.PROG && PROG.leccion(t.archivo.replace(/\.html$/, ""));
+        if (L && (L.completado || L.visto)) { var m = nodo("span", "marca" + (L.completado ? "" : " parcial"), L.completado ? "✓ dominado" + (L.nota ? " " + L.nota + " %" : "") : (L.nota ? L.nota + " %" : "visto")); tit.appendChild(m); }
         fila.appendChild(tit);
         fila.appendChild(nodo("span", "puntos"));
         var est = t.estado === "listo" ? fechaCorta(t.fecha) : t.estado === "progreso" ? "en progreso" : "pendiente";
@@ -339,6 +419,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--regla);color:
       if (c.generado) $("#actualizado").textContent = "Catálogo actualizado el " + fechaCorta(c.generado.slice(0, 10)) + ".";
       pintarCurva();
       pintarIndice();
+      if (window.SESION) SESION.pintar(c);
     })
     .catch(function () {
       var av = nodo("div", "aviso");
@@ -351,6 +432,115 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--regla);color:
       $("#cuenta").textContent = "";
     });
 })();
+</script>
+<script>
+/* Tu sesión de hoy: repaso espaciado, siguiente tema y sincronización */
+var SESION = (function () {
+  "use strict";
+  var catalogo = null, cola = [], pos = 0, mostrada = false;
+  function $(id) { return document.getElementById(id); }
+  function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function hablar(txt) {
+    try { var u = new SpeechSynthesisUtterance(txt); u.lang = "en-US"; var v = speechSynthesis.getVoices().filter(function (x) { return /^en(-|_)US/i.test(x.lang); })[0] || speechSynthesis.getVoices().filter(function (x) { return /^en/i.test(x.lang); })[0]; if (v) u.voice = v; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+  }
+  function idDe(t) { return t.archivo.replace(/\.html$/, ""); }
+  function siguientes() {
+    if (!catalogo) return [];
+    var rutas = catalogo.rutas.map(function (r) {
+      var temas = r.temas.filter(function (t) { return t.estado !== "pendiente"; });
+      var ult = 0; temas.forEach(function (t) { var L = PROG.leccion(idDe(t)); if (L) ult = Math.max(ult, L.visto || 0, L.t || 0); });
+      var sig = temas.filter(function (t) { var L = PROG.leccion(idDe(t)); return !(L && L.completado); })[0];
+      return { r: r, ult: ult, sig: sig };
+    }).filter(function (x) { return x.sig; });
+    var ingles = rutas.filter(function (x) { return x.r.id === "ingles"; })[0];
+    var otras = rutas.filter(function (x) { return x.r.id !== "ingles" && x.ult; }).sort(function (a, b) { return b.ult - a.ult; });
+    if (!otras.length) otras = rutas.filter(function (x) { return x.r.id === "linux"; });
+    var out = []; if (ingles) out.push(ingles); if (otras[0]) out.push(otras[0]); return out;
+  }
+  function pintar(c) {
+    if (c) catalogo = c;
+    var p = PROG.pendientes(), n = p.vencidas.length + p.nuevas.length, d = PROG.dia();
+    $("h-racha").textContent = PROG.racha();
+    $("h-min").textContent = Math.round(d.seg / 60);
+    $("h-rep").textContent = n;
+    $("h-dom").textContent = Object.keys(PROG.datos.lecciones).filter(function (k) { return PROG.datos.lecciones[k].completado; }).length;
+    var ol = $("h-pasos"); ol.innerHTML = "";
+    var li = document.createElement("li"); if (!n && d.rep) li.className = "hecho";
+    li.innerHTML = n ? "<div><p><strong>Repasa " + n + " tarjeta" + (n === 1 ? "" : "s") + "</strong> <button class='btn' type='button' id='h-repasar'>Repasar ahora</button></p><small>" + p.vencidas.length + " que tocan hoy y " + p.nuevas.length + " nuevas · unos " + Math.max(1, Math.round(n * 0.25)) + " min. Recordar sin mirar es lo que fija la memoria.</small></div>" :
+      "<div><p><strong>" + (Object.keys(PROG.datos.tarjetas).length ? "Repaso al día" : "Aún no tienes tarjetas") + "</strong></p><small>" + (Object.keys(PROG.datos.tarjetas).length ? "Vuelve mañana: las tarjetas regresan justo antes de que las olvides." : "Se crean solas cuando terminas el cuestionario de un tema.") + "</small></div>";
+    ol.appendChild(li);
+    siguientes().forEach(function (x) {
+      var L = PROG.leccion(idDe(x.sig)) || {};
+      var e = document.createElement("li");
+      e.innerHTML = "<div><p><strong>" + (x.r.id === "ingles" ? "Inglés: " : "Sigue con: ") + "</strong><a href='" + esc(x.sig.archivo) + "'>" + esc(x.sig.titulo) + "</a></p><small>" + esc(x.r.titulo) + (L.visto ? " · ya lo empezaste" + (L.nota ? ", nota " + L.nota + " %" : "") + "; termínalo con 80 % o más" : " · tema nuevo") + "</small></div>";
+      ol.appendChild(e);
+    });
+    var b = $("h-repasar"); if (b) b.addEventListener("click", abrir);
+    pintarSinc();
+  }
+  /* ---------- repaso ---------- */
+  function abrir() {
+    var p = PROG.pendientes(); cola = [];
+    var v = p.vencidas.slice(), nu = p.nuevas.slice();
+    while (v.length || nu.length) { for (var i = 0; i < 3 && v.length; i++) cola.push(v.shift()); if (nu.length) cola.push(nu.shift()); }
+    pos = 0; $("repaso").classList.add("abierto"); document.body.style.overflow = "hidden"; mostrar();
+  }
+  function cerrar() { $("repaso").classList.remove("abierto"); document.body.style.overflow = ""; pintar(); }
+  function mostrar() {
+    $("r-barra").style.width = (cola.length ? pos / cola.length * 100 : 100) + "%";
+    $("r-cuenta").textContent = Math.min(pos + 1, cola.length) + " / " + cola.length;
+    var bt = $("r-botones"); bt.innerHTML = ""; mostrada = false;
+    if (pos >= cola.length) {
+      $("r-tarjeta").innerHTML = "<div class='rep-frente'>¡Listo por hoy!</div><p>Repasaste " + cola.length + " tarjeta" + (cola.length === 1 ? "" : "s") + ". Las que te costaron volverán pronto; las fáciles, en varios días.</p>";
+      bt.innerHTML = "<button type='button' style='grid-column:1/-1' id='r-fin'>Volver al cuaderno</button>"; $("r-fin").addEventListener("click", cerrar); return;
+    }
+    var c = PROG.datos.tarjetas[cola[pos]], origen = String(c.o || "").split("/");
+    var frenteEn = c.lang === "en-f";
+    $("r-tarjeta").innerHTML = "<span class='rep-origen'>" + esc(origen.join(" › ")) + (c.nueva ? " · nueva" : "") + "</span><div class='rep-frente'>" + esc(c.f) + (frenteEn ? " <button class='audio' type='button' data-hablar='f'>🔊</button>" : "") + "</div><div id='r-rev'></div>";
+    bt.innerHTML = "<button type='button' style='grid-column:1/-1' id='r-mostrar'>Mostrar respuesta</button>";
+    $("r-mostrar").addEventListener("click", revelar);
+    if (frenteEn) hablar(c.f);
+  }
+  function revelar() {
+    var id = cola[pos], c = PROG.datos.tarjetas[id]; mostrada = true;
+    $("r-rev").className = "rep-reverso";
+    $("r-rev").innerHTML = esc(c.b) + (c.lang === "en" ? " <button class='audio' type='button' data-hablar='b'>🔊</button>" : "") + (c.x ? "<small>" + esc(c.x) + "</small>" : "");
+    if (c.lang === "en") hablar(c.b);
+    var nom = ["Otra vez", "Difícil", "Bien", "Fácil"], bt = $("r-botones"); bt.innerHTML = "";
+    nom.forEach(function (n, r) { var b = document.createElement("button"); b.type = "button"; b.className = "r" + r; b.innerHTML = n + "<small>" + PROG.siguienteIntervalo(id, r) + "</small>"; b.addEventListener("click", function () { calificar(r); }); bt.appendChild(b); });
+  }
+  function calificar(r) { var id = cola[pos]; PROG.calificar(id, r); if (r === 0) cola.push(id); pos++; mostrar(); }
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-hablar]"); if (!b) return; var c = PROG.datos.tarjetas[cola[pos]]; if (c) hablar(c[b.getAttribute("data-hablar")]); });
+  document.addEventListener("keydown", function (e) {
+    if (!$("repaso").classList.contains("abierto")) return;
+    if (e.key === "Escape") cerrar();
+    else if ((e.key === " " || e.key === "Enter") && !mostrada && pos < cola.length) { e.preventDefault(); revelar(); }
+    else if (mostrada && /^[1-4]$/.test(e.key)) calificar(+e.key - 1);
+  });
+  $("r-salir").addEventListener("click", cerrar);
+  /* ---------- sincronización ---------- */
+  function pintarSinc() {
+    var s = PROG.sinc, e = $("s-estado");
+    if (!PROG.configurado()) { e.textContent = "solo este navegador"; e.className = "chip"; }
+    else if (s.estado === "error") { e.textContent = "error al sincronizar"; e.className = "chip mal"; }
+    else if (s.estado === "sincronizando") { e.textContent = "sincronizando…"; e.className = "chip"; }
+    else { e.textContent = "conectado" + (s.ultima ? " · " + new Date(s.ultima).toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" }) : ""); e.className = "chip ok"; }
+    if (s.error) $("s-msg").textContent = "Último error: " + s.error;
+    if (PROG.configurado() && !$("s-url").value) $("s-url").value = s.url;
+  }
+  $("s-conectar").addEventListener("click", function () {
+    $("s-msg").textContent = "Conectando…";
+    PROG.configurar($("s-url").value, $("s-clave").value).then(function (r) { $("s-msg").textContent = r.ok ? "Listo: tu progreso quedó sincronizado con Google Drive." : "No se pudo: " + r.error + ". Revisa la dirección y la clave."; $("s-clave").value = ""; pintar(); });
+  });
+  $("s-ahora").addEventListener("click", function () { if (!PROG.configurado()) { $("s-msg").textContent = "Primero conecta tu aplicación web."; return; } $("s-msg").textContent = "Sincronizando…"; PROG.sincronizar(true).then(function (r) { $("s-msg").textContent = r.ok ? "Sincronizado." : "No se pudo: " + r.error; pintar(); }); });
+  $("s-exportar").addEventListener("click", function () { PROG.exportar(); });
+  $("s-importar").addEventListener("change", function (e) { var f = e.target.files[0]; if (!f) return; f.text().then(function (t) { try { PROG.importar(t); $("s-msg").textContent = "Respaldo importado y unido con lo que tenías."; pintar(); } catch (x) { $("s-msg").textContent = "No se pudo importar: " + x.message; } }); });
+  $("s-quitar").addEventListener("click", function () { PROG.desconectar(); $("s-url").value = ""; $("s-msg").textContent = "Desconectado. El progreso sigue guardado en este navegador."; pintar(); });
+  PROG.alCambiar(function () { if (!$("repaso").classList.contains("abierto")) pintar(); });
+  try { speechSynthesis.getVoices(); } catch (e) {}
+  return { pintar: pintar, abrir: abrir };
+})();
+SESION.pintar();
 </script>
 </body>
 </html>

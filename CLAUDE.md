@@ -26,13 +26,31 @@ seguridad informática defensiva. Publicado en https://fact476.github.io/Cuadern
 
 Para agregar o reordenar temas del plan, editar `rutas.json`. No editar `catalogo.json` a mano.
 
+## Capa común de aprendizaje (buenas prácticas)
+
+- `progreso.js` guarda el avance en el navegador (lecciones, misiones, notas, tarjetas de repaso
+  espaciado, minutos por día) y lo sincroniza con Google Drive vía Apps Script
+  (`scripts/comun/apps-script.gs`, guía en `sincronizar.html`). Nunca subir la URL ni la clave.
+- `practica.js` agrega a cada tutorial: pregunta previa, primer intento del cuestionario,
+  dominio con 80 %, paso de las preguntas al repaso espaciado y resumen con palabras propias.
+- Todo tutorial carga `../progreso.js` y `../practica.js` en el `<head>` y su cuestionario llama
+  `CUADERNO.preguntas(lista)` y `CUADERNO.respuesta(i, acierto)`. Para los tutoriales hechos a mano
+  esto lo deja listo `python3 scripts/comun/conectar_tutoriales.py` (es idempotente: correrlo
+  después de agregar un tema nuevo).
+- La portada (`index.html`) muestra «Tu sesión de hoy»: repaso de tarjetas, siguiente tema y sincronización.
+
+Capítulo Inglés: los `.html` de `ingles/` se generan con `python3 scripts/ingles/build.py`
+(`ingles.js` motor con voz y micrófono, `paginas/` una lección por archivo con sus datos).
+Las lecciones planeadas están en `rutas.json`; para crear una, copiar una página de `paginas/`.
+
 Capítulo Linux: los `.html` de `linux/` se generan. Se edita la fuente en `scripts/linux/`
 (`motor.js` es el Debian simulado, `ui.js` la terminal y las misiones, `paginas/` el contenido)
 y se corre `python3 scripts/linux/build.py`. No editar a mano los archivos de `linux/`.
 
 ## Reglas
 
-- Un tutorial = un solo archivo `.html` autocontenido (CSS y JS adentro). Librerías solo por CDN.
+- Un tutorial = un solo archivo `.html` con su CSS y JS adentro; lo único externo permitido son
+  `../progreso.js` y `../practica.js` (la capa común) y librerías por CDN.
 - Todo en español, con datos simulados y el aviso de que no es asesoría financiera.
 - El repositorio es público: nunca subir IPs, puertos, usuarios, llaves, tokens, números de cuenta,
   posiciones u órdenes reales, ni nombres de sistemas o bots propios. Los ejemplos usan cifras genéricas.

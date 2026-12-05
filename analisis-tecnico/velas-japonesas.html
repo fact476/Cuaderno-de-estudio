@@ -5,7 +5,9 @@
 <meta name="description" content="Taller de 10 lecciones: anatomía de una vela, patrones, tendencia, soportes y resistencias, medias móviles, volumen, temporalidades y riesgo.">
 <meta name="tutorial:nivel" content="básico">
 <meta name="tutorial:fecha" content="2026-11-03">
-<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script src="../progreso.js"></script>
+<script src="../practica.js"></script>
+</head><body>
 <style>.volver-lab{max-width:1160px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 0;font:600 15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}.volver-lab a{color:var(--ink,#1b2a33);text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:1px}.volver-lab a:hover{opacity:.75}</style>
 <nav class="volver-lab" aria-label="Navegación"><a href="../index.html">← Cuaderno de estudio</a></nav>
 
@@ -1052,7 +1054,7 @@ function trendBars(kind){var pts=TREND_PTS[kind],r=rng(kind==="up"?21:kind==="dn
   ];
   var minis=[];
   function build(){
-    boxEl.innerHTML=""; minis.length=0; score=0; answered=0; scoreEl.textContent="Aciertos: 0 de "+Q.length;
+    if(window.CUADERNO)CUADERNO.preguntas(Q);boxEl.innerHTML=""; minis.length=0; score=0; answered=0; scoreEl.textContent="Aciertos: 0 de "+Q.length;
     Q.forEach(function(q,qi){
       var card=document.createElement("div"); card.className="q";
       var n=document.createElement("div"); n.className="qn"; n.textContent="Pregunta "+(qi+1); card.appendChild(n);
@@ -1068,7 +1070,7 @@ function trendBars(kind){var pts=TREND_PTS[kind],r=rng(kind==="up"?21:kind==="dn
         var b=document.createElement("button"); b.className="opt"; b.textContent=t;
         b.addEventListener("click",function(){
           Array.prototype.forEach.call(opts.querySelectorAll("button"),function(x,xi){x.disabled=true;if(xi===q.a){x.classList.add("ok");}});
-          var ok=oi===q.a; if(!ok){b.classList.add("bad");} else {score++;}
+          var ok=oi===q.a;if(window.CUADERNO)CUADERNO.respuesta(qi,ok); if(!ok){b.classList.add("bad");} else {score++;}
           answered++; scoreEl.textContent="Aciertos: "+score+" de "+Q.length+(answered===Q.length?" · completado":"");
           fb.innerHTML=""; var bb=document.createElement("b"); bb.className=ok?"ok":"bad"; bb.textContent=ok?"Correcto. ":"No exactamente. "; fb.appendChild(bb); fb.appendChild(document.createTextNode(q.e));
         });

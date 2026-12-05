@@ -105,7 +105,7 @@ function pintarMisiones(){
 function revisarMisiones(){
   const ult=sh.cmdLog[sh.cmdLog.length-1]||null;let nuevas=[];
   for(const m of cfg.misiones){if(hecho.has(m.id))continue;let ok=false;try{ok=m.ok(sh,ult,LAB)}catch(e){ok=false}if(ok){hecho.add(m.id);nuevas.push(m)}}
-  if(nuevas.length){guardar(cfg.clave,[...hecho]);pintarMisiones();
+  if(nuevas.length){guardar(cfg.clave,[...hecho]);if(window.PROG)PROG.misiones(cfg.clave,[...hecho]);if(window.CUADERNO)CUADERNO.completarSiListo();pintarMisiones();
     nuevas.forEach(m=>{escribir("✓ Misión cumplida: "+m.txt.replace(/<[^>]+>/g,""),"logro");const li=$("m-"+m.id);if(li){li.classList.add("recien");setTimeout(()=>li.classList.remove("recien"),1500)}});
     if(hecho.size>=cfg.misiones.length&&cfg.misiones.every(m=>hecho.has(m.id)))escribir("🎉 ¡Completaste todas las misiones de este tema! Sigue con el siguiente cuando quieras.","logro")}
 }
@@ -114,7 +114,8 @@ function nuevoShell(){sh=new SIM.Shell({preparar:cfg.preparar});LAB.sh=sh}
 function reiniciar(){nuevoShell();$("t-pant").innerHTML="";bienvenida();despues()}
 function bienvenida(){escribir(pintar(`Debian GNU/Linux 13 ${sh.host} tty1  ·  laboratorio simulado en tu navegador\n`)+`<span class="dim">Escribe órdenes y pulsa Enter. Nada de lo que hagas aquí toca tu equipo real. «help» lista lo que entiende el laboratorio.${cfg.saludo?"\n"+esc(cfg.saludo):""}</span>`)}
 function iniciar(c){
-  cfg=c;hecho=new Set(cargar(c.clave,[]));nuevoShell();
+  cfg=c;hecho=new Set(cargar(c.clave,[]).concat(window.PROG?PROG.misiones(c.clave):[]));nuevoShell();
+  if(window.CUADERNO)CUADERNO.requisito(()=>cfg.misiones.every(m=>hecho.has(m.id)),()=>"Para dominar este tema también debes completar todas las misiones de la terminal ("+cfg.misiones.filter(m=>hecho.has(m.id)).length+" de "+cfg.misiones.length+").");
   const inp=$("t-cmd");
   $("t-form").addEventListener("submit",ev=>{ev.preventDefault();const v=inp.value;inp.value="";borrador="";correr(v)});
   inp.addEventListener("keydown",ev=>{
@@ -139,6 +140,7 @@ function iniciar(c){
   document.addEventListener("click",ev=>{const b=ev.target.closest(".ej");if(!b)return;abrir(false);if(sh.editor)return;if(sh.pending){sh.pending=null}correr(b.dataset.cmd||b.textContent.trim());});
   // reinicio de misiones
   const rm=$("reiniciar-misiones");if(rm)rm.addEventListener("click",()=>{hecho=new Set();guardar(cfg.clave,[]);pintarMisiones()});
+  if(window.PROG)PROG.alCambiar(()=>{const m=PROG.misiones(cfg.clave).filter(x=>!hecho.has(x));if(m.length){m.forEach(x=>hecho.add(x));guardar(cfg.clave,[...hecho]);pintarMisiones()}});
   if(window.visualViewport){visualViewport.addEventListener("resize",ajustarAlto);visualViewport.addEventListener("scroll",ajustarAlto)}window.addEventListener("resize",ajustarAlto);
   pintarMisiones();bienvenida();actualizarPrompt();
   if(cargar("lab-consola-abierta",window.innerWidth>=700?1:0))abrir(false);else cerrar();
@@ -149,7 +151,7 @@ function cancelar(){const inp=$("t-cmd");if(sh.pending){escribir(esc(sh.pending.
 function alCambio(f){oyentes.push(f)}
 /* cuestionario de repaso */
 function quiz(id,preguntas){
-  const qz=$(id);if(!qz)return;
+  const qz=$(id);if(!qz)return;if(window.CUADERNO)CUADERNO.preguntas(preguntas);
   preguntas.forEach((p,k)=>{
     const d=document.createElement("div");d.className="pregunta";
     const t=document.createElement("p");t.style.fontWeight="700";t.style.margin="0";t.textContent=(k+1)+". "+p.q;d.appendChild(t);
@@ -157,7 +159,7 @@ function quiz(id,preguntas){
     const r=document.createElement("div");r.className="retro";r.setAttribute("aria-live","polite");
     p.o.forEach((txt,j)=>{const b=document.createElement("button");b.type="button";b.textContent=txt;
       b.addEventListener("click",()=>{op.querySelectorAll("button").forEach(x=>x.classList.remove("bien","errada"));
-        if(j===p.c){b.classList.add("bien");r.innerHTML="<span class='ok'>Correcto.</span> "+p.e}
+        if(window.CUADERNO)CUADERNO.respuesta(k,j===p.c);if(j===p.c){b.classList.add("bien");r.innerHTML="<span class='ok'>Correcto.</span> "+p.e}
         else{b.classList.add("errada");r.innerHTML="<span class='mal'>Todavía no.</span> "+(p.pista||"Repasa la lección y vuelve a intentar.")}});
       op.appendChild(b)});
     d.appendChild(op);d.appendChild(r);qz.appendChild(d)});

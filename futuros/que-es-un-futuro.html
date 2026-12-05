@@ -151,6 +151,8 @@ input[type=range]{width:100%;accent-color:var(--tinta);height:28px;margin:0}
 .glosario dd{margin:2px 0 0;font-size:15px;color:var(--grafito)}
 footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--regla);color:var(--grafito);font-size:14px}
 </style>
+<script src="../progreso.js"></script>
+<script src="../practica.js"></script>
 </head>
 <body>
 <div class="hoja">
@@ -600,7 +602,7 @@ footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--regla);color:
         var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = op;
         b.addEventListener("click", function () {
           Array.prototype.forEach.call(bs.children, function (x, xi) { x.disabled = true; if (xi === q.a) x.classList.add("acierto"); });
-          var bien = oi === q.a;
+          var bien = oi === q.a; if(window.CUADERNO && lista === PREGUNTAS) CUADERNO.respuesta(qi, bien);
           if (!bien) b.classList.add("error"); else puntos++;
           respondidas++;
           fb.textContent = "";
@@ -629,6 +631,7 @@ footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--regla);color:
     { p: "Cada punto vale 5 USD y el índice cae 40 puntos en un día. ¿Qué pasa con la cuenta del vendedor?", o: ["Recibe 200 USD", "Paga 200 USD", "Recibe 40 USD"], a: 0, e: "El vendedor gana cuando el precio baja: 40 × 5 = 200 USD que pasan del comprador al vendedor." },
     { p: "¿Por qué casi nadie recibe el producto físico de un futuro?", o: ["Porque está prohibido", "Porque cierran la posición antes del vencimiento", "Porque la bolsa se queda con el producto"], a: 1, e: "Como los contratos son estándar, se pueden vender en cualquier momento. La mayoría sale antes y se queda con la diferencia en dinero." }
   ];
+  if(window.CUADERNO)CUADERNO.preguntas(PREGUNTAS);
   tarjetas("#preguntas", PREGUNTAS, "#preg-puntaje", "Aciertos");
   $("#preg-reiniciar").addEventListener("click", function () { tarjetas("#preguntas", PREGUNTAS, "#preg-puntaje", "Aciertos"); });
 

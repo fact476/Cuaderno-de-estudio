@@ -40,6 +40,8 @@ def armar(src):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>{css}</style>
+<script src="../progreso.js"></script>
+<script src="../practica.js"></script>
 </head>
 <body class="con-consola">
 <div class="hoja">

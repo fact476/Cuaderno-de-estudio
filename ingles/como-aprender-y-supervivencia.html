@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo aprender inglés rápido y frases para sobrevivir</title>
+<meta name="description" content="El método de todo el curso, con la investigación que lo respalda, el plan diario de 25 minutos y las ocho frases que te salvan en cualquier conversación cuando no entiendes.">
+<meta name="tutorial:nivel" content="básico">
+<meta name="tutorial:fecha" content="2026-12-05">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --papel:#edf0ea; --hoja:#f8faf6; --tinta:#17262e; --grafito:#56666b;
+  --regla:#c6d1ca; --cuadro:#dfe6e0; --marcador:#f2cf4a; --marcador-tinta:#2b2400;
+  --alza:#1c6e52; --baja:#b8432f; --azul:#1b62ad; --suave:#e7ece6;
+  --f-titulo:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-texto:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{--papel:#0f1a1d;--hoja:#15242a;--tinta:#e2eae6;--grafito:#93a5a6;--regla:#2b4144;--cuadro:#162a2e;--marcador:#e6c449;--marcador-tinta:#221c00;--alza:#4cc38f;--baja:#f07a63;--azul:#62a6ef;--suave:#1b2f35;color-scheme:dark}
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;color:var(--tinta);font:17px/1.6 var(--f-texto);background-color:var(--papel);
+  background-image:linear-gradient(var(--cuadro) 1px,transparent 1px),linear-gradient(90deg,var(--cuadro) 1px,transparent 1px);background-size:24px 24px;overflow-wrap:break-word}
+:focus-visible{outline:2.5px solid var(--tinta);outline-offset:3px}
+.hoja{max-width:880px;margin:0 auto;padding:16px 16px 64px}
+.volver a,.siguiente a{color:var(--tinta);font-weight:700;text-decoration:none;border-bottom:1.5px solid currentColor}
+h1{font-family:var(--f-titulo);font-weight:800;font-size:clamp(36px,7vw,68px);line-height:.98;letter-spacing:-.03em;margin:28px 0 12px}
+h2{font-family:var(--f-titulo);font-weight:700;font-size:clamp(23px,3vw,30px);line-height:1.15;margin:0 0 10px}
+h3{font-family:var(--f-titulo);font-weight:700;font-size:19px;margin:18px 0 6px}
+p,li{max-width:66ch}
+a{color:var(--tinta)}
+.leccion{background:var(--hoja);border:1px solid var(--regla);border-radius:6px;padding:20px;margin-top:22px}
+@media (max-width:480px){.leccion{padding:16px 14px}body{font-size:16px}}
+.clave{border-left:4px solid var(--marcador);padding-left:12px}
+.aviso{border-left:4px solid var(--baja);padding-left:12px}
+.mono{font-family:var(--f-mono);font-size:.9em}
+code{font-family:var(--f-mono);font-size:.88em;background:var(--suave);padding:1px 5px;border-radius:4px}
+pre{font-family:var(--f-mono);font-size:14px;line-height:1.5;background:var(--suave);border-radius:6px;padding:12px 14px;overflow-x:auto;margin:12px 0}
+pre code{background:none;padding:0;font-size:inherit}
+.caja{background:var(--suave);border-radius:6px;padding:12px 14px;margin:12px 0;overflow-x:auto}
+button{font:inherit;font-size:15px;color:var(--tinta);background:var(--hoja);border:1.5px solid var(--tinta);border-radius:6px;padding:6px 12px;cursor:pointer;touch-action:manipulation}
+button:hover{background:var(--suave)}
+button.on{background:var(--marcador);color:var(--marcador-tinta);border-color:var(--marcador-tinta)}
+select,input[type=number],input[type=text]{font:inherit;font-size:16px;color:var(--tinta);background:var(--hoja);border:1.5px solid var(--regla);border-radius:6px;padding:6px 8px;width:100%;min-width:0}
+input[type=range]{width:100%;accent-color:var(--tinta);margin:0}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--tinta);flex:none;margin-top:3px}
+.ctl{display:grid;grid-template-columns:minmax(110px,auto) minmax(0,1fr) 78px;gap:6px 12px;align-items:center;margin:10px 0;font-size:15px}
+.ctl b{font-family:var(--f-mono);text-align:right;white-space:nowrap}
+@media (max-width:520px){.ctl{grid-template-columns:minmax(0,1fr) 78px}.ctl>span:first-child{grid-column:1 / -1}.ctl input[type=range]{grid-column:1}}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px;margin:12px 0}
+.campos label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--grafito)}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:12px}
+@media (max-width:720px){.dos{grid-template-columns:minmax(0,1fr)}}
+.grafico{display:block;width:100%;height:auto;margin:10px 0}
+svg text{font-family:var(--f-texto)}
+.botones,.seg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.medidores{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.medidor{background:var(--suave);border-radius:6px;padding:8px 12px;min-width:0}
+.medidor span{display:block;font-size:13px;color:var(--grafito)}
+.medidor b{font-family:var(--f-mono);font-size:19px;overflow-wrap:anywhere}
+.medidor b.ok,.ok{color:var(--alza)}
+.medidor b.mal,.mal{color:var(--baja)}
+.ok,.mal{font-weight:700}
+.tabla-scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--regla);vertical-align:top}
+th{font-family:var(--f-titulo);font-weight:700}
+td.n,th.n{text-align:right;font-family:var(--f-mono);white-space:nowrap}
+tr.actual td{background:var(--marcador);color:var(--marcador-tinta)}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.tarjeta{background:var(--hoja);border:1px solid var(--regla);border-radius:6px;padding:12px 14px;min-width:0}
+.tarjeta h3{margin-top:0}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--grafito)}
+.sw{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.lista-chk{list-style:none;padding:0}
+.lista-chk li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--regla)}
+.etiqueta{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:6px;background:var(--suave)}
+.etiqueta.ok{background:var(--alza);color:var(--hoja)}
+.etiqueta.mal{background:var(--baja);color:var(--hoja)}
+.pregunta{margin:16px 0}
+.pregunta .opciones{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.pregunta .opciones button{text-align:left}
+.pregunta .opciones button.bien{background:var(--alza);color:var(--hoja);border-color:var(--alza)}
+.pregunta .opciones button.errada{border-color:var(--baja);color:var(--baja)}
+.retro{font-size:15px;margin-top:6px;min-height:1.6em}
+.siguiente{margin-top:28px;font-size:17px}
+footer{margin-top:28px;color:var(--grafito);font-size:14px}
+
+/* ---------- curso de inglés ---------- */
+.mapa{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.mapa a{font-size:14px;font-weight:700;text-decoration:none;border:1.5px solid var(--regla);border-radius:20px;padding:3px 11px;color:var(--grafito)}
+.mapa a:hover{border-color:var(--tinta);color:var(--tinta)}
+.objetivos{background:var(--hoja);border:2px solid var(--tinta);border-radius:8px;padding:12px 16px 12px 34px;margin:16px 0}
+.objetivos li{margin:3px 0}
+.aviso-voz{border-left:4px solid var(--baja);padding:6px 12px;background:var(--hoja);border-radius:0 6px 6px 0}
+.b-voz{font:inherit;font-size:16px;line-height:1;border:1.5px solid var(--regla);background:var(--suave);border-radius:6px;padding:5px 8px;cursor:pointer;color:var(--tinta);margin:0 2px;vertical-align:middle}
+.b-voz:hover{border-color:var(--tinta)}
+.btn{font:inherit;font-size:15px;font-weight:700;color:var(--hoja);background:var(--tinta);border:1.5px solid var(--tinta);border-radius:6px;padding:8px 14px;cursor:pointer}
+.btn.sec{color:var(--tinta);background:transparent}
+.btn.on{background:var(--marcador);color:var(--marcador-tinta);border-color:var(--marcador-tinta)}
+.btn:disabled{opacity:.5;cursor:default}
+.chico{font-size:14.5px;color:var(--grafito)}
+.oculto-txt{filter:blur(6px);user-select:none}
+.oculto-txt:hover{filter:blur(4px)}
+.dialogo{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.linea{display:flex;gap:10px;align-items:flex-start;max-width:88%}
+.linea.lb{align-self:flex-end;flex-direction:row-reverse}
+.quien{font-weight:700;font-size:14px;color:var(--grafito);min-width:46px;padding-top:8px}
+.linea.lb .quien{text-align:right}
+.globo{background:var(--hoja);border:1.5px solid var(--regla);border-radius:12px;padding:8px 12px;min-width:0}
+.linea.lb .globo{background:var(--suave)}
+.linea.sonando .globo{border-color:var(--tinta);box-shadow:0 0 0 3px var(--marcador)}
+.globo p{margin:4px 0}.globo .en{font-size:18px;font-weight:700}.globo .es{font-size:15px;color:var(--grafito)}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:12px 0}
+.palabra{background:var(--hoja);border:1px solid var(--regla);border-radius:8px;padding:10px 12px}
+.pal-en{font-size:19px;font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.pal-pr{font-size:14px;color:var(--grafito)}
+.pal-es{font-size:16px;margin-top:2px}
+.pal-n{font-size:13.5px;color:var(--grafito);margin-top:4px;border-top:1px dashed var(--regla);padding-top:4px}
+.ej-cab{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--grafito);margin-bottom:8px}
+.ej-barra{flex:1;height:8px;background:var(--regla);border-radius:4px;overflow:hidden}.ej-barra i{display:block;height:100%;background:var(--alza)}
+.ej{background:var(--hoja);border:2px solid var(--tinta);border-radius:10px;padding:16px;min-height:200px}
+.consigna{font-weight:700;margin:0 0 8px}
+.frase-en{font-size:21px;font-weight:700;margin:8px 0}
+.frase-es{font-size:20px;margin:8px 0}
+.hueco{display:inline-block;min-width:60px;border-bottom:3px solid var(--marcador);text-align:center}
+.opciones{display:flex;flex-direction:column;gap:7px;margin:10px 0}
+.opcion{font:inherit;font-size:16px;text-align:left;color:var(--tinta);background:var(--hoja);border:1.5px solid var(--regla);border-radius:8px;padding:9px 12px;cursor:pointer}
+.opcion:hover{border-color:var(--tinta)}
+.opcion.si{background:var(--alza);color:var(--hoja);border-color:var(--alza)}
+.opcion.no{border-color:var(--baja);color:var(--baja);text-decoration:line-through}
+.fichas{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.ficha{font:inherit;font-size:17px;font-weight:700;background:var(--suave);color:var(--tinta);border:1.5px solid var(--regla);border-radius:8px;padding:6px 12px;cursor:pointer}
+.ficha.usada{opacity:.3}
+.armado{min-height:46px;font-size:20px;font-weight:700;border-bottom:2px dashed var(--regla);padding:6px 2px}
+.resp{font-size:18px!important;padding:10px!important;margin:8px 0}
+.fb{margin-top:12px;padding:10px 12px;border-radius:8px}
+.fb.bien{background:rgba(28,110,82,.13)}.fb.malo{background:rgba(184,67,47,.12)}
+.fb .btn{margin:8px 8px 0 0}
+.ej-fin{text-align:center;padding:16px}
+.grande{font-family:var(--f-titulo);font-size:40px;font-weight:800;margin:0}
+.palabras{line-height:1.9}
+.w-ok{background:rgba(28,110,82,.18);border-radius:4px;padding:1px 4px}
+.w-no{background:rgba(184,67,47,.22);border-radius:4px;padding:1px 4px;text-decoration:underline wavy}
+.oido{margin-top:6px}
+.microfono{font-size:16px}
+.sombra-l{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--regla)}
+.sombra-l .oido{grid-column:1/-1}
+@media (max-width:560px){.sombra-l{grid-template-columns:minmax(0,1fr)}}
+.conv{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.c-otro{background:var(--suave);border-radius:10px;padding:8px 12px;margin:0;max-width:85%}
+.c-yo{align-self:flex-end;background:var(--hoja);border:1.5px solid var(--tinta);border-radius:10px;padding:8px 12px;max-width:85%}
+.c-yo p{margin:2px 0}
+.tabla-gram td,.tabla-gram th{font-size:16px}
+.tabla-gram td:first-child{font-weight:700}
+.metodo{counter-reset:m;list-style:none;padding:0}
+.metodo li{counter-increment:m;display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--regla)}
+.metodo li::before{content:counter(m);width:32px;height:32px;border-radius:50%;background:var(--marcador);color:var(--marcador-tinta);display:grid;place-items:center;font-weight:800;font-family:var(--f-titulo)}
+</style>
+<script src="../progreso.js"></script>
+</head>
+<body>
+<div class="hoja">
+<nav class="volver" aria-label="Navegación"><a href="../index.html">← Cuaderno de estudio</a></nav>
+<nav class="mapa" aria-label="Lecciones del curso"><a href="como-aprender-y-supervivencia.html">0 · Método</a><a href="saludos-y-presentaciones.html">1 · Saludos</a><a href="verbo-to-be.html">2 · To be</a><a href="numeros-y-edad.html">3 · Números</a><a href="mi-familia.html">4 · Familia</a><a href="mi-dia.html">5 · Mi día</a><a href="repaso-unidad-1.html">6 · Repaso</a></nav>
+<p class="etiqueta">Lección 0 · A1 · unos 25 minutos</p>
+<h1>Cómo aprender inglés rápido y frases para sobrevivir</h1>
+<p>El método de todo el curso, con la investigación que lo respalda, el plan diario de 25 minutos y las ocho frases que te salvan en cualquier conversación cuando no entiendes.</p>
+<ul class="objetivos" aria-label="Al terminar podrás"><li>Saber cómo vas a estudiar cada día y por qué funciona.</li>
+<li>Pedir que te repitan, que hablen despacio y que te expliquen una palabra.</li>
+<li>Reconocer los sonidos del inglés que más le cuestan a quien habla español.</li></ul>
+<p class="aviso-voz" id="sin-voz" hidden>No encuentro voces en inglés en este navegador. En Android instala o activa la voz «Inglés (Estados Unidos)» en Ajustes → Texto a voz; en computador usa Chrome o Edge.</p>
+<p class="chico" id="sin-micro" hidden>Este navegador no reconoce la voz: los ejercicios de hablar se autoevalúan. Para que te corrija la pronunciación usa Chrome (Android, Windows o Mac).</p>
+<section class="leccion" aria-labelledby="s-met"><h2 id="s-met">Antes de empezar: el método</h2>
+<p>Que antes no te haya funcionado el inglés casi nunca es falta de capacidad: suele ser el método. Memorizar listas de gramática y releer apuntes da sensación de avance, pero se olvida en días. Este curso usa lo que la investigación sobre aprendizaje ha comprobado que funciona, también en adultos:</p>
+<ol class="metodo">
+<li><div><strong>Primero escuchar y entender.</strong> Aprendemos un idioma cuando entendemos mensajes un poco por encima de nuestro nivel (la idea de <em>input comprensible</em> de Stephen Krashen). Cada lección empieza con una conversación corta que vas a poder entender con ayuda.</div></li>
+<li><div><strong>Las palabras que más se usan, primero.</strong> Unas 2.000 familias de palabras cubren cerca del 80 % de lo que se lee y se oye a diario (trabajos de Paul Nation). Por eso no verás listas de palabras raras: solo frases que vas a usar.</div></li>
+<li><div><strong>Recordar sin mirar.</strong> Intentar sacar la respuesta de la memoria fija mucho más que releer (efecto de la práctica de recuperación). Las prácticas y la prueba final te piden producir, no solo reconocer.</div></li>
+<li><div><strong>Repaso espaciado.</strong> Lo que aprendes entra a tus tarjetas y vuelve justo antes de que lo olvides: al día siguiente, a los 4 días, a la semana… Es el hábito que más diferencia hace, y en el cuaderno lo hace la portada por ti.</div></li>
+<li><div><strong>Hablar desde el primer día, imitando.</strong> La técnica de <em>sombra</em> (repetir enseguida lo que oyes, copiando ritmo y entonación) entrena oído y boca a la vez. El micrófono te dice qué palabras se entendieron.</div></li>
+<li><div><strong>Poco cada día, nunca maratones.</strong> 25 minutos diarios rinden más que 3 horas el domingo. La constancia vale más que la intensidad.</div></li>
+</ol>
+<h3>Tu sesión diaria de 25 minutos</h3>
+<div class="tabla-scroll"><table>
+<tr><th>Minutos</th><th>Qué haces</th></tr>
+<tr><td class="n">5–10</td><td>Repaso de tarjetas en la portada del cuaderno («Tu sesión de hoy»).</td></tr>
+<tr><td class="n">15</td><td>Una parte de la lección del día: escuchar, palabras, práctica o hablar.</td></tr>
+<tr><td class="n">5</td><td>Sombra: repetir en voz alta las frases de la conversación.</td></tr>
+</table></div>
+<p>Una lección completa se hace en uno o dos días. Pasas a la siguiente cuando la prueba final dé <strong>80 % o más</strong>. ¿Cuánto toma? Cambridge calcula del orden de 180 a 200 horas de estudio guiado para llegar al nivel A2 (conversaciones cotidianas sencillas). Con 25 minutos diarios, más el inglés que oigas fuera del cuaderno, es una meta realista para el próximo año.</p>
+<p class="clave">Regla de oro: <strong>en voz alta</strong>. Si estudias en silencio, solo entrenas los ojos. Di cada frase, aunque sea bajito.</p>
+</section>
+<section class="leccion" aria-labelledby="s-dial"><h2 id="s-dial">1. Escucha primero</h2>
+<p>Escucha la conversación <strong>dos veces sin leer</strong>. Intenta captar el sentido con lo que reconozcas; después muestra el texto y, al final, la traducción. Tu oído aprende más cuando primero se esfuerza.</p>
+<div class="botones"><button type="button" class="btn" id="dial-oir">▶ Escuchar la conversación</button><button type="button" class="btn sec" id="dial-ver">Mostrar el texto en inglés</button><button type="button" class="btn sec" id="dial-tra">Mostrar la traducción</button></div>
+<div class="dialogo" id="dialogo"></div></section>
+<section class="leccion" aria-labelledby="s-voc"><h2 id="s-voc">2. Palabras y frases clave</h2>
+<p>Escucha cada una (🔊 normal, 🐢 lento) y repítela en voz alta. "Suena" es una ayuda aproximada con letras del español; el audio manda.</p><div class="vocab" id="vocab"></div></section>
+<section class="leccion" aria-labelledby="s-gra"><h2 id="s-gra">3. Cómo funciona</h2>
+<p>Estas frases no necesitan gramática: apréndelas como bloques. Fíjate solo en tres cosas:</p>
+<ul>
+<li><strong>Please</strong> (por favor) va casi siempre al final: <em>Slowly, please.</em></li>
+<li>Las preguntas suben el tono al final, como en español: <em>Can you repeat, please?</em> ↗</li>
+<li>En <em>I don't understand</em>, la <strong>t</strong> de <em>don't</em> casi no se oye: suena «dóun anderstánd».</li>
+</ul>
+</section>
+<section class="leccion" aria-labelledby="s-pro"><h2 id="s-pro">4. Pronunciación</h2>
+<div class="tarjetas">
+<div class="tarjeta"><h3>Vocal larga o corta</h3><p>En inglés la duración de la vocal cambia la palabra: <em>sheep</em> (oveja, «iii» larga y sonriendo) frente a <em>ship</em> (barco, una i corta y relajada, casi «e»).</p></div>
+<div class="tarjeta"><h3>La «th»</h3><p>No existe en el español de Colombia: pon la punta de la lengua entre los dientes y sopla. <em>think</em> no es <em>sink</em>.</p></div>
+<div class="tarjeta"><h3>B y V son distintas</h3><p>En inglés la <strong>v</strong> se hace con los dientes de arriba sobre el labio de abajo: <em>very</em> (muy) no es <em>berry</em> (baya).</p></div>
+<div class="tarjeta"><h3>Sin «e» de más</h3><p>No digas «espik» ni «eschool»: <em>speak</em>, <em>school</em>, <em>Spain</em> arrancan directo con la s.</p></div>
+</div>
+<h3>Entrena el oído</h3>
+<div id="pares"></div></section>
+<section class="leccion" aria-labelledby="s-pra"><h2 id="s-pra">5. Práctica guiada</h2>
+<p>De lo más fácil a lo más exigente: reconocer, ordenar, escuchar y escribir, y por último producir. Equivocarse aquí no cuenta: es parte de aprender.</p><div id="practica"></div></section>
+<section class="leccion" aria-labelledby="s-hab"><h2 id="s-hab">6. Habla: sombra y conversación</h2>
+<p><strong>Sombra</strong> (<em>shadowing</em>): escucha una frase y repítela de inmediato copiando ritmo y entonación, como un eco. Primero lento, luego normal. Con 🎤 el navegador te dice qué palabras entendió.</p>
+<div id="sombra"></div>
+<h3>Tu turno en la conversación</h3><div id="conversa"></div></section>
+<section class="leccion" aria-labelledby="s-pru"><h2 id="s-pru">7. Prueba final</h2>
+<p id="prueba-estado"></p><div id="prueba"></div></section>
+<section class="leccion" aria-labelledby="s-mun"><h2 id="s-mun">8. Hoy, fuera del cuaderno</h2>
+<ol>
+<li>Configura la portada: en <strong>Tu sesión de hoy</strong> verás tus primeras tarjetas cuando termines la prueba de esta lección.</li>
+<li>Escribe las ocho frases de supervivencia en un papel y pégalo cerca de donde trabajas. Léelas en voz alta al pasar.</li>
+<li>Busca en YouTube «English for beginners slow» y escucha 5 minutos <strong>sin presión</strong> de entender todo: solo acostumbra el oído al ritmo.</li>
+</ol>
+</section>
+<nav class="siguiente" aria-label="Siguiente lección">Siguiente: <a href="saludos-y-presentaciones.html">Lección 1: Saludos y presentaciones</a></nav>
+<footer>Material de estudio personal. El audio lo genera la voz del navegador; si suena robótica, prueba otra voz en Chrome o Edge. No es asesoría financiera.</footer>
+</div>
+<script>
+/* Motor de las lecciones de inglés del Cuaderno de estudio.
+   Escuchar (síntesis de voz del navegador), hablar (reconocimiento de voz), practicar con
+   corrección inmediata, prueba final con primer intento y tarjetas al repaso espaciado. */
+const ING=(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const azar=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+let L=null,voces=[],vozA=null,vozB=null,velocidad=1,interactuo=false;
+const auto=t=>{if(interactuo)decir(t)};
+document.addEventListener("pointerdown",()=>{interactuo=true},{once:true,capture:true});document.addEventListener("keydown",()=>{interactuo=true},{once:true,capture:true});
+
+/* ---------- voz ---------- */
+function cargarVoces(){try{voces=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));
+  const us=voces.filter(v=>/US/i.test(v.lang)),gb=voces.filter(v=>/GB/i.test(v.lang));
+  const pref=v=>/(google|natural|samantha|aria|jenny|guy|daniel|karen|zira|david)/i.test(v.name);
+  vozA=(us.find(pref)||us[0]||voces[0])||null;vozB=(us.filter(v=>v!==vozA).find(pref)||gb.find(pref)||us.find(v=>v!==vozA)||gb[0]||vozA)||null;
+  const av=$("sin-voz");if(av)av.hidden=!!voces.length}catch(e){}}
+function decir(txt,{lento=false,voz="A",fin}={}){
+  try{const u=new SpeechSynthesisUtterance(txt.replace(/_+/g,"blank"));u.lang="en-US";const v=voz==="B"?vozB:vozA;if(v)u.voice=v;u.rate=(lento?0.62:0.92)*velocidad;if(fin)u.onend=fin;speechSynthesis.speak(u)}catch(e){if(fin)fin()}}
+function callar(){try{speechSynthesis.cancel()}catch(e){}}
+
+/* ---------- comparar respuestas ---------- */
+const CONTR=[["i'm","i am"],["you're","you are"],["he's","he is"],["she's","she is"],["it's","it is"],["we're","we are"],["they're","they are"],["what's","what is"],["where's","where is"],["isn't","is not"],["aren't","are not"],["don't","do not"],["doesn't","does not"],["can't","cannot"],["i've","i have"],["let's","let us"],["that's","that is"],["there's","there is"],["how's","how is"],["who's","who is"]];
+const NUM={"0":"zero","1":"one","2":"two","3":"three","4":"four","5":"five","6":"six","7":"seven","8":"eight","9":"nine","10":"ten","11":"eleven","12":"twelve","13":"thirteen","14":"fourteen","15":"fifteen","16":"sixteen","17":"seventeen","18":"eighteen","19":"nineteen","20":"twenty","30":"thirty","40":"forty","50":"fifty","60":"sixty","70":"seventy","80":"eighty","90":"ninety","100":"one hundred"};
+function norm(t){let s=" "+String(t).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?¿¡;:"()]/g," ").replace(/\s+/g," ")+" ";
+  CONTR.forEach(([a,b])=>{s=s.split(" "+a+" ").join(" "+b+" ");const sin=a.replace("'","");if(!["its","hes","shes","were","lets","well"].includes(sin))s=s.split(" "+sin+" ").join(" "+b+" ")});
+  s=s.replace(/ (\d+) /g,(m,n)=>" "+(NUM[n]||(n.length===2&&NUM[n[0]+"0"]?NUM[n[0]+"0"]+" "+NUM[n[1]]:n))+" ").replace(/ cannot /g," can not ").replace(/-/g," ");
+  return s.replace(/\s+/g," ").trim()}
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+/* devuelve {ok, casi, nota, marcas[]} comparando con una o varias respuestas aceptadas */
+function revisar(dicho,aceptadas){
+  const d=norm(dicho);let mejor=null;
+  // «casi» solo perdona errores de ortografía dentro de palabras largas, nunca de gramática (works/work, a/an…)
+  const typo=(x,y)=>x===y||(y.length>=5&&lev(x,y)<=1&&x.replace(/(es|s)$/,"")!==y.replace(/(es|s)$/,"")||y.length>=5&&lev(x,y)<=1&&!(x+"s"===y||y+"s"===x||x+"es"===y||y+"es"===x));
+  for(const a of [].concat(aceptadas)){const o=norm(a);const dist=lev(d,o);const dw=d.split(" "),ow=o.split(" ");
+    const casi=d!==o&&dw.length===ow.length&&ow.every((w,k)=>typo(dw[k],w));const r={ok:d===o,casi,dist,obj:a,on:o};if(!mejor||r.dist<mejor.dist)mejor=r}
+  // palabras: cuáles faltan
+  const dw=d.split(" "),ow=mejor.on.split(" ");const marcas=ow.map(w=>({w,ok:dw.includes(w)||dw.some(x=>lev(x,w)<=(w.length>5?1:0))}));
+  mejor.nota=Math.round(marcas.filter(m=>m.ok).length/marcas.length*100);mejor.marcas=marcas;return mejor}
+
+/* ---------- reconocimiento de voz ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function escuchar(cb,alFin){
+  if(!SR){cb(null,"sin-soporte");return null}
+  const r=new SR();r.lang="en-US";r.interimResults=false;r.maxAlternatives=4;let dio=false;
+  r.onresult=e=>{dio=true;const alts=[...e.results[0]].map(x=>x.transcript);cb(alts)};
+  r.onerror=e=>{dio=true;cb(null,e.error)};r.onend=()=>{if(!dio)cb(null,"no-speech");if(alFin)alFin()};
+  try{r.start()}catch(e){cb(null,"ocupado")}return r}
+
+/* ---------- partes de la página ---------- */
+function botonVoz(txt,lento,voz){return `<button type="button" class="b-voz" data-decir="${esc(txt)}"${lento?' data-lento="1"':""}${voz?` data-voz="${voz}"`:""} aria-label="${lento?"Escuchar lento":"Escuchar"}: ${esc(txt)}">${lento?"🐢":"🔊"}</button>`}
+function pintarDialogo(){
+  const d=L.dialogo,box=$("dialogo");if(!d||!box)return;
+  box.innerHTML=d.lineas.map((l,i)=>`<div class="linea ${l.q==="A"?"la":"lb"}" data-i="${i}"><span class="quien">${esc(d.nombres[l.q])}</span><div class="globo"><div class="ctrl">${botonVoz(l.en,false,l.q)}${botonVoz(l.en,true,l.q)}</div><p class="en oculto-txt">${esc(l.en)}</p><p class="es oculto-txt">${esc(l.es)}</p></div></div>`).join("");
+}
+function reproducirDialogo(desde=0){callar();const d=L.dialogo;let i=desde;const sig=()=>{document.querySelectorAll(".linea").forEach(x=>x.classList.remove("sonando"));if(i>=d.lineas.length)return;const l=d.lineas[i];const el=document.querySelector(`.linea[data-i="${i}"]`);if(el)el.classList.add("sonando");i++;decir(l.en,{voz:l.q,fin:()=>setTimeout(sig,450)})};sig()}
+function pintarVocab(){const box=$("vocab");if(!box)return;
+  box.innerHTML=L.vocab.map(v=>`<div class="palabra"><div class="pal-en">${esc(v.en)} ${botonVoz(v.en)}${botonVoz(v.en,true)}</div>${v.p?`<div class="pal-pr">suena: <em>${esc(v.p)}</em></div>`:""}<div class="pal-es">${esc(v.es)}</div>${v.n?`<div class="pal-n">${v.n}</div>`:""}</div>`).join("")}
+function pintarPares(){const box=$("pares");if(!box||!L.pares)return;let actual=null,ac=0,tot=0;
+  box.innerHTML=`<p class="chico">Pulsa «Escuchar» y elige la palabra que oíste. Entrenar el oído con pares parecidos es la forma más rápida de mejorar la pronunciación.</p><div class="botones"><button type="button" class="btn" id="par-oir">Escuchar</button><span id="par-cuenta" class="chico"></span></div><div class="botones" id="par-op"></div><p id="par-fb" aria-live="polite"></p>`;
+  const nuevo=()=>{const p=L.pares[Math.floor(Math.random()*L.pares.length)];actual={p,w:p[Math.floor(Math.random()*2)]};$("par-op").innerHTML=p.map(w=>`<button type="button" class="btn sec" data-w="${esc(w)}">${esc(w)}</button>`).join("");$("par-fb").textContent="";decir(actual.w)};
+  $("par-oir").addEventListener("click",()=>{if(!actual)nuevo();else decir(actual.w)});
+  $("par-op").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(!b||!actual)return;tot++;const ok=b.dataset.w===actual.w;if(ok)ac++;
+    $("par-fb").innerHTML=ok?`<span class="ok">Bien:</span> era <strong>${esc(actual.w)}</strong>. Otro…`:`<span class="mal">Era ${esc(actual.w)}.</span> Escucha los dos: ${actual.p.map(w=>`${esc(w)} ${botonVoz(w)}`).join(" · ")}`;
+    $("par-cuenta").textContent=`${ac} de ${tot}`;if(ok)setTimeout(nuevo,900);else actual=null})}
+
+/* ---------- ejercicios ---------- */
+/* tipos: elige (oye y elige), lee (lee en inglés y elige), ordena, dictado, traduce, di, completa */
+function crearRunner(cont,items,{prueba=false,alTerminar}={}){
+  let i=0,aciertos=0;const res=[];
+  const lista=items.filter(x=>!(prueba&&x.t==="di"&&!SR));
+  const pintar=()=>{
+    if(i>=lista.length){const nota=lista.length?Math.round(aciertos/lista.length*100):0;cont.innerHTML=resumenHTML(nota);if(alTerminar)alTerminar(nota,res);return}
+    const x=lista[i];cont.innerHTML=`<div class="ej-cab"><span>${prueba?"Pregunta":"Ejercicio"} ${i+1} de ${lista.length}</span><div class="ej-barra"><i style="width:${i/lista.length*100}%"></i></div></div><div class="ej" id="ej-actual"></div>`;
+    const e=cont.querySelector("#ej-actual");TIPOS[x.t](e,x,(ok,info)=>{if(res[i]===undefined){res[i]=ok;if(ok)aciertos++}
+      const fb=document.createElement("div");fb.className="fb "+(ok?"bien":"malo");fb.innerHTML=(ok?`<strong>${info&&info.casi?"Casi perfecto.":"¡Correcto!"}</strong> `:`<strong>No esta vez.</strong> `)+(info&&info.html?info.html:"")+(x.exp?`<p class="chico">${x.exp}</p>`:"");
+      const sig=document.createElement("button");sig.type="button";sig.className="btn";sig.textContent=i+1<lista.length?"Siguiente":"Ver resultado";sig.addEventListener("click",()=>{i++;pintar()});
+      if(!ok&&!prueba){const otra=document.createElement("button");otra.type="button";otra.className="btn sec";otra.textContent="Intentar de nuevo";otra.addEventListener("click",()=>{res[i]=res[i];pintar()});fb.appendChild(document.createElement("br"));fb.appendChild(otra)}
+      fb.appendChild(sig);e.appendChild(fb);fb.querySelector("button.btn")&&setTimeout(()=>sig.focus({preventScroll:true}),30);
+      e.querySelectorAll("input,.opcion,.ficha").forEach(z=>{z.disabled=true})})};
+  const resumenHTML=nota=>`<div class="ej-fin"><p class="grande">${aciertos} de ${lista.length}</p><p>${prueba?(nota>=80?"<span class='ok'>¡Lección dominada!</span> Las palabras y frases entraron a tu repaso espaciado.":"<span class='mal'>Aún no llegas al 80 %.</span> Vuelve a las secciones que te costaron y repite la prueba mañana: el repaso ya tiene tus tarjetas."):"Práctica terminada. Lo que fallaste es justo lo que más vale repasar: hazlo otra vez o sigue a la siguiente sección."}</p><button type="button" class="btn sec" data-reiniciar>Repetir</button></div>`;
+  cont.addEventListener("click",e=>{if(e.target.closest("[data-reiniciar]")){i=0;aciertos=0;res.length=0;pintar()}});
+  pintar();
+}
+function opcionesHTML(ops){return `<div class="opciones">${ops.map((o,j)=>`<button type="button" class="opcion" data-j="${j}">${esc(o)}</button>`).join("")}</div>`}
+const TIPOS={
+  elige(e,x,listo){const ops=azar(x.o.map((o,j)=>({o,j})));e.innerHTML=`<p class="consigna">Escucha y elige qué significa.</p><div class="botones">${botonVoz(x.en)}${botonVoz(x.en,true)}</div>${opcionesHTML(ops.map(o=>o.o))}`;auto(x.en);
+    e.querySelector(".opciones").addEventListener("click",ev=>{const b=ev.target.closest(".opcion");if(!b||b.disabled)return;const ok=ops[+b.dataset.j].j===0;b.classList.add(ok?"si":"no");if(!ok)e.querySelectorAll(".opcion")[ops.findIndex(o=>o.j===0)].classList.add("si");listo(ok,{html:`<em>${esc(x.en)}</em> = ${esc(x.o[0])}`})})},
+  lee(e,x,listo){const ops=azar(x.o.map((o,j)=>({o,j})));e.innerHTML=`<p class="consigna">${esc(x.q||"¿Qué significa?")}</p><p class="frase-en">${esc(x.en)} ${botonVoz(x.en)}</p>${opcionesHTML(ops.map(o=>o.o))}`;
+    e.querySelector(".opciones").addEventListener("click",ev=>{const b=ev.target.closest(".opcion");if(!b||b.disabled)return;const ok=ops[+b.dataset.j].j===0;b.classList.add(ok?"si":"no");if(!ok)e.querySelectorAll(".opcion")[ops.findIndex(o=>o.j===0)].classList.add("si");listo(ok,{html:`Correcta: <strong>${esc(x.o[0])}</strong>`})})},
+  completa(e,x,listo){const ops=azar(x.o.map((o,j)=>({o,j})));e.innerHTML=`<p class="consigna">Completa la frase.${x.es?` <span class="chico">(${esc(x.es)})</span>`:""}</p><p class="frase-en">${esc(x.en).replace("___","<span class='hueco'>___</span>")}</p>${opcionesHTML(ops.map(o=>o.o))}`;
+    e.querySelector(".opciones").addEventListener("click",ev=>{const b=ev.target.closest(".opcion");if(!b||b.disabled)return;const ok=ops[+b.dataset.j].j===0;b.classList.add(ok?"si":"no");if(!ok)e.querySelectorAll(".opcion")[ops.findIndex(o=>o.j===0)].classList.add("si");const full=x.en.replace("___",x.o[0]);decir(full);listo(ok,{html:`<em>${esc(full)}</em> ${botonVoz(full)}`})})},
+  ordena(e,x,listo){const pal=x.en.replace(/[.?!]$/,"").split(" ");const fin=x.en.match(/[.?!]$/)?x.en.slice(-1):"";let sel=[];
+    const fichas=azar(pal.map((w,k)=>({w,k})));e.innerHTML=`<p class="consigna">Ordena las palabras: <strong>${esc(x.es)}</strong></p><div class="armado" aria-live="polite"></div><div class="fichas">${fichas.map((f,j)=>`<button type="button" class="ficha" data-j="${j}">${esc(f.w)}</button>`).join("")}</div><div class="botones"><button type="button" class="btn sec" data-borrar>Borrar</button><button type="button" class="btn" data-ok>Comprobar</button></div>`;
+    const arm=e.querySelector(".armado");const pint=()=>{arm.textContent=sel.map(j=>fichas[j].w).join(" ")||"…";e.querySelectorAll(".ficha").forEach(b=>b.classList.toggle("usada",sel.includes(+b.dataset.j)))};pint();
+    e.querySelector(".fichas").addEventListener("click",ev=>{const b=ev.target.closest(".ficha");if(!b||b.disabled)return;const j=+b.dataset.j;if(sel.includes(j))sel=sel.filter(z=>z!==j);else sel.push(j);pint()});
+    e.querySelector("[data-borrar]").addEventListener("click",()=>{sel=[];pint()});
+    e.querySelector("[data-ok]").addEventListener("click",ev=>{if(ev.target.disabled)return;const dicho=sel.map(j=>fichas[j].w).join(" ");const ok=norm(dicho)===norm(x.en);e.querySelectorAll("[data-ok],[data-borrar]").forEach(b=>b.disabled=true);decir(x.en);listo(ok,{html:`<em>${esc(x.en)}</em> ${botonVoz(x.en)}`})})},
+  dictado(e,x,listo){e.innerHTML=`<p class="consigna">Escucha y escribe lo que oyes.</p><div class="botones">${botonVoz(x.en)}${botonVoz(x.en,true)}</div><input type="text" class="resp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Lo que oíste" lang="en"><div class="botones"><button type="button" class="btn" data-ok>Comprobar</button></div>`;auto(x.en);
+    const inp=e.querySelector(".resp");const fn=()=>{if(inp.disabled)return;const r=revisar(inp.value,[x.en].concat(x.alt||[]));listo(r.ok||r.casi,{casi:!r.ok&&r.casi,html:`Era: <em>${esc(x.en)}</em> ${botonVoz(x.en)}${!r.ok?marcasHTML(r):""}`})};
+    e.querySelector("[data-ok]").addEventListener("click",fn);inp.addEventListener("keydown",ev=>{if(ev.key==="Enter")fn()});setTimeout(()=>inp.focus({preventScroll:true}),50)},
+  traduce(e,x,listo){e.innerHTML=`<p class="consigna">Dilo en inglés (escríbelo):</p><p class="frase-es">${esc(x.es)}</p>${x.pista?`<p class="chico">Pista: ${esc(x.pista)}</p>`:""}<input type="text" class="resp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Tu respuesta en inglés" lang="en"><div class="botones"><button type="button" class="btn" data-ok>Comprobar</button></div>`;
+    const inp=e.querySelector(".resp");const acep=[].concat(x.en);const fn=()=>{if(inp.disabled)return;const r=revisar(inp.value,acep);listo(r.ok||r.casi,{casi:!r.ok&&r.casi,html:`${r.ok?"":"Una forma correcta: "}<em>${esc(acep[0])}</em> ${botonVoz(acep[0])}${!r.ok?marcasHTML(r):""}`})};
+    e.querySelector("[data-ok]").addEventListener("click",fn);inp.addEventListener("keydown",ev=>{if(ev.key==="Enter")fn()});setTimeout(()=>inp.focus({preventScroll:true}),50)},
+  di(e,x,listo){
+    e.innerHTML=`<p class="consigna">Escucha y dilo en voz alta.</p><p class="frase-en">${esc(x.en)}</p><p class="chico">${esc(x.es||"")}</p><div class="botones">${botonVoz(x.en)}${botonVoz(x.en,true)}<button type="button" class="btn microfono" data-hablar>🎤 Hablar</button></div><div class="oido" aria-live="polite"></div>`;
+    const oido=e.querySelector(".oido"),bt=e.querySelector("[data-hablar]");let intentos=0;
+    if(!SR){oido.innerHTML=`<p class="chico">Tu navegador no reconoce la voz (funciona en Chrome para Android, Windows y Mac). Dilo en voz alta tres veces, imitando el audio, y califícate:</p><div class="botones"><button type="button" class="btn" data-auto="1">Me salió parecido</button><button type="button" class="btn sec" data-auto="0">Me costó</button></div>`;bt.hidden=true;
+      oido.addEventListener("click",ev=>{const b=ev.target.closest("[data-auto]");if(!b)return;oido.querySelectorAll("button").forEach(z=>z.disabled=true);listo(b.dataset.auto==="1",{html:"Repite este audio unas veces más durante el día."})});return}
+    bt.addEventListener("click",()=>{callar();bt.disabled=true;bt.textContent="🎙 Te escucho…";
+      escuchar((alts,err)=>{bt.disabled=false;bt.textContent="🎤 Hablar";
+        if(!alts){oido.innerHTML=`<p class="chico">${err==="not-allowed"?"El navegador no tiene permiso para el micrófono: actívalo en el candado de la barra de direcciones.":err==="no-speech"?"No te oí. Acércate al micrófono y vuelve a intentar.":"No se pudo usar el micrófono ("+esc(err)+")."}</p>`;return}
+        intentos++;let mejor=null;alts.forEach(a=>{const r=revisar(a,[x.en].concat(x.alt||[]));if(!mejor||r.nota>mejor.nota)mejor=r});const dijo=alts[0];
+        const ok=mejor.nota>=80;
+        oido.innerHTML=`<p>Entendí: «<em>${esc(dijo)}</em>»</p><p class="palabras">${mejor.marcas.map(m=>`<span class="${m.ok?"w-ok":"w-no"}">${esc(m.w)}</span>`).join(" ")}</p><p class="chico">${mejor.nota} % de las palabras se reconocieron. ${ok?"":"Las que están en rojo son las que hay que pulir: escúchalas lento y repite."}</p>`;
+        if(ok||intentos>=3){bt.disabled=true;listo(ok,{html:ok?"Se te entendió.":"Sigue practicando esta frase con el audio lento; ya está en tu repaso."})}
+      })})}
+};
+function marcasHTML(r){return `<span class="palabras" style="display:block;margin-top:4px">${r.marcas.map(m=>`<span class="${m.ok?"w-ok":"w-no"}">${esc(m.w)}</span>`).join(" ")}</span>`}
+
+/* ---------- sombra (shadowing) y conversación ---------- */
+function pintarSombra(){const box=$("sombra");if(!box||!L.dialogo)return;const d=L.dialogo;
+  box.innerHTML=`<div class="botones"><span class="chico">Velocidad:</span><button type="button" class="btn sec vel" data-v="0.8">lenta</button><button type="button" class="btn sec vel on" data-v="1">normal</button></div>`+d.lineas.map((l,i)=>`<div class="sombra-l"><div><strong>${esc(d.nombres[l.q])}:</strong> ${esc(l.en)}<br><span class="chico">${esc(l.es)}</span></div><div class="botones">${botonVoz(l.en,false,l.q)}${botonVoz(l.en,true,l.q)}<button type="button" class="btn sec" data-sombra="${i}">🎤</button></div><div class="oido" id="sombra-${i}"></div></div>`).join("");
+  box.addEventListener("click",ev=>{const v=ev.target.closest(".vel");if(v){velocidad=+v.dataset.v;box.querySelectorAll(".vel").forEach(b=>b.classList.toggle("on",b===v));return}
+    const b=ev.target.closest("[data-sombra]");if(!b)return;const l=d.lineas[+b.dataset.sombra];const o=$("sombra-"+b.dataset.sombra);
+    if(!SR){o.innerHTML="<p class='chico'>Sin reconocimiento de voz en este navegador: repite tres veces imitando ritmo y entonación.</p>";return}
+    b.disabled=true;o.innerHTML="<p class='chico'>🎙 Te escucho…</p>";
+    escuchar((alts,err)=>{b.disabled=false;if(!alts){o.innerHTML=`<p class='chico'>No te oí (${esc(err)}).</p>`;return}let m=null;alts.forEach(a=>{const r=revisar(a,l.en);if(!m||r.nota>m.nota)m=r});
+      o.innerHTML=`<p class="palabras">${m.marcas.map(w=>`<span class="${w.ok?"w-ok":"w-no"}">${esc(w.w)}</span>`).join(" ")} <span class="chico">${m.nota} %</span></p>`})})}
+function pintarConversacion(){const box=$("conversa");if(!box||!L.dialogo)return;const d=L.dialogo;let i=0;
+  const yo=L.conversa||"B";
+  box.innerHTML=`<p class="chico">Tú eres <strong>${esc(d.nombres[yo])}</strong>. Escucha a ${esc(d.nombres[yo==="A"?"B":"A"])} y responde en voz alta tu parte; si te bloqueas, mira la ayuda en español.</p><div id="conv-hist" class="conv"></div><div class="botones"><button type="button" class="btn" id="conv-ir">Empezar</button></div>`;
+  const hist=$("conv-hist"),bt=$("conv-ir");
+  const paso=()=>{if(i>=d.lineas.length){bt.textContent="Otra vez";bt.disabled=false;i=0;return}const l=d.lineas[i];
+    if(l.q!==yo){hist.insertAdjacentHTML("beforeend",`<p class="c-otro"><strong>${esc(d.nombres[l.q])}:</strong> ${esc(l.en)}</p>`);bt.disabled=true;decir(l.en,{voz:l.q,fin:()=>{i++;paso()}});return}
+    hist.insertAdjacentHTML("beforeend",`<div class="c-yo"><p class="chico">Te toca. En español: «${esc(l.es)}»</p><details><summary>ver en inglés</summary>${esc(l.en)} ${botonVoz(l.en,true)}</details><div class="oido"></div></div>`);
+    const o=hist.lastElementChild.querySelector(".oido");bt.disabled=false;bt.textContent=SR?"🎤 Responder":"Ya lo dije";
+    bt.onclick=()=>{if(!SR){i++;bt.onclick=null;paso();return}bt.disabled=true;o.innerHTML="<p class='chico'>🎙 Te escucho…</p>";
+      escuchar((alts,err)=>{if(!alts){o.innerHTML=`<p class='chico'>No te oí (${esc(err)}). Inténtalo otra vez.</p>`;bt.disabled=false;return}let m=null;alts.forEach(a=>{const r=revisar(a,[l.en].concat(l.alt||[]));if(!m||r.nota>m.nota)m=r});
+        o.innerHTML=`<p>Dijiste: «${esc(alts[0])}» <span class="${m.nota>=70?"ok":"mal"}">${m.nota} %</span></p>`;i++;bt.onclick=null;setTimeout(paso,700)})}};
+  bt.addEventListener("click",function f(){if(bt.onclick)return;hist.innerHTML="";i=0;paso()})}
+
+/* ---------- inicio ---------- */
+function iniciar(lec){
+  L=lec;window.ING_L=lec;const id=location.pathname.replace(/\/+$/,"").split("/").slice(-2).join("/").replace(/\.html$/,"");L.id=id;
+  if(window.PROG)PROG.visto(id);
+  cargarVoces();try{speechSynthesis.onvoiceschanged=cargarVoces}catch(e){}
+  if(!("speechSynthesis" in window)){const a=$("sin-voz");if(a){a.hidden=false;a.textContent="Tu navegador no puede leer en voz alta. Abre esta página en Chrome o Edge."}}
+  const m=$("sin-micro");if(m)m.hidden=!!SR;
+  pintarDialogo();pintarVocab();pintarPares();pintarSombra();pintarConversacion();
+  const rd=$("dial-oir");if(rd)rd.addEventListener("click",()=>reproducirDialogo());
+  const tg=$("dial-ver");if(tg)tg.addEventListener("click",()=>{const v=document.querySelectorAll("#dialogo .en.oculto-txt").length>0;document.querySelectorAll("#dialogo .en").forEach(x=>x.classList.toggle("oculto-txt",!v));tg.textContent=v?"Ocultar el texto":"Mostrar el texto en inglés"});
+  const tr=$("dial-tra");if(tr)tr.addEventListener("click",()=>{const v=document.querySelectorAll("#dialogo .es.oculto-txt").length>0;document.querySelectorAll("#dialogo .es").forEach(x=>x.classList.toggle("oculto-txt",!v));tr.textContent=v?"Ocultar la traducción":"Mostrar la traducción"});
+  if($("practica"))crearRunner($("practica"),L.practica);
+  if($("prueba")){const prev=window.PROG&&PROG.leccion(id);const est=$("prueba-estado");
+    const pintaEst=()=>{const p=window.PROG&&PROG.leccion(id);if(est)est.innerHTML=p&&p.completado?`<span class="ok">✓ Lección dominada</span> · mejor nota ${p.nota} %`:p&&p.nota?`Mejor nota hasta ahora: ${p.nota} %. Necesitas 80 % para dominarla.`:"Necesitas 80 % para dominar la lección. Sin pistas: es tu primer intento el que cuenta."};pintaEst();
+    crearRunner($("prueba"),L.prueba,{prueba:true,alTerminar:(nota,res)=>{if(!window.PROG)return;
+      const fall=new Set(L.prueba.map((x,k)=>res[k]===false?norm(x.en||""):null).filter(Boolean));
+      const tarj=(L.tarjetas||L.vocab.map(v=>({es:v.es,en:v.en}))).map(t=>({id:id+"::"+t.en,f:t.es,b:t.en,x:t.x||(t.p?"suena: "+t.p:""),lang:"en"}));
+      tarj.sort((a,b)=>(fall.has(norm(b.b))?1:0)-(fall.has(norm(a.b))?1:0));
+      PROG.tarjetas(tarj,id);PROG.completar(id,nota);pintaEst()}})}
+  document.addEventListener("click",ev=>{const b=ev.target.closest("[data-decir]");if(!b)return;callar();decir(b.dataset.decir,{lento:!!b.dataset.lento,voz:b.dataset.voz||"A"})});
+}
+return {iniciar,decir,revisar,norm};
+})();
+
+</script>
+<script>
+(function(){"use strict";
+const LECCION={
+ dialogo:{nombres:{A:"Teacher",B:"Tú"},lineas:[
+  {q:"A",en:"Hello! How are you?",es:"¡Hola! ¿Cómo estás?"},
+  {q:"B",en:"Sorry, I don't understand.",es:"Perdón, no entiendo."},
+  {q:"A",en:"How are you?",es:"¿Cómo estás?"},
+  {q:"B",en:"Can you repeat, please? Slowly, please.",es:"¿Puede repetir, por favor? Despacio, por favor."},
+  {q:"A",en:"How... are... you?",es:"¿Cómo... estás... tú?"},
+  {q:"B",en:"Ah! I'm fine, thank you.",es:"¡Ah! Estoy bien, gracias."},
+  {q:"A",en:"Very good!",es:"¡Muy bien!"},
+  {q:"B",en:"How do you say gracias in English?",es:"¿Cómo se dice «gracias» en inglés?"},
+  {q:"A",en:"Thank you.",es:"Thank you."},
+  {q:"B",en:"Thank you! Goodbye!",es:"¡Gracias! ¡Adiós!"}]},
+ conversa:"B",
+ vocab:[
+  {en:"Hello",es:"Hola",p:"jelóu",n:"La h suena como una j suave del español."},
+  {en:"How are you?",es:"¿Cómo estás?",p:"jáu ar iú"},
+  {en:"I'm fine, thank you.",es:"Estoy bien, gracias.",p:"áim fáin, zénk-iu",n:"th: punta de la lengua entre los dientes."},
+  {en:"Sorry",es:"Perdón / lo siento",p:"sóri"},
+  {en:"I don't understand.",es:"No entiendo.",p:"ái dóun anderstánd"},
+  {en:"Can you repeat, please?",es:"¿Puede repetir, por favor?",p:"kan iu ripít, plíis"},
+  {en:"Slowly, please.",es:"Despacio, por favor.",p:"slóuli, plíis"},
+  {en:"What does it mean?",es:"¿Qué significa?",p:"uát das it mín"},
+  {en:"How do you say it in English?",es:"¿Cómo se dice en inglés?",p:"jáu du iu séi it in ínglish"},
+  {en:"Excuse me",es:"Disculpe (para llamar la atención)",p:"ikskiús mi"},
+  {en:"Thank you",es:"Gracias",p:"zénk-iu"},
+  {en:"Goodbye",es:"Adiós",p:"gud-bái"}],
+ pares:[["ship","sheep"],["live","leave"],["think","sink"],["very","berry"],["full","fool"],["three","tree"]],
+ practica:[
+  {t:"elige",en:"Thank you",o:["Gracias","Por favor","Lo siento","Adiós"]},
+  {t:"elige",en:"Slowly, please.",o:["Despacio, por favor.","Repita, por favor.","Muy bien.","No entiendo."]},
+  {t:"lee",en:"I don't understand.",o:["No entiendo.","No sé.","No escucho.","No quiero."]},
+  {t:"elige",en:"Excuse me",o:["Disculpe","Gracias","Hola","Muy bien"]},
+  {t:"ordena",en:"Can you repeat, please?",es:"¿Puede repetir, por favor?"},
+  {t:"completa",en:"How do you ___ gracias in English?",o:["say","speak","tell"],es:"¿Cómo se dice «gracias» en inglés?",exp:"Para preguntar cómo se dice algo se usa <em>say</em>."},
+  {t:"dictado",en:"Thank you"},
+  {t:"traduce",es:"Lo siento",en:["Sorry","I'm sorry"]},
+  {t:"traduce",es:"No entiendo.",en:["I don't understand.","I do not understand."]},
+  {t:"di",en:"Can you repeat, please?",es:"¿Puede repetir, por favor?"},
+  {t:"di",en:"I'm fine, thank you.",es:"Estoy bien, gracias."}],
+ prueba:[
+  {t:"elige",en:"What does it mean?",o:["¿Qué significa?","¿Qué hora es?","¿Cómo estás?","¿Dónde está?"]},
+  {t:"elige",en:"Can you repeat, please?",o:["¿Puede repetir, por favor?","¿Puede ayudarme?","¿Puede hablar?","¿Puede esperar?"]},
+  {t:"lee",en:"How are you?",o:["¿Cómo estás?","¿Quién eres?","¿Dónde estás?","¿Qué tienes?"]},
+  {t:"completa",en:"Slowly, ___.",o:["please","thanks","sorry"],es:"Despacio, por favor."},
+  {t:"ordena",en:"How do you say it in English?",es:"¿Cómo se dice en inglés?"},
+  {t:"dictado",en:"Goodbye"},
+  {t:"dictado",en:"Excuse me"},
+  {t:"traduce",es:"Despacio, por favor.",en:["Slowly, please.","Slowly please"]},
+  {t:"traduce",es:"Estoy bien, gracias.",en:["I'm fine, thank you.","I am fine, thank you.","I'm fine, thanks.","I'm good, thank you."]},
+  {t:"traduce",es:"¿Qué significa?",en:["What does it mean?","What does that mean?"]},
+  {t:"di",en:"I don't understand.",es:"No entiendo."}]
+};
+ING.iniciar(LECCION);
+})();
+</script>
+</body>
+</html>

@@ -75,6 +75,8 @@ th{font-family:var(--f-titulo);font-weight:700}
 .retro{font-size:15px;margin-top:6px;min-height:1.6em}
 footer{margin-top:40px;color:var(--grafito);font-size:14px}
 </style>
+<script src="../progreso.js"></script>
+<script src="../practica.js"></script>
 </head>
 <body>
 <div class="hoja">
@@ -357,7 +359,7 @@ footer{margin-top:40px;color:var(--grafito);font-size:14px}
     {q:"Cuando la neurona aprende, ¿qué es lo que cambia?",o:["Los pesos y el umbral","Las entradas","Lo que hizo Ana"],c:0,e:"Las entradas son los datos y no se tocan. Lo que se ajusta con cada error son los pesos y el umbral."},
     {q:"¿Por qué las redes reales prefieren la sigmoide al escalón?",o:["Porque es más rápida de calcular","Porque da una salida suave que permite ajustar los pesos poco a poco","Porque siempre da 1"],c:1,e:"Con el escalón, un cambio pequeño no se nota hasta que salta. La sigmoide refleja cada ajuste, y eso facilita aprender."}
   ];
-  const qz=$("quiz");
+  const qz=$("quiz");if(window.CUADERNO)CUADERNO.preguntas(preguntas);
   preguntas.forEach((p,k)=>{
     const d=document.createElement("div");d.className="pregunta";
     const t=document.createElement("p");t.style.fontWeight="700";t.style.margin="0";t.textContent=(k+1)+". "+p.q;d.appendChild(t);
@@ -367,7 +369,7 @@ footer{margin-top:40px;color:var(--grafito);font-size:14px}
       const b=document.createElement("button");b.textContent=txt;
       b.addEventListener("click",()=>{
         op.querySelectorAll("button").forEach(x=>x.classList.remove("bien","errada"));
-        if(j===p.c){b.classList.add("bien");r.innerHTML="<span class='ok'>Correcto.</span> "+p.e}
+        if(window.CUADERNO)CUADERNO.respuesta(k,j===p.c);if(j===p.c){b.classList.add("bien");r.innerHTML="<span class='ok'>Correcto.</span> "+p.e}
         else{b.classList.add("errada");r.innerHTML="<span class='mal'>Todavía no.</span> Piénsalo con el simulador de arriba y vuelve a intentar."}
       });
       op.appendChild(b);

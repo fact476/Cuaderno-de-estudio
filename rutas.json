@@ -1,7 +1,104 @@
 {
   "titulo": "Cuaderno de estudio",
-  "descripcion": "Plan de estudio personal con tutoriales interactivos que se van agregando a medida que se construyen. Por ahora: trading, futuros, IA aplicada, seguridad informática, hacking ético, evaluación por competencias y Linux en consola.",
+  "descripcion": "Plan de estudio personal con tutoriales interactivos, repaso espaciado y progreso que se sincroniza entre dispositivos. Por ahora: inglés, Linux en consola, trading, futuros, IA aplicada, seguridad informática, hacking ético y evaluación por competencias.",
   "rutas": [
+    {
+      "id": "ingles",
+      "titulo": "Inglés desde cero",
+      "descripcion": "Curso para leer, entender y hablar, explicado en español. Cada lección: escuchar primero, frases de alta frecuencia, práctica con corrección inmediata, pronunciación con micrófono, conversación y prueba de dominio; lo aprendido entra al repaso diario. 25 minutos al día.",
+      "temas": [
+        {
+          "titulo": "Cómo aprender inglés rápido y frases para sobrevivir",
+          "archivo": "ingles/como-aprender-y-supervivencia.html",
+          "nivel": "básico"
+        },
+        {
+          "titulo": "Saludos y presentaciones",
+          "archivo": "ingles/saludos-y-presentaciones.html",
+          "nivel": "básico"
+        },
+        {
+          "titulo": "Quién eres y a qué te dedicas",
+          "archivo": "ingles/verbo-to-be.html",
+          "nivel": "básico"
+        },
+        {
+          "titulo": "Números, edad y teléfono",
+          "archivo": "ingles/numeros-y-edad.html",
+          "nivel": "básico"
+        },
+        {
+          "titulo": "Mi familia",
+          "archivo": "ingles/mi-familia.html",
+          "nivel": "básico"
+        },
+        {
+          "titulo": "Mi día",
+          "archivo": "ingles/mi-dia.html",
+          "nivel": "básico"
+        },
+        {
+          "titulo": "Repaso de la unidad 1: tu primera conversación completa",
+          "archivo": "ingles/repaso-unidad-1.html",
+          "nivel": "intermedio"
+        },
+        {
+          "titulo": "Unidad 2 · Comida y restaurante: pedir, gustos y precios",
+          "archivo": "ingles/comida-y-restaurante.html",
+          "nivel": "básico"
+        },
+        {
+          "titulo": "Unidad 2 · Mi casa y mi ciudad: there is, there are",
+          "archivo": "ingles/casa-y-ciudad.html",
+          "nivel": "básico"
+        },
+        {
+          "titulo": "Unidad 2 · Lo que puedo hacer: can y can't",
+          "archivo": "ingles/can-y-habilidades.html",
+          "nivel": "básico"
+        },
+        {
+          "titulo": "Unidad 2 · De compras: cuánto cuesta, tallas y colores",
+          "archivo": "ingles/de-compras.html",
+          "nivel": "básico"
+        },
+        {
+          "titulo": "Unidad 3 · Ayer: el pasado simple",
+          "archivo": "ingles/pasado-simple.html",
+          "nivel": "intermedio"
+        },
+        {
+          "titulo": "Unidad 3 · Viajar: aeropuerto, hotel y direcciones",
+          "archivo": "ingles/viajar.html",
+          "nivel": "intermedio"
+        },
+        {
+          "titulo": "Unidad 3 · Planes: going to y el futuro",
+          "archivo": "ingles/planes-y-futuro.html",
+          "nivel": "intermedio"
+        },
+        {
+          "titulo": "Unidad 3 · En el médico y en la farmacia",
+          "archivo": "ingles/en-el-medico.html",
+          "nivel": "intermedio"
+        },
+        {
+          "titulo": "Unidad 4 · Comparar: más grande, el mejor",
+          "archivo": "ingles/comparar.html",
+          "nivel": "intermedio"
+        },
+        {
+          "titulo": "Unidad 4 · Inglés para el trabajo: correos y reuniones",
+          "archivo": "ingles/ingles-de-trabajo.html",
+          "nivel": "intermedio"
+        },
+        {
+          "titulo": "Unidad 4 · Inglés técnico: leer documentación y mensajes de error",
+          "archivo": "ingles/ingles-tecnico.html",
+          "nivel": "intermedio"
+        }
+      ]
+    },
     {
       "id": "fundamentos",
       "titulo": "Fundamentos del mercado",

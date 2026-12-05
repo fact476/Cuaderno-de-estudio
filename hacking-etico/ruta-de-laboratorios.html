@@ -106,6 +106,8 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
 .lab{border:2px dashed var(--azul);border-radius:6px;padding:14px;margin-top:14px}
 .lab h3{margin-top:0;color:var(--azul)}
 </style>
+<script src="../progreso.js"></script>
+<script src="../practica.js"></script>
 </head>
 <body>
 <div class="hoja">
@@ -214,7 +216,7 @@ function grafico(svg,o){
   return{X,Y,W,H,pl,pr,pt,pb};
 }
 function quiz(id,preguntas){
-  const qz=$(id);if(!qz)return;
+  const qz=$(id);if(!qz)return;if(window.CUADERNO)CUADERNO.preguntas(preguntas);
   preguntas.forEach((p,k)=>{
     const d=document.createElement("div");d.className="pregunta";
     const t=document.createElement("p");t.style.fontWeight="700";t.style.margin="0";t.textContent=(k+1)+". "+p.q;d.appendChild(t);
@@ -222,7 +224,7 @@ function quiz(id,preguntas){
     const r=document.createElement("div");r.className="retro";r.setAttribute("aria-live","polite");
     p.o.forEach((txt,j)=>{const b=document.createElement("button");b.textContent=txt;
       b.addEventListener("click",()=>{op.querySelectorAll("button").forEach(x=>x.classList.remove("bien","errada"));
-        if(j===p.c){b.classList.add("bien");r.innerHTML="<span class='ok'>Correcto.</span> "+p.e}
+        if(window.CUADERNO)CUADERNO.respuesta(k,j===p.c);if(j===p.c){b.classList.add("bien");r.innerHTML="<span class='ok'>Correcto.</span> "+p.e}
         else{b.classList.add("errada");r.innerHTML="<span class='mal'>Todavía no.</span> "+(p.pista||"Repasa la lección y vuelve a intentar.")}});
       op.appendChild(b)});
     d.appendChild(op);d.appendChild(r);qz.appendChild(d)});

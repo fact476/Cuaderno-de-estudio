@@ -1,6 +1,6 @@
 # Cuaderno de estudio
 
-Plan de estudio personal con tutoriales interactivos. Por ahora: trading, futuros, gestión del riesgo,
+Plan de estudio personal con tutoriales interactivos, repaso espaciado y progreso sincronizado con Google Drive. Por ahora: trading, futuros, gestión del riesgo,
 automatización, IA aplicada, seguridad informática, hacking ético (redes y web), evaluación por competencias y Linux en consola. Se pueden agregar capítulos de cualquier tema en `rutas.json`.
 
 **Sitio:** https://fact476.github.io/Cuaderno-de-estudio/
