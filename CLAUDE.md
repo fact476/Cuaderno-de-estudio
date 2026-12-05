@@ -37,6 +37,9 @@ Para agregar o reordenar temas del plan, editar `rutas.json`. No editar `catalog
   `CUADERNO.preguntas(lista)` y `CUADERNO.respuesta(i, acierto)`. Para los tutoriales hechos a mano
   esto lo deja listo `python3 scripts/comun/conectar_tutoriales.py` (es idempotente: correrlo
   después de agregar un tema nuevo).
+- Aplicación instalable (PWA): `manifest.webmanifest`, `sw.js` e `iconos/`. `progreso.js` enlaza el manifiesto y
+  registra `sw.js` en todas las páginas. Las páginas van primero a la red y, sin internet, usan la copia guardada;
+  al instalarse se descargan todos los temas del catálogo. Si cambia la lista de archivos base, subir `VERSION` en `sw.js`.
 - La portada (`index.html`) muestra «Tu sesión de hoy»: repaso de tarjetas, siguiente tema, repaso mixto
   semanal y sincronización.
 - `repaso/mixto.html` mezcla preguntas de varios temas (práctica intercalada). Su banco

@@ -1,0 +1,23 @@
+{
+  "name": "Cuaderno de estudio",
+  "short_name": "Cuaderno",
+  "description": "Plan de estudio personal con tutoriales interactivos, repaso espaciado y progreso sincronizado.",
+  "lang": "es",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#edf0ea",
+  "theme_color": "#17262e",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {"src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "iconos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Repaso mixto", "url": "repaso/mixto.html", "icons": [{"src": "iconos/icono-192.png", "sizes": "192x192"}]},
+    {"name": "Sincronizar", "url": "sincronizar.html", "icons": [{"src": "iconos/icono-192.png", "sizes": "192x192"}]}
+  ]
+}

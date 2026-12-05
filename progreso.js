@@ -186,3 +186,27 @@ var PROG = (function () {
     exportar: exportar, importar: importar, fusionar: fusionar
   };
 })();
+
+/* Aplicación instalable: enlaza el manifiesto y registra el service worker desde cualquier página. */
+(function () {
+  try {
+    var yo = document.currentScript && document.currentScript.src;
+    if (!yo) return;
+    var raiz = new URL("./", yo).href;
+    function enlace(rel, href, extra) {
+      if (document.querySelector('link[rel="' + rel + '"]')) return;
+      var l = document.createElement("link"); l.rel = rel; l.href = raiz + href;
+      for (var k in (extra || {})) l.setAttribute(k, extra[k]);
+      document.head.appendChild(l);
+    }
+    enlace("manifest", "manifest.webmanifest");
+    enlace("icon", "iconos/favicon-32.png", { type: "image/png" });
+    enlace("apple-touch-icon", "iconos/apple-touch-icon.png");
+    if (!document.querySelector('meta[name="theme-color"]')) {
+      var m = document.createElement("meta"); m.name = "theme-color"; m.content = "#17262e"; document.head.appendChild(m);
+    }
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", function () { navigator.serviceWorker.register(raiz + "sw.js", { scope: raiz }).catch(function () {}); });
+    }
+  } catch (e) {}
+})();

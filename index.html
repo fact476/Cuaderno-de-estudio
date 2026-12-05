@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cuaderno de estudio</title>
 <meta name="description" content="Plan de estudio personal con tutoriales interactivos.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#17262e">
+<link rel="icon" type="image/png" href="iconos/favicon-32.png">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cuaderno">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
@@ -183,6 +189,16 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--regla);color:
       <div class="cifra"><span>Dominados</span><b id="h-dom">0</b> <span>temas</span></div>
     </div>
     <ol class="pasos-hoy" id="h-pasos"></ol>
+    <details class="sinc" id="app" hidden>
+      <summary>Instalar como aplicación: <span class="chip" id="a-estado">en el navegador</span></summary>
+      <p>Instálalo y tendrás el cuaderno con su ícono en el celular y en el computador, a pantalla completa y disponible sin internet. Tu progreso y la sincronización siguen igual.</p>
+      <div class="acciones"><button class="btn" type="button" id="a-instalar" hidden>Instalar el cuaderno</button></div>
+      <ol id="a-pasos">
+        <li><b>Celular Android (Chrome):</b> menú ⋮ → <i>Instalar aplicación</i> o <i>Agregar a la pantalla principal</i>.</li>
+        <li><b>iPhone (Safari):</b> botón Compartir → <i>Agregar a inicio</i>.</li>
+        <li><b>Computador (Chrome o Edge):</b> ícono de instalar al final de la barra de direcciones, o menú ⋮ → <i>Transmitir, guardar y compartir</i> → <i>Instalar página como aplicación</i>.</li>
+      </ol>
+    </details>
     <details class="sinc" id="sinc">
       <summary>Sincronizar entre dispositivos: <span class="chip" id="s-estado">solo este navegador</span></summary>
       <p>Tu progreso se guarda en este navegador. Para tenerlo igual en el celular y en el computador, conéctalo a tu Google Drive con una aplicación de Apps Script: <a href="sincronizar.html">guía paso a paso</a>.</p>
@@ -551,6 +567,21 @@ var SESION = (function () {
   return { pintar: pintar, abrir: abrir };
 })();
 SESION.pintar();
+
+/* ---------- aplicación instalable ---------- */
+(function () {
+  var caja = document.getElementById("app"), btn = document.getElementById("a-instalar"), est = document.getElementById("a-estado"), aviso = null;
+  var instalada = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if (instalada) return;
+  caja.hidden = false;
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); aviso = e; btn.hidden = false; });
+  btn.addEventListener("click", function () {
+    if (!aviso) return;
+    aviso.prompt();
+    aviso.userChoice.then(function (r) { if (r.outcome === "accepted") { est.textContent = "instalada"; btn.hidden = true; } aviso = null; });
+  });
+  window.addEventListener("appinstalled", function () { est.textContent = "instalada"; btn.hidden = true; });
+})();
 </script>
 </body>
 </html>
