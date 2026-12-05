@@ -1,0 +1,143 @@
+archivo: servicios-y-registros.html
+titulo: Servicios con systemd y registros
+semana: Semana 5 de 8
+nivel: intermedio
+fecha: 2026-12-05
+descripcion: Qué es un servicio, cómo se arranca, detiene y habilita con systemctl, cómo leer los registros con journalctl para diagnosticar fallas y cómo crear tu propio servicio que se reinicia solo.
+siguiente: redes-ssh-y-firewall.html|Redes, SSH y cortafuegos
+---
+<p>Un <strong>servicio</strong> (o demonio) es un programa que corre en segundo plano sin que nadie lo vea: el servidor SSH, el programador de tareas cron, un servidor web, tu bot. En Debian los maneja <strong>systemd</strong>, el proceso número 1. Esta semana aprendes a controlarlos y, sobre todo, a averiguar por qué fallan.</p>
+
+<section class="leccion" aria-labelledby="l1">
+<h2 id="l1">1. Activo y habilitado no son lo mismo</h2>
+<p>Un servicio tiene dos interruptores independientes:</p>
+<div class="tabla-scroll"><table>
+<tr><th></th><th>Habilitado (enable)</th><th>Deshabilitado (disable)</th></tr>
+<tr><th>Activo (start)</th><td>Corre ahora y arrancará al encender. Lo normal para un servidor.</td><td>Corre ahora, pero al reiniciar no vuelve.</td></tr>
+<tr><th>Inactivo (stop)</th><td>Está apagado, pero arrancará al encender.</td><td>Apagado ahora y después.</td></tr>
+</table></div>
+<p>Así ves en vivo los servicios de tu laboratorio:</p>
+<div class="estado-svc" id="svc-tablero" aria-live="polite"></div>
+<div class="tabla-scroll"><table>
+<tr><th>Orden</th><th>Hace</th></tr>
+<tr><td class="mono">systemctl status ssh</td><td>estado, PID, memoria y últimas líneas de registro</td></tr>
+<tr><td class="mono">sudo systemctl start | stop | restart ssh</td><td>arrancar, detener o reiniciar ahora</td></tr>
+<tr><td class="mono">sudo systemctl enable | disable ssh</td><td>que arranque o no al encender (<code>--now</code> hace las dos cosas)</td></tr>
+<tr><td class="mono">systemctl list-units --type=service</td><td>los servicios cargados</td></tr>
+<tr><td class="mono">systemctl --failed</td><td>solo los que fallaron</td></tr>
+</table></div>
+<div class="cmds"><button class="ej" data-cmd="systemctl status ssh">systemctl status ssh</button><button class="ej" data-cmd="systemctl list-units --type=service">systemctl list-units --type=service</button><button class="ej" data-cmd="systemctl --failed">systemctl --failed</button><button class="ej" data-cmd="systemctl is-enabled cron">systemctl is-enabled cron</button></div>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="control"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l2">
+<h2 id="l2">2. Leer los registros con journalctl</h2>
+<p>Todo lo que los servicios escriben queda en el <strong>journal</strong>. Cuando algo falla, la respuesta casi siempre está ahí.</p>
+<div class="tabla-scroll"><table>
+<tr><th>Orden</th><th>Muestra</th></tr>
+<tr><td class="mono">journalctl -u ssh</td><td>solo los registros de un servicio</td></tr>
+<tr><td class="mono">journalctl -n 20</td><td>las últimas 20 líneas</td></tr>
+<tr><td class="mono">journalctl -p err</td><td>solo errores (y peores)</td></tr>
+<tr><td class="mono">journalctl -f</td><td>en vivo, a medida que llegan (Ctrl+C para salir)</td></tr>
+<tr><td class="mono">journalctl -b</td><td>desde el último arranque</td></tr>
+<tr><td class="mono">journalctl -xeu nginx</td><td>el final, con explicaciones: lo que te sugiere systemd cuando algo falla</td></tr>
+</table></div>
+<p class="clave">El método para cualquier falla: <strong>1)</strong> <code>systemctl status servicio</code> para ver el estado, <strong>2)</strong> <code>journalctl -u servicio</code> para leer el error exacto, <strong>3)</strong> corregir, <strong>4)</strong> <code>sudo systemctl restart servicio</code> y volver a mirar.</p>
+<p>En este laboratorio hay un servicio llamado <code>respaldo</code> que falló al encender. Diagnostícalo y arréglalo.</p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="diagnostico"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l3">
+<h2 id="l3">3. Crear tu propio servicio</h2>
+<p>Un servicio se describe en un archivo de texto llamado <strong>unidad</strong>, en <code>/etc/systemd/system/nombre.service</code>. Es así de simple:</p>
+<div class="dos">
+<div>
+<div class="campos">
+<label>Nombre<input type="text" id="u-nom" value="latido"></label>
+<label>Descripción<input type="text" id="u-desc" value="Latido de prueba"></label>
+<label>Programa (ExecStart)<input type="text" id="u-exec" value="/usr/local/bin/latido.sh"></label>
+<label>Usuario<select id="u-user"><option>estudiante</option><option>root</option><option>www-data</option></select></label>
+<label>Si se cae (Restart)<select id="u-rest"><option value="always">always: siempre revivir</option><option value="on-failure">on-failure: solo si falla</option><option value="no">no: dejarlo caído</option></select></label>
+</div>
+</div>
+<pre id="u-txt" aria-live="polite"></pre>
+</div>
+<div class="tabla-scroll"><table>
+<tr><th>Sección</th><th>Para qué</th></tr>
+<tr><td class="mono">[Unit]</td><td>descripción y de qué depende (<code>After=network-online.target</code> espera a la red)</td></tr>
+<tr><td class="mono">[Service]</td><td>qué ejecutar (ruta absoluta), con qué usuario y qué hacer si se cae</td></tr>
+<tr><td class="mono">[Install]</td><td>a qué "momento del arranque" pertenece; sin esta sección no se puede habilitar</td></tr>
+</table></div>
+<p>Los pasos, siempre los mismos:</p>
+<ol>
+<li>El programa: un script que se quede corriendo, por ejemplo <code>while true; do … ; sleep 60; done</code>. Guárdalo en <code>/usr/local/bin/</code> y dale permiso de ejecución.</li>
+<li>La unidad: <code>sudo nano /etc/systemd/system/latido.service</code> y pega el texto de arriba.</li>
+<li>Avisar a systemd que hay archivos nuevos: <code>sudo systemctl daemon-reload</code>.</li>
+<li>Arrancar y habilitar: <code>sudo systemctl enable --now latido</code>.</li>
+<li>Verificar: <code>systemctl status latido</code> y <code>journalctl -u latido</code>.</li>
+</ol>
+<div class="cmds"><button class="ej" data-cmd="cat ~/latido.sh">cat ~/latido.sh</button><button class="ej" data-cmd="systemctl cat ssh">systemctl cat ssh</button></div>
+<p>Te dejé listo un script de ejemplo en <code>~/latido.sh</code>: cópialo a <code>/usr/local/bin/</code> con sudo.</p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="propio"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l4">
+<h2 id="l4">4. Modos de arranque: con o sin escritorio</h2>
+<p>systemd organiza el arranque en <strong>targets</strong>. Los dos que te importan: <code>graphical.target</code> (con escritorio) y <code>multi-user.target</code> (solo consola y servicios, lo de un servidor). Esto es justo lo que necesitas en tu máquina de prueba.</p>
+<div class="cmds"><button class="ej" data-cmd="systemctl get-default">systemctl get-default</button></div>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="target"></ol>
+<div class="real"><h3>En tu Debian real</h3>
+<ol>
+<li>Mira qué servicios tienes: <code>systemctl list-units --type=service --state=running</code>.</li>
+<li>Busca errores del arranque: <code>journalctl -b -p err</code>.</li>
+<li>Crea el servicio <code>latido</code> igual que aquí, revisa que sobreviva a un <code>sudo reboot</code> y bórralo al terminar: <code>sudo systemctl disable --now latido</code>, borras el archivo de la unidad y <code>sudo systemctl daemon-reload</code>.</li>
+<li>Este mismo esquema es el que sirve para dejar un bot de Python corriendo solo en un servidor: <code>ExecStart=/ruta/al/.venv/bin/python /ruta/bot.py</code>, <code>Restart=always</code> y un usuario sin privilegios.</li>
+</ol></div>
+</section>
+<!--SCRIPT-->
+const H=LAB.H;
+const UNIDAD_RESPALDO="[Unit]\nDescription=Vigilante de respaldos\nAfter=network.target\n\n[Service]\nExecStart=/usr/local/bin/respaldo.sh\nRestart=on-failure\n\n[Install]\nWantedBy=multi-user.target\n";
+function preparar(sh){
+  sh.escribirCrudo("/etc/systemd/system/respaldo.service",UNIDAD_RESPALDO);
+  sh.leerUnidades();const s=sh.svcs.respaldo;s.enabled=true;s.failed=true;s.active=false;
+  sh.log("systemd","Starting respaldo.service - Vigilante de respaldos...",6,0,"systemd");
+  sh.log("respaldo","respaldo.service: Failed to locate executable /usr/local/bin/respaldo.sh: No such file or directory",3,0,"(spaldo.sh)");
+  sh.log("respaldo","respaldo.service: Failed at step EXEC spawning /usr/local/bin/respaldo.sh: No such file or directory",3,0,"(spaldo.sh)");
+  sh.log("systemd","respaldo.service: Main process exited, code=exited, status=203/EXEC",4,0,"systemd");
+  sh.log("systemd","respaldo.service: Failed with result 'exit-code'.",4,0,"systemd");
+  sh.log("systemd","Failed to start respaldo.service - Vigilante de respaldos.",3,0,"systemd");
+  sh.escribirCrudo("/home/estudiante/scripts/respaldo.sh","#!/bin/bash\n# Revisa cada hora que exista la carpeta de respaldos\nwhile true; do\n  if [ -d /var/backups ]; then\n    echo \"respaldos en orden\"\n  else\n    echo \"ERROR: no existe /var/backups\"\n  fi\n  sleep 3600\ndone\n",0o644,"estudiante","estudiante");
+  sh.chownR("/home/estudiante/scripts","estudiante","estudiante");
+  sh.escribirCrudo("/home/estudiante/latido.sh","#!/bin/bash\n# Escribe un latido cada minuto: sirve para comprobar que el servicio sigue vivo\necho \"latido iniciado por $USER\"\nwhile true; do\n  echo \"sigo vivo: $(date +%T)\"\n  sleep 60\ndone\n",0o644,"estudiante","estudiante");
+}
+function tablero(sh){const box=document.getElementById("svc-tablero");const ls=["ssh","cron","respaldo","latido"].filter(n=>sh.svcs[n]);
+  box.innerHTML=ls.map(n=>{const s=sh.svcs[n];const est=s.active?"activo":s.failed?"falló":"inactivo";return `<div class="caja-e ${s.active?"on":s.failed?"mal":""}"><span class="mono">${n}.service</span><b><span class="semaforo ${s.active?"on":s.failed?"mal":""}"></span>${est}</b><span>${s.enabled?"habilitado: arranca al encender":"deshabilitado"}</span></div>`}).join("")}
+LAB.alCambio(tablero);
+function unidad(){const v=id=>document.getElementById(id).value.trim();
+  document.getElementById("u-txt").textContent=`[Unit]\nDescription=${v("u-desc")}\nAfter=network.target\n\n[Service]\nExecStart=${v("u-exec")}\nUser=${v("u-user")}\nRestart=${v("u-rest")}\nRestartSec=5\n\n[Install]\nWantedBy=multi-user.target\n`}
+["u-nom","u-desc","u-exec","u-user","u-rest"].forEach(id=>{document.getElementById(id).addEventListener("input",unidad);document.getElementById(id).addEventListener("change",unidad)});unidad();
+LAB.iniciar({clave:"linux-s5-misiones",preparar,alListo:tablero,
+ misiones:[
+  {id:"status",g:"control",txt:"Mira el estado completo del servicio <code>ssh</code>.",pista:"<code>systemctl status ssh</code>",ok:sh=>H.usó(sh,/systemctl\s+status\s+ssh(\.service)?\s*$/)},
+  {id:"parar",g:"control",txt:"Detén <code>cron</code>, comprueba que quedó inactivo y vuelve a arrancarlo.",pista:"<code>sudo systemctl stop cron</code>, <code>systemctl is-active cron</code> y <code>sudo systemctl start cron</code>.",ok:sh=>H.orden(sh,[/systemctl\s+stop\s+cron/,/systemctl\s+start\s+cron/])&&sh.svcs.cron.active},
+  {id:"fallidos",g:"diagnostico",txt:"Lista los servicios que fallaron.",pista:"<code>systemctl --failed</code>",ok:sh=>sh.cmdLog.some(c=>/systemctl\s+(--failed|list-units)/.test(c.linea)&&/respaldo/.test(c.salida||""))},
+  {id:"leer",g:"diagnostico",txt:"Lee los registros de <code>respaldo</code> y descubre por qué falla.",pista:"<code>journalctl -u respaldo</code>. Busca la línea en rojo: dice qué archivo no encuentra.",ok:sh=>H.usó(sh,/journalctl\s+.*-\w*u\s*respaldo|journalctl\s+-xeu\s+respaldo/,{ok:true})},
+  {id:"arreglar",g:"diagnostico",txt:"Arregla <code>respaldo</code> y déjalo corriendo. El script correcto está en <code>~/scripts/respaldo.sh</code>.",pista:"Cópialo a donde lo espera la unidad (<code>sudo cp scripts/respaldo.sh /usr/local/bin/</code>), dale ejecución (<code>sudo chmod +x /usr/local/bin/respaldo.sh</code>) y <code>sudo systemctl restart respaldo</code>.",ok:sh=>sh.svcs.respaldo&&sh.svcs.respaldo.active},
+  {id:"crear",g:"propio",txt:"Instala el script <code>latido.sh</code> en <code>/usr/local/bin/</code> con permiso de ejecución.",pista:"<code>sudo cp latido.sh /usr/local/bin/</code> y <code>sudo chmod 755 /usr/local/bin/latido.sh</code>.",ok:sh=>{const n=sh.nodo("/usr/local/bin/latido.sh");return n&&n.m&0o111}},
+  {id:"unidad",g:"propio",txt:"Crea la unidad <code>/etc/systemd/system/latido.service</code> y haz que systemd la reconozca.",pista:"<code>sudo nano /etc/systemd/system/latido.service</code>, pega el texto del ejemplo, guarda (Ctrl+O) y sal (Ctrl+X). Luego <code>sudo systemctl daemon-reload</code>.",ok:sh=>sh.svcs.latido&&/ExecStart=\/usr\/local\/bin\/latido\.sh/.test(sh.leer("/etc/systemd/system/latido.service")||"")},
+  {id:"activar",g:"propio",txt:"Arranca <code>latido</code> y habilítalo para que arranque al encender, en una sola orden.",pista:"<code>sudo systemctl enable --now latido</code>",ok:sh=>sh.svcs.latido&&sh.svcs.latido.active&&sh.svcs.latido.enabled},
+  {id:"revive",g:"propio",txt:"Mata el proceso de <code>latido</code> con <code>kill -9</code> y comprueba que systemd lo revivió con otro PID.",pista:"El PID sale en <code>systemctl status latido</code> (Main PID). Luego <code>sudo kill -9 PID</code> y otra vez <code>systemctl status latido</code>. Funciona si en la unidad pusiste Restart=always u on-failure.",ok:sh=>H.usó(sh,/kill\s+-9\s+\d+/,{ok:true})&&sh.svcs.latido&&sh.svcs.latido.active&&sh.journal.some(e=>e.unit==="latido"&&/Scheduled restart/.test(e.msg))},
+  {id:"default",g:"target",txt:"Haz que este equipo arranque sin entorno gráfico.",pista:"<code>sudo systemctl set-default multi-user.target</code>",ok:sh=>sh.target==="multi-user.target"}
+ ]});
+LAB.quiz("quiz",[
+ {q:"Un servicio está 'enabled' pero 'inactive'. ¿Qué significa?",o:["Corre ahora pero no al encender","No corre ahora, pero arrancará al encender","Está roto"],c:1,e:"enable controla el arranque; start/stop, el momento presente."},
+ {q:"Creaste un .service nuevo y systemctl start dice 'Unit not found'. ¿Qué falta?",o:["sudo systemctl daemon-reload","Reiniciar el equipo","chmod 777 al archivo"],c:0,e:"systemd lee las unidades al cargar; daemon-reload le avisa que hay cambios."},
+ {q:"¿Qué orden muestra solo los errores del journal?",o:["journalctl -f","journalctl -p err","journalctl -b"],c:1,e:"-p filtra por prioridad: err y las más graves."},
+ {q:"¿Para qué sirve Restart=always?",o:["Reinicia el equipo cada noche","Si el proceso muere, systemd lo vuelve a arrancar","Arranca el servicio más rápido"],c:1,e:"Es lo que mantiene vivo un bot o un servidor aunque se caiga."},
+ {q:"Tu script de servicio termina enseguida (no tiene ciclo) y tiene Restart=always. ¿Qué pasa?",o:["Queda corriendo","systemd lo reinicia muchas veces y lo marca como fallido","Nada"],c:1,e:"Un servicio debe quedarse corriendo; si termina en bucle, systemd lo frena con start-limit-hit."},
+ {q:"¿Qué target arranca un servidor sin escritorio?",o:["graphical.target","multi-user.target","rescue.target"],c:1,e:"multi-user.target es consola y servicios, sin entorno gráfico."}
+]);

@@ -1,0 +1,162 @@
+archivo: scripts-y-cron.html
+titulo: Scripts de bash y tareas programadas
+semana: Semana 7 de 8
+nivel: intermedio
+fecha: 2026-12-05
+descripcion: Escribir scripts de bash con variables, argumentos, condiciones, ciclos y funciones; armar un respaldo automático con fecha y programarlo con cron, con un reloj que puedes adelantar para verlo ejecutarse.
+siguiente: proyecto-servidor.html|Proyecto final: tu propio servidor
+---
+<p>Todo lo que escribes en la terminal se puede guardar en un archivo y repetir: eso es un <strong>script</strong>. Y con <strong>cron</strong> lo pones a correr solo a la hora que quieras. Aquí empieza la automatización de verdad.</p>
+
+<section class="leccion" aria-labelledby="l1">
+<h2 id="l1">1. Tu primer script</h2>
+<pre><code>#!/bin/bash
+# hola.sh: mi primer script
+echo "Hola, $USER"
+echo "Hoy es $(date +%F) y estás en $(pwd)"</code></pre>
+<ol>
+<li>La primera línea, el <strong>shebang</strong> <code>#!/bin/bash</code>, dice qué intérprete lo ejecuta.</li>
+<li>Las líneas con <code>#</code> son comentarios.</li>
+<li><code>$(orden)</code> mete el resultado de una orden dentro del texto.</li>
+<li>Se crea con <code>nano hola.sh</code>, se le da permiso con <code>chmod +x hola.sh</code> y se ejecuta con <code>./hola.sh</code>.</li>
+</ol>
+<p>El <code>./</code> hace falta porque la carpeta actual no está en el PATH (la lista de lugares donde la shell busca programas). Es una medida de seguridad.</p>
+<h3>Variables y argumentos</h3>
+<div class="tabla-scroll"><table>
+<tr><th>Escribes</th><th>Significa</th></tr>
+<tr><td class="mono">nombre="Ana"</td><td>crea una variable. <strong>Sin espacios</strong> alrededor del =</td></tr>
+<tr><td class="mono">echo "$nombre"</td><td>usa la variable; las comillas dobles la expanden, las simples no</td></tr>
+<tr><td class="mono">$1 $2 … $#</td><td>los argumentos que recibe el script y cuántos son</td></tr>
+<tr><td class="mono">$?</td><td>código de salida de la última orden: 0 es éxito, otro número es error</td></tr>
+<tr><td class="mono">$((a + b))</td><td>aritmética entera</td></tr>
+<tr><td class="mono">${1:-mundo}</td><td>el argumento 1, o "mundo" si no lo dieron</td></tr>
+</table></div>
+<div class="cmds"><button class="ej" data-cmd="x=5; echo &quot;el doble de $x es $((x*2))&quot;">x=5; echo "el doble de $x es $((x*2))"</button><button class="ej" data-cmd="echo '$HOME' &quot;$HOME&quot;">echo '$HOME' "$HOME"</button><button class="ej" data-cmd="ls /noexiste; echo &quot;código: $?&quot;">ls /noexiste; echo "código: $?"</button></div>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="basico"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l2">
+<h2 id="l2">2. Decidir y repetir</h2>
+<div class="dos">
+<div><h3>if</h3>
+<pre><code>if [ -f "$1" ]; then
+  echo "$1 existe"
+else
+  echo "$1 no existe"
+fi</code></pre></div>
+<div><h3>for y while</h3>
+<pre><code>for f in *.txt; do
+  echo "procesando $f"
+done
+
+n=1
+while [ $n -le 3 ]; do
+  echo "vuelta $n"
+  n=$((n+1))
+done</code></pre></div>
+</div>
+<p>Los corchetes son una orden (<code>test</code>), por eso <strong>necesitan espacios</strong>: <code>[ -f x ]</code>, no <code>[-f x]</code>.</p>
+<div class="tabla-scroll"><table>
+<tr><th>Prueba</th><th>Es verdad si…</th><th>Prueba</th><th>Es verdad si…</th></tr>
+<tr><td class="mono">-f ruta</td><td>existe y es archivo</td><td class="mono">a -eq b</td><td>números iguales</td></tr>
+<tr><td class="mono">-d ruta</td><td>existe y es carpeta</td><td class="mono">a -lt b · -gt</td><td>menor · mayor</td></tr>
+<tr><td class="mono">-z "$x"</td><td>el texto está vacío</td><td class="mono">"$a" = "$b"</td><td>textos iguales</td></tr>
+<tr><td class="mono">-x ruta</td><td>se puede ejecutar</td><td class="mono">! prueba</td><td>lo contrario</td></tr>
+</table></div>
+<h3>Funciones</h3>
+<pre><code>avisar() {
+  echo "[$(date +%T)] $1"
+}
+avisar "empieza el respaldo"</code></pre>
+<p>Para depurar, <code>bash -n script.sh</code> revisa la sintaxis sin ejecutar. En tu equipo, <code>bash -x script.sh</code> muestra cada línea antes de ejecutarla.</p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="control"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l3">
+<h2 id="l3">3. Un script útil: respaldo con fecha</h2>
+<pre><code>#!/bin/bash
+# respaldo.sh: comprime Documentos en un archivo con la fecha del día
+destino="$HOME/respaldos"
+mkdir -p "$destino"
+archivo="$destino/documentos-$(date +%F).tar.gz"
+tar -czf "$archivo" "$HOME/Documentos"
+echo "Respaldo creado: $archivo"</code></pre>
+<p><code>tar -czf</code> significa: <strong>c</strong>rear, comprimir con g<strong>z</strong>ip, en el arc<strong>h</strong>ivo (<strong>f</strong>) que sigue. Para ver qué tiene: <code>tar -tzf archivo.tar.gz</code>.</p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="respaldo"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l4">
+<h2 id="l4">4. cron: que se ejecute solo</h2>
+<p>Cada usuario tiene su <strong>crontab</strong>, una tabla de tareas. Se edita con <code>crontab -e</code> y se lista con <code>crontab -l</code>. Cada línea tiene cinco campos de tiempo y luego la orden:</p>
+<pre><code>┌──── minuto (0-59)
+│  ┌───── hora (0-23)
+│  │ ┌────── día del mes (1-31)
+│  │ │ ┌─────── mes (1-12)
+│  │ │ │ ┌──────── día de la semana (0-7, 0 y 7 son domingo)
+30 2 * * * /home/estudiante/respaldo.sh</code></pre>
+<p>Prueba expresiones aquí. <code>*</code> es "todos", <code>*/15</code> "cada 15", <code>1-5</code> "de lunes a viernes", <code>8,12</code> "a las 8 y a las 12".</p>
+<div class="cron-campos" id="cron-campos"></div>
+<div class="botones" id="cron-ej"></div>
+<p class="caja" id="cron-exp" aria-live="polite"></p>
+<p class="aviso">cron no usa tu sesión: no conoce tu carpeta actual y tiene un PATH mínimo. Por eso en el crontab se escriben <strong>rutas completas</strong>, y conviene guardar lo que imprime: <code>… &gt;&gt; /home/estudiante/respaldo.log 2&gt;&amp;1</code>.</p>
+<h3>Adelanta el reloj</h3>
+<p>En el laboratorio no tienes que esperar hasta las 2:30 a. m.: avanza el reloj de la máquina simulada y cron ejecutará lo que toque.</p>
+<div class="botones"><button type="button" data-min="60">+1 hora</button><button type="button" data-min="1440">+1 día</button><button type="button" data-min="10080">+1 semana</button></div>
+<p class="caja" id="reloj" aria-live="polite"></p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="cron"></ol>
+<div class="real"><h3>En tu Debian real</h3>
+<ol>
+<li>Crea <code>~/bin</code>, guarda ahí tus scripts y agrégala al PATH en <code>~/.bashrc</code>: <code>export PATH="$HOME/bin:$PATH"</code>. Así los ejecutas por nombre, sin <code>./</code>.</li>
+<li>Programa el respaldo con <code>crontab -e</code> y, al día siguiente, revisa que se creó y lee <code>grep CRON /var/log/syslog</code> o <code>journalctl -u cron</code>.</li>
+<li>Sitio útil para comprobar expresiones: crontab.guru.</li>
+<li>systemd también programa tareas (los <em>timers</em>); cron sigue siendo lo más simple para empezar.</li>
+</ol></div>
+</section>
+<!--SCRIPT-->
+const H=LAB.H;
+const casa=sh=>sh.users.estudiante.home;
+function preparar(sh){
+  ["plan-de-area.txt","notas-8-2.csv","notas-8-3.csv","acta-reunion.txt"].forEach((f,i)=>sh.escribirCrudo("/home/estudiante/Documentos/"+f,"contenido de prueba "+i+"\n".repeat(1),0o644,"estudiante","estudiante",{kb:30+i*12}));
+}
+// explicador de cron
+const shCron=new SIM.Shell();
+const NOMBRES=["minuto","hora","día del mes","mes","día de la semana"];const campos=["30","2","*","*","*"];
+const cc=document.getElementById("cron-campos");NOMBRES.forEach((n,i)=>{const l=document.createElement("label");l.textContent=n;const inp=document.createElement("input");inp.type="text";inp.value=campos[i];inp.addEventListener("input",()=>{campos[i]=inp.value.trim()||"*";explicar()});l.appendChild(inp);cc.appendChild(l)});
+const EJ=[["30 2 * * *","todos los días 2:30"],["*/15 * * * *","cada 15 min"],["0 7 * * 1-5","lun a vie 7:00"],["0 18 * * 5","viernes 6 p. m."],["0 0 1 * *","el 1 de cada mes"],["0 8,12,16 * * *","3 veces al día"]];
+const ej=document.getElementById("cron-ej");EJ.forEach(([e,t])=>{const b=document.createElement("button");b.type="button";b.innerHTML=`<span class="mono">${e}</span><br><small>${t}</small>`;b.addEventListener("click",()=>{e.split(" ").forEach((v,i)=>{campos[i]=v;cc.querySelectorAll("input")[i].value=v});explicar()});ej.appendChild(b)});
+const DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+function explicar(){const out=document.getElementById("cron-exp");const expr=campos.join(" ");
+  const err=shCron.guardarCrontab("estudiante",expr+" true");
+  if(err){out.innerHTML=`<code>${LAB.esc(expr)}</code><br><span class="mal">Expresión no válida.</span> Revisa los rangos de cada campo.`;return}
+  const prox=[];let t=Math.ceil(LAB.sh?LAB.sh.t/60000:Date.UTC(2026,11,5,13,0)/60000)*60000;for(let k=0;k<60*24*400&&prox.length<5;k++,t+=60000){if(SIM.cronCoincide(expr,SIM.loc(t)))prox.push(t)}
+  out.innerHTML=`<code>${LAB.esc(expr)} orden</code><br>Próximas ejecuciones (hora del laboratorio):<br>`+prox.map(x=>{const d=SIM.loc(x);return `• ${DIAS[d.getUTCDay()]} ${d.getUTCDate()}/${d.getUTCMonth()+1} a las ${String(d.getUTCHours()).padStart(2,"0")}:${String(d.getUTCMinutes()).padStart(2,"0")}`}).join("<br>")}
+function reloj(sh){const d=SIM.loc(sh.t);document.getElementById("reloj").innerHTML=`Reloj de la máquina: <strong>${DIAS[d.getUTCDay()]} ${d.getUTCDate()}/${d.getUTCMonth()+1}, ${String(d.getUTCHours()).padStart(2,"0")}:${String(d.getUTCMinutes()).padStart(2,"0")}</strong>${sh.cronHechas?` · cron ha ejecutado ${sh.cronHechas} tarea${sh.cronHechas===1?"":"s"}`:""}`}
+document.querySelectorAll("[data-min]").forEach(b=>b.addEventListener("click",()=>{const sh=LAB.sh;const ej=sh.avanzarReloj(+b.dataset.min);sh.cronHechas=(sh.cronHechas||0)+ej.length;
+  LAB.abrir(false);const pant=document.getElementById("t-pant");const d=document.createElement("div");d.className="dim";
+  d.textContent=`⏩ El reloj avanzó ${b.textContent}. `+(ej.length?`cron ejecutó ${ej.length} tarea${ej.length===1?"":"s"}: `+[...new Set(ej.map(e=>e.cmd))].join(" · ")+(ej.some(e=>e.out.trim())?" — salida: "+ej.map(e=>e.out.trim()).filter(Boolean).slice(0,2).join(" | ").slice(0,200):""):"cron no tenía nada programado en ese lapso (revisa crontab -l).");
+  pant.appendChild(d);pant.scrollTop=pant.scrollHeight;LAB.correr("",false);reloj(sh);explicar()}));
+LAB.alCambio(reloj);
+explicar();
+LAB.iniciar({clave:"linux-s7-misiones",preparar,alListo:reloj,
+ misiones:[
+  {id:"hola",g:"basico",txt:"Crea <code>hola.sh</code> con el shebang, hazlo ejecutable y córrelo con <code>./hola.sh</code>.",pista:"<code>nano hola.sh</code>, pega el ejemplo, Ctrl+O, Ctrl+X; luego <code>chmod +x hola.sh</code> y <code>./hola.sh</code>.",ok:sh=>/^#!\/bin\/(ba)?sh/.test(sh.leer(casa(sh)+"/hola.sh")||"")&&sh.cmdLog.some(c=>/^\s*\.\/hola\.sh/.test(c.linea)&&c.status===0&&(c.salida||"").trim())},
+  {id:"args",g:"basico",txt:"Crea <code>saluda.sh</code> que salude al nombre que recibe como argumento: <code>./saluda.sh Ana</code> debe imprimir algo con <em>Ana</em>.",pista:"Dentro: <code>echo \"Hola, $1\"</code>. Pruébalo con distintos nombres.",ok:sh=>sh.cmdLog.some(c=>{const m=c.linea.match(/^\s*(?:\.\/|bash\s+)saluda\.sh\s+(\S+)/);return m&&c.status===0&&(c.salida||"").includes(m[1].replace(/["']/g,""))})&&/\$\{?1/.test(sh.leer(casa(sh)+"/saluda.sh")||"")},
+  {id:"existe",g:"control",txt:"Escribe <code>revisar.sh</code>: recibe una ruta y dice si existe o no. Pruébalo con una que exista y otra que no.",pista:"Usa el ejemplo del if con <code>-e</code> o <code>-f</code>. Pruébalo: <code>./revisar.sh /etc/hostname</code> y <code>./revisar.sh /nada</code>.",ok:sh=>{const t=sh.leer(casa(sh)+"/revisar.sh")||"";if(!/\bif\b/.test(t)||!/-[efd]\b/.test(t))return false;const runs=sh.cmdLog.filter(c=>/^\s*(\.\/|bash\s+)revisar\.sh\s+\S+/.test(c.linea)&&c.status===0).map(c=>c.salida||"");return runs.length>=2&&new Set(runs).size>=2}},
+  {id:"for",g:"control",txt:"Con un ciclo <code>for</code>, crea los archivos <code>dia1.txt</code> a <code>dia5.txt</code> en tu carpeta personal.",pista:"Directo en la terminal: <code>for i in 1 2 3 4 5; do touch dia$i.txt; done</code> (o <code>$(seq 1 5)</code>).",ok:sh=>[1,2,3,4,5].every(i=>sh.existe(casa(sh)+"/dia"+i+".txt"))&&H.usó(sh,/\bfor\b/)},
+  {id:"respaldo",g:"respaldo",txt:"Crea <code>~/respaldo.sh</code> con el ejemplo, ejecútalo y comprueba que generó el <em>.tar.gz</em> con la fecha de hoy.",pista:"Recuerda <code>chmod +x respaldo.sh</code>. Luego <code>ls -lh ~/respaldos</code>.",ok:sh=>{const n=sh.nodo(casa(sh)+"/respaldos");return !!n&&Object.keys(n.c).some(k=>/documentos-2026-12-\d\d\.tar\.gz/.test(k))&&H.usó(sh,/respaldo\.sh/,{ok:true})}},
+  {id:"crontab",g:"cron",txt:"Programa <code>respaldo.sh</code> para que corra todos los días a las 2:30 a. m., guardando lo que imprima en <code>~/respaldo.log</code>.",pista:"<code>crontab -e</code> y agrega al final: <code>30 2 * * * /home/estudiante/respaldo.sh &gt;&gt; /home/estudiante/respaldo.log 2&gt;&amp;1</code>. Revisa con <code>crontab -l</code>.",ok:sh=>/^\s*30\s+2\s+\*\s+\*\s+\*\s+\/home\/estudiante\/respaldo\.sh\b.*>>\s*\/home\/estudiante\/respaldo\.log/m.test(sh.crontabs.estudiante||"")},
+  {id:"avanzar",g:"cron",txt:"Adelanta el reloj y comprueba que cron hizo el respaldo solo: lee <code>~/respaldo.log</code>.",pista:"Pulsa «+1 día» y luego <code>cat respaldo.log</code> y <code>ls ~/respaldos</code>.",ok:sh=>/Respaldo creado/.test(sh.leer(casa(sh)+"/respaldo.log")||"")&&H.usó(sh,/respaldo\.log/,{ok:true})},
+  {id:"latido",g:"cron",txt:"Agrega otra tarea que escriba la hora en <code>~/latidos.log</code> cada 15 minutos, adelanta 1 hora y verifica que hay 4 líneas.",pista:"<code>*/15 * * * * date &gt;&gt; /home/estudiante/latidos.log</code>. Luego «+1 hora» y <code>wc -l latidos.log</code>.",ok:sh=>{const t=sh.leer(casa(sh)+"/latidos.log");return !!t&&t.trim().split("\n").length>=4&&/^\s*\*\/15\s/m.test(sh.crontabs.estudiante||"")}}
+ ]});
+LAB.quiz("quiz",[
+ {q:"¿Por qué falla nombre = \"Ana\" en bash?",o:["Faltan comillas simples","No debe haber espacios alrededor del =","nombre es una palabra reservada"],c:1,e:"Con espacios, bash cree que 'nombre' es una orden y '=' su argumento."},
+ {q:"¿Qué imprime echo '$HOME'?",o:["/home/estudiante","$HOME","Nada"],c:1,e:"Las comillas simples no expanden variables; las dobles sí."},
+ {q:"Una orden terminó bien. ¿Qué vale $??",o:["1","0","true"],c:1,e:"0 es éxito; cualquier otro número indica error."},
+ {q:"¿Qué significa 0 7 * * 1-5?",o:["Cada 7 minutos","De lunes a viernes a las 7:00","El día 7 de cada mes"],c:1,e:"Minuto 0, hora 7, cualquier día del mes, cualquier mes, días 1 a 5 (lunes a viernes)."},
+ {q:"Tu script funciona a mano pero no desde cron. ¿Lo más probable?",o:["cron está apagado siempre","Usa rutas relativas o depende de tu PATH","Falta sudo"],c:1,e:"cron corre con un entorno mínimo y desde tu carpeta personal; usa rutas completas."},
+ {q:"¿Qué hace [ -d \"$1\" ]?",o:["Borra el directorio $1","Es verdadero si $1 es un directorio que existe","Descarga $1"],c:1,e:"-d prueba si la ruta existe y es una carpeta."}
+]);

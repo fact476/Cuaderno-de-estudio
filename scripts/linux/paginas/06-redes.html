@@ -1,0 +1,129 @@
+archivo: redes-ssh-y-firewall.html
+titulo: Redes, SSH y cortafuegos
+semana: Semana 6 de 8
+nivel: intermedio
+fecha: 2026-12-05
+descripcion: Tu IP, la puerta de enlace y el DNS; cómo diagnosticar una red caída paso a paso; puertos abiertos con ss; entrar a otro equipo con SSH y llaves, y cerrar todo lo demás con el cortafuegos ufw.
+siguiente: scripts-y-cron.html|Scripts de bash y tareas programadas
+---
+<p>Una máquina sin escritorio casi siempre se usa a distancia. Esta semana conectas tu Debian a la red de forma consciente: sabes qué dirección tiene, cómo diagnosticar cuando no hay internet, cómo entrar por SSH con llaves y cómo dejar abierto solo lo necesario.</p>
+
+<section class="leccion" aria-labelledby="l1">
+<h2 id="l1">1. Tu lugar en la red</h2>
+<svg class="mapa-red" id="mapa" viewBox="0 0 680 220" role="img" aria-label="Mapa de la red del laboratorio"><title>Mapa de la red del laboratorio</title></svg>
+<div class="tabla-scroll"><table>
+<tr><th>Dato</th><th>Qué es</th><th>Cómo verlo</th></tr>
+<tr><td>Dirección IP</td><td>el número de tu equipo en la red local</td><td class="mono">ip a · hostname -I</td></tr>
+<tr><td>Máscara /24</td><td>los equipos 192.168.1.x son "vecinos" directos</td><td class="mono">ip a</td></tr>
+<tr><td>Puerta de enlace</td><td>el router: por ahí sale todo lo que va a internet</td><td class="mono">ip r</td></tr>
+<tr><td>DNS</td><td>traduce nombres como debian.org a números IP</td><td class="mono">cat /etc/resolv.conf</td></tr>
+</table></div>
+<div class="cmds"><button class="ej" data-cmd="ip a">ip a</button><button class="ej" data-cmd="ip r">ip r</button><button class="ej" data-cmd="cat /etc/resolv.conf">cat /etc/resolv.conf</button><button class="ej" data-cmd="nmcli device status">nmcli device status</button></div>
+<p>En <code>ip a</code> fíjate en la interfaz que no es <code>lo</code> (lo es el propio equipo, 127.0.0.1): la línea <code>inet</code> tiene tu IP. Si tienes Wi-Fi, <code>nmtui</code> te da un menú de texto para conectarte, o <code>nmcli device wifi connect "RED" password "CLAVE"</code>.</p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="ubicar"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l2">
+<h2 id="l2">2. "No hay internet": diagnóstico por escalones</h2>
+<p>Se prueba de adentro hacia afuera; el primer escalón que falla te dice dónde está el problema.</p>
+<div class="tabla-scroll"><table>
+<tr><th>Escalón</th><th>Prueba</th><th>Si falla…</th></tr>
+<tr><td>1. Interfaz</td><td class="mono">ip a</td><td>sin <code>inet</code> o en DOWN: cable, Wi-Fi o NetworkManager</td></tr>
+<tr><td>2. Router</td><td class="mono">ping -c 3 192.168.1.1</td><td>problema de la red local</td></tr>
+<tr><td>3. Internet por número</td><td class="mono">ping -c 3 1.1.1.1</td><td>el router no tiene salida</td></tr>
+<tr><td>4. Nombres</td><td class="mono">ping -c 3 debian.org</td><td>si el 3 funcionó y este no: falla el DNS</td></tr>
+</table></div>
+<div class="botones"><button type="button" id="romper">Simular que se cae la red</button></div>
+<p class="caja" id="romper-txt">Cuando pulses el botón, la red de la máquina simulada se apagará. Usa los escalones para descubrir qué pasó y vuelve a encenderla.</p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="diagnostico"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l3">
+<h2 id="l3">3. Puertos: qué está escuchando</h2>
+<p>Cada servicio de red espera conexiones en un <strong>puerto</strong>: SSH en el 22, la web en el 80 y 443. <code>sudo ss -tulpn</code> lista todo lo que escucha: <code>t</code> TCP, <code>u</code> UDP, <code>l</code> escuchando, <code>p</code> qué programa, <code>n</code> números en vez de nombres.</p>
+<div class="cmds"><button class="ej" data-cmd="sudo ss -tulpn">sudo ss -tulpn</button><button class="ej" data-cmd="ss -tn">ss -tn</button></div>
+<p>En la columna de dirección, <code>0.0.0.0</code> significa "acepto desde cualquier red" y <code>127.0.0.1</code> "solo desde este mismo equipo". Una base de datos debería escuchar solo en 127.0.0.1.</p>
+</section>
+
+<section class="leccion" aria-labelledby="l4">
+<h2 id="l4">4. SSH con llaves</h2>
+<p>SSH abre una terminal cifrada en otro equipo: <code>ssh usuario@IP</code>. Con contraseña funciona, pero lo correcto es usar un <strong>par de llaves</strong>: una privada que nunca sale de tu equipo y una pública que copias al servidor. Es más seguro y no tienes que escribir contraseñas.</p>
+<div class="flujo"><span class="n">ssh-keygen -t ed25519</span><span class="f">→</span><span class="n">ssh-copy-id usuario@servidor</span><span class="f">→</span><span class="n">ssh usuario@servidor</span><span class="f">→</span><span class="n">desactivar contraseñas</span></div>
+<p>En este laboratorio hay otro equipo, <code>servidor-lab</code> (192.168.1.50), para practicar. La primera vez que te conectas, SSH te muestra la huella del servidor y pregunta si confías: se responde <code>yes</code> (en inglés).</p>
+<p class="aviso">Antes de desactivar las contraseñas, comprueba que entras con llave. Si no, te quedas por fuera de tu propio servidor.</p>
+<p>La configuración del servidor SSH está en <code>/etc/ssh/sshd_config</code>. Las dos líneas que más se endurecen:</p>
+<pre><code>PermitRootLogin no
+PasswordAuthentication no</code></pre>
+<p>Ojo: las líneas que empiezan con <code>#</code> son comentarios y no tienen efecto. Después de editar, <code>sudo sshd -t</code> revisa que no haya errores y <code>sudo systemctl restart ssh</code> aplica el cambio.</p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="ssh"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l5">
+<h2 id="l5">5. Cortafuegos con ufw</h2>
+<p><code>ufw</code> decide qué conexiones de entrada se aceptan. La política sana: <strong>negar todo lo que entra</strong> y abrir solo lo que usas.</p>
+<pre><code>sudo apt install ufw
+sudo ufw default deny incoming
+sudo ufw allow ssh          # ¡antes de activarlo!
+sudo ufw enable
+sudo ufw status numbered</code></pre>
+<p>Prueba qué vería alguien que intenta conectarse a esta máquina desde tu portátil (192.168.1.20):</p>
+<div class="botones" id="probar"></div>
+<div class="tabla-scroll"><table id="probar-res"><tr><th>Puerto</th><th>Resultado</th><th>Por qué</th></tr></table></div>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="ufw"></ol>
+<div class="real"><h3>En tu Debian real</h3>
+<ol>
+<li>Instala el servidor SSH si no lo tienes: <code>sudo apt install openssh-server</code>, y busca la IP con <code>hostname -I</code>.</li>
+<li>Desde tu otro computador (Windows 10/11 trae <code>ssh</code> en PowerShell): <code>ssh tuusuario@IP</code>.</li>
+<li>Crea llaves en ese computador con <code>ssh-keygen -t ed25519</code> y cópialas con <code>ssh-copy-id</code> (en Windows se copia a mano el contenido del .pub a <code>~/.ssh/authorized_keys</code> del Debian).</li>
+<li>Cuando entres sin contraseña, desactiva <code>PasswordAuthentication</code> y activa <code>ufw</code> permitiendo SSH primero.</li>
+<li>Consejo: en el router, reserva la IP del Debian (DHCP estático) para que no cambie.</li>
+</ol></div>
+</section>
+<!--SCRIPT-->
+const H=LAB.H;
+const casa=sh=>sh.users.estudiante.home;
+function mapa(sh){const s=document.getElementById("mapa");const C=v=>getComputedStyle(document.documentElement).getPropertyValue("--"+v).trim();
+  const up=sh.net.up;const col=up?C("alza"):C("baja");const tinta=C("tinta"),suave=C("suave"),regla=C("regla");
+  const caja=(x,y,t1,t2,on=true)=>`<rect x="${x}" y="${y}" width="150" height="56" rx="8" fill="${suave}" stroke="${on?tinta:C("baja")}" stroke-width="1.5"/><text x="${x+75}" y="${y+24}" text-anchor="middle" font-size="15" font-weight="700" fill="${tinta}">${t1}</text><text x="${x+75}" y="${y+44}" text-anchor="middle" font-size="13" fill="${tinta}">${t2}</text>`;
+  s.innerHTML=`<title>Mapa de la red del laboratorio</title>
+  <line x1="340" y1="56" x2="340" y2="90" stroke="${regla}" stroke-width="3"/>
+  <line x1="340" y1="146" x2="95" y2="160" stroke="${regla}" stroke-width="3"/><line x1="340" y1="146" x2="585" y2="160" stroke="${regla}" stroke-width="3"/>
+  <line x1="340" y1="146" x2="340" y2="160" stroke="${col}" stroke-width="3" ${up?"":'stroke-dasharray="6 5"'}/>
+  ${caja(265,0,"Internet","1.1.1.1 · debian.org")}${caja(265,90,"Router","192.168.1.1 (puerta)")}
+  ${caja(20,160,"Tu portátil","192.168.1.20")}${caja(265,160,"debian-lab (tú)",up?sh.net.ip:"sin red",up)}${caja(510,160,"servidor-lab","192.168.1.50")}`}
+LAB.alCambio(mapa);
+document.getElementById("romper").addEventListener("click",()=>{const sh=LAB.sh;sh.net.up=false;sh.log("NetworkManager","<info>  device (enp0s3): state change: activated -> unavailable (reason 'carrier-changed')",6,undefined,"NetworkManager");sh.log("NetworkManager","<info>  manager: NetworkManager state is now DISCONNECTED",6,undefined,"NetworkManager");
+  sh.redRota=true;document.getElementById("romper-txt").textContent="Listo: la red de debian-lab se cayó. Empieza por el escalón 1 en la terminal. Pista final: NetworkManager se controla con nmcli.";mapa(sh);LAB.abrir(true)});
+const PUERTOS=[[22,"SSH"],[80,"web"],[3306,"MySQL"]];
+function probar(sh){const t=document.getElementById("probar-res");t.innerHTML="<tr><th>Puerto</th><th>Resultado</th><th>Por qué</th></tr>"+PUERTOS.map(([p,n])=>{const r=sh.externo(p);return `<tr><td class="n">${p} <small>${n}</small></td><td><span class="etiqueta ${r.ok?"ok":"mal"}">${r.ok?"responde":"no llega"}</span></td><td>${r.motivo}${sh.ufw.active?"":" (ufw inactivo)"}</td></tr>`}).join("")}
+const pb=document.getElementById("probar");const b0=document.createElement("button");b0.type="button";b0.textContent="Probar los puertos 22, 80 y 3306 desde el portátil";b0.addEventListener("click",()=>probar(LAB.sh));pb.appendChild(b0);
+LAB.alCambio(probar);
+LAB.iniciar({clave:"linux-s6-misiones",
+ preparar(sh){sh.instalarServicio("nginx",true);sh.pkgs.nginx={v:SIM.REPO.nginx.v,auto:false};sh.pkgs["nginx-common"]={v:SIM.REPO["nginx-common"].v,auto:true};sh.prepararNginx();sh.syncBins();
+   sh.svcs.mariadb={d:"MariaDB 11.8 database server",active:true,enabled:true,exec:"/usr/sbin/mariadbd",ports:[[3306,"tcp","mariadbd"]],user:"mysql"};sh.users.mysql={uid:104,gid:110,home:"/nonexistent",shell:"/bin/false",pass:null,nombre:"MySQL Server"};sh.groups.mysql={gid:110,m:[]};
+   const p=sh.proc("mysql","/usr/sbin/mariadbd","mariadb");sh.svcs.mariadb.pid=p.pid;sh.svcs.mariadb.since=sh.t},
+ alListo:sh=>{mapa(sh);probar(sh)},
+ misiones:[
+  {id:"ip",g:"ubicar",txt:"Averigua la dirección IP de esta máquina.",pista:"<code>ip a</code> (línea inet de enp0s3) o <code>hostname -I</code>.",ok:sh=>sh.cmdLog.some(c=>/^\s*(ip\s+a|ip\s+addr|hostname\s+-I|ifconfig)/.test(c.linea)&&/192\.168\.1\.37/.test(c.salida||""))},
+  {id:"gw",g:"ubicar",txt:"Averigua cuál es la puerta de enlace (el router).",pista:"<code>ip r</code>: la línea que empieza con <em>default via</em>.",ok:sh=>sh.cmdLog.some(c=>/^\s*ip\s+r/.test(c.linea)&&/default via/.test(c.salida||""))},
+  {id:"ping",g:"ubicar",txt:"Comprueba que llegas a <code>debian.org</code> enviando exactamente 4 paquetes.",pista:"<code>ping -c 4 debian.org</code>. Sin <code>-c</code>, en tu equipo real ping no para hasta que pulses Ctrl+C.",ok:sh=>sh.cmdLog.some(c=>/ping\s+-c\s*4\s+(www\.)?debian\.org/.test(c.linea)&&c.status===0)},
+  {id:"caida",g:"diagnostico",txt:"Pulsa «Simular que se cae la red», encuentra en qué escalón falla y vuelve a tener internet.",pista:"<code>ip a</code> muestra la interfaz en DOWN y sin inet. NetworkManager está apagado: <code>sudo nmcli networking on</code>. Comprueba con <code>ping -c 3 debian.org</code>.",ok:sh=>sh.redRota&&sh.net.up&&H.orden(sh,[/nmcli\s+(networking|radio\s+wifi)\s+on|ip\s+link\s+set.*\bup\b/,/^\s*ping\b/])},
+  {id:"puertos",g:"ssh",txt:"Lista los puertos que escuchan en esta máquina <strong>con el programa</strong> que usa cada uno.",pista:"Hace falta sudo para ver los programas: <code>sudo ss -tulpn</code>.",ok:sh=>sh.cmdLog.some(c=>/ss\s+-\w*p/.test(c.linea)&&/users:\(\("sshd"/.test(c.salida||""))},
+  {id:"llave",g:"ssh",txt:"Crea un par de llaves SSH de tipo ed25519.",pista:"<code>ssh-keygen -t ed25519</code> y Enter a todo (la frase de paso es opcional pero recomendada).",ok:sh=>sh.existe(casa(sh)+"/.ssh/id_ed25519.pub")},
+  {id:"copiar",g:"ssh",txt:"Copia tu llave pública a <code>servidor-lab</code> y entra sin contraseña.",pista:"<code>ssh-copy-id estudiante@servidor-lab</code> (pide la contraseña una última vez) y luego <code>ssh estudiante@servidor-lab</code>.",ok:sh=>sh.keys.copiada==="servidor-lab"&&sh.journal.some(e=>/Accepted publickey/.test(e.msg))},
+  {id:"endurecer",g:"ssh",txt:"En <code>/etc/ssh/sshd_config</code> prohíbe el acceso de root y las contraseñas, y aplica el cambio.",pista:"<code>sudo nano /etc/ssh/sshd_config</code>: cambia las líneas a <code>PermitRootLogin no</code> y <code>PasswordAuthentication no</code> <strong>sin el #</strong>. Guarda y <code>sudo systemctl restart ssh</code>.",ok:sh=>{const n=sh.nodo("/etc/ssh/sshd_config");if(!n)return false;const t=sh.leerNodo(n);return /^\s*PermitRootLogin\s+no\b/m.test(t)&&/^\s*PasswordAuthentication\s+no\b/m.test(t)&&sh.cmdLog.some(c=>/systemctl\s+(restart|reload)\s+ssh/.test(c.linea)&&c.status===0&&c.t>=n.mt)&&sh.svcs.ssh.active}},
+  {id:"ufw",g:"ufw",txt:"Instala <code>ufw</code>, permite SSH y web (80) y actívalo.",pista:"<code>sudo apt install ufw</code>, <code>sudo ufw allow ssh</code>, <code>sudo ufw allow 80/tcp</code>, <code>sudo ufw enable</code>.",ok:sh=>sh.ufw.active&&sh.externo(22).ok&&sh.externo(80).ok},
+  {id:"mysql",g:"ufw",txt:"Comprueba con el botón de prueba que la base de datos (3306) ya no se ve desde el portátil, pero SSH y web sí.",pista:"Con ufw activo y la política por defecto en deny, el 3306 queda cerrado si no lo permitiste. Revisa con <code>sudo ufw status verbose</code>.",ok:sh=>sh.ufw.active&&!sh.externo(3306).ok&&sh.externo(22).ok&&sh.externo(80).ok&&H.usó(sh,/ufw\s+status/,{ok:true})}
+ ]});
+LAB.quiz("quiz",[
+ {q:"ping 1.1.1.1 responde, pero ping debian.org dice 'Nombre o servicio desconocido'. ¿Qué falla?",o:["El cable","El DNS","El router"],c:1,e:"Si llegas por número pero no por nombre, la traducción de nombres (DNS) es el problema."},
+ {q:"¿Qué parte de un par de llaves SSH se copia al servidor?",o:["La privada (id_ed25519)","La pública (id_ed25519.pub)","Las dos"],c:1,e:"La privada nunca sale de tu equipo; la pública se agrega a authorized_keys del servidor."},
+ {q:"¿Qué debes hacer ANTES de sudo ufw enable en un servidor remoto?",o:["sudo ufw allow ssh","Reiniciar","Desinstalar nginx"],c:0,e:"Si activas el cortafuegos sin permitir SSH, cortas tu propia conexión."},
+ {q:"En sshd_config dice '#PasswordAuthentication no'. ¿Están desactivadas las contraseñas?",o:["Sí","No, la línea está comentada","Solo para root"],c:1,e:"El # convierte la línea en comentario; hay que quitarlo y reiniciar ssh."},
+ {q:"ss -tulpn muestra 127.0.0.1:5432. ¿Desde dónde se puede conectar?",o:["Desde cualquier equipo","Solo desde la misma máquina","Solo desde el router"],c:1,e:"127.0.0.1 es la propia máquina; nadie de afuera llega a ese puerto."},
+ {q:"¿Qué es la puerta de enlace?",o:["El equipo por el que sale el tráfico a otras redes, normalmente el router","El servidor DNS","El puerto 22"],c:0,e:"ip r la muestra en la línea default via."}
+]);

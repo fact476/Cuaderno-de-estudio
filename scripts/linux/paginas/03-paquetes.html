@@ -1,0 +1,127 @@
+archivo: paquetes-y-procesos.html
+titulo: Paquetes y procesos
+semana: Semana 3 de 8
+nivel: básico
+fecha: 2026-12-05
+descripcion: Instalar, actualizar y quitar programas con apt; ver qué está corriendo con ps y top, detener procesos con señales y revisar disco y memoria con df, du y free.
+siguiente: texto-y-tuberias.html|Texto, tuberías y redirecciones
+---
+<p>En Debian no se descargan instaladores de páginas web: los programas vienen de los <strong>repositorios</strong> oficiales, firmados y probados, y los maneja <code>apt</code>. Y cuando algo pone lento el equipo, hay que saber encontrar el proceso culpable.</p>
+
+<section class="leccion" aria-labelledby="l0">
+<h2 id="l0">Estado de tu Debian de laboratorio</h2>
+<p>Estos indicadores se actualizan con lo que hagas en la terminal.</p>
+<div class="medidores">
+<div class="medidor"><span>Paquetes instalados</span><b id="e-paq">–</b></div>
+<div class="medidor"><span>Actualizaciones pendientes</span><b id="e-act">–</b></div>
+<div class="medidor"><span>Uso de CPU</span><b id="e-cpu">–</b></div>
+<div class="medidor"><span>Procesos</span><b id="e-proc">–</b></div>
+<div class="medidor"><span>Disco usado en /</span><b id="e-disco">–</b></div>
+</div>
+</section>
+
+<section class="leccion" aria-labelledby="l1">
+<h2 id="l1">1. Cómo funciona apt</h2>
+<p>Tu equipo guarda una <strong>lista</strong> de los paquetes que hay en los repositorios (definidos en <code>/etc/apt/sources.list</code>). Esa lista envejece, así que el ciclo siempre empieza por refrescarla.</p>
+<div class="flujo" aria-label="Ciclo de apt">
+<span class="n">sudo apt update</span><span class="f">→</span><span class="n">apt list --upgradable</span><span class="f">→</span><span class="n">sudo apt upgrade</span><span class="f">→</span><span class="n">sudo apt install …</span>
+</div>
+<div class="tabla-scroll"><table>
+<tr><th>Orden</th><th>Qué hace</th></tr>
+<tr><td class="mono">sudo apt update</td><td>descarga la lista nueva; <strong>no instala nada</strong></td></tr>
+<tr><td class="mono">sudo apt upgrade</td><td>instala las versiones nuevas de lo que ya tienes</td></tr>
+<tr><td class="mono">sudo apt install htop</td><td>instala un programa y lo que necesite (dependencias)</td></tr>
+<tr><td class="mono">sudo apt remove sl</td><td>lo desinstala dejando su configuración</td></tr>
+<tr><td class="mono">sudo apt purge sl</td><td>lo desinstala con su configuración</td></tr>
+<tr><td class="mono">sudo apt autoremove</td><td>borra dependencias que ya nadie usa</td></tr>
+<tr><td class="mono">apt search texto · apt show p</td><td>buscar y ver detalles (no necesitan sudo)</td></tr>
+</table></div>
+<p><code>apt-get</code> es la versión antigua y estable para scripts; <code>dpkg</code> es la herramienta de bajo nivel que de verdad instala los <em>.deb</em>. En el día a día, <code>apt</code>.</p>
+<div class="cmds"><button class="ej" data-cmd="cat /etc/apt/sources.list">cat /etc/apt/sources.list</button><button class="ej" data-cmd="apt update">apt update</button><button class="ej" data-cmd="apt search monitor">apt search monitor</button><button class="ej" data-cmd="apt show tmux">apt show tmux</button><button class="ej" data-cmd="dpkg -l | head -n 8">dpkg -l | head -n 8</button></div>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="apt"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l2">
+<h2 id="l2">2. Procesos: qué está corriendo</h2>
+<p>Cada programa en ejecución es un <strong>proceso</strong> con un número único, el <strong>PID</strong>. El PID 1 es <code>systemd</code>, el que arranca todo lo demás.</p>
+<div class="tabla-scroll"><table>
+<tr><th>Columna de ps aux</th><th>Significa</th></tr>
+<tr><td class="mono">USER</td><td>quién lo ejecuta</td></tr>
+<tr><td class="mono">PID</td><td>su número; lo necesitas para detenerlo</td></tr>
+<tr><td class="mono">%CPU / %MEM</td><td>cuánto procesador y memoria usa</td></tr>
+<tr><td class="mono">STAT</td><td>R corriendo, S dormido esperando algo, Z zombi</td></tr>
+<tr><td class="mono">COMMAND</td><td>la orden que lo lanzó</td></tr>
+</table></div>
+<div class="cmds"><button class="ej" data-cmd="ps aux">ps aux</button><button class="ej" data-cmd="top">top</button><button class="ej" data-cmd="ps aux | sort -k3 -nr | head -n 5">ps aux | sort -k3 -nr | head -n 5</button><button class="ej" data-cmd="pgrep -l cron">pgrep -l cron</button><button class="ej" data-cmd="uptime">uptime</button></div>
+<h3>Señales: pedir y obligar</h3>
+<div class="tarjetas">
+<div class="tarjeta"><h3>kill PID</h3><p>Envía <strong>TERM (15)</strong>: le pide al programa que termine ordenadamente, guardando lo que tenga pendiente. Siempre primero esta.</p></div>
+<div class="tarjeta"><h3>kill -9 PID</h3><p>Envía <strong>KILL (9)</strong>: el núcleo lo corta en seco, sin que pueda guardar nada. Para procesos que ignoran la petición.</p></div>
+<div class="tarjeta"><h3>killall nombre</h3><p>Lo mismo pero por nombre, a todos los que se llamen así. <code>pkill</code> busca por parte del nombre.</p></div>
+</div>
+<h3>Primer y segundo plano</h3>
+<p>Si terminas una orden con <code>&amp;</code>, corre en <strong>segundo plano</strong> y te devuelve la terminal: <code>sleep 300 &amp;</code>. <code>jobs</code> los lista. En tu equipo, <kbd>Ctrl</kbd>+<kbd>C</kbd> detiene lo que está en primer plano.</p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="procesos"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l3">
+<h2 id="l3">3. Disco y memoria</h2>
+<div class="tarjetas">
+<div class="tarjeta"><h3>df -h</h3><p>Espacio usado y libre de cada disco. Fíjate en la línea montada en <code>/</code>.</p></div>
+<div class="tarjeta"><h3>du -sh ruta</h3><p>Cuánto ocupa una carpeta. <code>du -sh *</code> lo dice para cada cosa del directorio actual.</p></div>
+<div class="tarjeta"><h3>free -h</h3><p>Memoria RAM. Mira <em>disponible</em>, no <em>libre</em>: Linux usa la RAM sobrante como caché y la suelta cuando hace falta.</p></div>
+</div>
+<div class="cmds"><button class="ej" data-cmd="df -h">df -h</button><button class="ej" data-cmd="free -h">free -h</button><button class="ej" data-cmd="du -sh /var/*">du -sh /var/*</button><button class="ej" data-cmd="du -sh ~/*">du -sh ~/*</button></div>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="disco"></ol>
+<div class="real"><h3>En tu Debian real</h3>
+<ol>
+<li><code>sudo apt update &amp;&amp; sudo apt upgrade</code> una vez por semana. El <code>&amp;&amp;</code> ejecuta la segunda solo si la primera salió bien.</li>
+<li>Instala <code>htop</code>, <code>tree</code>, <code>ncdu</code> y <code>tmux</code>: son las herramientas que más vas a usar sin escritorio.</li>
+<li>Abre <code>htop</code>, ordena por memoria con <kbd>F6</kbd> y sal con <kbd>q</kbd>. Con <code>ncdu /</code> encuentras qué llena el disco.</li>
+<li>Revisa lo que has instalado: <code>cat /var/log/apt/history.log</code>.</li>
+</ol></div>
+</section>
+<!--SCRIPT-->
+const H=LAB.H;
+const casa=sh=>sh.users.estudiante.home;
+function estado(sh){const $=id=>document.getElementById(id);
+  $("e-paq").textContent=612+Object.keys(sh.pkgs).length;
+  const n=Object.keys(sh.upgradable).length;$("e-act").textContent=sh.aptUpdated?n:"¿? (falta apt update)";$("e-act").className=sh.aptUpdated&&n===0?"ok":n?"mal":"";
+  const cpu=Math.min(100,sh.procs.reduce((s,p)=>s+p.cpu,0)/4);$("e-cpu").textContent=cpu.toFixed(0)+" %";$("e-cpu").className=cpu>20?"mal":"ok";
+  $("e-proc").textContent=sh.procs.length+88;
+  const usado=12.6+sh.tamTotal(sh.root)/1073741824-0.06;$("e-disco").textContent=usado.toFixed(1).replace(".",",")+" de 58 GB";
+}
+LAB.alCambio(estado);
+LAB.iniciar({clave:"linux-s3-misiones",
+ preparar(sh){
+  const p=sh.proc("estudiante","/usr/bin/python3 procesar-fotos.py --todo",null,null,97.8,6.2);p.terco=true;p.start=sh.t-3600e3;
+  sh.proc("root","/usr/sbin/rsyslogd -n",null,null,0.1,0.2);
+  sh.escribirCrudo("/home/estudiante/Descargas/clase-grabada-final.mp4","",0o644,"estudiante","estudiante",{kb:2200000});
+  sh.escribirCrudo("/home/estudiante/Descargas/guia.pdf","",0o644,"estudiante","estudiante",{kb:840});
+  sh.escribirCrudo("/home/estudiante/Descargas/tareas.zip","",0o644,"estudiante","estudiante",{kb:12000});
+ },
+ alListo:estado,
+ misiones:[
+  {id:"update",g:"apt",txt:"Actualiza la lista de paquetes.",pista:"<code>sudo apt update</code>. Sin sudo verás el error de bloqueo.",ok:sh=>sh.aptUpdated},
+  {id:"lista",g:"apt",txt:"Mira qué paquetes tienen versión nueva.",pista:"<code>apt list --upgradable</code>",ok:sh=>sh.aptUpdated&&H.usó(sh,/apt\s+list\s+--upgradable/,{ok:true})},
+  {id:"upgrade",g:"apt",txt:"Instala todas las actualizaciones pendientes.",pista:"<code>sudo apt upgrade</code> y responde S.",ok:sh=>sh.aptUpdated&&Object.keys(sh.upgradable).length===0&&H.usó(sh,/apt(-get)?\s+(full-|dist-)?upgrade/)},
+  {id:"htop",g:"apt",txt:"Instala <code>htop</code> y <code>tree</code> en una sola orden.",pista:"Puedes poner varios paquetes seguidos: <code>sudo apt install htop tree</code>.",ok:sh=>sh.pkgs.htop&&sh.pkgs.tree&&H.usó(sh,/apt(-get)?\s+install\s+.*\b(htop\s+.*tree|tree\s+.*htop)\b/)},
+  {id:"buscar",g:"apt",txt:"Busca con <code>apt search</code> un programa que divida la terminal en varias (es un <em>multiplexor</em>) e instálalo.",pista:"<code>apt search multiplexor</code> y luego instala lo que encuentres.",ok:sh=>H.usó(sh,/apt\s+search\s+\S+/,{ok:true})&&sh.pkgs.tmux},
+  {id:"purge",g:"apt",txt:"Instala el paquete <code>sl</code>, pruébalo y luego quítalo por completo, con su configuración.",pista:"<code>sudo apt install sl</code>, <code>sl</code> y después <code>sudo apt purge sl</code>.",ok:sh=>!sh.pkgs.sl&&H.usó(sh,/apt(-get)?\s+install.*\bsl\b/)&&H.usó(sh,/apt(-get)?\s+purge.*\bsl\b/)},
+  {id:"culpable",g:"procesos",txt:"Algo tiene la CPU al máximo. Encuentra el proceso culpable.",pista:"<code>top</code> o <code>ps aux | sort -k3 -nr | head</code>: el que más %CPU usa sale primero.",ok:sh=>sh.cmdLog.some(c=>/^\s*(ps|top|htop|btop)\b/.test(c.linea)&&/procesar-fotos/.test(c.salida||""))},
+  {id:"matar",g:"procesos",txt:"Detenlo. Primero pídeselo con buenas maneras; si no obedece, oblígalo.",pista:"<code>kill PID</code> (el número de la segunda columna). Si sigue vivo, <code>kill -9 PID</code>. Revisa con <code>ps aux</code>.",ok:sh=>!sh.procs.some(p=>/procesar-fotos/.test(p.cmd))&&H.usó(sh,/^\s*kill\s+(-15\s+|-TERM\s+)?\d+\s*$/)},
+  {id:"fondo",g:"procesos",txt:"Lanza <code>sleep 300</code> en segundo plano, búscalo y termínalo por su PID.",pista:"<code>sleep 300 &amp;</code> te muestra el PID entre corchetes; luego <code>kill</code> con ese número.",ok:sh=>H.usó(sh,/sleep\s+\d+\s*&\s*$/)&&!sh.procs.some(p=>/^sleep/.test(p.cmd))&&H.usó(sh,/^\s*(kill|pkill|killall)\b/,{ok:true})},
+  {id:"df",g:"disco",txt:"Averigua cuánto espacio libre le queda al disco principal.",pista:"<code>df -h</code> y mira la columna Disp de la línea <code>/</code>.",ok:sh=>H.usó(sh,/^\s*df\s+-\w*h/,{ok:true})},
+  {id:"grande",g:"disco",txt:"En tus <code>Descargas</code> hay algo enorme. Encuéntralo midiendo tamaños y bórralo.",pista:"<code>du -sh ~/Descargas/*</code> o <code>ls -lhS ~/Descargas</code> (S ordena por tamaño). Luego <code>rm</code> con el nombre (usa Tab).",ok:sh=>!sh.existe(casa(sh)+"/Descargas/clase-grabada-final.mp4")&&H.usó(sh,/^\s*(du|ls|ncdu)\b.*Descargas/,{ok:true})}
+ ]});
+LAB.quiz("quiz",[
+ {q:"Corriste sudo apt update. ¿Qué se instaló?",o:["Todas las actualizaciones","Nada: solo se renovó la lista de paquetes","El núcleo nuevo"],c:1,e:"update refresca la lista; upgrade es el que instala."},
+ {q:"¿Qué diferencia a remove de purge?",o:["purge también borra la configuración","remove es más rápido","purge borra los archivos de los usuarios"],c:0,e:"remove deja los archivos de configuración por si reinstalas; purge los quita."},
+ {q:"Un proceso ignora kill PID. ¿Qué haces?",o:["Reiniciar el equipo","kill -9 PID","sudo apt remove"],c:1,e:"La señal 9 (KILL) no se puede ignorar; el núcleo lo termina."},
+ {q:"free -h muestra poca memoria libre pero mucha disponible. ¿Hay problema?",o:["Sí, falta RAM","No, Linux usa la RAM sobrante como caché y la libera si hace falta","Sí, hay un virus"],c:1,e:"La columna que importa es disponible."},
+ {q:"¿Qué hace sudo apt update && sudo apt upgrade?",o:["Las dos a la vez en paralelo","La segunda solo si la primera terminó bien","La segunda solo si la primera falló"],c:1,e:"&& encadena: sigue solo si la orden anterior salió con éxito."},
+ {q:"¿Qué orden te dice cuánto ocupa la carpeta /var/log?",o:["df -h /var/log","du -sh /var/log","free -h"],c:1,e:"du mide carpetas; df mide discos completos."}
+]);

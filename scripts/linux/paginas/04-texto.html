@@ -1,0 +1,124 @@
+archivo: texto-y-tuberias.html
+titulo: Texto, tuberías y redirecciones
+semana: Semana 4 de 8
+nivel: intermedio
+fecha: 2026-12-05
+descripcion: Redirigir la salida a archivos, encadenar órdenes con tuberías y analizar registros reales con grep, sort, uniq, wc, cut, sed y awk, con un constructor de tuberías paso a paso.
+siguiente: servicios-y-registros.html|Servicios con systemd y registros
+---
+<p>La idea más poderosa de Linux: <strong>programas pequeños que hacen una sola cosa y se conectan entre sí</strong>. Con media docena de herramientas de texto puedes responder preguntas como "¿qué IP intentó entrar más veces?" en una línea.</p>
+
+<section class="leccion" aria-labelledby="l1">
+<h2 id="l1">1. Entrada, salida y errores</h2>
+<p>Todo programa tiene tres canales: <strong>entrada</strong> (stdin, 0), <strong>salida</strong> (stdout, 1) y <strong>errores</strong> (stderr, 2). Por defecto la entrada es el teclado y las dos salidas van a la pantalla, pero puedes redirigirlas.</p>
+<svg class="grafico" viewBox="0 0 640 170" role="img" aria-label="Los tres canales de un programa"><title>stdin entra al programa; stdout y stderr salen</title>
+<rect x="250" y="55" width="140" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="320" y="91" text-anchor="middle" font-size="17" fill="currentColor">programa</text>
+<line x1="70" y1="85" x2="245" y2="85" stroke="currentColor" stroke-width="2" marker-end="url(#fl)"/><text x="60" y="80" text-anchor="end" font-size="14" fill="currentColor">0 stdin</text><text x="60" y="98" text-anchor="end" font-size="12" fill="currentColor" opacity=".7">teclado o &lt;</text>
+<line x1="395" y1="70" x2="560" y2="40" stroke="#1c6e52" stroke-width="2.5" marker-end="url(#fl)"/><text x="570" y="38" font-size="14" fill="#1c6e52">1 stdout</text><text x="570" y="55" font-size="12" fill="currentColor" opacity=".7">&gt;  &gt;&gt;  |</text>
+<line x1="395" y1="100" x2="560" y2="130" stroke="#b8432f" stroke-width="2.5" marker-end="url(#fl)"/><text x="570" y="135" font-size="14" fill="#b8432f">2 stderr</text><text x="570" y="152" font-size="12" fill="currentColor" opacity=".7">2&gt;  2&gt;&amp;1</text>
+<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs></svg>
+<div class="tabla-scroll"><table>
+<tr><th>Escribes</th><th>Pasa</th></tr>
+<tr><td class="mono">orden &gt; archivo</td><td>la salida va al archivo, <strong>reemplazando</strong> lo que tenía</td></tr>
+<tr><td class="mono">orden &gt;&gt; archivo</td><td>la salida se <strong>agrega</strong> al final</td></tr>
+<tr><td class="mono">orden &lt; archivo</td><td>el archivo entra como si lo escribieras</td></tr>
+<tr><td class="mono">orden 2&gt; errores.txt</td><td>solo los errores van al archivo</td></tr>
+<tr><td class="mono">orden 2&gt;/dev/null</td><td>los errores desaparecen (/dev/null se traga todo)</td></tr>
+<tr><td class="mono">orden &gt; todo.txt 2&gt;&amp;1</td><td>salida y errores juntos al mismo archivo</td></tr>
+</table></div>
+<div class="cmds"><button class="ej" data-cmd="ls /etc /noexiste">ls /etc /noexiste</button><button class="ej" data-cmd="ls /etc /noexiste 2>/dev/null">ls /etc /noexiste 2&gt;/dev/null</button><button class="ej" data-cmd="echo uno > prueba.txt; echo dos >> prueba.txt; cat prueba.txt">echo uno &gt; prueba.txt; echo dos &gt;&gt; prueba.txt; cat prueba.txt</button></div>
+<p class="aviso">Un solo <code>&gt;</code> borra el contenido anterior sin preguntar. Si querías agregar, son dos: <code>&gt;&gt;</code>.</p>
+</section>
+
+<section class="leccion" aria-labelledby="l2">
+<h2 id="l2">2. Tuberías: la salida de uno es la entrada del otro</h2>
+<p>La barra vertical <code>|</code> conecta la salida de una orden con la entrada de la siguiente. Arma aquí una tubería sobre el registro del servidor web y mira qué sale en cada paso.</p>
+<div class="caja mono" id="tb-linea" aria-live="polite"></div>
+<div class="etapas" id="tb-ops" role="group" aria-label="Etapas disponibles"></div>
+<div class="botones"><button type="button" id="tb-quitar">Quitar la última</button><button type="button" id="tb-borrar">Empezar de nuevo</button><button type="button" id="tb-llevar">Ejecutar en la terminal</button></div>
+<div id="tb-salidas"></div>
+<p class="clave">La receta clásica para contar repeticiones: <code>sort | uniq -c | sort -nr</code>. <code>uniq</code> solo junta líneas iguales que estén seguidas, por eso primero se ordena.</p>
+</section>
+
+<section class="leccion" aria-labelledby="l3">
+<h2 id="l3">3. Las herramientas</h2>
+<div class="tarjetas">
+<div class="tarjeta"><h3>grep</h3><p>Filtra líneas que contienen un patrón. <code>-i</code> ignora mayúsculas, <code>-v</code> invierte, <code>-c</code> cuenta, <code>-n</code> numera, <code>-r</code> busca en carpetas, <code>-E</code> permite <code>a|b</code>.</p></div>
+<div class="tarjeta"><h3>sort y uniq</h3><p><code>sort</code> ordena (<code>-n</code> numérico, <code>-r</code> al revés, <code>-k 2</code> por la columna 2). <code>uniq -c</code> cuenta repetidos seguidos.</p></div>
+<div class="tarjeta"><h3>wc</h3><p>Cuenta: <code>-l</code> líneas, <code>-w</code> palabras. <code>grep error app.log | wc -l</code>.</p></div>
+<div class="tarjeta"><h3>cut</h3><p>Saca columnas: <code>cut -d',' -f2</code> separa por comas y toma la segunda.</p></div>
+<div class="tarjeta"><h3>sed</h3><p>Edita al vuelo: <code>sed 's/viejo/nuevo/g'</code> reemplaza; <code>sed '/patrón/d'</code> borra líneas; <code>-i</code> cambia el archivo.</p></div>
+<div class="tarjeta"><h3>awk</h3><p>Trabaja por columnas: <code>awk '{print $1}'</code> la primera; <code>awk -F',' '{s+=$4} END {print s}'</code> suma la cuarta.</p></div>
+</div>
+<p>Los datos de práctica están en <code>~/registros</code>: <code>acceso.log</code> (visitas a un servidor web), <code>ventas.csv</code> y <code>app.log</code>.</p>
+<div class="cmds"><button class="ej" data-cmd="ls -l registros">ls -l registros</button><button class="ej" data-cmd="head -n 3 registros/acceso.log">head -n 3 registros/acceso.log</button><button class="ej" data-cmd="grep -c &quot; 404 &quot; registros/acceso.log">grep -c " 404 " registros/acceso.log</button><button class="ej" data-cmd="cut -d',' -f2 registros/ventas.csv | sort | uniq -c">cut -d',' -f2 registros/ventas.csv | sort | uniq -c</button><button class="ej" data-cmd="awk '{print $9}' registros/acceso.log | sort | uniq -c">awk '{print $9}' registros/acceso.log | sort | uniq -c</button><button class="ej" data-cmd="grep -i error registros/app.log | head -n 3">grep -i error registros/app.log | head -n 3</button></div>
+<p>En <code>acceso.log</code> cada línea tiene este orden (separado por espacios): <code>$1</code> IP, <code>$4</code> fecha, <code>$6</code> método, <code>$7</code> ruta, <code>$9</code> código de respuesta (200 bien, 404 no existe, 401 sin autorización, 500 error del servidor) y <code>$10</code> bytes enviados.</p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="texto"></ol>
+<div class="real"><h3>En tu Debian real</h3>
+<p>Prueba lo mismo con registros de verdad: <code>sudo journalctl -u ssh | grep -i "failed" | tail</code>, <code>grep -c processor /proc/cpuinfo</code> (núcleos de tu CPU) o <code>ls /usr/bin | wc -l</code> (cuántos programas tienes). Cuando un comando se vuelva largo, guárdalo como script: es lo que harás en la semana 7.</p></div>
+</section>
+<!--SCRIPT-->
+const H=LAB.H;
+const casa=sh=>sh.users.estudiante.home;
+// datos simulados, siempre iguales
+function azar(seed){let a=seed;return()=>{a=(a*1103515245+12345)&0x7fffffff;return a/0x7fffffff}}
+const R=azar(7);
+const IPS=["192.168.1.20","192.168.1.20","192.168.1.20","10.0.0.8","10.0.0.8","10.0.0.8","10.0.0.8","172.16.4.2","172.16.4.2","181.58.12.9","45.155.205.3","45.155.205.3","45.155.205.3","45.155.205.3","45.155.205.3","192.168.1.31"];
+const RUTAS=[["GET","/",200],["GET","/blog",200],["GET","/contacto",200],["GET","/img/logo.png",200],["GET","/admin",401],["POST","/login",401],["GET","/wp-login.php",404],["GET","/.env",404],["GET","/api/datos",500],["GET","/blog/linux",200]];
+let LOG="";for(let i=0;i<48;i++){const ip=IPS[Math.floor(R()*IPS.length)];let r=RUTAS[Math.floor(R()*RUTAS.length)];if(ip==="45.155.205.3")r=R()<0.5?["GET","/wp-login.php",404]:R()<0.5?["GET","/.env",404]:["POST","/login",401];
+  const m=String(1+Math.floor(i*59/48)).padStart(2,"0");const b=r[2]===200?Math.floor(400+R()*4600):r[2]===500?0:Math.floor(60+R()*200);
+  LOG+=`${ip} - - [05/Dec/2026:07:${m}:${String(Math.floor(R()*60)).padStart(2,"0")} -0500] "${r[0]} ${r[1]} HTTP/1.1" ${r[2]} ${b} "-" "Mozilla/5.0"\n`}
+const PROD=["cuaderno","lapicero","marcador","regla","cuaderno","borrador","cuaderno","marcador"];
+let CSV="fecha,producto,cantidad,total\n";for(let i=0;i<20;i++){const p=PROD[Math.floor(R()*PROD.length)];const c=1+Math.floor(R()*6);const pr={cuaderno:4500,lapicero:1200,marcador:3800,regla:2000,borrador:800}[p];CSV+=`2026-12-0${1+Math.floor(i/5)},${p},${c},${c*pr}\n`}
+const NIV=["INFO","INFO","INFO","WARN","ERROR","info","Error"];let APP="";for(let i=0;i<30;i++){const n=NIV[Math.floor(R()*NIV.length)];APP+=`2026-12-05 07:${String(10+i).padStart(2,"0")}:00 ${n} ${n.toUpperCase()==="ERROR"?"no se pudo conectar a la base de datos":n.toUpperCase()==="WARN"?"respuesta lenta: 2300 ms":"petición atendida"}\n`}
+// respuestas esperadas
+const lineasLog=LOG.trim().split("\n");
+const cuenta={};lineasLog.forEach(l=>{const ip=l.split(" ")[0];cuenta[ip]=(cuenta[ip]||0)+1});
+const top=Object.entries(cuenta).sort((a,b)=>b[1]-a[1]);
+const ipsUnicas=Object.keys(cuenta).sort();
+const n404=lineasLog.filter(l=>l.split(" ")[8]==="404");
+const totalVentas=CSV.trim().split("\n").slice(1).reduce((s,l)=>s+ +l.split(",")[3],0);
+const errores=APP.split("\n").filter(l=>/error/i.test(l)).length;
+function preparar(sh){
+  sh.mkdirp("/home/estudiante/registros");sh.chownR("/home/estudiante/registros","estudiante","estudiante");
+  sh.escribirCrudo("/home/estudiante/registros/acceso.log",LOG,0o644,"estudiante","estudiante");
+  sh.escribirCrudo("/home/estudiante/registros/ventas.csv",CSV,0o644,"estudiante","estudiante");
+  sh.escribirCrudo("/home/estudiante/registros/app.log",APP,0o644,"estudiante","estudiante");
+}
+// constructor de tuberías
+const OPS=[["cat registros/acceso.log","inicio"],["grep \" 404 \"","filtra los 404"],["grep -v 192.168","quita la red local"],["awk '{print $1}'","solo la IP"],["awk '{print $7}'","solo la ruta"],["sort","ordena"],["uniq -c","cuenta repetidos"],["sort -nr","mayor a menor"],["head -n 3","las 3 primeras"],["wc -l","cuenta líneas"]];
+let etapas=["cat registros/acceso.log"];const sim=new SIM.Shell({preparar});
+function pintarTubo(){
+  document.getElementById("tb-linea").textContent=etapas.join(" | ");
+  const box=document.getElementById("tb-salidas");box.innerHTML="";
+  etapas.forEach((_,i)=>{const cmd=etapas.slice(0,i+1).join(" | ");let out=sim.capturar(cmd);const ls=out.split("\n").filter(Boolean);
+    const h=document.createElement("p");h.style.margin="10px 0 0";h.innerHTML=`<strong>Paso ${i+1}:</strong> <code>${LAB.esc(etapas[i])}</code> → ${ls.length} línea${ls.length===1?"":"s"}`;box.appendChild(h);
+    const pre=document.createElement("div");pre.className="salida-etapa";pre.textContent=ls.slice(0,12).join("\n")+(ls.length>12?`\n… (${ls.length-12} más)`:"");box.appendChild(pre)});
+  document.querySelectorAll("#tb-ops button").forEach(b=>b.disabled=b.dataset.c.startsWith("cat")?etapas.length>0:etapas.length===0);
+}
+const ops=document.getElementById("tb-ops");OPS.forEach(([c,t])=>{const b=document.createElement("button");b.type="button";b.dataset.c=c;b.innerHTML=`${LAB.esc(c)}<br><small style="font-family:var(--f-texto);color:var(--grafito)">${t}</small>`;b.addEventListener("click",()=>{etapas.push(c);pintarTubo()});ops.appendChild(b)});
+document.getElementById("tb-quitar").addEventListener("click",()=>{etapas.pop();pintarTubo()});
+document.getElementById("tb-borrar").addEventListener("click",()=>{etapas=["cat registros/acceso.log"];pintarTubo()});
+document.getElementById("tb-llevar").addEventListener("click",()=>{if(!etapas.length)return;LAB.abrir(false);LAB.correr("cd ~; "+etapas.join(" | "))});
+pintarTubo();
+LAB.iniciar({clave:"linux-s4-misiones",preparar,
+ misiones:[
+  {id:"lineas",g:"texto",txt:"¿Cuántas visitas registra <code>acceso.log</code>? Cuenta sus líneas.",pista:"<code>wc -l registros/acceso.log</code>",ok:sh=>sh.cmdLog.some(c=>/wc\s+-l/.test(c.linea)&&/acceso\.log/.test(c.linea)&&new RegExp("^\\s*"+lineasLog.length+"\\b").test(c.salida||""))},
+  {id:"r404",g:"texto",txt:"Guarda en <code>~/no-encontrados.txt</code> solo las líneas con código 404.",pista:"<code>grep \" 404 \" registros/acceso.log &gt; no-encontrados.txt</code>. Los espacios alrededor evitan coincidir con otros números que contengan 404.",ok:sh=>{const t=sh.leer(casa(sh)+"/no-encontrados.txt");if(!t)return false;const l=t.trim().split("\n");return l.length===n404.length&&l.every(x=>x.split(" ")[8]==="404")}},
+  {id:"agregar",g:"texto",txt:"Agrega al final de ese mismo archivo las líneas con código 500, <strong>sin borrar</strong> las que ya tiene.",pista:"Ahora con dos signos: <code>grep \" 500 \" registros/acceso.log &gt;&gt; no-encontrados.txt</code>.",ok:sh=>{const t=sh.leer(casa(sh)+"/no-encontrados.txt");if(!t)return false;const l=t.trim().split("\n");const n500=lineasLog.filter(x=>x.split(" ")[8]==="500").length;return l.filter(x=>x.split(" ")[8]==="404").length===n404.length&&l.filter(x=>x.split(" ")[8]==="500").length===n500}},
+  {id:"ips",g:"texto",txt:"Crea <code>~/ips.txt</code> con las IP que visitaron el sitio, una por línea, ordenadas y sin repetir.",pista:"<code>awk '{print $1}' registros/acceso.log | sort | uniq &gt; ips.txt</code> (o <code>sort -u</code>).",ok:sh=>{const t=sh.leer(casa(sh)+"/ips.txt");return !!t&&t.trim().split("\n").map(x=>x.trim()).join(",")===ipsUnicas.join(",")}},
+  {id:"top",g:"texto",txt:"Muestra las <strong>3 IP con más visitas</strong>, con su número, de mayor a menor.",pista:"La receta: <code>awk '{print $1}' … | sort | uniq -c | sort -nr | head -n 3</code>. Puedes armarla arriba y llevarla a la terminal.",ok:sh=>sh.cmdLog.some(c=>{const ls=(c.salida||"").trim().split("\n");return ls.length===3&&new RegExp("^\\s*"+top[0][1]+"\\s+"+top[0][0].replace(/\./g,"\\.")).test(ls[0])})},
+  {id:"silencio",g:"texto",txt:"Busca con <code>grep -r</code> la palabra <em>root</em> dentro de <code>/etc</code> sin que aparezcan los errores de permiso.",pista:"Redirige el canal 2: <code>grep -r root /etc 2&gt;/dev/null</code>.",ok:sh=>H.usó(sh,/grep\s+.*-\w*r.*\/etc.*2>\s*\/dev\/null/)},
+  {id:"sed",g:"texto",txt:"Crea <code>~/ventas-pyc.csv</code>, una copia de <code>ventas.csv</code> separada por punto y coma en vez de comas.",pista:"<code>sed 's/,/;/g' registros/ventas.csv &gt; ventas-pyc.csv</code>. Sin la <code>g</code> solo cambiaría la primera coma de cada línea.",ok:sh=>sh.leer(casa(sh)+"/ventas-pyc.csv")===CSV.replace(/,/g,";")},
+  {id:"suma",g:"texto",txt:"Calcula con <code>awk</code> el total vendido (suma de la columna <em>total</em> de <code>ventas.csv</code>).",pista:"El separador es la coma y total es la cuarta columna: <code>awk -F',' '{s+=$4} END {print s}' registros/ventas.csv</code>.",ok:sh=>sh.cmdLog.some(c=>/awk/.test(c.linea)&&new RegExp("\\b"+totalVentas+"\\b").test(c.salida||""))},
+  {id:"errores",g:"texto",txt:"¿Cuántas líneas de <code>app.log</code> son errores? Ojo: unas dicen <em>ERROR</em> y otras <em>Error</em>.",pista:"<code>grep -ic error registros/app.log</code> (i ignora mayúsculas, c cuenta).",ok:sh=>sh.cmdLog.some(c=>/grep/.test(c.linea)&&/-\w*i/.test(c.linea)&&new RegExp("^\\s*"+errores+"\\s*$").test((c.salida||"").trim()))}
+ ]});
+LAB.quiz("quiz",[
+ {q:"¿Qué diferencia hay entre > y >>?",o:["Ninguna","> reemplaza el contenido; >> agrega al final","> es para errores"],c:1,e:"Con un solo > pierdes lo que tenía el archivo."},
+ {q:"¿Por qué se pone sort antes de uniq -c?",o:["Por estética","uniq solo junta líneas iguales que estén seguidas","Porque uniq no lee archivos"],c:1,e:"Si las repetidas están dispersas, uniq las cuenta por separado."},
+ {q:"¿Qué hace 2>/dev/null?",o:["Borra el archivo","Descarta los mensajes de error","Guarda los errores en un archivo llamado null"],c:1,e:"El canal 2 (errores) va a /dev/null, que lo descarta."},
+ {q:"En awk '{print $3}', ¿qué es $3?",o:["La tercera línea","La tercera columna de cada línea","El tercer archivo"],c:1,e:"awk divide cada línea en campos; $3 es el tercero y $0 la línea completa."},
+ {q:"¿Qué muestra grep -v 200 acceso.log?",o:["Las líneas con 200","Las líneas que NO contienen 200","Cuántas líneas tienen 200"],c:1,e:"-v invierte el filtro."},
+ {q:"¿Cuál orden cambia el archivo original?",o:["sed 's/a/b/g' f.txt","sed -i 's/a/b/g' f.txt","sed -n 'p' f.txt"],c:1,e:"Sin -i, sed solo muestra el resultado en pantalla."}
+]);

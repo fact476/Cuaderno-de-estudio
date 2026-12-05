@@ -1,0 +1,103 @@
+archivo: proyecto-servidor.html
+titulo: "Proyecto final: tu propio servidor"
+semana: Semana 8 de 8
+nivel: avanzado
+fecha: 2026-12-05
+descripcion: Proyecto que junta las ocho semanas: dejar un Debian recién instalado como servidor web seguro, con usuario administrador, SSH con llaves, cortafuegos, una página propia en nginx, un monitor como servicio de systemd y respaldos con cron.
+siguiente: ../index.html|Volver al cuaderno
+---
+<p>Te entregan un Debian recién instalado. Tu trabajo: dejarlo como un servidor de verdad, igual que harías con tu máquina de prueba o con un VPS. No hay ejemplos para copiar: cada misión usa algo de las semanas anteriores. El tablero de abajo muestra el estado del servidor en vivo.</p>
+
+<section class="leccion" aria-labelledby="l0">
+<h2 id="l0">Tablero del servidor</h2>
+<div class="estado-svc" id="tablero" aria-live="polite"></div>
+<p class="caja" id="tablero-red"></p>
+</section>
+
+<section class="leccion" aria-labelledby="l1">
+<h2 id="l1">Fase 1: la base</h2>
+<p>Lo primero en cualquier servidor nuevo: ponerlo al día y dejar de trabajar con el usuario de instalación. Crea un administrador propio con sudo; en un servidor real, luego entrarías siempre con ese.</p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="base"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l2">
+<h2 id="l2">Fase 2: el sitio web</h2>
+<p>Instala <code>nginx</code>. Debian lo arranca y habilita solo. La página por defecto vive en <code>/var/www/html</code>; reemplázala con una tuya (un <code>index.html</code> con al menos un <code>&lt;h1&gt;</code>). Desde el propio servidor, <code>curl localhost</code> te muestra lo que verían los visitantes.</p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="web"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l3">
+<h2 id="l3">Fase 3: cerrar puertas</h2>
+<p>Llaves SSH, nada de contraseñas ni de root por SSH, y un cortafuegos que solo deje pasar SSH y web. El orden importa: si activas ufw antes de permitir SSH en un servidor remoto, te quedas por fuera.</p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="seguridad"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l4">
+<h2 id="l4">Fase 4: que se cuide solo</h2>
+<p>Un script de monitoreo que corra como servicio (si se cae, systemd lo levanta) y un respaldo diario de la página con cron, ejecutado por root.</p>
+<p>Idea para el monitor: un ciclo que cada 5 minutos agregue a <code>/var/log/monitor.log</code> la fecha, la carga (<code>uptime</code>) y el espacio libre (<code>df -h /</code>). Para el respaldo: <code>tar -czf /var/backups/web-$(date +%F).tar.gz /var/www/html</code>. En el crontab, el signo <code>%</code> tiene un significado especial: escríbelo como <code>\%</code>, o mejor, pon el respaldo en un script.</p>
+<div class="botones"><button type="button" id="reloj-dia">Adelantar el reloj del servidor 1 día</button></div>
+<p class="caja" id="reloj-txt" aria-live="polite">El reloj sirve para ver a cron trabajar sin esperar a la madrugada.</p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="auto"></ol>
+<div class="real"><h3>Hazlo en tu máquina real</h3>
+<p>Repite el proyecto completo en tu Debian de prueba. Ve anotando en un archivo <code>~/bitacora-servidor.md</code> cada orden y por qué la usaste: esa bitácora es tu manual para la próxima vez y la mejor prueba de lo aprendido. Cuando todo funcione, desde tu otro computador abre en el navegador <code>http://IP-de-tu-Debian</code> y verás tu página.</p>
+<p>Siguientes pasos naturales: <strong>fail2ban</strong> para bloquear intentos repetidos de SSH, <strong>HTTPS</strong> con certbot cuando tengas un dominio, y <strong>actualizaciones automáticas</strong> de seguridad con el paquete unattended-upgrades.</p></div>
+</section>
+<!--SCRIPT-->
+const H=LAB.H;
+function preparar(sh){sh.log("kernel","Instalación nueva de Debian 13 completada",6,0)}
+const C={
+ actualizado:sh=>sh.aptUpdated&&Object.keys(sh.upgradable).length===0,
+ admin:sh=>sh.users.admin&&!!sh.users.admin.pass&&sh.groups.sudo.m.includes("admin"),
+ nginx:sh=>sh.svcs.nginx&&sh.svcs.nginx.active,
+ pagina:sh=>{const t=sh.leer("/var/www/html/index.html")||"";return /<h1[^>]*>[^<]{3,}<\/h1>/i.test(t)},
+ llaves:sh=>sh.existe(sh.users.estudiante.home+"/.ssh/id_ed25519.pub"),
+ sshd:sh=>{const t=sh.leer("/etc/ssh/sshd_config")||"";const n=sh.nodo("/etc/ssh/sshd_config");return /^\s*PermitRootLogin\s+no\b/m.test(t)&&/^\s*PasswordAuthentication\s+no\b/m.test(t)&&sh.svcs.ssh.active&&sh.cmdLog.some(c=>/systemctl\s+(restart|reload)\s+ssh/.test(c.linea)&&c.status===0&&c.t>=n.mt)},
+ ufw:sh=>sh.ufw.active&&sh.externo(22).ok&&sh.externo(80).ok&&sh.ufw.defIn!=="allow",
+ monitor:sh=>{const s=sh.svcs.monitor;return !!s&&s.active&&s.enabled&&s.restart&&s.restart!=="no"},
+ monlog:sh=>/\S/.test(sh.leer("/var/log/monitor.log")||""),
+ respaldo:sh=>/\/var\/www/.test(sh.crontabs.root||"")&&/tar\b|respaldo|backup/.test(sh.crontabs.root||""),
+ respaldoHecho:sh=>{const n=sh.nodo("/var/backups");return !!n&&Object.keys(n.c).some(k=>/\.tar\.gz$/.test(k))},
+ limpio:sh=>!Object.values(sh.svcs).some(s=>s.failed)
+};
+function tablero(sh){const caja=(ok,t,d)=>`<div class="caja-e ${ok?"on":"mal"}"><b><span class="semaforo ${ok?"on":"mal"}"></span>${t}</b><span>${d}</span></div>`;
+  document.getElementById("tablero").innerHTML=[
+   caja(C.actualizado(sh),"Actualizado",sh.aptUpdated?Object.keys(sh.upgradable).length+" pendientes":"falta apt update"),
+   caja(C.admin(sh),"Administrador",sh.users.admin?("admin "+(sh.groups.sudo.m.includes("admin")?"con sudo":"sin sudo")):"no existe"),
+   caja(C.nginx(sh)&&C.pagina(sh),"Sitio web",!sh.svcs.nginx?"nginx no instalado":!sh.svcs.nginx.active?"nginx detenido":C.pagina(sh)?"página propia":"página por defecto"),
+   caja(C.ufw(sh),"Cortafuegos",sh.ufw.active?"activo, "+sh.ufw.rules.length+" reglas":sh.ufw.installed?"instalado, inactivo":"no instalado"),
+   caja(C.sshd(sh)&&C.llaves(sh),"SSH",(C.llaves(sh)?"llaves listas":"sin llaves")+" · "+(C.sshd(sh)?"sin contraseñas":"acepta contraseñas")),
+   caja(C.monitor(sh),"Monitor",sh.svcs.monitor?(sh.svcs.monitor.active?"activo":"inactivo")+(sh.svcs.monitor.enabled?", habilitado":""):"no existe"),
+   caja(C.respaldo(sh),"Respaldos",C.respaldo(sh)?"programado en cron de root":"sin programar"),
+   caja(C.limpio(sh),"Servicios",C.limpio(sh)?"ninguno fallido":"hay servicios fallidos")].join("");
+  const vis=[22,80,443,3306].filter(p=>sh.externo(p).ok);
+  document.getElementById("tablero-red").innerHTML=`Desde otro equipo de la red se ve${vis.length===1?"":"n"}: <strong>${vis.length?vis.map(p=>"puerto "+p).join(", "):"ningún puerto"}</strong>${sh.ufw.active?"":" · sin cortafuegos todo lo que escucha queda expuesto"}.`}
+LAB.alCambio(tablero);
+document.getElementById("reloj-dia").addEventListener("click",()=>{const sh=LAB.sh;const ej=sh.avanzarReloj(1440);
+  document.getElementById("reloj-txt").textContent=ej.length?`Pasó un día. cron ejecutó: ${[...new Set(ej.map(e=>e.u+": "+e.cmd))].join(" · ")}`:"Pasó un día y cron no tenía nada que ejecutar. Revisa sudo crontab -l.";
+  LAB.correr("",false)});
+LAB.iniciar({clave:"linux-s8-misiones",preparar,alListo:tablero,saludo:"Servidor recién instalado. Empieza por la fase 1.",
+ misiones:[
+  {id:"actualizar",g:"base",txt:"Pon el sistema al día: lista de paquetes nueva y todas las actualizaciones instaladas.",pista:"Semana 3: update y luego upgrade, con sudo.",ok:C.actualizado},
+  {id:"admin",g:"base",txt:"Crea el usuario <code>admin</code>, con contraseña, que pueda usar sudo.",pista:"Semana 2: adduser y usermod -aG sudo. Compruébalo con <code>id admin</code>.",ok:C.admin},
+  {id:"utiles",g:"base",txt:"Instala las herramientas de trabajo sin escritorio: <code>htop</code>, <code>tmux</code> y <code>curl</code>.",pista:"Una sola orden de apt con los tres nombres (curl quizá ya esté).",ok:sh=>sh.pkgs.htop&&sh.pkgs.tmux&&sh.pkgs.curl},
+  {id:"nginx",g:"web",txt:"Instala nginx y comprueba que el servicio está activo.",pista:"Semana 3 para instalar y semana 5 para revisar con systemctl status.",ok:sh=>C.nginx(sh)&&H.usó(sh,/systemctl\s+(status|is-active)\s+nginx/)},
+  {id:"pagina",g:"web",txt:"Reemplaza la página de inicio por una tuya con un título <code>&lt;h1&gt;</code> y compruébala con <code>curl localhost</code>.",pista:"<code>sudo nano /var/www/html/index.html</code>. Ojo: la carpeta es de root.",ok:sh=>C.pagina(sh)&&sh.cmdLog.some(c=>/curl\s+(http:\/\/)?(localhost|127\.0\.0\.1)/.test(c.linea)&&/<h1/i.test(c.salida||"")&&!/Welcome to nginx/.test(c.salida||""))},
+  {id:"llaves",g:"seguridad",txt:"Crea tus llaves SSH ed25519.",pista:"Semana 6.",ok:C.llaves},
+  {id:"sshd",g:"seguridad",txt:"Prohíbe en SSH el acceso de root y las contraseñas, valida la configuración y aplica el cambio.",pista:"Edita <code>/etc/ssh/sshd_config</code> con sudo, quita los #, revisa con <code>sudo sshd -t</code> y reinicia ssh.",ok:sh=>C.sshd(sh)&&H.usó(sh,/sshd\s+-t/,{ok:true})},
+  {id:"ufw",g:"seguridad",txt:"Activa el cortafuegos dejando pasar solo SSH y web.",pista:"Semana 6: instala ufw, allow ssh, allow 80/tcp, enable. El tablero te dice qué puertos se ven desde afuera.",ok:C.ufw},
+  {id:"monitor",g:"auto",txt:"Crea el servicio <code>monitor</code>: un script en <code>/usr/local/bin/monitor.sh</code> que escriba en <code>/var/log/monitor.log</code>, que arranque al encender y se reinicie si se cae.",pista:"Semana 5 (unidad, daemon-reload, enable --now) y semana 7 (el script con while true). Sin User= en la unidad corre como root, que es lo que necesita para escribir en /var/log.",ok:sh=>C.monitor(sh)&&C.monlog(sh)},
+  {id:"respaldo",g:"auto",txt:"Programa en el crontab de <strong>root</strong> un respaldo diario de <code>/var/www</code> hacia <code>/var/backups</code>, adelanta el reloj un día y comprueba que se creó.",pista:"<code>sudo crontab -e</code>, por ejemplo <code>0 3 * * * tar -czf /var/backups/web-$(date +\\%F).tar.gz /var/www/html</code>. Luego el botón de adelantar el reloj y <code>ls -l /var/backups</code>.",ok:sh=>C.respaldo(sh)&&C.respaldoHecho(sh)},
+  {id:"final",g:"auto",txt:"Revisión final: ningún servicio fallido y lee los últimos 20 registros del sistema.",pista:"<code>systemctl --failed</code> y <code>journalctl -n 20</code>.",ok:sh=>C.limpio(sh)&&H.usó(sh,/systemctl\s+(--failed|list-units)/)&&H.usó(sh,/journalctl\s+.*-n\s*20/)}
+ ]});
+LAB.quiz("quiz",[
+ {q:"¿Por qué crear un usuario admin en vez de usar siempre root?",o:["Porque root es más lento","Cada acción queda a nombre de alguien y sudo obliga a pensar antes de lo peligroso","Porque Debian no tiene root"],c:1,e:"Trabajar sin privilegios por defecto reduce errores graves y deja rastro de quién hizo qué."},
+ {q:"Instalaste nginx pero desde tu portátil no carga la página y ufw está activo. ¿Qué revisas primero?",o:["sudo ufw status: que el 80 esté permitido","Reinstalar nginx","Cambiar la IP"],c:0,e:"Si curl localhost funciona pero desde afuera no, el bloqueo está en el camino: el cortafuegos."},
+ {q:"¿Qué orden revisa la configuración de SSH antes de reiniciar el servicio?",o:["sudo sshd -t","ssh -v","systemctl cat ssh"],c:0,e:"Si hay un error, sshd -t lo muestra y evitas dejar el servidor sin SSH."},
+ {q:"Tu monitor se detiene cada vez que falla un comando interno. ¿Qué línea de la unidad lo mantiene vivo?",o:["WantedBy=multi-user.target","Restart=always","After=network.target"],c:1,e:"Restart=always le pide a systemd que lo reinicie siempre que termine."},
+ {q:"¿Dónde debe ir un respaldo que lee /var/www y escribe en /var/backups?",o:["En el crontab de un usuario sin privilegios","En el crontab de root (sudo crontab -e)","En ~/.bashrc"],c:1,e:"/var/backups solo lo puede escribir root."}
+]);

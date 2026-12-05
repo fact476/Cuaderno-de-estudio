@@ -1,0 +1,141 @@
+archivo: moverse-por-el-sistema.html
+titulo: Moverse por el sistema de archivos
+semana: Semana 1 de 8
+nivel: básico
+fecha: 2026-12-05
+descripcion: El prompt, el árbol de directorios de Debian y las órdenes para moverte, crear, copiar, borrar y buscar archivos, con una terminal simulada y misiones que se revisan solas.
+siguiente: usuarios-y-permisos.html|Usuarios, grupos y permisos
+---
+<p>Sin entorno gráfico, todo pasa por la terminal. Esta semana aprendes a orientarte: saber dónde estás, moverte entre carpetas, crear y organizar archivos y encontrar lo que buscas.</p>
+
+<div class="guia">
+<p><strong>Cómo funciona esta página.</strong> Abajo tienes un Debian 13 simulado. Los botones con <span class="mono">▶</span> ejecutan el ejemplo en esa terminal; las <strong>misiones</strong> se marcan solas cuando las cumples escribiendo tú las órdenes. Si algo se daña, el botón <em>Reiniciar</em> deja la máquina como nueva.</p>
+<p>Atajos que funcionan aquí y en tu Debian real: <kbd>Tab</kbd> completa nombres, <kbd>↑</kbd> repite órdenes anteriores, <kbd>Ctrl</kbd>+<kbd>C</kbd> cancela y <kbd>Ctrl</kbd>+<kbd>L</kbd> limpia la pantalla. En el celular tienes esas teclas en la fila de botones de la terminal.</p>
+</div>
+
+<section class="leccion" aria-labelledby="l1">
+<h2 id="l1">1. Leer el prompt y la forma de una orden</h2>
+<p>Lo que aparece antes del cursor se llama <strong>prompt</strong> y te dice tres cosas:</p>
+<pre><code><span class="ok">estudiante</span>@<span class="mal">debian-lab</span>:<b>~</b>$</code></pre>
+<div class="tabla-scroll"><table>
+<tr><th>Parte</th><th>Significa</th></tr>
+<tr><td class="mono">estudiante</td><td>el usuario con el que estás trabajando</td></tr>
+<tr><td class="mono">debian-lab</td><td>el nombre del equipo (importa cuando te conectas a otros por SSH)</td></tr>
+<tr><td class="mono">~</td><td>la carpeta en la que estás; <code>~</code> es tu carpeta personal, <code>/home/estudiante</code></td></tr>
+<tr><td class="mono">$ o #</td><td><code>$</code> usuario normal; <code>#</code> eres <strong>root</strong>, el administrador. Con <code>#</code> hay que ir con cuidado.</td></tr>
+</table></div>
+<p>Casi todas las órdenes tienen la misma forma: <strong>orden, opciones y argumentos</strong>, separados por espacios.</p>
+<pre><code>ls   -l -h   /etc
+│    │       └── argumento: sobre qué trabaja
+│    └────────── opciones: cómo lo hace (empiezan con -)
+└─────────────── orden: qué programa ejecutas</code></pre>
+<p>Las opciones cortas se pueden juntar: <code>ls -l -h</code> es lo mismo que <code>ls -lh</code>. Linux distingue mayúsculas: <code>LS</code> no existe.</p>
+<div class="cmds"><button class="ej" data-cmd="whoami">whoami</button><button class="ej" data-cmd="hostname">hostname</button><button class="ej" data-cmd="pwd">pwd</button><button class="ej" data-cmd="ls -l -h /etc">ls -l -h /etc</button><button class="ej" data-cmd="LS">LS</button></div>
+</section>
+
+<section class="leccion" aria-labelledby="l2">
+<h2 id="l2">2. El árbol: todo cuelga de /</h2>
+<p>En Linux no hay <em>C:</em> ni <em>D:</em>. Hay un solo árbol que empieza en la raíz <code>/</code>, y los discos, memorias USB y hasta los dispositivos aparecen como carpetas dentro de él. Toca cada carpeta para saber qué guarda.</p>
+<div class="dos">
+<div class="arbol" id="arbol" role="group" aria-label="Directorios principales"></div>
+<div><div class="caja" id="arbol-info" aria-live="polite">Elige una carpeta.</div><div class="cmds" id="arbol-cmd"></div></div>
+</div>
+<p class="clave">Las tres que más vas a usar: <code>/home</code> (tus archivos), <code>/etc</code> (la configuración de todo) y <code>/var/log</code> (los registros, donde se averigua qué falló).</p>
+</section>
+
+<section class="leccion" aria-labelledby="l3">
+<h2 id="l3">3. Moverte: pwd, ls y cd</h2>
+<div class="tarjetas">
+<div class="tarjeta"><h3>pwd</h3><p>Muestra la ruta completa de dónde estás.</p></div>
+<div class="tarjeta"><h3>ls</h3><p>Lista lo que hay. <code>-l</code> detalles, <code>-a</code> ocultos (los que empiezan con punto), <code>-h</code> tamaños legibles.</p></div>
+<div class="tarjeta"><h3>cd</h3><p>Cambia de carpeta. <code>cd ..</code> sube, <code>cd</code> solo o <code>cd ~</code> vuelve a casa, <code>cd -</code> regresa a la anterior.</p></div>
+</div>
+<h3>Ruta absoluta y ruta relativa</h3>
+<p>Una ruta <strong>absoluta</strong> empieza con <code>/</code> y funciona desde cualquier lugar: <code>/home/estudiante/Documentos</code>. Una <strong>relativa</strong> parte de donde estás: si estás en tu casa, basta con <code>Documentos</code>. El punto <code>.</code> es "aquí" y <code>..</code> es "la carpeta de arriba".</p>
+<div class="cmds"><button class="ej" data-cmd="ls">ls</button><button class="ej" data-cmd="ls -la">ls -la</button><button class="ej" data-cmd="cd /var/log">cd /var/log</button><button class="ej" data-cmd="pwd">pwd</button><button class="ej" data-cmd="cd ..">cd ..</button><button class="ej" data-cmd="cd -">cd -</button><button class="ej" data-cmd="cd">cd</button></div>
+<h3>Leer una línea de ls -l</h3>
+<pre><code>-rw-r--r-- 1 estudiante estudiante 152 dic  5 08:00 notas.txt
+│└──┬────┘   └───┬────┘ └───┬────┘ └┬┘ └────┬────┘ └───┬───┘
+│  permisos     dueño      grupo  tamaño  fecha      nombre
+└─ tipo: - archivo, d directorio, l enlace</code></pre>
+<p>Los permisos los estudias a fondo la semana 2.</p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="mover"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l4">
+<h2 id="l4">4. Crear y organizar: mkdir, touch, cp, mv y rm</h2>
+<div class="tabla-scroll"><table>
+<tr><th>Orden</th><th>Hace</th><th>Ejemplo</th></tr>
+<tr><td class="mono">mkdir</td><td>crea carpetas; con <code>-p</code> también las intermedias</td><td class="mono">mkdir -p a/b/c</td></tr>
+<tr><td class="mono">touch</td><td>crea un archivo vacío</td><td class="mono">touch lista.txt</td></tr>
+<tr><td class="mono">echo … &gt;</td><td>escribe texto en un archivo (lo reemplaza)</td><td class="mono">echo "hola" &gt; saludo.txt</td></tr>
+<tr><td class="mono">cp</td><td>copia; <code>-r</code> para carpetas</td><td class="mono">cp a.txt b.txt</td></tr>
+<tr><td class="mono">mv</td><td>mueve <strong>o renombra</strong></td><td class="mono">mv viejo.txt nuevo.txt</td></tr>
+<tr><td class="mono">rm</td><td>borra; <code>-r</code> para carpetas</td><td class="mono">rm -r carpeta</td></tr>
+</table></div>
+<p class="aviso">En la terminal <strong>no hay papelera</strong>. Lo que borras con <code>rm</code> no se recupera. Antes de un <code>rm -r</code>, mira con <code>ls</code> qué vas a borrar.</p>
+<div class="cmds"><button class="ej" data-cmd="mkdir pruebas">mkdir pruebas</button><button class="ej" data-cmd="touch pruebas/uno.txt pruebas/dos.txt">touch pruebas/uno.txt pruebas/dos.txt</button><button class="ej" data-cmd="echo &quot;primera línea&quot; > pruebas/uno.txt">echo "primera línea" &gt; pruebas/uno.txt</button><button class="ej" data-cmd="ls pruebas">ls pruebas</button><button class="ej" data-cmd="rm pruebas">rm pruebas</button><button class="ej" data-cmd="rm -r pruebas">rm -r pruebas</button></div>
+<p>¿Notas el error de <code>rm pruebas</code>? Linux te protege: para borrar una carpeta hay que decirlo explícitamente con <code>-r</code>.</p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="organizar"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l5">
+<h2 id="l5">5. Leer, buscar y pedir ayuda</h2>
+<div class="tarjetas">
+<div class="tarjeta"><h3>Leer</h3><p><code>cat</code> muestra todo; <code>less</code> por páginas (q para salir); <code>head</code> y <code>tail</code> el principio y el final. <code>tail -n 20</code> da las últimas 20 líneas.</p></div>
+<div class="tarjeta"><h3>Buscar</h3><p><code>find /etc -name "*.conf"</code> busca por nombre. <code>which ls</code> dice dónde está un programa.</p></div>
+<div class="tarjeta"><h3>Ayuda</h3><p><code>man orden</code> abre el manual. En el equipo real casi todas aceptan también <code>orden --help</code>.</p></div>
+</div>
+<h3>Comodines</h3>
+<p><code>*</code> significa "cualquier cosa" y <code>?</code> "un carácter". <code>ls /etc/*.conf</code> lista todo lo que termina en <em>.conf</em>. Es la shell la que expande el comodín antes de ejecutar la orden.</p>
+<div class="cmds"><button class="ej" data-cmd="cat /etc/hostname">cat /etc/hostname</button><button class="ej" data-cmd="head -n 3 /etc/passwd">head -n 3 /etc/passwd</button><button class="ej" data-cmd="ls /etc/*.conf">ls /etc/*.conf</button><button class="ej" data-cmd="which ls">which ls</button><button class="ej" data-cmd="man cp">man cp</button><button class="ej" data-cmd="history">history</button></div>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="buscar"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l6">
+<h2 id="l6">6. Tu Debian real: arrancar sin escritorio</h2>
+<div class="real"><h3>Haz esto en tu máquina de prueba</h3>
+<ol>
+<li>Que arranque en modo texto (es reversible): <code>sudo systemctl set-default multi-user.target</code> y luego <code>sudo reboot</code>.</li>
+<li>Entras con tu usuario y contraseña directamente en la consola. Si algún día quieres volver: <code>sudo systemctl set-default graphical.target</code>.</li>
+<li>Para trabajar cómodo desde tu otro equipo: <code>sudo apt install openssh-server</code>, averigua la IP con <code>ip a</code> y conéctate con <code>ssh usuario@IP</code>. Lo verás a fondo en la semana 6.</li>
+<li>Repite en la máquina real las misiones de esta página. La diferencia: allá <code>rm</code> sí borra de verdad.</li>
+</ol>
+<p>Si tienes una sola pantalla, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F2</kbd> a <kbd>F6</kbd> abren otras consolas de texto independientes.</p>
+</div>
+</section>
+<!--SCRIPT-->
+const H=LAB.H;
+const DIRS=[["/","La raíz. Todo el sistema cuelga de aquí."],["/home","Las carpetas personales: /home/estudiante es la tuya. Tus documentos, descargas y configuraciones personales (archivos ocultos)."],["/root","La casa del usuario root. Un usuario normal no puede ni mirar adentro."],["/etc","Configuración de todo el sistema en archivos de texto: red, usuarios, servicios. Se edita con sudo."],["/var","Datos que cambian: /var/log (registros), /var/www (páginas web), /var/lib (bases de datos de programas)."],["/tmp","Temporales. Cualquiera puede escribir aquí y se borra al reiniciar."],["/usr","Los programas instalados: /usr/bin las órdenes, /usr/share la documentación, /usr/local lo que instalas a mano."],["/bin","Órdenes básicas. En Debian moderno es un enlace a /usr/bin."],["/boot","El núcleo de Linux y el gestor de arranque GRUB. No se toca sin saber."],["/dev","Dispositivos como archivos: /dev/sda es el disco, /dev/null un agujero negro que se traga lo que le mandes."],["/proc","Archivos virtuales que el núcleo genera al vuelo: información de procesos, CPU y memoria."],["/opt","Programas de terceros que vienen empaquetados aparte."],["/srv","Datos que el equipo sirve a otros (sitios, carpetas compartidas)."],["/mnt","Punto para montar discos a mano de forma temporal."],["/media","Donde aparecen memorias USB y discos externos."]];
+const ar=document.getElementById("arbol");
+DIRS.forEach(([d,t])=>{const b=document.createElement("button");b.type="button";b.textContent=d;b.addEventListener("click",()=>{ar.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+  document.getElementById("arbol-info").innerHTML="<strong class='mono'>"+d+"</strong><br>"+t;
+  document.getElementById("arbol-cmd").innerHTML=`<button class="ej" data-cmd="ls -l ${d}">ls -l ${d}</button>`});ar.appendChild(b);ar.appendChild(document.createElement("br"))});
+const casa=sh=>sh.users.estudiante.home;
+LAB.iniciar({clave:"linux-s1-misiones",
+ preparar(sh){},
+ misiones:[
+  {id:"pwd",g:"mover",txt:"Muestra la ruta completa de la carpeta donde estás.",pista:"Son tres letras: <code>pwd</code>.",ok:sh=>H.usó(sh,/^\s*pwd\b/,{ok:true})},
+  {id:"ocultos",g:"mover",txt:"Lista los archivos de tu carpeta personal <strong>incluidos los ocultos</strong>, con detalles.",pista:"<code>ls -la</code> estando en tu casa (o <code>ls -la ~</code>).",ok:sh=>sh.cmdLog.some(c=>/^\s*ls\s+(-\w*a\w*|-\w+\s+-\w*a)/.test(c.linea)&&c.status===0&&/\.bashrc/.test(c.salida||""))},
+  {id:"etc",g:"mover",txt:"Entra a <code>/etc</code> con una ruta absoluta y luego vuelve a tu carpeta personal con la forma más corta.",pista:"<code>cd /etc</code> y después solo <code>cd</code> (o <code>cd ~</code>).",ok:sh=>sh.cwd===casa(sh)&&H.orden(sh,[/^\s*cd\s+\/etc\/?\s*$/,/^\s*cd(\s+~\/?)?\s*$/])},
+  {id:"version",g:"mover",txt:"Averigua qué versión de Debian tiene este equipo leyendo el archivo <code>/etc/os-release</code>.",pista:"<code>cat /etc/os-release</code>",ok:sh=>H.usó(sh,/^\s*(cat|less|more|head|tail)\b.*\/etc\/os-release/,{ok:true})},
+  {id:"mkdirp",g:"organizar",txt:"Crea, <strong>con una sola orden</strong>, la ruta <code>proyectos/linux/semana1</code> dentro de tu carpeta personal.",pista:"La opción <code>-p</code> de mkdir crea las carpetas intermedias.",ok:sh=>sh.esDir(casa(sh)+"/proyectos/linux/semana1")&&H.usó(sh,/^\s*mkdir\s+-p\b/,{ok:true})},
+  {id:"apuntes",g:"organizar",txt:"Dentro de <code>semana1</code> crea <code>apuntes.txt</code> con la frase <em>hoy aprendí ls y cd</em>.",pista:"<code>echo \"hoy aprendí ls y cd\" &gt; proyectos/linux/semana1/apuntes.txt</code> (usa Tab para completar la ruta).",ok:sh=>/aprend[ií]/i.test(sh.leer(casa(sh)+"/proyectos/linux/semana1/apuntes.txt")||"")},
+  {id:"copia",g:"organizar",txt:"Haz una copia de <code>apuntes.txt</code> llamada <code>apuntes-respaldo.txt</code> en la misma carpeta.",pista:"Entra con cd a semana1 y usa <code>cp apuntes.txt apuntes-respaldo.txt</code>.",ok:sh=>{const a=sh.leer(casa(sh)+"/proyectos/linux/semana1/apuntes.txt"),b=sh.leer(casa(sh)+"/proyectos/linux/semana1/apuntes-respaldo.txt");return a!=null&&a===b}},
+  {id:"renombrar",g:"organizar",txt:"Renombra <code>notas.txt</code> (en tu carpeta personal) a <code>bienvenida.txt</code>.",pista:"Renombrar es mover: <code>mv notas.txt bienvenida.txt</code>.",ok:sh=>!sh.existe(casa(sh)+"/notas.txt")&&sh.existe(casa(sh)+"/bienvenida.txt")},
+  {id:"borrar",g:"organizar",txt:"Borra la carpeta <code>Imágenes</code> de tu carpeta personal.",pista:"Escribe <code>rm -r Im</code> y pulsa Tab para completar el nombre con tilde.",ok:sh=>!sh.existe(casa(sh)+"/Imágenes")},
+  {id:"man",g:"buscar",txt:"Abre el manual de la orden <code>ls</code>.",pista:"<code>man ls</code>",ok:sh=>H.usó(sh,/^\s*man\s+ls\b/,{ok:true})},
+  {id:"find",g:"buscar",txt:"Con <code>find</code>, encuentra todos los archivos que terminan en <code>.conf</code> dentro de <code>/etc</code>.",pista:"<code>find /etc -name \"*.conf\"</code>. Las comillas evitan que la shell expanda el asterisco antes de tiempo.",ok:sh=>sh.cmdLog.some(c=>/^\s*find\s+\/etc\/?\s.*-name\s+["']?\*\.conf/.test(c.linea)&&/NetworkManager\.conf/.test(c.salida||""))},
+  {id:"head",g:"buscar",txt:"Muestra solo las <strong>2 primeras líneas</strong> de <code>/etc/passwd</code>.",pista:"<code>head -n 2 /etc/passwd</code>",ok:sh=>sh.cmdLog.some(c=>/^\s*head\b/.test(c.linea)&&/\/etc\/passwd/.test(c.linea)&&(c.salida||"").trim().split("\n").length===2)}
+ ]});
+LAB.quiz("quiz",[
+ {q:"El prompt dice root@debian-lab:/etc#. ¿Qué sabes?",o:["Eres un usuario normal en tu carpeta personal","Eres el administrador y estás en /etc","Estás conectado a un equipo llamado root"],c:1,e:"El # indica root, y lo que va después de los dos puntos es la carpeta actual."},
+ {q:"Estás en /home/estudiante. ¿Cuál de estas es una ruta relativa?",o:["/home/estudiante/Documentos","Documentos/informe.txt","/etc/hosts"],c:1,e:"No empieza con /, así que se interpreta desde donde estás."},
+ {q:"¿Qué hace mv informe.txt final.txt?",o:["Copia el archivo","Lo renombra","Lo borra y crea uno vacío"],c:1,e:"mv mueve; mover a otro nombre en la misma carpeta es renombrar."},
+ {q:"¿Por qué falla rm carpeta?",o:["Porque rm solo borra archivos si no le dices -r","Porque necesitas sudo","Porque la carpeta está abierta"],c:0,e:"Para borrar directorios con su contenido hay que pedirlo con -r. Es una protección."},
+ {q:"¿Dónde buscarías la configuración del servidor SSH?",o:["/home","/etc/ssh","/tmp"],c:1,e:"La configuración del sistema vive en /etc; la de SSH en /etc/ssh/sshd_config."},
+ {q:"¿Qué tecla te ahorra escribir nombres largos y evita errores de tipeo?",o:["Tab","Esc","F1"],c:0,e:"Tab completa órdenes y rutas; si hay varias opciones, púlsalo dos veces para verlas."}
+]);

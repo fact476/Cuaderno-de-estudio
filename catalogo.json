@@ -1,10 +1,10 @@
 {
   "titulo": "Cuaderno de estudio",
-  "descripcion": "Plan de estudio personal con tutoriales interactivos que se van agregando a medida que se construyen. Por ahora: trading, futuros, IA aplicada, seguridad informática, hacking ético y evaluación por competencias.",
-  "generado": "2026-11-30T13:03:42+00:00",
+  "descripcion": "Plan de estudio personal con tutoriales interactivos que se van agregando a medida que se construyen. Por ahora: trading, futuros, IA aplicada, seguridad informática, hacking ético, evaluación por competencias y Linux en consola.",
+  "generado": "2026-12-05T13:39:53+00:00",
   "totales": {
-    "temas": 56,
-    "listos": 56,
+    "temas": 64,
+    "listos": 64,
     "progreso": 0
   },
   "rutas": [
@@ -516,6 +516,77 @@
           "estado": "listo",
           "fecha": "2026-11-30",
           "descripcion": "Por qué la valoración definitiva no se promedia, cómo se emite el juicio según Magalys Ruiz Iglesias y cómo se traduce a Bajo, Básico, Alto o Superior, con un simulador, casos de varias áreas y un constructor de retroalimentación."
+        }
+      ]
+    },
+    {
+      "id": "linux",
+      "titulo": "Linux en consola",
+      "descripcion": "Ruta de 8 semanas para manejar Debian sin entorno gráfico. Cada tema trae una terminal simulada en el navegador con misiones que se revisan solas: archivos, permisos, paquetes, tuberías, servicios, redes y SSH, scripts y cron, y un proyecto final de servidor.",
+      "temas": [
+        {
+          "titulo": "Moverse por el sistema de archivos",
+          "archivo": "linux/moverse-por-el-sistema.html",
+          "nivel": "básico",
+          "estado": "listo",
+          "fecha": "2026-12-05",
+          "descripcion": "El prompt, el árbol de directorios de Debian y las órdenes para moverte, crear, copiar, borrar y buscar archivos, con una terminal simulada y misiones que se revisan solas."
+        },
+        {
+          "titulo": "Usuarios, grupos y permisos",
+          "archivo": "linux/usuarios-y-permisos.html",
+          "nivel": "básico",
+          "estado": "listo",
+          "fecha": "2026-12-05",
+          "descripcion": "Quién eres en el sistema, para qué sirve sudo, cómo crear usuarios y grupos y cómo leer y cambiar permisos con chmod y chown, incluida una carpeta compartida por un equipo."
+        },
+        {
+          "titulo": "Paquetes y procesos",
+          "archivo": "linux/paquetes-y-procesos.html",
+          "nivel": "básico",
+          "estado": "listo",
+          "fecha": "2026-12-05",
+          "descripcion": "Instalar, actualizar y quitar programas con apt; ver qué está corriendo con ps y top, detener procesos con señales y revisar disco y memoria con df, du y free."
+        },
+        {
+          "titulo": "Texto, tuberías y redirecciones",
+          "archivo": "linux/texto-y-tuberias.html",
+          "nivel": "intermedio",
+          "estado": "listo",
+          "fecha": "2026-12-05",
+          "descripcion": "Redirigir la salida a archivos, encadenar órdenes con tuberías y analizar registros reales con grep, sort, uniq, wc, cut, sed y awk, con un constructor de tuberías paso a paso."
+        },
+        {
+          "titulo": "Servicios con systemd y registros",
+          "archivo": "linux/servicios-y-registros.html",
+          "nivel": "intermedio",
+          "estado": "listo",
+          "fecha": "2026-12-05",
+          "descripcion": "Qué es un servicio, cómo se arranca, detiene y habilita con systemctl, cómo leer los registros con journalctl para diagnosticar fallas y cómo crear tu propio servicio que se reinicia solo."
+        },
+        {
+          "titulo": "Redes, SSH y cortafuegos",
+          "archivo": "linux/redes-ssh-y-firewall.html",
+          "nivel": "intermedio",
+          "estado": "listo",
+          "fecha": "2026-12-05",
+          "descripcion": "Tu IP, la puerta de enlace y el DNS; cómo diagnosticar una red caída paso a paso; puertos abiertos con ss; entrar a otro equipo con SSH y llaves, y cerrar todo lo demás con el cortafuegos ufw."
+        },
+        {
+          "titulo": "Scripts de bash y tareas programadas",
+          "archivo": "linux/scripts-y-cron.html",
+          "nivel": "intermedio",
+          "estado": "listo",
+          "fecha": "2026-12-05",
+          "descripcion": "Escribir scripts de bash con variables, argumentos, condiciones, ciclos y funciones; armar un respaldo automático con fecha y programarlo con cron, con un reloj que puedes adelantar para verlo ejecutarse."
+        },
+        {
+          "titulo": "Proyecto final: tu propio servidor",
+          "archivo": "linux/proyecto-servidor.html",
+          "nivel": "avanzado",
+          "estado": "listo",
+          "fecha": "2026-12-05",
+          "descripcion": "Proyecto que junta las ocho semanas: dejar un Debian recién instalado como servidor web seguro, con usuario administrador, SSH con llaves, cortafuegos, una página propia en nginx, un monitor como servicio de systemd y respaldos con cron."
         }
       ]
     }

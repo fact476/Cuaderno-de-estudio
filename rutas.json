@@ -1,6 +1,6 @@
 {
   "titulo": "Cuaderno de estudio",
-  "descripcion": "Plan de estudio personal con tutoriales interactivos que se van agregando a medida que se construyen. Por ahora: trading, futuros, IA aplicada, seguridad informática, hacking ético y evaluación por competencias.",
+  "descripcion": "Plan de estudio personal con tutoriales interactivos que se van agregando a medida que se construyen. Por ahora: trading, futuros, IA aplicada, seguridad informática, hacking ético, evaluación por competencias y Linux en consola.",
   "rutas": [
     {
       "id": "fundamentos",
@@ -341,6 +341,53 @@
         {
           "titulo": "El juicio final: competente, competente para o incompetente",
           "archivo": "evaluacion-competencias/juicio-final.html",
+          "nivel": "avanzado"
+        }
+      ]
+    },
+    {
+      "id": "linux",
+      "titulo": "Linux en consola",
+      "descripcion": "Ruta de 8 semanas para manejar Debian sin entorno gráfico. Cada tema trae una terminal simulada en el navegador con misiones que se revisan solas: archivos, permisos, paquetes, tuberías, servicios, redes y SSH, scripts y cron, y un proyecto final de servidor.",
+      "temas": [
+        {
+          "titulo": "Moverse por el sistema de archivos",
+          "archivo": "linux/moverse-por-el-sistema.html",
+          "nivel": "básico"
+        },
+        {
+          "titulo": "Usuarios, grupos y permisos",
+          "archivo": "linux/usuarios-y-permisos.html",
+          "nivel": "básico"
+        },
+        {
+          "titulo": "Paquetes y procesos",
+          "archivo": "linux/paquetes-y-procesos.html",
+          "nivel": "básico"
+        },
+        {
+          "titulo": "Texto, tuberías y redirecciones",
+          "archivo": "linux/texto-y-tuberias.html",
+          "nivel": "intermedio"
+        },
+        {
+          "titulo": "Servicios con systemd y registros",
+          "archivo": "linux/servicios-y-registros.html",
+          "nivel": "intermedio"
+        },
+        {
+          "titulo": "Redes, SSH y cortafuegos",
+          "archivo": "linux/redes-ssh-y-firewall.html",
+          "nivel": "intermedio"
+        },
+        {
+          "titulo": "Scripts de bash y tareas programadas",
+          "archivo": "linux/scripts-y-cron.html",
+          "nivel": "intermedio"
+        },
+        {
+          "titulo": "Proyecto final: tu propio servidor",
+          "archivo": "linux/proyecto-servidor.html",
           "nivel": "avanzado"
         }
       ]

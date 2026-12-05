@@ -1,0 +1,142 @@
+archivo: usuarios-y-permisos.html
+titulo: Usuarios, grupos y permisos
+semana: Semana 2 de 8
+nivel: básico
+fecha: 2026-12-05
+descripcion: Quién eres en el sistema, para qué sirve sudo, cómo crear usuarios y grupos y cómo leer y cambiar permisos con chmod y chown, incluida una carpeta compartida por un equipo.
+siguiente: paquetes-y-procesos.html|Paquetes y procesos
+---
+<p>Linux nació para que muchas personas usaran el mismo equipo sin pisarse. Por eso cada archivo tiene un dueño, un grupo y unos permisos. Entender esto evita la mitad de los errores que vas a ver: el famoso <em>Permiso denegado</em>.</p>
+
+<section class="leccion" aria-labelledby="l1">
+<h2 id="l1">1. ¿Quién eres?</h2>
+<p>Cada usuario tiene un número (UID) y pertenece a uno o varios grupos. El usuario <strong>root</strong> (UID 0) puede hacerlo todo; los demás solo lo que sus permisos les dejan.</p>
+<div class="cmds"><button class="ej" data-cmd="whoami">whoami</button><button class="ej" data-cmd="id">id</button><button class="ej" data-cmd="groups">groups</button><button class="ej" data-cmd="grep estudiante /etc/passwd">grep estudiante /etc/passwd</button></div>
+<p>Cada línea de <code>/etc/passwd</code> describe un usuario, con campos separados por dos puntos:</p>
+<pre><code>estudiante:x:1000:1000:Estudiante,,,:/home/estudiante:/bin/bash
+└──┬─────┘ │ └┬─┘ └┬─┘ └─────┬───────┘└──────┬───────┘ └───┬───┘
+ usuario   │  UID  GID   nombre        carpeta personal   shell
+      contraseña (está en /etc/shadow)</code></pre>
+<p>Las contraseñas no están ahí: van cifradas en <code>/etc/shadow</code>, que solo root puede leer.</p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="quien"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l2">
+<h2 id="l2">2. sudo: ser administrador solo un momento</h2>
+<p>En Debian no se trabaja como root todo el tiempo. Tu usuario pertenece al grupo <code>sudo</code>, y anteponer <code>sudo</code> a una orden la ejecuta como root, previa contraseña. Queda registrado quién hizo qué.</p>
+<div class="cmds"><button class="ej" data-cmd="cat /etc/shadow">cat /etc/shadow</button><button class="ej" data-cmd="sudo head -n 3 /etc/shadow">sudo head -n 3 /etc/shadow</button><button class="ej" data-cmd="sudo whoami">sudo whoami</button></div>
+<div class="tarjetas">
+<div class="tarjeta"><h3>sudo orden</h3><p>Lo normal: una orden como root y vuelves a ser tú.</p></div>
+<div class="tarjeta"><h3>sudo -i</h3><p>Abre una sesión de root (el prompt cambia a <code>#</code>). Sales con <code>exit</code>. Úsala poco.</p></div>
+<div class="tarjeta"><h3>sudo !!</h3><p>Repite la orden anterior con sudo. Muy útil cuando te sale <em>Permiso denegado</em>.</p></div>
+</div>
+<p class="aviso">La regla de oro: si una orden falla por permisos, primero entiende por qué. Poner <code>sudo</code> a todo, o dar <code>chmod 777</code>, "arregla" el error abriendo un hueco de seguridad.</p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="sudo"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l3">
+<h2 id="l3">3. Crear usuarios y grupos</h2>
+<div class="tabla-scroll"><table>
+<tr><th>Orden</th><th>Para qué</th></tr>
+<tr><td class="mono">sudo adduser ana</td><td>crea el usuario con su carpeta y te pide la contraseña (la forma amable de Debian)</td></tr>
+<tr><td class="mono">sudo passwd ana</td><td>cambia la contraseña de otro; <code>passwd</code> solo, la tuya</td></tr>
+<tr><td class="mono">sudo groupadd proyecto</td><td>crea un grupo</td></tr>
+<tr><td class="mono">sudo usermod -aG proyecto ana</td><td>agrega a ana al grupo. <strong>La -a es vital</strong>: sin ella, la saca de sus demás grupos</td></tr>
+<tr><td class="mono">su - ana</td><td>te conviertes en ana (pide la contraseña de ana); <code>exit</code> para volver</td></tr>
+<tr><td class="mono">sudo deluser --remove-home ana</td><td>borra el usuario y su carpeta</td></tr>
+</table></div>
+<p class="clave">Detalle que confunde a todos: cuando te agregan a un grupo, <strong>tu sesión abierta no se entera</strong>. Hay que cerrar sesión y volver a entrar (o abrir una nueva con <code>su - tuusuario</code>). <code>id</code> te muestra los grupos de tu sesión actual; <code>id tuusuario</code>, los que tienes registrados.</p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="usuarios"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l4">
+<h2 id="l4">4. Leer permisos</h2>
+<p>Cada archivo tiene tres grupos de permisos: para el <strong>dueño</strong> (u), para el <strong>grupo</strong> (g) y para los <strong>otros</strong> (o). Cada uno puede leer (r=4), escribir (w=2) y ejecutar (x=1). Sumando se obtiene el número que usa <code>chmod</code>.</p>
+<div class="dos">
+<div>
+<div class="rejilla-perm" id="perm" role="group" aria-label="Calculadora de permisos">
+<span></span><span class="cab">dueño</span><span class="cab">grupo</span><span class="cab">otros</span>
+</div>
+<div class="botones" id="presets"></div>
+</div>
+<div>
+<div class="medidores">
+<div class="medidor"><span>Número</span><b class="grande" id="p-oct">644</b></div>
+<div class="medidor"><span>Como lo muestra ls -l</span><b class="grande" id="p-txt">-rw-r--r--</b></div>
+</div>
+<p class="caja" id="p-exp" aria-live="polite"></p>
+</div>
+</div>
+<h3>En carpetas, los permisos significan otra cosa</h3>
+<div class="tabla-scroll"><table>
+<tr><th>Permiso</th><th>En un archivo</th><th>En una carpeta</th></tr>
+<tr><td class="mono">r</td><td>ver el contenido</td><td>listar lo que hay (ls)</td></tr>
+<tr><td class="mono">w</td><td>modificarlo</td><td>crear, renombrar y borrar archivos dentro</td></tr>
+<tr><td class="mono">x</td><td>ejecutarlo como programa</td><td>entrar (cd) y pasar a través de ella</td></tr>
+</table></div>
+<p>Por eso <code>/root</code> tiene <code>drwx------</code>: nadie más que root puede ni entrar.</p>
+</section>
+
+<section class="leccion" aria-labelledby="l5">
+<h2 id="l5">5. Cambiar permisos y dueños</h2>
+<div class="tarjetas">
+<div class="tarjeta"><h3>chmod numérico</h3><p><code>chmod 600 archivo</code> solo tú lees y escribes. <code>chmod 755 script.sh</code> todos leen y ejecutan, solo tú escribes.</p></div>
+<div class="tarjeta"><h3>chmod simbólico</h3><p><code>chmod u+x</code> agrega ejecución al dueño; <code>chmod go-w</code> quita escritura a grupo y otros; <code>chmod o=</code> deja a otros sin nada.</p></div>
+<div class="tarjeta"><h3>chown</h3><p><code>sudo chown ana:proyecto archivo</code> cambia dueño y grupo. <code>-R</code> lo aplica a toda una carpeta.</p></div>
+</div>
+<div class="cmds"><button class="ej" data-cmd="ls -l">ls -l</button><button class="ej" data-cmd="cat saludo.sh">cat saludo.sh</button><button class="ej" data-cmd="./saludo.sh">./saludo.sh</button><button class="ej" data-cmd="ls -ld /root /tmp /etc">ls -ld /root /tmp /etc</button></div>
+<h3>Una carpeta compartida por un equipo</h3>
+<p>Caso real: varias personas deben trabajar en <code>/srv/proyecto</code>. La receta: grupo dueño de la carpeta, permisos <code>2770</code> (el <strong>2</strong> es el bit <em>setgid</em>, que hace que todo lo que se cree adentro herede el grupo; <code>770</code> da todo al dueño y al grupo y nada a los demás).</p>
+<pre><code>sudo mkdir /srv/proyecto
+sudo chown root:proyecto /srv/proyecto
+sudo chmod 2770 /srv/proyecto</code></pre>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="permisos"></ol>
+<div class="real"><h3>En tu Debian real</h3>
+<p>Crea un usuario de práctica, juega con permisos y bórralo al final con <code>sudo deluser --remove-home</code>. Revisa también quién puede usar sudo con <code>getent group sudo</code> y mira el registro de lo que se hizo con sudo: <code>sudo journalctl _COMM=sudo -n 20</code>.</p></div>
+</section>
+<!--SCRIPT-->
+const H=LAB.H;
+// calculadora de permisos
+const perm=document.getElementById("perm");const bits=[[4,"r"],[2,"w"],[1,"x"]];const quien=["u","g","o"];const valor=[6,4,4];
+bits.forEach(([v,l])=>{const s=document.createElement("span");s.className="cab";s.textContent=l+" ("+v+")";perm.appendChild(s);
+  quien.forEach((q,i)=>{const lab=document.createElement("label");const c=document.createElement("input");c.type="checkbox";c.dataset.i=i;c.dataset.v=v;c.setAttribute("aria-label",{u:"dueño",g:"grupo",o:"otros"}[q]+" "+l);
+    c.addEventListener("change",()=>{valor[i]=c.checked?valor[i]|v:valor[i]&~v;pintar()});lab.appendChild(c);lab.append(l);perm.appendChild(lab)})});
+const EXPL={600:"Privado: solo tú lees y escribes. Ideal para llaves SSH, contraseñas y archivos .env.",644:"Lo normal para archivos: tú editas, los demás solo leen.",755:"Lo normal para programas, scripts y carpetas: todos pueden usarlos, solo tú los cambias.",700:"Carpeta o script privado: solo tú entras o lo ejecutas.",750:"Tú todo; tu grupo lee y entra; el resto nada. Así está tu carpeta personal.",770:"Tú y tu grupo todo; el resto nada. Bueno para carpetas de equipo.",777:"Todos pueden todo. Casi siempre es un error de seguridad.",640:"Tú editas, tu grupo lee, el resto nada. Típico de registros y configuraciones con datos sensibles."};
+function pintar(){const oct=valor.join("");document.getElementById("p-oct").textContent=oct;
+  document.getElementById("p-txt").textContent="-"+valor.map(n=>(n&4?"r":"-")+(n&2?"w":"-")+(n&1?"x":"-")).join("");
+  perm.querySelectorAll("input").forEach(c=>c.checked=!!(valor[+c.dataset.i]&+c.dataset.v));
+  const nom=["dueño","grupo","otros"].map((q,i)=>`${q}: ${valor[i]?[valor[i]&4?"leer":"",valor[i]&2?"escribir":"",valor[i]&1?"ejecutar":""].filter(Boolean).join(", "):"nada"}`).join(" · ");
+  document.getElementById("p-exp").innerHTML=(EXPL[oct]?"<strong>"+EXPL[oct]+"</strong><br>":"")+nom+`<br><code>chmod ${oct} archivo</code>`}
+const pr=document.getElementById("presets");[600,644,640,700,750,755,770,777].forEach(n=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.addEventListener("click",()=>{String(n).split("").forEach((d,i)=>valor[i]=+d);pintar()});pr.appendChild(b)});
+pintar();
+const casa=sh=>sh.users.estudiante.home;
+LAB.iniciar({clave:"linux-s2-misiones",
+ preparar(sh){
+  sh.escribirCrudo("/home/estudiante/secreto.txt","Clave del wifi del laboratorio: no-la-compartas\n",0o644,"estudiante","estudiante");
+  sh.escribirCrudo("/home/estudiante/saludo.sh","#!/bin/bash\necho \"Hola, $USER. Hoy es $(date +%F).\"\necho \"Este script ya tiene permiso de ejecución.\"\n",0o644,"estudiante","estudiante");
+ },
+ misiones:[
+  {id:"id",g:"quien",txt:"Muestra tu UID y todos tus grupos con una sola orden.",pista:"<code>id</code>",ok:sh=>H.usó(sh,/^\s*id\s*$/,{ok:true})},
+  {id:"passwd",g:"quien",txt:"Muestra solo tu línea de <code>/etc/passwd</code>.",pista:"<code>grep estudiante /etc/passwd</code>",ok:sh=>sh.cmdLog.some(c=>/passwd/.test(c.linea)&&/^estudiante:x:1000/m.test(c.salida||"")&&(c.salida||"").trim().split("\n").length===1)},
+  {id:"shadow",g:"sudo",txt:"Intenta leer <code>/etc/shadow</code>; cuando falle, vuelve a intentarlo con <code>sudo</code>.",pista:"Después del error, prueba <code>sudo !!</code>: repite la orden anterior con sudo.",ok:sh=>sh.cmdLog.some(c=>c.status!==0&&/\/etc\/shadow/.test(c.linea)&&!/sudo/.test(c.linea))&&sh.cmdLog.some(c=>c.status===0&&/shadow/.test(c.linea)&&/sudo/.test(c.linea))},
+  {id:"root",g:"sudo",txt:"Abre una sesión de root con <code>sudo -i</code>, comprueba quién eres y sal.",pista:"<code>sudo -i</code>, luego <code>whoami</code> y <code>exit</code>.",ok:sh=>H.usó(sh,/^\s*whoami/,{user:"root"})&&sh.user==="estudiante"},
+  {id:"ana",g:"usuarios",txt:"Crea el usuario <code>ana</code> con contraseña.",pista:"<code>sudo adduser ana</code> y responde las preguntas (la contraseña no se ve al escribirla).",ok:sh=>sh.users.ana&&!!sh.users.ana.pass},
+  {id:"grupo",g:"usuarios",txt:"Crea el grupo <code>proyecto</code> y agrega en él a <code>ana</code> y a ti.",pista:"<code>sudo groupadd proyecto</code>, luego <code>sudo usermod -aG proyecto ana</code> y lo mismo con estudiante.",ok:sh=>sh.groups.proyecto&&sh.groups.proyecto.m.includes("ana")&&sh.groups.proyecto.m.includes("estudiante")},
+  {id:"suana",g:"usuarios",txt:"Conviértete en <code>ana</code>, confirma con <code>whoami</code> y regresa a tu usuario.",pista:"<code>su - ana</code> (con la contraseña que le pusiste), <code>whoami</code>, <code>exit</code>.",ok:sh=>H.usó(sh,/^\s*whoami/,{user:"ana"})&&sh.user==="estudiante"},
+  {id:"secreto",g:"permisos",txt:"Haz que <code>secreto.txt</code> solo lo puedas leer y escribir tú.",pista:"Ni grupo ni otros: <code>chmod 600 secreto.txt</code>.",ok:sh=>{const n=sh.nodo(casa(sh)+"/secreto.txt");return n&&(n.m&0o777)===0o600}},
+  {id:"saludo",g:"permisos",txt:"Haz ejecutable <code>saludo.sh</code> y ejecútalo con <code>./saludo.sh</code>.",pista:"Primero <code>chmod +x saludo.sh</code> (o <code>chmod u+x</code>), luego <code>./saludo.sh</code>.",ok:sh=>sh.cmdLog.some(c=>/^\s*\.\/saludo\.sh/.test(c.linea)&&c.status===0)},
+  {id:"compartida",g:"permisos",txt:"Crea <code>/srv/proyecto</code> con dueño <code>root</code>, grupo <code>proyecto</code> y permisos <code>2770</code>.",pista:"Son las tres órdenes del recuadro de arriba. Revisa con <code>ls -ld /srv/proyecto</code>: debe decir <code>drwxrws---</code>.",ok:sh=>{const n=sh.nodo("/srv/proyecto");return n&&n.t==="d"&&n.g==="proyecto"&&(n.m&0o7777)===0o2770}},
+  {id:"crear",g:"permisos",txt:"Como <code>estudiante</code>, crea un archivo dentro de <code>/srv/proyecto</code> y comprueba que quedó con grupo <code>proyecto</code>.",pista:"Si te sale <em>Permiso denegado</em>, lee la pista gris: tu sesión no sabe aún que estás en el grupo. Entra de nuevo con <code>su - estudiante</code> (contraseña: debian) y ahí sí <code>touch /srv/proyecto/plan.txt</code>.",ok:sh=>{const n=sh.nodo("/srv/proyecto");return n&&Object.values(n.c).some(x=>x.u==="estudiante"&&x.g==="proyecto")}}
+ ]});
+LAB.quiz("quiz",[
+ {q:"Un archivo muestra -rwxr-x---. ¿Qué puede hacer alguien que no es el dueño ni está en el grupo?",o:["Leerlo","Ejecutarlo","Nada"],c:2,e:"Los últimos tres caracteres (---) son para otros: sin permisos."},
+ {q:"¿Cuál es el número de rw-r--r--?",o:["644","755","466"],c:0,e:"rw- = 4+2 = 6; r-- = 4; r-- = 4."},
+ {q:"Agregaste a ana al grupo docker con usermod -aG, pero ella sigue sin poder usarlo. ¿Lo más probable?",o:["Falta reiniciar el equipo","Ana debe cerrar sesión y volver a entrar","Hay que usar chmod 777"],c:1,e:"Los grupos se cargan al iniciar sesión; una sesión abierta no ve los cambios."},
+ {q:"¿Qué pasa si escribes usermod -G proyecto ana (sin la -a)?",o:["Nada, es igual","Ana queda SOLO en proyecto y pierde sus otros grupos","Da error"],c:1,e:"Sin -a, -G reemplaza la lista completa de grupos complementarios."},
+ {q:"¿Qué permiso necesitas en una carpeta para poder entrar con cd?",o:["r","w","x"],c:2,e:"En carpetas, x significa poder atravesarlas."},
+ {q:"Un script da 'Permiso denegado' al hacer ./script.sh, pero bash script.sh funciona. ¿Qué falta?",o:["Permiso de ejecución","Permiso de lectura","Ser root"],c:0,e:"bash solo necesita leerlo; ejecutarlo directamente requiere la x: chmod +x script.sh."}
+]);

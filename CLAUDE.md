@@ -26,6 +26,10 @@ seguridad informática defensiva. Publicado en https://fact476.github.io/Cuadern
 
 Para agregar o reordenar temas del plan, editar `rutas.json`. No editar `catalogo.json` a mano.
 
+Capítulo Linux: los `.html` de `linux/` se generan. Se edita la fuente en `scripts/linux/`
+(`motor.js` es el Debian simulado, `ui.js` la terminal y las misiones, `paginas/` el contenido)
+y se corre `python3 scripts/linux/build.py`. No editar a mano los archivos de `linux/`.
+
 ## Reglas
 
 - Un tutorial = un solo archivo `.html` autocontenido (CSS y JS adentro). Librerías solo por CDN.
