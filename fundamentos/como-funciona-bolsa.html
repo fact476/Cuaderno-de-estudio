@@ -174,6 +174,23 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
   <p class="clave">Las noticias no mueven el precio por sí solas: lo mueven las órdenes que la gente manda por culpa de esas noticias.</p>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>En tu bróker o plataforma abre la profundidad del mercado (nivel 2 o «libro») de un ETF muy negociado, como SPY, y de una acción pequeña.</li><li>Anota para cada uno la mejor compra, la mejor venta, el spread y cuántas acciones hay en los tres primeros niveles.</li><li>Calcula el spread como porcentaje del precio. ¿Cuál te costaría más comprar y vender de inmediato?</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="tipos-de-ordenes.html">Tipos de órdenes: mercado, límite, stop y stop límite</a></nav>
 <footer>Material de estudio personal con datos simulados. No es asesoría financiera.</footer>
@@ -281,7 +298,9 @@ quiz("quiz",[
 {q:"¿Qué es el spread?",o:["La comisión del bróker","La diferencia entre la mejor venta y la mejor compra","La ganancia de la bolsa"],c:1,e:"Es la brecha entre lo que piden y lo que ofrecen. Cuanto más líquida la acción, más pequeño suele ser."},
 {q:"¿Por qué una orden grande a mercado puede salir a un precio promedio peor?",o:["Porque recorre varios niveles del libro","Porque el bróker cobra más","Porque la bolsa la castiga"],c:0,e:"Cuando el primer nivel no alcanza, la orden sigue con los siguientes, que tienen precios peores."},
 {q:"¿Quién garantiza que el vendedor entregue y el comprador pague?",o:["El creador de mercado","La cámara de compensación","El otro inversionista"],c:1,e:"La cámara de compensación se pone en medio de cada negocio y lo garantiza."}
-]);
+/*mejora*/,{"q": "Del lado de la venta hay 100 acciones a 50,02 y 300 a 50,05. Compras 300 a mercado. ¿Cuál es tu precio promedio?", "o": ["50,04", "50,02", "50,05", "50,035"], "c": 0, "e": "100 × 50,02 + 200 × 50,05 = 15.012; ÷ 300 = 50,04. Te comiste dos niveles del libro."},
+{"q": "La mejor compra es 49,98 y la mejor venta 50,02. Pones una orden límite de compra en 50,00. ¿Qué pasa?", "o": ["Se ejecuta de inmediato", "Se cancela sola", "Sube el precio de la última operación", "Tu orden pasa a ser la mejor compra y el spread se reduce a 0,02"], "c": 3, "e": "Una orden límite que no cruza el spread se queda esperando en el libro: ahora tú eres el comprador más dispuesto."},
+{"q": "Llega un vendedor que quiere salir ya con 900 acciones, pero la mejor compra solo tiene 500. ¿Qué pasa con el precio?", "o": ["Baja: la orden recorre varios niveles de compra", "Sube", "No cambia", "La bolsa la rechaza"], "c": 0, "e": "Vende 500 al mejor precio y el resto a compradores que pagan menos: la última operación queda más abajo."}/*fin-mejora*/]);
 })();
 </script>
 </body>

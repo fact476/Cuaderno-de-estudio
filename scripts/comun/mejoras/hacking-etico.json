@@ -1,0 +1,575 @@
+{
+ "hacking-etico/que-es-hacking-etico.html": {
+  "practica": "<ol class='mj-pasos'><li>Escribe en tu bitácora tu propia carta de alcance para el laboratorio: qué máquinas (solo las tuyas), qué técnicas, en qué horario y qué no harás nunca.</li><li>Crea cuenta en TryHackMe y completa la sala introductoria de pentest.</li><li>Lee las reglas de un programa público de recompensas y anota tres cosas que prohíbe.</li></ol>"
+ },
+ "hacking-etico/laboratorio-propio.html": {
+  "preguntas": [
+   {
+    "q": "Vas a montar Metasploitable 2 en VirtualBox. ¿Qué modo de red eliges?",
+    "o": [
+     "Adaptador puente",
+     "NAT con reenvío de puertos",
+     "El que venga por defecto",
+     "Red interna o solo anfitrión"
+    ],
+    "c": 3,
+    "e": "Es una máquina muy vulnerable: no debe quedar visible en la red de tu casa ni en internet."
+   },
+   {
+    "q": "Corres Juice Shop con docker run -p 3000:3000 (sin 127.0.0.1). ¿Qué cambia?",
+    "o": [
+     "Queda escuchando en todas las interfaces: otros equipos de tu red pueden entrar",
+     "Nada",
+     "Solo funciona sin internet",
+     "Se ejecuta más rápido"
+    ],
+    "c": 0,
+    "e": "Al poner 127.0.0.1:3000:3000, solo tu propio computador la ve."
+   },
+   {
+    "q": "Descargaste la imagen de Kali. ¿Cómo sabes que nadie la alteró?",
+    "o": [
+     "Comparando su suma SHA-256 con la publicada en el sitio oficial",
+     "Por el tamaño",
+     "Abriéndola",
+     "Por el nombre del archivo"
+    ],
+    "c": 0,
+    "e": "Si cambia un solo bit, el resumen SHA-256 cambia por completo."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Instala VirtualBox o KVM en tu Debian y crea una red solo anfitrión.</li><li>Importa Kali y verifica su SHA-256 antes de abrirla.</li><li>Levanta Juice Shop en 127.0.0.1:3000 y encuentra el marcador de puntos.</li><li>Haz una instantánea (snapshot) limpia de cada máquina antes de practicar.</li></ol>"
+ },
+ "hacking-etico/modelo-de-capas.html": {
+  "preguntas": [
+   {
+    "q": "Un equipo en tu red responde a peticiones ARP haciéndose pasar por el router. ¿En qué capa está el problema?",
+    "o": [
+     "Enlace (capa 2)",
+     "Aplicación",
+     "Transporte",
+     "Física"
+    ],
+    "c": 0,
+    "e": "ARP vive en la capa de enlace; las defensas también: inspección ARP dinámica en el switch."
+   },
+   {
+    "q": "Un firewall que solo filtra por IP y puerto, ¿puede ver una inyección SQL dentro de una petición HTTPS?",
+    "o": [
+     "No: la inyección está en la capa de aplicación y, además, cifrada",
+     "Sí, siempre",
+     "Solo si es UDP",
+     "Solo los martes"
+    ],
+    "c": 0,
+    "e": "Para eso existen los WAF y, sobre todo, el código seguro: cada defensa ve solo sus capas."
+   },
+   {
+    "q": "Envías 20 bytes de mensaje y en el cable viajan 74 bytes. ¿Qué ocupa el resto?",
+    "o": [
+     "Basura",
+     "El cifrado",
+     "Un error",
+     "Los encabezados de cada capa (TCP, IP, Ethernet)"
+    ],
+    "c": 3,
+    "e": "Cada capa añade su sobre. En mensajes pequeños los encabezados pesan más que los datos."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>En tu Debian corre <code>ip link</code> (capa 2), <code>ip addr</code> (capa 3) y <code>ss -tuln</code> (capa 4). Anota qué ves en cada una.</li><li>Para cada comando, escribe en una frase a qué capa pertenece y por qué.</li></ol>"
+ },
+ "hacking-etico/ip-y-subredes.html": {
+  "preguntas": [
+   {
+    "q": "¿Cuántos equipos caben en 192.168.56.0/26?",
+    "o": [
+     "64",
+     "62",
+     "254",
+     "30"
+    ],
+    "c": 1,
+    "e": "6 bits de equipo: 2⁶ = 64 direcciones, menos la de red y la de difusión = 62."
+   },
+   {
+    "q": "¿Están 10.0.5.20/23 y 10.0.4.200/23 en la misma red?",
+    "o": [
+     "No",
+     "Solo si tienen el mismo router",
+     "Sí: los dos están en 10.0.4.0/23 (de 10.0.4.0 a 10.0.5.255)",
+     "Depende del DNS"
+    ],
+    "c": 2,
+    "e": "Una /23 abarca dos bloques de 256 seguidos que empiezan en número par: 4 y 5."
+   },
+   {
+    "q": "Tu equipo muestra la dirección 169.254.33.7. ¿Qué pasó?",
+    "o": [
+     "Te hackearon",
+     "No consiguió dirección por DHCP y se asignó una sola",
+     "Es tu IP pública",
+     "Estás en una VPN"
+    ],
+    "c": 1,
+    "e": "El rango 169.254.0.0/16 es autoasignado: revisa el cable, el wifi o el servidor DHCP."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>En tu Debian corre <code>ip -4 addr</code> y calcula a mano la red, la difusión y cuántos equipos caben.</li><li>Comprueba tu cálculo con <code>ipcalc</code> (<code>sudo apt install ipcalc</code>).</li><li>Haz cinco ejercicios seguidos en la calculadora de esta página sin mirar la solución.</li></ol>"
+ },
+ "hacking-etico/tcp-udp-puertos.html": {
+  "preguntas": [
+   {
+    "q": "Mandas un SYN a un puerto y no recibes nada; con otro puerto recibes RST. ¿Qué concluyes?",
+    "o": [
+     "Los dos están abiertos",
+     "Los dos están filtrados",
+     "El primero está filtrado (un firewall descarta) y el segundo cerrado (nadie escucha)",
+     "El equipo está apagado"
+    ],
+    "c": 2,
+    "e": "RST significa que el equipo contestó sin servicio; el silencio, que algo en medio descarta."
+   },
+   {
+    "q": "¿Por qué analizar puertos UDP es más lento y menos seguro que TCP?",
+    "o": [
+     "Un puerto UDP abierto muchas veces no contesta, igual que uno filtrado",
+     "UDP es más nuevo",
+     "UDP usa cifrado",
+     "No hay puertos UDP"
+    ],
+    "c": 0,
+    "e": "Sin saludo de tres vías, no hay respuesta que confirme el estado."
+   },
+   {
+    "q": "Como defensor, ¿qué política es mejor para puertos no permitidos: drop o reject?",
+    "o": [
+     "Siempre reject",
+     "Drop hacia internet (da menos información y frena escaneos); reject dentro de la red para diagnosticar",
+     "Ninguna",
+     "Siempre permitir"
+    ],
+    "c": 1,
+    "e": "Drop hace más lento y confuso el reconocimiento; reject ayuda a tus propios usuarios a ver el error rápido."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>En tu Debian corre <code>sudo ss -tulpn</code> y anota qué servicio escucha en cada puerto y en qué dirección.</li><li>Desde Kali, en tu red de laboratorio, escanea solo tu objetivo de práctica: <code>nmap -sS -p- 192.168.56.20</code>.</li><li>Activa ufw en el objetivo, repite el escaneo y compara qué puertos pasan de cerrados a filtrados.</li></ol>"
+ },
+ "hacking-etico/dns-arp-dhcp.html": {
+  "preguntas": [
+   {
+    "q": "La MAC de tu puerta de enlace cambió de un día para otro sin que cambiaras el router. ¿Qué sospechas?",
+    "o": [
+     "Nada",
+     "Que se acabó el plan de datos",
+     "Posible envenenamiento ARP: otro equipo se hace pasar por el router",
+     "Un error del DNS"
+    ],
+    "c": 2,
+    "e": "Por eso conviene anotar la MAC de la puerta de enlace y vigilarla (arpwatch)."
+   },
+   {
+    "q": "En una red, aparece un segundo servidor DHCP que reparte su propio DNS. ¿Qué defensa lo frena en el switch?",
+    "o": [
+     "DNSSEC",
+     "DHCP snooping: solo los puertos de confianza pueden dar ofertas",
+     "Cambiar la contraseña del wifi",
+     "HTTPS"
+    ],
+    "c": 1,
+    "e": "El switch descarta las ofertas DHCP que lleguen por puertos no marcados como confiables."
+   },
+   {
+    "q": "¿Qué protege DNS sobre HTTPS (DoH) que el DNS clásico no?",
+    "o": [
+     "Que quien vea la red lea o altere tus consultas en el camino",
+     "Nada",
+     "La velocidad del wifi",
+     "Las contraseñas guardadas"
+    ],
+    "c": 0,
+    "e": "DoH y DoT cifran la consulta; DNSSEC, en cambio, firma la respuesta para detectar falsificaciones."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Anota en tu bitácora la MAC de tu puerta de enlace con <code>ip neigh</code>.</li><li>Recorre la resolución completa de un dominio con <code>dig ejemplo.com +trace</code> y nombra cada nivel (raíz, TLD, autoritativo).</li><li>Con <code>nmcli device show</code> identifica qué puerta de enlace y qué DNS te dio el DHCP.</li></ol>"
+ },
+ "hacking-etico/leer-trafico.html": {
+  "preguntas": [
+   {
+    "q": "¿Qué filtro de Wireshark muestra solo el tráfico web sin cifrar hacia o desde 192.168.56.30?",
+    "o": [
+     "tls",
+     "arp",
+     "dns || tcp",
+     "http && ip.addr == 192.168.56.30"
+    ],
+    "c": 3,
+    "e": "Combinas el protocolo con la dirección usando &&."
+   },
+   {
+    "q": "En una captura de una sesión TLS, ¿qué puedes ver sin la clave?",
+    "o": [
+     "El usuario y la contraseña",
+     "Direcciones, puertos, tamaños, tiempos y el nombre del sitio (SNI), pero no el contenido",
+     "Todo",
+     "Nada en absoluto"
+    ],
+    "c": 1,
+    "e": "TLS oculta el contenido, no los metadatos: eso también revela información."
+   },
+   {
+    "q": "Ves muchos paquetes SYN desde una IP a puertos distintos, sin que se complete la conexión. ¿Qué es?",
+    "o": [
+     "Un escaneo de puertos",
+     "Navegación normal",
+     "Una descarga",
+     "Una llamada de video"
+    ],
+    "c": 0,
+    "e": "El patrón de SYN sin ACK final a muchos puertos es la firma típica de un escaneo."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Captura 2 minutos en tu Debian y aplica los filtros dns, tls y arp. Anota cuántos paquetes de cada uno ves.</li><li>Haz el laboratorio 4: encuentra la contraseña de prueba en el flujo HTTP de Juice Shop local.</li><li>En TryHackMe, completa la sala de Wireshark básico.</li></ol>"
+ },
+ "hacking-etico/firewalls-y-segmentacion.html": {
+  "preguntas": [
+   {
+    "q": "Reglas en orden: 1) permitir todo desde 10.0.0.0/8; 2) denegar 10.0.5.7 al puerto 22. ¿Qué pasa con 10.0.5.7 al puerto 22?",
+    "o": [
+     "Se deniega",
+     "Depende de la política por defecto",
+     "Se registra y se descarta",
+     "Se permite: la primera regla coincide y gana"
+    ],
+    "c": 3,
+    "e": "Las reglas específicas van antes de las generales."
+   },
+   {
+    "q": "Comprometen el servidor web de la DMZ. Con buena segmentación, ¿a qué puede llegar el atacante?",
+    "o": [
+     "A toda la red interna",
+     "Solo a la base de datos por su puerto permitido, y a nada más",
+     "A internet completo",
+     "A los correos"
+    ],
+    "c": 1,
+    "e": "La segmentación limita el movimiento lateral: cada zona solo habla lo estrictamente necesario."
+   },
+   {
+    "q": "Un IPS descarta por error el tráfico de pagos legítimo. ¿Qué tipo de error es y qué costo tiene?",
+    "o": [
+     "Falso positivo; corta servicio real",
+     "Falso negativo; ninguno",
+     "Verdadero positivo",
+     "No es un error"
+    ],
+    "c": 0,
+    "e": "Por eso muchas reglas nuevas se ponen primero en modo detección (IDS) antes de bloquear."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Haz el laboratorio 5 en tu objetivo Debian y verifica con nmap desde Kali qué queda abierto.</li><li>Dibuja en papel tu red de casa por zonas (equipos de confianza, invitados, IoT) y qué debería hablar con qué.</li><li>Revisa <code>sudo ufw status numbered</code> y confirma que las reglas específicas están arriba.</li></ol>"
+ },
+ "hacking-etico/como-funciona-la-web.html": {
+  "preguntas": [
+   {
+    "q": "Pides /api/pedidos/55 con sesión iniciada y recibes 403. Sin sesión recibes 401. ¿Qué indica?",
+    "o": [
+     "El servidor distingue bien autenticación (401) de autorización (403)",
+     "El servidor está caído",
+     "Hay inyección SQL",
+     "Te bloquearon la IP"
+    ],
+    "c": 0,
+    "e": "401: no sabe quién eres. 403: sabe quién eres, pero no tienes permiso."
+   },
+   {
+    "q": "Una cookie de sesión no tiene HttpOnly. ¿Qué riesgo agrega?",
+    "o": [
+     "Ninguno",
+     "Que caduca antes",
+     "Que no viaja por HTTPS",
+     "Si hay XSS, un script puede leerla y robar la sesión"
+    ],
+    "c": 3,
+    "e": "HttpOnly impide que JavaScript la lea; Secure obliga a HTTPS; SameSite limita envíos entre sitios."
+   },
+   {
+    "q": "Un formulario esconde el precio en un campo oculto. ¿Puede el usuario cambiarlo?",
+    "o": [
+     "No, está oculto",
+     "Sí: todo lo que viene en la petición lo controla el usuario; el servidor debe calcular el precio",
+     "Solo con permiso",
+     "Solo desde el celular"
+    ],
+    "c": 1,
+    "e": "Nunca confíes en datos del cliente para decisiones de negocio."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Haz el laboratorio 6 en Juice Shop: identifica método, código de estado y cookies de tres peticiones.</li><li>Revisa las cookies de Juice Shop en F12 → Aplicación y anota cuáles tienen Secure, HttpOnly y SameSite.</li><li>En PortSwigger Academy, lee el tema de introducción a HTTP.</li></ol>"
+ },
+ "hacking-etico/owasp-top-10.html": {
+  "preguntas": [
+   {
+    "q": "Una tienda deja ver el pedido de otro cliente cambiando el número en la URL. ¿Qué categoría es?",
+    "o": [
+     "Inyección",
+     "Control de acceso roto",
+     "Fallas criptográficas",
+     "Registro insuficiente"
+    ],
+    "c": 1,
+    "e": "Es un IDOR: el servidor no verifica que el recurso sea del usuario de la sesión."
+   },
+   {
+    "q": "Una aplicación usa una librería con una vulnerabilidad conocida de hace dos años. ¿Cómo se previene?",
+    "o": [
+     "Escondiendo la versión",
+     "Inventario de dependencias y actualización con alertas automáticas (por ejemplo, Dependabot)",
+     "Cambiando el puerto",
+     "Con un captcha"
+    ],
+    "c": 1,
+    "e": "La categoría de componentes vulnerables o de la cadena de suministro se previene con inventario y parches."
+   },
+   {
+    "q": "Hubo 3.000 intentos fallidos de inicio de sesión y nadie se enteró. ¿Qué categoría falla?",
+    "o": [
+     "Inyección",
+     "Diseño inseguro",
+     "Fallas de registro y alertas (monitoreo)",
+     "XSS"
+    ],
+    "c": 2,
+    "e": "Sin registros ni alertas, un ataque puede durar meses sin ser visto."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Resuelve en Juice Shop todos los retos de una estrella y anota la categoría del Top 10 de cada uno.</li><li>Para cada reto, escribe en una frase cómo se corrige en el código.</li></ol>"
+ },
+ "hacking-etico/inyeccion-sql.html": {
+  "preguntas": [
+   {
+    "q": "Un desarrollador «arregla» la inyección quitando las comillas simples del texto. ¿Es suficiente?",
+    "o": [
+     "Sí",
+     "Sí, si también quita espacios",
+     "No: falla con números, otras codificaciones y contextos; la corrección es la consulta parametrizada",
+     "Solo en MySQL"
+    ],
+    "c": 2,
+    "e": "Limpiar caracteres es una lista negra; separar código y datos cierra el problema de raíz."
+   },
+   {
+    "q": "Al escribir una comilla en el buscador aparece un error 500 con texto de la base de datos. ¿Qué dos fallas revela?",
+    "o": [
+     "Ninguna",
+     "Solo lentitud",
+     "Posible inyección y exposición de errores internos al usuario",
+     "Que falta HTTPS"
+    ],
+    "c": 2,
+    "e": "El error confirma que la entrada rompe la consulta y además filtra información de la tecnología."
+   },
+   {
+    "q": "¿Qué capa reduce el daño si, aun así, hay una inyección?",
+    "o": [
+     "Un logo nuevo",
+     "Más memoria RAM",
+     "Que el usuario de la base de datos tenga solo los permisos mínimos (no administrador)",
+     "Un dominio nuevo"
+    ],
+    "c": 2,
+    "e": "Mínimo privilegio: la aplicación no debería poder borrar tablas ni leer las de otros sistemas."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Haz el laboratorio 8: el script con sqlite3, la versión vulnerable y la corregida.</li><li>En PortSwigger Academy, resuelve los dos primeros laboratorios de SQL injection (nivel aprendiz).</li><li>Para cada uno, escribe la línea corregida con consulta parametrizada.</li></ol>"
+ },
+ "hacking-etico/xss-y-mismo-origen.html": {
+  "preguntas": [
+   {
+    "q": "Un nombre de perfil con HTML se muestra a todos los que visitan la página. ¿Qué tipo de XSS sería?",
+    "o": [
+     "Reflejado",
+     "Almacenado",
+     "Basado en DOM",
+     "No es XSS"
+    ],
+    "c": 1,
+    "e": "Se guarda y le aparece a cada visitante: el más grave de los tres."
+   },
+   {
+    "q": "¿Qué cambio en el JavaScript corrige un XSS basado en DOM que usa innerHTML?",
+    "o": [
+     "Usar innerHTML dos veces",
+     "Minificar el código",
+     "Ponerlo en otro archivo",
+     "Usar textContent (o codificar la salida) para insertar texto del usuario"
+    ],
+    "c": 3,
+    "e": "textContent nunca interpreta etiquetas: el texto se muestra tal cual."
+   },
+   {
+    "q": "Una cabecera CSP dice script-src 'self'. ¿Qué logra?",
+    "o": [
+     "Nada",
+     "Que solo se ejecuten scripts del propio origen; bloquea scripts en línea e inyectados",
+     "Cifrar la página",
+     "Bloquear imágenes"
+    ],
+    "c": 1,
+    "e": "CSP es una segunda capa: no reemplaza codificar la salida, pero limita el daño."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>En PortSwigger Academy, resuelve los laboratorios de XSS reflejado y almacenado de nivel aprendiz.</li><li>Busca en tu propio código (o en una página tuya) cada uso de innerHTML y decide si recibe texto del usuario.</li><li>Revisa con F12 → Red qué cabeceras de seguridad (CSP, X-Content-Type-Options) envía un sitio tuyo.</li></ol>"
+ },
+ "hacking-etico/control-de-acceso.html": {
+  "preguntas": [
+   {
+    "q": "El botón de «Administración» está oculto para usuarios normales, pero la ruta /api/admin no revisa el rol. ¿Está protegida?",
+    "o": [
+     "Sí",
+     "Sí, si nadie conoce la ruta",
+     "No: esconder la interfaz no es control de acceso; el servidor debe verificar el rol en cada petición",
+     "Solo con HTTPS"
+    ],
+    "c": 2,
+    "e": "Toda decisión de permisos se toma en el servidor."
+   },
+   {
+    "q": "Un token JWT dice \"rol\":\"admin\" y el servidor no verifica la firma. ¿Qué pasa?",
+    "o": [
+     "Nada",
+     "Cualquiera edita el contenido y se vuelve administrador",
+     "El token caduca",
+     "Se cifra solo"
+    ],
+    "c": 1,
+    "e": "El contenido del JWT se lee y edita libremente; solo la firma verificada garantiza que no cambió."
+   },
+   {
+    "q": "¿Por qué devolver 404 y no 403 cuando alguien pide la factura de otro usuario?",
+    "o": [
+     "Por estética",
+     "Porque es más rápido",
+     "No hay diferencia",
+     "Para no confirmar siquiera que ese recurso existe"
+    ],
+    "c": 3,
+    "e": "Un 403 confirma la existencia y facilita enumerar recursos."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Haz el laboratorio 10 en PortSwigger (Access control, nivel aprendiz).</li><li>En Juice Shop, resuelve el reto de ver la canasta de otro usuario.</li><li>Escribe en tu bitácora la línea del servidor que faltaba en cada caso.</li></ol>"
+ },
+ "hacking-etico/criptografia-y-tls.html": {
+  "preguntas": [
+   {
+    "q": "Un informe dice: «las contraseñas estaban cifradas en base64». ¿Qué corriges?",
+    "o": [
+     "Nada",
+     "Que debía ser hexadecimal",
+     "Base64 no cifra: cualquiera lo revierte sin clave; deberían guardarse con Argon2id o bcrypt",
+     "Que debía ser MD5"
+    ],
+    "c": 2,
+    "e": "Base64 es una codificación, no protege nada."
+   },
+   {
+    "q": "Dos usuarios tienen la misma contraseña. Con bcrypt y sal, ¿cómo se ven sus resúmenes?",
+    "o": [
+     "Iguales",
+     "Vacíos",
+     "Iguales pero cifrados",
+     "Distintos, porque cada uno tiene su sal"
+    ],
+    "c": 3,
+    "e": "La sal impide detectar contraseñas repetidas y usar tablas precalculadas."
+   },
+   {
+    "q": "El navegador avisa que el certificado de un sitio no corresponde al dominio. ¿Qué haces?",
+    "o": [
+     "No continuar: puede ser un intermediario; revisa la red y el dominio",
+     "Aceptar el riesgo",
+     "Desactivar HTTPS",
+     "Reiniciar el navegador"
+    ],
+    "c": 0,
+    "e": "El certificado es lo que garantiza que hablas con el sitio real."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Haz el laboratorio 11: revisa la cadena de certificados de un sitio público con openssl.</li><li>Verifica con sha256sum un archivo que hayas descargado y compáralo con el publicado.</li><li>En Python, genera un hash con bcrypt de una contraseña de prueba y comprueba que verifica bien.</li></ol>"
+ },
+ "hacking-etico/deteccion-y-registros.html": {
+  "preguntas": [
+   {
+    "q": "Una IP tiene 400 respuestas 404 en 2 minutos, todas a rutas como /admin, /backup, /.git. ¿Qué es?",
+    "o": [
+     "Un usuario perdido",
+     "Un buscador normal",
+     "Un error del servidor",
+     "Alguien buscando rutas ocultas (enumeración)"
+    ],
+    "c": 3,
+    "e": "Muchos 404 seguidos a rutas sensibles desde una IP es la firma de una herramienta de enumeración."
+   },
+   {
+    "q": "Bajas el umbral de alerta de 50 a 3 fallos de inicio de sesión. ¿Qué esperas?",
+    "o": [
+     "Menos alertas",
+     "Nada cambia",
+     "Se apaga el registro",
+     "Detectas más ataques, pero también más falsos positivos (usuarios que olvidan la clave)"
+    ],
+    "c": 3,
+    "e": "Todo umbral equilibra detección y ruido."
+   },
+   {
+    "q": "En un incidente, ¿qué haces primero con la máquina comprometida?",
+    "o": [
+     "Formatearla de inmediato",
+     "Contenerla (aislarla de la red) y preservar la evidencia antes de limpiar",
+     "Ignorarla",
+     "Publicarlo en redes"
+    ],
+    "c": 1,
+    "e": "Si borras primero, pierdes la evidencia para saber cómo entraron."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Haz el laboratorio 12: genera tráfico desde Kali y encuéntralo en el access.log.</li><li>Configura fail2ban para nginx y verifica el bloqueo; luego desbloquea.</li><li>Escribe un mini informe para el equipo azul: hora, IP del laboratorio y qué debió detectarse.</li></ol>"
+ },
+ "hacking-etico/ruta-de-laboratorios.html": {
+  "preguntas": [
+   {
+    "q": "Llevas 3 semanas leyendo teoría y no has resuelto ningún laboratorio. ¿Qué ajustas?",
+    "o": [
+     "Seguir leyendo",
+     "Comprar una certificación",
+     "Cambiar la proporción: la mayor parte del tiempo, resolver laboratorios y escribir notas",
+     "Dejarlo"
+    ],
+    "c": 2,
+    "e": "La habilidad se construye resolviendo y explicando, no solo leyendo."
+   },
+   {
+    "q": "¿Qué certificación encaja primero si apenas empiezas en pentest práctico?",
+    "o": [
+     "OSCP",
+     "CISSP",
+     "eJPT",
+     "BSCP"
+    ],
+    "c": 2,
+    "e": "eJPT es la entrada práctica; BSCP y OSCP vienen después."
+   },
+   {
+    "q": "¿Qué hace más útil una nota de un laboratorio resuelto?",
+    "o": [
+     "Escribir con tus palabras la causa, la técnica de detección y la corrección",
+     "Copiar la solución",
+     "Guardar solo capturas",
+     "Nada, no hace falta"
+    ],
+    "c": 0,
+    "e": "Explicar la causa y la defensa es lo que se transfiere a casos nuevos."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Marca la semana del plan en la que vas y agenda 3 sesiones de laboratorio esta semana.</li><li>Abre una nota por laboratorio con tres apartados: causa, cómo se detecta y cómo se corrige.</li><li>Cada domingo, repasa tus notas y haz el repaso mixto del cuaderno.</li></ol>"
+ }
+}

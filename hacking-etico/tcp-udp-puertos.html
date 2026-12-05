@@ -167,6 +167,23 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
 <pre><code>sudo ss -tulpn</code></pre>
 <p>Ejercicio: identifica cada servicio de la lista y decide si necesita estar abierto a la red.</p></div>
 </section>
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>En tu Debian corre <code>sudo ss -tulpn</code> y anota qué servicio escucha en cada puerto y en qué dirección.</li><li>Desde Kali, en tu red de laboratorio, escanea solo tu objetivo de práctica: <code>nmap -sS -p- 192.168.56.20</code>.</li><li>Activa ufw en el objetivo, repite el escaneo y compara qué puertos pasan de cerrados a filtrados.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="dns-arp-dhcp.html">DNS, ARP y DHCP: cómo se encuentran los equipos</a></nav>
 <footer>Material de estudio personal. Practica solo en tu laboratorio propio o en plataformas que lo autorizan; entrar sin permiso a un sistema ajeno es delito (Ley 1273 de 2009). No es asesoría financiera.</footer>
@@ -261,7 +278,9 @@ function tabla(){$("tp").innerHTML="<tr><th class='n'>Puerto</th><th>Servicio re
  $("tp").querySelectorAll("button").forEach(b=>b.onclick=()=>{const p=PU[+b.dataset.i];const r=resp(p);lg.innerHTML+=`SYN → ${p[0]}/tcp   respuesta: ${esc(r[0])}   ⇒ <span class="${r[2]}">${r[1]}</span>\n`;lg.scrollTop=lg.scrollHeight})}
 $("pol").onchange=()=>{lg.innerHTML+=`<span class="dim">— política cambiada a: ${$("pol").selectedOptions[0].text} —</span>\n`};tabla();lg.innerHTML='<span class="dim">Sin firewall, MySQL y el panel de pruebas quedan a la vista. Prueba el 3306 con cada política.</span>\n';
 
-quiz("quiz",[{"q": "¿Cuál es el orden del saludo de tres vías?", "o": ["SYN, ACK, SYN-ACK", "SYN, SYN-ACK, ACK", "ACK, SYN, FIN"], "c": 1, "e": "El cliente pide, el servidor acepta y propone, el cliente confirma."}, {"q": "Un puerto responde RST a un SYN. Está…", "o": ["Abierto", "Cerrado", "Filtrado"], "c": 1, "e": "El equipo existe, pero ningún programa escucha en ese puerto."}, {"q": "¿Qué logra un firewall con política drop sobre un servicio permitido?", "o": ["Lo oculta", "Nada: si está permitido, sigue abierto", "Lo apaga"], "c": 1, "e": "Solo afecta lo que no está permitido."}, {"q": "¿Dónde debe escuchar la base de datos de una aplicación web en el mismo servidor?", "o": ["0.0.0.0", "127.0.0.1", "En el puerto 80"], "c": 1, "e": "Así solo la aplicación local puede hablarle."}]);
+quiz("quiz",[{"q": "¿Cuál es el orden del saludo de tres vías?", "o": ["SYN, ACK, SYN-ACK", "SYN, SYN-ACK, ACK", "ACK, SYN, FIN"], "c": 1, "e": "El cliente pide, el servidor acepta y propone, el cliente confirma."}, {"q": "Un puerto responde RST a un SYN. Está…", "o": ["Abierto", "Cerrado", "Filtrado"], "c": 1, "e": "El equipo existe, pero ningún programa escucha en ese puerto."}, {"q": "¿Qué logra un firewall con política drop sobre un servicio permitido?", "o": ["Lo oculta", "Nada: si está permitido, sigue abierto", "Lo apaga"], "c": 1, "e": "Solo afecta lo que no está permitido."}, {"q": "¿Dónde debe escuchar la base de datos de una aplicación web en el mismo servidor?", "o": ["0.0.0.0", "127.0.0.1", "En el puerto 80"], "c": 1, "e": "Así solo la aplicación local puede hablarle."}/*mejora*/,{"q": "Mandas un SYN a un puerto y no recibes nada; con otro puerto recibes RST. ¿Qué concluyes?", "o": ["Los dos están abiertos", "Los dos están filtrados", "El primero está filtrado (un firewall descarta) y el segundo cerrado (nadie escucha)", "El equipo está apagado"], "c": 2, "e": "RST significa que el equipo contestó sin servicio; el silencio, que algo en medio descarta."},
+{"q": "¿Por qué analizar puertos UDP es más lento y menos seguro que TCP?", "o": ["Un puerto UDP abierto muchas veces no contesta, igual que uno filtrado", "UDP es más nuevo", "UDP usa cifrado", "No hay puertos UDP"], "c": 0, "e": "Sin saludo de tres vías, no hay respuesta que confirme el estado."},
+{"q": "Como defensor, ¿qué política es mejor para puertos no permitidos: drop o reject?", "o": ["Siempre reject", "Drop hacia internet (da menos información y frena escaneos); reject dentro de la red para diagnosticar", "Ninguna", "Siempre permitir"], "c": 1, "e": "Drop hace más lento y confuso el reconocimiento; reject ayuda a tus propios usuarios a ver el error rápido."}/*fin-mejora*/]);
 })();
 </script>
 </body>

@@ -167,6 +167,23 @@ textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--hoja);b
 <p class="aviso">Saltar de afán a la autonomía total no es darle protagonismo al estudiante: la autora lo llama «desasistencia». Entregar el reto final el primer día, sin el recorrido guiado, deja solo al estudiante.</p>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Redacta con el constructor la unidad de competencia de tu próxima unidad de Tecnología 8°.</li><li>Verifica tu producto integrador con las características de la sección 4 (compleja, finalizada, interactiva, abierta, inédita).</li><li>Ordena tus actividades en preinstruccionales, coinstruccionales y posinstruccionales.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 
 <section class="leccion" aria-labelledby="fuentes"><h2 id="fuentes">Para citar</h2><p class="fuente">Fuentes: Ruiz Iglesias, M. (2005), «Enfoque metodológico para la formación de competencias desde el ámbito educativo», <em>Enunciación</em>, Universidad Distrital; Ruiz Iglesias, M. (2008), «La evaluación de competencias»; Ruiz Iglesias, M. (s.f.), «La evaluación basada en competencias»; Ruiz Iglesias, M. (2010), <em>Enseñar en términos de competencias</em>, Trillas.</p></section>
@@ -298,7 +315,9 @@ quiz("quiz",[
  {q:"«Conoce los tipos de energía» es una competencia débil porque…",o:["Le falta un objeto","El verbo no es observable y no hay condición","Es demasiado larga"],c:1,e:"«Conoce» no se ve; tampoco dice en qué situación."},
  {q:"Una tarea que el estudiante resuelve repitiendo lo visto en clase con los mismos datos no es…",o:["Finalizada","Inédita","Compleja ni inédita"],c:2,e:"Si solo repite, ni integra recursos ni enfrenta algo nuevo."},
  {q:"Las tareas adidácticas se caracterizan por…",o:["No tener objetivo","Tener pistas poco explícitas para que el estudiante decida qué necesita","Ser individuales"],c:1,e:"Así se aprecia si hay evocación y transferencia."},
- {q:"Entregar el reto final el primer día sin recorrido guiado es, para la autora…",o:["Autonomía","Desasistencia","Evaluación formativa"],c:1,e:"Confunde protagonismo del estudiante con dejarlo solo."}]);
+ {q:"Entregar el reto final el primer día sin recorrido guiado es, para la autora…",o:["Autonomía","Desasistencia","Evaluación formativa"],c:1,e:"Confunde protagonismo del estudiante con dejarlo solo."}/*mejora*/,{"q": "¿Cuál enunciado está mejor redactado como unidad de competencia?", "o": ["Aprender Arduino", "Conocer los sensores", "Ver videos de electrónica", "Programa un sistema de alerta con Arduino y un sensor que responda a una necesidad del colegio, justificando sus decisiones"], "c": 3, "e": "Tiene verbo en tercera persona, objeto y condición de contexto y criterio."},
+{"q": "Entregas el reto final el primer día y dejas que cada grupo se las arregle. ¿Cómo lo llama la autora?", "o": ["Autonomía", "Aprendizaje por proyectos", "Desasistencia", "Evaluación formativa"], "c": 2, "e": "La autonomía se construye con un recorrido de apoyo que se retira poco a poco."},
+{"q": "«Repite el circuito exacto que hicimos en clase». ¿Por qué no sirve como producto integrador?", "o": ["Sí sirve", "No es inédita ni abierta: solo reproduce lo visto", "Porque es muy difícil", "Porque es en grupo"], "c": 1, "e": "El producto integrador exige transferir a una situación nueva."}/*fin-mejora*/]);
 
 })();
 </script>

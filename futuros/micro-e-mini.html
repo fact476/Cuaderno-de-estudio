@@ -161,6 +161,26 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
   <p class="clave">Diez MES equivalen a un ES. El micro existe para que cuentas pequeñas puedan dimensionar bien el riesgo.</p>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec" aria-labelledby="mj-ej"><h2 id="mj-ej">Ejemplo resuelto, paso a paso</h2>
+<p>Vendes en corto <strong>2 MES en 6.050</strong> y recompras en <strong>6.041,50</strong>. Supón comisiones de 1 USD por contrato en cada lado.</p><ol class='mj-pasos'><li>Puntos a favor: 6.050 − 6.041,50 = 8,5 (en corto ganas cuando baja).</li><li>Ticks: 8,5 × 4 = 34 ticks por contrato.</li><li>Resultado bruto: 8,5 puntos × 5 USD × 2 contratos = 85 USD (o 34 ticks × 1,25 × 2 = 85).</li><li>Costos: 2 contratos × 2 lados × 1 USD = 4 USD. Neto: <strong>81 USD</strong>.</li></ol><p class='mj-res'>Si tu stop estaba en 6.058 (8 puntos), arriesgabas 80 USD: ganaste algo más de 1 R.</p>
+</section>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>En tu cuenta de práctica busca el MES del vencimiento activo y anota su precio actual.</li><li>Calcula cuánto valen 1 punto, 1 tick y el contrato completo a ese precio.</li><li>Planea una operación ficticia: entrada, stop y objetivo en el gráfico. Calcula cuántos contratos tocan con 1 % de tu capital.</li><li>Si la haces en papel, anótala en tu diario en puntos, ticks, dinero y R.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="apalancamiento-margen.html">Apalancamiento y margen de mantenimiento</a></nav>
 <footer>Material de estudio personal con datos simulados. No es asesoría financiera.</footer>
@@ -252,7 +272,10 @@ quiz("quiz",[
 {q:"¿Cuánto vale un tick del MES?",o:["US$ 0,25","US$ 1,25","US$ 5"],c:1,e:"Un tick es 0,25 puntos, y 0,25 × 5 = 1,25 dólares."},
 {q:"Vendes en corto 2 MES en 6.050 y recompras en 6.070. ¿Resultado?",o:["+US$ 200","−US$ 200","−US$ 100"],c:1,e:"En corto pierdes si sube: 20 puntos × US$ 5 × 2 contratos = −US$ 200."},
 {q:"Con el índice en 6.000, ¿cuánto controla un MES?",o:["US$ 6.000","US$ 30.000","US$ 300.000"],c:1,e:"6.000 × US$ 5 = US$ 30.000. US$ 300.000 sería un ES."}
-]);
+/*mejora*/,{"q": "Compras 3 MES en 5.980,25 y vendes en 5.992,75. ¿Cuánto ganas, sin costos?", "o": ["62,50 USD", "187,50 USD", "1.875 USD", "37,50 USD"], "c": 1, "e": "12,5 puntos × 5 USD × 3 contratos = 187,50. Son 50 ticks por contrato."},
+{"q": "Tu stop está a 8 puntos de la entrada y operas 2 MES. ¿Cuánto arriesgas?", "o": ["80 USD", "16 USD", "40 USD", "800 USD"], "c": 0, "e": "8 puntos × 5 USD × 2 contratos = 80 USD."},
+{"q": "Tienes US$ 10.000 y arriesgas el 1 % por operación. Tu stop está a 10 puntos. ¿Cuántos MES abres?", "o": ["2", "1", "10", "20"], "c": 0, "e": "Puedes perder 100. Cada contrato arriesga 10 × 5 = 50. 100 ÷ 50 = 2 contratos, sin importar el margen disponible."},
+{"q": "¿Cuántos MES equivalen a un ES?", "o": ["10", "5", "50", "100"], "c": 0, "e": "Un punto del MES vale 5 USD y uno del ES 50 USD: diez micros hacen un E-mini."}/*fin-mejora*/]);
 })();
 </script>
 </body>

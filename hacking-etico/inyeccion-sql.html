@@ -155,6 +155,23 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
 <li><strong>PortSwigger Web Security Academy → SQL injection:</strong> teoría y laboratorios guiados, de aprendiz a experto. Son la mejor práctica que existe sobre este tema y están hechos para eso.</li>
 <li><strong>DVWA</strong> (nivel bajo, luego medio y alto) y los retos de inyección de Juice Shop, en tu red de laboratorio.</li>
 <li>Al terminar cada uno, escribe en tu cuaderno de notas cómo lo corregirías en el código. Ese es el párrafo que va en un informe.</li></ol></div>
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Haz el laboratorio 8: el script con sqlite3, la versión vulnerable y la corregida.</li><li>En PortSwigger Academy, resuelve los dos primeros laboratorios de SQL injection (nivel aprendiz).</li><li>Para cada uno, escribe la línea corregida con consulta parametrizada.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="xss-y-mismo-origen.html">XSS, política del mismo origen y CSP</a></nav>
 <footer>Material de estudio personal. Practica solo en tu laboratorio propio o en plataformas que lo autorizan; entrar sin permiso a un sistema ajeno es delito (Ley 1273 de 2009). No es asesoría financiera.</footer>
@@ -246,7 +263,9 @@ $("cap").innerHTML=CP.map((c,i)=>`<li><input type="checkbox" id="c${i}"><label f
 function rc(){const n=CP.filter((_,i)=>$("c"+i).checked).length;$("rcap").textContent=$("c0").checked?n+" de "+CP.length+" capas. La primera ya cierra la causa; las demás limitan y detectan.":n+" de "+CP.length+" capas, pero sin la primera la causa sigue abierta."}
 CP.forEach((_,i)=>$("c"+i).addEventListener("change",rc));rc();
 
-quiz("quiz",[{"q": "¿Cuál es la causa raíz de la inyección SQL?", "o": ["Usar SQL", "Mezclar texto del usuario con el código de la consulta", "No tener firewall"], "c": 1, "e": "La base de datos ya no puede separar código y datos."}, {"q": "¿Cuál es la defensa principal?", "o": ["Quitar comillas", "Consultas parametrizadas", "Un WAF"], "c": 1, "e": "Estructura y valores viajan por separado."}, {"q": "¿Por qué conviene no mostrar los errores de SQL al usuario?", "o": ["Porque se ven feos", "Porque revelan la consulta y guían a quien prueba", "Porque son lentos"], "c": 1, "e": "Además, deben registrarse para detectar intentos."}, {"q": "La aplicación usa un usuario de base de datos que solo puede leer la tabla de productos. Esto…", "o": ["Elimina la inyección", "Limita el daño si hay una", "No sirve"], "c": 1, "e": "Es el principio de menor privilegio."}]);
+quiz("quiz",[{"q": "¿Cuál es la causa raíz de la inyección SQL?", "o": ["Usar SQL", "Mezclar texto del usuario con el código de la consulta", "No tener firewall"], "c": 1, "e": "La base de datos ya no puede separar código y datos."}, {"q": "¿Cuál es la defensa principal?", "o": ["Quitar comillas", "Consultas parametrizadas", "Un WAF"], "c": 1, "e": "Estructura y valores viajan por separado."}, {"q": "¿Por qué conviene no mostrar los errores de SQL al usuario?", "o": ["Porque se ven feos", "Porque revelan la consulta y guían a quien prueba", "Porque son lentos"], "c": 1, "e": "Además, deben registrarse para detectar intentos."}, {"q": "La aplicación usa un usuario de base de datos que solo puede leer la tabla de productos. Esto…", "o": ["Elimina la inyección", "Limita el daño si hay una", "No sirve"], "c": 1, "e": "Es el principio de menor privilegio."}/*mejora*/,{"q": "Un desarrollador «arregla» la inyección quitando las comillas simples del texto. ¿Es suficiente?", "o": ["Sí", "Sí, si también quita espacios", "No: falla con números, otras codificaciones y contextos; la corrección es la consulta parametrizada", "Solo en MySQL"], "c": 2, "e": "Limpiar caracteres es una lista negra; separar código y datos cierra el problema de raíz."},
+{"q": "Al escribir una comilla en el buscador aparece un error 500 con texto de la base de datos. ¿Qué dos fallas revela?", "o": ["Ninguna", "Solo lentitud", "Posible inyección y exposición de errores internos al usuario", "Que falta HTTPS"], "c": 2, "e": "El error confirma que la entrada rompe la consulta y además filtra información de la tecnología."},
+{"q": "¿Qué capa reduce el daño si, aun así, hay una inyección?", "o": ["Un logo nuevo", "Más memoria RAM", "Que el usuario de la base de datos tenga solo los permisos mínimos (no administrador)", "Un dominio nuevo"], "c": 2, "e": "Mínimo privilegio: la aplicación no debería poder borrar tablas ni leer las de otros sistemas."}/*fin-mejora*/]);
 })();
 </script>
 </body>

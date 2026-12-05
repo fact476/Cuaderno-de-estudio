@@ -177,6 +177,23 @@ def enviar(api, orden):
   <p id="kc" class="caja" aria-live="polite"></p>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Toma uno de tus programas que se conecta al bróker y revísalo con esta lista, marcando sí o no: reconcilia órdenes y posiciones al conectar y reconectar; cada orden lleva id propio; hay máximo de contratos y de pérdida diaria; hay un interruptor de apagado probado; el log guarda hora, decisión y respuesta del bróker; las credenciales están fuera del código.</li><li>Elige el primer «no» y corrígelo en una rama de trabajo, probándolo en la cuenta de papel.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="sesgos-del-backtest.html">Backtesting sin engañarse: sesgos comunes</a></nav>
 <footer>Material de estudio personal con datos simulados. No es asesoría financiera.</footer>
@@ -278,7 +295,9 @@ quiz("quiz",[
 {q:"Se cayó la conexión con una orden viva. Al reconectar, ¿qué haces primero?",o:["Envías la orden otra vez","Pides al bróker las órdenes abiertas y las posiciones","Nada, todo sigue igual"],c:1,e:"Reconciliar evita duplicar órdenes o ignorar una ejecución que pasó mientras estabas desconectado."},
 {q:"¿Dónde deben estar las llaves de acceso a la API?",o:["En el código, para que sea fácil","En variables de entorno o un gestor de secretos","En el README del repositorio"],c:1,e:"Un secreto en el código termina tarde o temprano en un repositorio o en una copia."},
 {q:"¿Para qué sirve el identificador propio de cada orden?",o:["Para pagar menos comisión","Para no duplicarla si hay que reintentar el envío","Para que sea más rápida"],c:1,e:"Si no sabes si la orden llegó, el identificador permite preguntar por ella en vez de enviarla dos veces."}
-]);
+/*mejora*/,{"q": "Tu programa envía una orden, no recibe respuesta a tiempo y la reintenta. ¿Qué evita que quedes con dos órdenes?", "o": ["Esperar más tiempo", "Reiniciar el computador", "Nada lo evita", "Enviar el mismo identificador propio de la orden en el reintento"], "c": 3, "e": "Con el mismo id de cliente el bróker reconoce que es la misma orden y no la duplica."},
+{"q": "Tu bot alcanzó el límite de pérdida diaria y la estrategia da una señal nueva muy buena. ¿Qué debe pasar?", "o": ["Enviarla con la mitad del tamaño", "Bloquearla y registrar el motivo en el log", "Subir el límite por hoy", "Enviarla si la señal es fuerte"], "c": 1, "e": "Un límite duro solo sirve si nunca se salta; las excepciones son justo los días que más cuestan."},
+{"q": "El bróker rechaza una orden por margen insuficiente. ¿Qué hace un programa bien hecho?", "o": ["Reintentar cada segundo hasta que entre", "Registrar el rechazo, no reintentar en ciclo y avisarte", "Duplicar la orden", "Ignorarlo"], "c": 1, "e": "Reintentar sin cambiar nada repite el error y puede activar los límites de la API."}/*fin-mejora*/]);
 })();
 </script>
 </body>

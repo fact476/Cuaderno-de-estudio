@@ -175,6 +175,23 @@ textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--hoja);b
 <p id="plant-res" class="caja" aria-live="polite"></p>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Toma tres estudiantes reales (sin nombres en el cuaderno) con resultados mixtos y emite el juicio con el simulador.</li><li>Compara con la nota que habrías puesto por promedio y anota la diferencia.</li><li>Escribe la retroalimentación de «competente para»: qué logró y qué evidencia le falta.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 
 <section class="leccion" aria-labelledby="fuentes"><h2 id="fuentes">Para citar</h2><p class="fuente">Fuentes: Ruiz Iglesias, M. (2005), «Enfoque metodológico para la formación de competencias desde el ámbito educativo», <em>Enunciación</em>, Universidad Distrital; Ruiz Iglesias, M. (2008), «La evaluación de competencias»; Ruiz Iglesias, M. (s.f.), «La evaluación basada en competencias»; Ruiz Iglesias, M. (2010), <em>Enseñar en términos de competencias</em>, Trillas.</p></section>
@@ -293,7 +310,9 @@ quiz("quiz",[
  {q:"Alto, Alto y Bajo, con el Bajo en una competencia complementaria. La valoración más coherente es…",o:["Alto","Básico","Bajo"],c:1,e:"El núcleo está logrado, pero queda una competencia sin alcanzar."},
  {q:"¿Por qué no se promedia?",o:["Porque es difícil calcular","Porque la competencia es integración, no suma, y los criterios están jerarquizados","Porque el Decreto 1290 lo prohíbe"],c:1,e:"Son los principios de la autora; el decreto deja la regla al SIEE."},
  {q:"Una retroalimentación completa incluye…",o:["Solo la nota","Nivel, fortalezas, aspecto pendiente y acción verificable","Solo los errores"],c:1,e:"Es cuantitativa y cualitativa a la vez."},
- {q:"Si el SIEE del colegio define pesos para cada competencia…",o:["Se ignora y se usa esta regla","Prevalece el SIEE","Se promedian ambos"],c:1,e:"El Decreto 1290 le da esa facultad a cada institución."}]);
+ {q:"Si el SIEE del colegio define pesos para cada competencia…",o:["Se ignora y se usa esta regla","Prevalece el SIEE","Se promedian ambos"],c:1,e:"El Decreto 1290 le da esa facultad a cada institución."}/*mejora*/,{"q": "Un estudiante tiene Alto en dos criterios complementarios y Bajo en el prioritario, sin ningún avance evidenciado. ¿Cuál es el juicio?", "o": ["Aún no competente: el prioritario determina el éxito", "Competente por promedio", "Competente para todo", "Superior"], "c": 0, "e": "Los criterios no se compensan: fallar el prioritario impide el juicio de competente."},
+{"q": "Bajo en el prioritario, pero con un avance parcial documentado (por ejemplo, el código funciona y falta el montaje). ¿Qué juicio cabe?", "o": ["Incompetente", "Competente", "No se puede juzgar", "Competente para (una parte)"], "c": 3, "e": "«Competente para» reconoce lo logrado y señala lo que falta."},
+{"q": "¿Por qué el promedio aritmético no sirve para el juicio de competencia?", "o": ["Porque la competencia es integración, no suma, y los criterios están jerarquizados", "Porque es difícil de calcular", "Porque lo prohíbe el colegio", "Sí sirve"], "c": 0, "e": "Promediar trata todos los criterios como intercambiables."}/*fin-mejora*/]);
 
 })();
 </script>

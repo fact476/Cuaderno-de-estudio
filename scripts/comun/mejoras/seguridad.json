@@ -1,0 +1,192 @@
+{
+ "seguridad/contrasenas-y-2fa.html": {
+  "preguntas": [
+   {
+    "q": "¿Cuál es más difícil de adivinar: 12 letras minúsculas al azar o una frase de 5 palabras elegidas al azar de una lista de 7.776?",
+    "o": [
+     "Las 12 letras",
+     "La frase de 5 palabras",
+     "Son iguales",
+     "Depende del sitio"
+    ],
+    "c": 1,
+    "e": "12 × log₂(26) ≈ 56 bits; 5 × log₂(7.776) ≈ 65 bits. La frase es más fuerte y más fácil de recordar."
+   },
+   {
+    "q": "Te llegan diez notificaciones seguidas para aprobar un inicio de sesión que no estás haciendo. ¿Qué haces?",
+    "o": [
+     "Aprobar una para que paren",
+     "Ignorarlas sin hacer nada",
+     "Desactivar el doble factor",
+     "Rechazarlas todas y cambiar la contraseña de esa cuenta: alguien la tiene"
+    ],
+    "c": 3,
+    "e": "Bombardear con notificaciones busca que apruebes por cansancio. Que lleguen significa que la contraseña ya está comprometida."
+   },
+   {
+    "q": "Perdiste el celular que tenía tu app de códigos (TOTP). ¿Qué te permite volver a entrar?",
+    "o": [
+     "Nada: perdiste la cuenta",
+     "Los códigos de recuperación que guardaste al activar el doble factor",
+     "Llamar a un desconocido",
+     "Esperar 30 segundos"
+    ],
+    "c": 1,
+    "e": "Por eso al activar el doble factor se guardan en papel, en un lugar seguro, los códigos de recuperación."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Activa el doble factor, de preferencia con app o llave, en tu correo principal, tu bróker y GitHub.</li><li>Instala un gestor de contraseñas (por ejemplo, Bitwarden) y usa su revisión de contraseñas repetidas o filtradas.</li><li>Cambia primero las de correo y bróker por contraseñas largas y distintas.</li><li>Guarda en papel los códigos de recuperación y la forma de entrar al gestor.</li></ol>"
+ },
+ "seguridad/endurecer-vps.html": {
+  "preguntas": [
+   {
+    "q": "Vas a activar el firewall ufw en un servidor al que entras por SSH. ¿Cuál es el orden correcto?",
+    "o": [
+     "Permitir SSH y luego activarlo",
+     "Activarlo y luego permitir SSH",
+     "Da igual el orden",
+     "Reiniciar el servidor primero"
+    ],
+    "c": 0,
+    "e": "Si lo activas sin permitir SSH, cortas tu propia conexión y te quedas por fuera."
+   },
+   {
+    "q": "sudo ss -tulpn muestra una base de datos escuchando en 0.0.0.0:5432 y solo la usa una aplicación del mismo servidor. ¿Qué haces?",
+    "o": [
+     "Nada",
+     "Abrir el puerto en el firewall",
+     "Cambiarle el puerto",
+     "Hacer que escuche solo en 127.0.0.1 (o en el socket local)"
+    ],
+    "c": 3,
+    "e": "Si no se necesita afuera, no debe escuchar afuera. Cambiar el puerto no la protege."
+   },
+   {
+    "q": "fail2ban bloquea una dirección tras 5 intentos fallidos. Un robot intenta 3 veces desde cada una de 100 direcciones distintas. ¿Qué pasa?",
+    "o": [
+     "Bloquea las 100",
+     "No bloquea ninguna; por eso la defensa principal son las llaves SSH sin contraseñas",
+     "Apaga el servidor",
+     "Bloquea solo la primera"
+    ],
+    "c": 1,
+    "e": "fail2ban es una capa extra. Si no hay contraseñas que adivinar, los intentos no sirven de nada."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>En un servidor tuyo (o en la máquina de prueba con Debian) corre los cuatro comandos de revisión de esta página.</li><li>Anota en tu bitácora, sin direcciones ni nombres de usuario reales: qué servicios escuchan hacia afuera, qué reglas tiene el firewall y cuántos intentos fallidos de SSH hubo en el último día.</li><li>Cierra cualquier servicio que escuche afuera y no lo necesite.</li><li>Si aún entras con contraseña, sigue los pasos de llaves SSH del capítulo Linux, semana 6.</li></ol>"
+ },
+ "seguridad/secretos-y-llaves.html": {
+  "preguntas": [
+   {
+    "q": "Agregaste .env al .gitignore, pero el archivo ya se había subido en un commit anterior. ¿Está a salvo el secreto?",
+    "o": [
+     "Sí, .gitignore lo borra",
+     "Sí, si el repositorio es privado",
+     "Sí, después de un día",
+     "No: sigue en el historial; hay que revocar y cambiar la llave"
+    ],
+    "c": 3,
+    "e": ".gitignore solo evita subidas futuras. Lo ya subido queda en el historial: lo seguro es revocar la llave."
+   },
+   {
+    "q": "¿Cómo lee tu programa de Python un token sin escribirlo en el código?",
+    "o": [
+     "os.environ[\"TOKEN\"], cargado desde el entorno o un .env fuera del repositorio",
+     "TOKEN = \"abc123\"",
+     "Leyéndolo de un archivo público",
+     "Pidiéndoselo al usuario por chat"
+    ],
+    "c": 0,
+    "e": "El código solo sabe el nombre de la variable; el valor vive en el entorno del servidor."
+   },
+   {
+    "q": "Vas a compartir una captura de pantalla de tu terminal en un grupo. ¿Qué revisas?",
+    "o": [
+     "Nada",
+     "Que tenga buena resolución",
+     "Que no se vean tokens, contraseñas, direcciones, puertos ni números de cuenta",
+     "Solo la hora"
+    ],
+    "c": 2,
+    "e": "Las capturas son una fuente común de filtraciones: se reenvían y quedan para siempre."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>En cada repositorio tuyo, revisa que el .gitignore incluya .env y los archivos de credenciales.</li><li>Busca secretos olvidados con una herramienta como gitleaks, o al menos con <code>git log -p | grep -i -E \"token|password|secret|api_key\"</code>.</li><li>Si encuentras uno, revócalo en el servicio y crea uno nuevo; después pásalo a una variable de entorno.</li><li>Limpia la salida de los cuadernos de Jupyter antes de subirlos.</li></ol>"
+ },
+ "seguridad/copias-de-seguridad.html": {
+  "preguntas": [
+   {
+    "q": "Tu única copia es un disco externo siempre conectado que copia en espejo cada día. Un ransomware cifra tu computador. ¿Qué pasa con la copia?",
+    "o": [
+     "Te salva",
+     "Se borra sola",
+     "Probablemente también queda cifrada, porque estaba conectada y en espejo",
+     "Nada"
+    ],
+    "c": 2,
+    "e": "Hace falta una copia desconectada o con historial de versiones."
+   },
+   {
+    "q": "Tienes el código en GitHub y todo lo demás solo en tu portátil. Según la regla 3-2-1, ¿qué te falta proteger?",
+    "o": [
+     "Nada",
+     "Solo el código",
+     "Los datos, el diario de operaciones y las configuraciones: necesitan otra copia en otro medio y una fuera de casa",
+     "El sistema operativo"
+    ],
+    "c": 2,
+    "e": "GitHub cubre el código, pero no tus datos limpios, tu diario ni tus reportes del bróker."
+   },
+   {
+    "q": "Haces copias automáticas desde hace seis meses, pero nunca restauraste nada. ¿Qué sabes de ellas?",
+    "o": [
+     "Que funcionan",
+     "En realidad nada: hasta que no restauras, no sabes si están completas",
+     "Que están cifradas",
+     "Que se pueden borrar"
+    ],
+    "c": 1,
+    "e": "Una copia que no restauraste no es una copia. Una prueba al mes basta."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Haz el inventario: qué tienes (código, datos, diario, llaves, servidor) y dónde está copiado hoy.</li><li>Marca qué no cumple la regla 3-2-1 y programa una copia para eso: un disco que conectas cada semana o una copia en la nube con versiones.</li><li>Haz hoy una prueba: restaura una carpeta al azar en otra ubicación y ábrela. Anota la fecha.</li></ol>"
+ },
+ "seguridad/fraudes-a-inversionistas.html": {
+  "preguntas": [
+   {
+    "q": "Por WhatsApp, un «asesor» te muestra capturas de ganancias y te pide consignar a una cuenta personal para entrar «hoy, últimos cupos». ¿Qué es?",
+    "o": [
+     "Una oportunidad",
+     "Fraude: prisa, ganancias mostradas y pago a una persona",
+     "Un bróker regulado",
+     "Una cuenta de práctica"
+    ],
+    "c": 1,
+    "e": "Junta varias señales de alerta a la vez: presión de tiempo, promesa y pago por fuera de una entidad vigilada."
+   },
+   {
+    "q": "Un esquema promete 10 % mensual y paga puntual a los primeros. ¿De dónde sale ese dinero?",
+    "o": [
+     "De inversiones exitosas",
+     "De la bolsa",
+     "Del gobierno",
+     "Del dinero que depositan los que llegan después"
+    ],
+    "c": 3,
+    "e": "Es un Ponzi: los pagos a los primeros sirven de testimonio para atraer a los siguientes, hasta que colapsa."
+   },
+   {
+    "q": "Llega un correo de tu bróker con un enlace a «ibkr-verificacion.com» para confirmar tus datos. ¿Qué haces?",
+    "o": [
+     "Entrar y confirmar",
+     "Responder el correo",
+     "Reenviarlo a tus contactos",
+     "No usar el enlace: entrar escribiendo la dirección oficial o desde la app, y reportar el correo"
+    ],
+    "c": 3,
+    "e": "Un dominio parecido al oficial es una señal clásica de phishing."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Busca tu bróker o cualquier entidad que te ofrezcan en la consulta de entidades vigiladas de la Superintendencia Financiera; para brókers de Estados Unidos, en FINRA BrokerCheck.</li><li>Guarda en favoritos la dirección oficial de tu bróker y entra siempre desde ahí o desde la app.</li><li>Explícale a alguien de tu familia las seis señales de alerta: enseñarlas es la mejor forma de fijarlas.</li></ol>"
+ }
+}

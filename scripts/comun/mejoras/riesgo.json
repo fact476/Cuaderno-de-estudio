@@ -1,0 +1,228 @@
+{
+ "riesgo/tamano-de-posicion.html": {
+  "preguntas": [
+   {
+    "q": "Capital US$ 15.000, riesgo 0,5 %, entrada 80 y stop 76. ¿Cuántas acciones compras?",
+    "o": [
+     "37",
+     "18",
+     "187",
+     "19"
+    ],
+    "c": 1,
+    "e": "Puedes perder 75 (15.000 × 0,5 %). Cada acción arriesga 4 (80 − 76). 75 ÷ 4 = 18,75: se redondea hacia abajo, 18, para no pasarte del riesgo."
+   },
+   {
+    "q": "Tu capital bajó de US$ 10.000 a US$ 8.000 y sigues arriesgando el 1 %. ¿Cuánto puedes perder en la próxima operación?",
+    "o": [
+     "US$ 100, como antes",
+     "US$ 120, para recuperar",
+     "US$ 80",
+     "Nada hasta recuperar"
+    ],
+    "c": 2,
+    "e": "El porcentaje se aplica al capital actual: así las posiciones se achican solas en las rachas malas."
+   },
+   {
+    "q": "Tienes tres posiciones abiertas que arriesgan 1,5 % cada una y tu tope de riesgo total es 5 %. ¿Abres una cuarta igual?",
+    "o": [
+     "Sí, cada una está bien",
+     "Sí, si la señal es muy buena",
+     "Solo si mueves los stops más lejos",
+     "No: sumarías 6 %, por encima del tope"
+    ],
+    "c": 3,
+    "e": "3 × 1,5 % = 4,5 %; con otra llegarías a 6 %. El tope cuenta todas las posiciones juntas."
+   },
+   {
+    "q": "Compraste 50 acciones a 50 con stop en 48, pero la acción abre en 45 por una mala noticia. ¿Cuánto pierdes aproximadamente?",
+    "o": [
+     "US$ 100 (1 R)",
+     "US$ 50",
+     "Nada, el stop te protege",
+     "US$ 250 (2,5 R)"
+    ],
+    "c": 3,
+    "e": "El stop se ejecuta al primer precio disponible, 45: pierdes 5 por acción × 50 = 250. El stop limita la pérdida casi siempre, no siempre."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Anota el capital de tu cuenta de práctica (paper) y fija tu riesgo por operación: 1 %.</li><li>Elige tres acciones o ETF que sigas. En el gráfico diario marca dónde pondrías el stop: por debajo del último mínimo importante.</li><li>Calcula a mano cuántas acciones comprarías en cada caso y cuánto dinero quedaría invertido. Compruébalo con la calculadora de arriba.</li><li>Regístralo en tu diario: activo, entrada, stop, riesgo en dinero (1 R) y número de acciones.</li><li>Control: si alguna posición supera el 25 % de tu capital, el stop está muy cerca. ¿Tiene sentido ese stop en el gráfico?</li></ol>"
+ },
+ "riesgo/stops-atr-trailing.html": {
+  "preguntas": [
+   {
+    "q": "Compras a 60 y el ATR es 2,5. ¿Dónde va un stop a 2 ATR?",
+    "o": [
+     "57,5",
+     "50",
+     "58",
+     "55"
+    ],
+    "c": 3,
+    "e": "2 × 2,5 = 5 por debajo de la entrada: 60 − 5 = 55."
+   },
+   {
+    "q": "Usas un stop móvil a 3 ATR del máximo. El máximo alcanzado es 130 y el ATR es 4. El precio retrocede a 125. ¿Dónde queda el stop?",
+    "o": [
+     "113",
+     "121",
+     "118",
+     "125"
+    ],
+    "c": 2,
+    "e": "130 − 3 × 4 = 118. Un retroceso no lo baja: el stop móvil solo se mueve a tu favor."
+   },
+   {
+    "q": "Dos acciones valen 50. La A tiene ATR de 1 y la B de 4. Con un stop fijo de 5 % (2,5), ¿cuál es más probable que te saque por ruido normal?",
+    "o": [
+     "La A",
+     "Las dos por igual",
+     "La B",
+     "Ninguna"
+    ],
+    "c": 2,
+    "e": "El stop de 2,5 es más de dos ATR para A, pero apenas 0,6 ATR para B: cualquier movimiento normal de B lo toca."
+   },
+   {
+    "q": "¿Cuándo conviene actualizar un stop móvil por ATR?",
+    "o": [
+     "Con cada movimiento del precio",
+     "Solo cuando pierdes",
+     "Una vez al mes",
+     "Al cierre del día"
+    ],
+    "c": 3,
+    "e": "Actualizarlo al cierre evita reaccionar al ruido de dentro del día."
+   }
+  ],
+  "ejemplo": "<p>Compras a <strong>100</strong>. El ATR es <strong>2</strong> y usas un stop móvil a <strong>3 ATR</strong> (6 puntos) del máximo alcanzado, actualizado al cierre.</p><table><tr><th>Día</th><th>Máximo del día</th><th>Máximo desde la entrada</th><th>Stop (máximo − 6)</th><th>Cierre</th></tr><tr><td>1</td><td>101</td><td>101</td><td>94 inicial, luego 95</td><td>100,5</td></tr><tr><td>2</td><td>104</td><td>104</td><td>98</td><td>103</td></tr><tr><td>3</td><td>103</td><td>104</td><td>98 (no baja)</td><td>101</td></tr><tr><td>4</td><td>108</td><td>108</td><td>102</td><td>107</td></tr><tr><td>5</td><td>107</td><td>108</td><td>102</td><td>101,5 → sales</td></tr></table><ol class='mj-pasos'><li>Stop inicial: 100 − 6 = 94. Arriesgas 6 por acción: eso es 1 R.</li><li>Cada cierre se recalcula con el máximo alcanzado: sube cuando hay máximos nuevos y se queda quieto cuando no.</li><li>El día 5 el cierre (101,5) queda por debajo del stop (102): sales cerca de 102.</li></ol><p class='mj-res'>Resultado: +2 por acción, es decir +0,33 R. Sin stop móvil habrías visto subir a 108 y volver a 101,5; el stop aseguró parte de la ganancia.</p>",
+  "practica": "<ol class='mj-pasos'><li>Abre en tu plataforma (TradingView o la del bróker) el gráfico diario de un activo que sigas y agrega el indicador ATR de 14 periodos.</li><li>Con el último cierre, calcula dónde irían un stop a 2 ATR, uno a 3 ATR y uno fijo de 5 %.</li><li>Mira los últimos 20 días: ¿cuál de los tres te habría sacado solo por ruido?</li><li>Anota en tu diario qué múltiplo de ATR vas a usar por defecto y por qué.</li></ol>"
+ },
+ "riesgo/multiplos-r.html": {
+  "preguntas": [
+   {
+    "q": "Una estrategia acierta el 40 %, gana 1,5 R de media y pierde 1 R. ¿Cuál es su expectativa por operación?",
+    "o": [
+     "0 R: empata (y con costos pierde)",
+     "+0,6 R",
+     "+0,4 R",
+     "−0,6 R"
+    ],
+    "c": 0,
+    "e": "0,4 × 1,5 − 0,6 × 1 = 0,6 − 0,6 = 0. Sin ventaja, las comisiones y el deslizamiento la vuelven perdedora."
+   },
+   {
+    "q": "Tu expectativa es +0,3 R, arriesgas US$ 100 por operación y haces 50 operaciones al año. ¿Cuánto esperas ganar en el año?",
+    "o": [
+     "US$ 300",
+     "US$ 1.500",
+     "US$ 5.000",
+     "US$ 30"
+    ],
+    "c": 1,
+    "e": "0,3 R × 100 = 30 por operación en promedio; × 50 operaciones = 1.500, con mucha variación de un año a otro."
+   },
+   {
+    "q": "Si ganas 2 R cuando aciertas y pierdes 1 R cuando fallas, ¿qué porcentaje de aciertos necesitas para empatar?",
+    "o": [
+     "50 %",
+     "Cerca del 33 %",
+     "25 %",
+     "66 %"
+    ],
+    "c": 1,
+    "e": "Empatar es 2 × p = 1 × (1 − p): p = 1/3, un poco más del 33 %."
+   },
+   {
+    "q": "Arriesgaste US$ 200 y la operación terminó perdiendo US$ 300. ¿Qué te dice ese −1,5 R?",
+    "o": [
+     "Que la estrategia es mala",
+     "Que el R estaba mal calculado siempre",
+     "Que algo hizo que el stop no limitara la pérdida: hueco, deslizamiento o un stop movido",
+     "Nada, es normal en todas las operaciones"
+    ],
+    "c": 2,
+    "e": "Las pérdidas mayores a 1 R son la señal para revisar la ejecución en tu diario."
+   }
+  ],
+  "ejemplo": "<p>Estas son tus últimas 10 operaciones, ya convertidas a R: <strong>+2, −1, −1, +3, −1, +1,5, −1, −1, +2, −1</strong>.</p><ol class='mj-pasos'><li>Aciertos: 4 de 10, es decir 40 %. Fallos: 60 %.</li><li>Ganancia media: (2 + 3 + 1,5 + 2) ÷ 4 = 2,125 R. Pérdida media: 1 R.</li><li>Expectativa: 0,4 × 2,125 − 0,6 × 1 = 0,85 − 0,6 = <strong>+0,25 R</strong> por operación.</li><li>Comprobación: la suma de todo es 8,5 − 6 = 2,5 R en 10 operaciones, 0,25 R cada una.</li></ol><p class='mj-res'>Diez operaciones son pocas para confiar en ese número (recuerda las veinte vidas posibles). Con 100 ya empieza a decir algo.</p>",
+  "practica": "<ol class='mj-pasos'><li>Toma tus últimas 20 operaciones de práctica, o las de un backtest de tus bots.</li><li>Convierte cada resultado a R: resultado en dinero ÷ lo que arriesgabas en esa operación.</li><li>Calcula el porcentaje de aciertos, la ganancia media, la pérdida media y la expectativa.</li><li>Pon esos números en el simulador de arriba y mira las veinte vidas posibles. Anota la peor.</li></ol>"
+ },
+ "riesgo/rachas-y-drawdown.html": {
+  "preguntas": [
+   {
+    "q": "Tu capital subió de US$ 10.000 a 13.000 y luego bajó a 10.400. ¿Cuál es tu drawdown actual?",
+    "o": [
+     "4 %",
+     "26 %",
+     "Ninguno, sigues ganando",
+     "20 %"
+    ],
+    "c": 3,
+    "e": "Se mide desde el máximo, no desde el inicio: (13.000 − 10.400) ÷ 13.000 = 20 %."
+   },
+   {
+    "q": "Perdiste el 25 % del capital. ¿Cuánto necesitas ganar para volver al nivel anterior?",
+    "o": [
+     "Cerca del 33 %",
+     "25 %",
+     "50 %",
+     "20 %"
+    ],
+    "c": 0,
+    "e": "1 ÷ (1 − 0,25) − 1 = 0,333: un 33 % sobre lo que te queda."
+   },
+   {
+    "q": "Tu plan dice pausar en 15 % de caída. Vas en 12 %, llevas 5 pérdidas seguidas y te dan ganas de duplicar el tamaño para recuperar. ¿Qué haces?",
+    "o": [
+     "Duplicar: la racha tiene que acabar",
+     "Quitar los stops",
+     "Cambiar de estrategia hoy mismo",
+     "Reducir el tamaño a la mitad y revisar en el diario si estás siguiendo las reglas"
+    ],
+    "c": 3,
+    "e": "Las rachas son normales; duplicar es la forma más común de convertir una caída en ruina."
+   }
+  ],
+  "ejemplo": "<p>Así se calcula la caída máxima de una cuenta:</p><table><tr><th>Semana</th><th>Capital</th><th>Máximo hasta ahí</th><th>Drawdown</th></tr><tr><td>1</td><td>10.000</td><td>10.000</td><td>0 %</td></tr><tr><td>2</td><td>10.800</td><td>10.800</td><td>0 %</td></tr><tr><td>3</td><td>10.200</td><td>10.800</td><td>5,6 %</td></tr><tr><td>4</td><td>9.700</td><td>10.800</td><td>10,2 %</td></tr><tr><td>5</td><td>10.900</td><td>10.900</td><td>0 %</td></tr></table><ol class='mj-pasos'><li>En cada fila, el máximo es el mayor capital visto hasta esa fecha.</li><li>Drawdown = (máximo − capital) ÷ máximo. En la semana 4: (10.800 − 9.700) ÷ 10.800 = 10,2 %.</li><li>La caída máxima del período es el mayor de todos: <strong>10,2 %</strong>, aunque la cuenta terminó ganando.</li></ol>",
+  "practica": "<ol class='mj-pasos'><li>Escribe tu plan de racha en tu diario: la caída que te hace pausar, cuándo reduces el tamaño a la mitad y qué revisas.</li><li>Saca el historial de tu cuenta de práctica (o la curva de capital de un backtest) y calcula su caída máxima con la tabla del ejemplo.</li><li>Pregúntate con honestidad: ¿habrías seguido operando esa estrategia durante esa caída?</li></ol>"
+ },
+ "riesgo/correlacion.html": {
+  "preguntas": [
+   {
+    "q": "Repartes el dinero en 4 activos con volatilidad de 25 % cada uno y correlación 0 entre ellos. ¿Qué volatilidad tiene la cartera?",
+    "o": [
+     "12,5 %",
+     "25 %",
+     "6,25 %",
+     "100 %"
+    ],
+    "c": 0,
+    "e": "25 % × √(1/4) = 25 % × 0,5 = 12,5 %. Con correlación cero, diversificar reduce mucho el riesgo."
+   },
+   {
+    "q": "Los mismos 4 activos, pero con correlación de 0,9. ¿Qué pasa con la volatilidad de la cartera?",
+    "o": [
+     "Queda casi igual: cerca de 24 %",
+     "Baja a 12,5 %",
+     "Sube a 50 %",
+     "Se vuelve cero"
+    ],
+    "c": 0,
+    "e": "25 % × √(0,25 + 0,75 × 0,9) ≈ 24 %. Tener cuatro casi iguales es como tener uno."
+   },
+   {
+    "q": "Tienes posiciones en Apple, Microsoft, Nvidia y un ETF del Nasdaq. ¿Cuántas apuestas distintas tienes, en la práctica?",
+    "o": [
+     "Cuatro",
+     "Prácticamente una: tecnología de Estados Unidos",
+     "Dos",
+     "Ninguna"
+    ],
+    "c": 1,
+    "e": "Mismo sector, mismo país y misma moneda: en una caída del sector bajan juntas."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Haz la lista de las posiciones de tu cuenta de práctica, o de las que tendrías.</li><li>Agrúpalas por sector, país y moneda. Cuenta cuántas apuestas distintas tienes de verdad.</li><li>En TradingView agrega a un gráfico el indicador «Correlation Coefficient» contra otro activo de tu lista y mira cuánto se mueven juntos.</li><li>Si dos posiciones casi siempre se mueven igual, súmalas como una sola al calcular tu riesgo total abierto.</li></ol>"
+ }
+}

@@ -152,6 +152,27 @@ print("Días sobre la media:", df["sobre_media"].mean())</code></pre>
   <p>Para practicar con datos públicos se suele usar la librería <code>yfinance</code>, que descarga precios diarios. Sirve para aprender, pero los datos gratuitos pueden tener errores: para decisiones serias, usa los datos de tu bróker o de un proveedor confiable.</p>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec" aria-labelledby="mj-ej"><h2 id="mj-ej">Ejemplo resuelto, paso a paso</h2>
+<p>Cinco cierres: <strong>100, 102, 101, 105, 104</strong>. Queremos el retorno diario y la media de 3 días.</p><pre><code>df["retorno"] = df["close"].pct_change()
+df["media_3"] = df["close"].rolling(3).mean()</code></pre><table><tr><th>Día</th><th>close</th><th>retorno</th><th>media_3</th></tr><tr><td>1</td><td>100</td><td>NaN</td><td>NaN</td></tr><tr><td>2</td><td>102</td><td>0,020</td><td>NaN</td></tr><tr><td>3</td><td>101</td><td>−0,0098</td><td>101,0</td></tr><tr><td>4</td><td>105</td><td>0,0396</td><td>102,7</td></tr><tr><td>5</td><td>104</td><td>−0,0095</td><td>103,3</td></tr></table><p class='mj-res'>Los NaN no son errores: el día 1 no tiene día anterior y la media de 3 necesita tres datos. Antes de sumar o promediar, decide si los quitas con <code>dropna()</code>.</p>
+</section>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>En un cuaderno de Jupyter descarga dos años de precios diarios de un ETF del S&P 500 con yfinance.</li><li>Calcula el retorno diario, la media de 20 días y el porcentaje de días en que el cierre estuvo sobre su media.</li><li>Pasa los datos a semanales con <code>resample("W").last()</code> y compara con el gráfico semanal de tu plataforma. ¿Coinciden?</li><li>Busca si hay días faltantes o duplicados con <code>df.index.duplicated().sum()</code> y <code>df.isna().sum()</code>.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="api-del-broker.html">Conectarse a la API de un bróker</a></nav>
 <footer>Material de estudio personal con datos simulados. No es asesoría financiera.</footer>
@@ -252,7 +273,9 @@ quiz("quiz",[
 {q:"¿Por qué rolling(20).mean() da NaN en las primeras 19 filas?",o:["Porque hay un error en los datos","Porque todavía no hay 20 días para promediar","Porque pandas no calcula medias"],c:1,e:"La ventana necesita 20 valores; antes de eso no hay dato."},
 {q:"Quieres pasar datos diarios a semanales. ¿Qué usas?",o:["resample(\"W\")","rolling(7)","head(7)"],c:0,e:"resample agrupa por calendario; rolling hace ventanas móviles fila por fila."},
 {q:"El precio cae de 200 a 100 de un día a otro y no hubo noticias. ¿Qué sospechas primero?",o:["Una quiebra","Una división de acciones sin ajustar","Un día festivo"],c:1,e:"Revisa si los precios están ajustados por divisiones antes de sacar conclusiones."}
-]);
+/*mejora*/,{"q": "La columna close tiene 100, 110 y 99. ¿Qué devuelve df[\"close\"].pct_change()?", "o": ["0, 10, −11", "NaN, 0.10, −0.10", "NaN, 10, −11", "0.10, −0.10, NaN"], "c": 1, "e": "El primer día no tiene anterior (NaN). Luego (110 − 100) ÷ 100 = 0,10 y (99 − 110) ÷ 110 = −0,10."},
+{"q": "Con la fecha como índice, ¿qué devuelve df.loc[\"2026-03\"]?", "o": ["La fila 2026", "Un error", "La columna de marzo", "Todas las filas de marzo de 2026"], "c": 3, "e": "Con un índice de fechas, pandas permite pedir un mes completo con un texto parcial."},
+{"q": "Descargas velas de una hora en hora UTC y las comparas con tu gráfico en hora de Bogotá. Todo se ve corrido 5 horas. ¿Qué haces?", "o": ["Restar 5 a mano en cada fila", "Borrar las horas", "Nada, da igual", "tz_localize(\"UTC\") y luego tz_convert(\"America/Bogota\")"], "c": 3, "e": "Primero se declara en qué zona vienen los datos y después se convierten. Así no te equivocas con los cambios de hora."}/*fin-mejora*/]);
 })();
 </script>
 </body>

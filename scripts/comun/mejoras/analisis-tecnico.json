@@ -1,0 +1,195 @@
+{
+ "analisis-tecnico/velas-japonesas.html": {
+  "preguntas": [
+   {
+    "q": "Una vela abrió en 50, hizo máximo 53, mínimo 49,5 y cerró en 52,5. ¿Cuánto mide su cuerpo y de qué color es?",
+    "o": [
+     "3,5 y roja",
+     "3 y verde",
+     "2,5 y verde",
+     "0,5 y verde"
+    ],
+    "c": 2,
+    "e": "El cuerpo va de la apertura (50) al cierre (52,5): 2,5. Cerró por encima de la apertura: alcista, verde. Las mechas miden 0,5 cada una."
+   },
+   {
+    "q": "Tras varios días de subida, en una resistencia aparece una estrella fugaz. ¿Qué haces?",
+    "o": [
+     "Tomarla como alerta de posible giro y esperar la confirmación de la vela siguiente",
+     "Vender ya: el giro es seguro",
+     "Comprar más",
+     "Ignorarla: las velas no sirven"
+    ],
+    "c": 0,
+    "e": "Contexto más confirmación: el patrón en el lugar correcto es una pista, no una garantía."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Abre el gráfico diario de una acción o del índice y recorre los últimos tres meses.</li><li>Marca tres velas con nombre (martillo, estrella fugaz, doji) y anota dónde aparecieron: ¿en soporte, en resistencia, en mitad de un rango?</li><li>Mira qué hizo el precio en las tres velas siguientes. Lleva esa cuenta durante un mes: es tu propia estadística, mejor que cualquier libro.</li></ol>"
+ },
+ "analisis-tecnico/medias-moviles.html": {
+  "preguntas": [
+   {
+    "q": "Los últimos cinco cierres fueron 20, 22, 21, 23 y 24. Mañana cierra en 26. ¿Cuánto vale la media simple de 5 días mañana?",
+    "o": [
+     "22",
+     "24",
+     "26",
+     "23,2"
+    ],
+    "c": 3,
+    "e": "Sale el 20 y entra el 26: (22 + 21 + 23 + 24 + 26) ÷ 5 = 116 ÷ 5 = 23,2."
+   },
+   {
+    "q": "Una media exponencial de 9 días usa un factor de 0,2. Ayer valía 50 y hoy el precio cierra en 55. ¿Cuánto vale hoy?",
+    "o": [
+     "55",
+     "51",
+     "52,5",
+     "50,2"
+    ],
+    "c": 1,
+    "e": "EMA = anterior + factor × (precio − anterior) = 50 + 0,2 × 5 = 51."
+   },
+   {
+    "q": "En una tendencia alcista el precio está un 15 % por encima de su media de 20 días. ¿Qué implica para una entrada nueva?",
+    "o": [
+     "Es el mejor momento para comprar",
+     "Que la tendencia terminó",
+     "Nada, la media no importa",
+     "Más riesgo: un retroceso normal hacia la media ya te pondría en pérdida"
+    ],
+    "c": 3,
+    "e": "Muchos operadores esperan el retroceso a la media para entrar con un stop más cercano."
+   }
+  ],
+  "ejemplo": "<p>Media de <strong>3 días</strong>. Para la exponencial el factor es 2 ÷ (N + 1) = 2 ÷ 4 = <strong>0,5</strong>. Cierres: <strong>10, 12, 11</strong> y luego un salto a <strong>15</strong>.</p><ol class='mj-pasos'><li>Primera media de 3 días: (10 + 12 + 11) ÷ 3 = 11. La exponencial arranca con ese mismo valor: 11.</li><li>Llega el 15. Simple: (12 + 11 + 15) ÷ 3 = 12,67.</li><li>Exponencial: 11 + 0,5 × (15 − 11) = 13.</li></ol><p class='mj-res'>La exponencial (13) reaccionó más al salto que la simple (12,67): por eso gira antes. Con N más grande, el factor es más pequeño y las dos se suavizan.</p>",
+  "practica": "<ol class='mj-pasos'><li>En TradingView abre el gráfico diario de un ETF del S&P 500 y agrega una media simple de 20, una de 50 y una exponencial de 20.</li><li>Marca los tres últimos cruces de la de 20 sobre la de 50. Para cada uno anota si el mercado estaba en tendencia o de lado y cuánto habrías ganado o perdido hasta el cruce contrario.</li><li>Busca dos retrocesos a la media de 20 dentro de una tendencia y anota dónde habría ido el stop.</li></ol>"
+ },
+ "analisis-tecnico/osciladores.html": {
+  "preguntas": [
+   {
+    "q": "En los últimos 14 días las subidas suman 6 y las bajadas 2. ¿Cuánto vale el RSI?",
+    "o": [
+     "25",
+     "50",
+     "75",
+     "100"
+    ],
+    "c": 2,
+    "e": "RS = 6 ÷ 2 = 3. RSI = 100 − 100 ÷ (1 + 3) = 75."
+   },
+   {
+    "q": "En una tendencia alcista fuerte, el RSI lleva tres semanas por encima de 70. ¿Qué concluyes?",
+    "o": [
+     "Que hay que vender en corto ya",
+     "Que el impulso es fuerte; por sí sola, la sobrecompra no es una señal de venta",
+     "Que el indicador está dañado",
+     "Que el precio va a caer mañana"
+    ],
+    "c": 1,
+    "e": "En tendencia el RSI puede quedarse en la zona alta mucho tiempo mientras el precio sigue subiendo."
+   },
+   {
+    "q": "El precio sigue subiendo, pero el histograma del MACD se hace cada vez más pequeño. ¿Qué indica?",
+    "o": [
+     "Que el precio va a caer seguro",
+     "El impulso se está agotando, aunque no dice cuándo ni si va a girar",
+     "Que hay que comprar más",
+     "Nada"
+    ],
+    "c": 1,
+    "e": "El histograma mide la distancia entre MACD y su señal: si se encoge, la subida pierde fuerza."
+   }
+  ],
+  "ejemplo": "<p>Cambios de los últimos 14 cierres: <strong>+1, +0,5, −0,5, +1, −1, +0,5, +1, −0,5, +0,5, +1, −1, +0,5, −0,5, +1</strong>.</p><ol class='mj-pasos'><li>Suma de subidas: 1 + 0,5 + 1 + 0,5 + 1 + 0,5 + 1 + 0,5 + 1 = 7.</li><li>Suma de bajadas (sin el signo): 0,5 + 1 + 0,5 + 1 + 0,5 = 3,5.</li><li>RS = 7 ÷ 3,5 = 2. RSI = 100 − 100 ÷ (1 + 2) = <strong>66,7</strong>.</li></ol><p class='mj-res'>Un impulso alcista, sin llegar a sobrecompra. Las plataformas usan una versión suavizada (la de Wilder), pero la idea es esta misma.</p>",
+  "practica": "<ol class='mj-pasos'><li>Agrega el RSI de 14 a dos gráficos diarios: uno con tendencia clara y uno que vaya de lado.</li><li>En cada uno cuenta cuántas veces el RSI pasó de 70 en los últimos seis meses y qué hizo el precio cinco días después.</li><li>Busca una divergencia entre precio y RSI y anota si el precio giró o no. Así compruebas tú mismo qué tanto sirve.</li></ol>"
+ },
+ "analisis-tecnico/atr-volatilidad.html": {
+  "preguntas": [
+   {
+    "q": "Ayer cerró en 50. Hoy abrió en 48 con un hueco, hizo máximo 51 y mínimo 47. ¿Cuál es el rango verdadero?",
+    "o": [
+     "3",
+     "1",
+     "4",
+     "5"
+    ],
+    "c": 2,
+    "e": "Máximo − mínimo = 4; |51 − 50| = 1; |47 − 50| = 3. El mayor es 4."
+   },
+   {
+    "q": "Ayer cerró en 80. Hoy abrió en 86, hizo máximo 88 y mínimo 85. ¿Cuál es el rango verdadero?",
+    "o": [
+     "3",
+     "5",
+     "8",
+     "6"
+    ],
+    "c": 2,
+    "e": "Máximo − mínimo = 3, pero desde el cierre de ayer hasta el máximo hay 8: el hueco cuenta."
+   },
+   {
+    "q": "La acción A vale 30 y tiene ATR de 3. La B vale 300 y tiene ATR de 6. ¿Cuál es más nerviosa?",
+    "o": [
+     "La A: se mueve un 10 % diario frente al 2 % de la B",
+     "La B, porque su ATR es mayor",
+     "Son iguales",
+     "No se puede saber"
+    ],
+    "c": 0,
+    "e": "Para comparar activos se divide el ATR entre el precio."
+   },
+   {
+    "q": "Entras en 50 con un stop a 2 ATR. El ATR es 2 y quieres arriesgar 200 USD. ¿Cuántas acciones compras?",
+    "o": [
+     "50",
+     "25",
+     "100",
+     "200"
+    ],
+    "c": 0,
+    "e": "Distancia al stop: 2 × 2 = 4. 200 ÷ 4 = 50 acciones."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Busca el ATR de 14 días de tres activos que sigas y divídelo entre el precio para tener el ATR en porcentaje.</li><li>Ordénalos del más tranquilo al más nervioso.</li><li>Con el mismo riesgo de 1 % de tu capital y un stop a 2 ATR, calcula cuántas acciones comprarías de cada uno. Compruébalo con la calculadora de arriba.</li></ol>"
+ },
+ "analisis-tecnico/volumen.html": {
+  "preguntas": [
+   {
+    "q": "Hoy se negociaron 3 millones de acciones y el promedio de 20 días es 1,2 millones. ¿Cuál es el volumen relativo?",
+    "o": [
+     "2,5",
+     "0,4",
+     "1,8",
+     "3,6"
+    ],
+    "c": 0,
+    "e": "3 ÷ 1,2 = 2,5: el día llamó mucho la atención del mercado."
+   },
+   {
+    "q": "Toda la mañana el precio se mantiene por debajo del VWAP. ¿Qué te dice?",
+    "o": [
+     "Que los vendedores dominan la sesión hasta ahora",
+     "Que los compradores van ganando el día",
+     "Que el volumen es bajo",
+     "Que el precio va a subir"
+    ],
+    "c": 0,
+    "e": "Quien compró al precio promedio del día está perdiendo: el control lo tienen los vendedores."
+   },
+   {
+    "q": "En el perfil de volumen hay una zona de precios con muy poco volumen. ¿Qué suele pasar cuando el precio llega ahí?",
+    "o": [
+     "Se frena mucho tiempo",
+     "Se queda quieto",
+     "Desaparece el volumen del día",
+     "La atraviesa rápido"
+    ],
+    "c": 3,
+    "e": "Las zonas con poco negocio ofrecen poca resistencia; las de mucho volumen suelen frenar el precio."
+   }
+  ],
+  "ejemplo": "<p>En una sesión corta hubo tres operaciones: <strong>100 acciones a 10</strong>, <strong>300 a 10,20</strong> y <strong>100 a 10,50</strong>.</p><ol class='mj-pasos'><li>Dinero negociado: 100 × 10 + 300 × 10,20 + 100 × 10,50 = 1.000 + 3.060 + 1.050 = 5.110.</li><li>Acciones negociadas: 100 + 300 + 100 = 500.</li><li>VWAP = 5.110 ÷ 500 = <strong>10,22</strong>.</li></ol><p class='mj-res'>El promedio simple de los tres precios sería 10,23, pero el VWAP pesa más el 10,20 porque ahí se negoció más. Si el precio ahora está en 10,40, quienes compraron en el día van ganando.</p>",
+  "practica": "<ol class='mj-pasos'><li>En un gráfico intradía (5 minutos) agrega el volumen y el VWAP.</li><li>Durante una sesión anota cuánto tiempo estuvo el precio por encima y por debajo del VWAP.</li><li>Busca en el gráfico diario la última ruptura de un máximo y calcula su volumen relativo. ¿Siguió subiendo o regresó al rango?</li></ol>"
+ }
+}

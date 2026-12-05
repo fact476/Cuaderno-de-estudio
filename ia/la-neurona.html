@@ -215,7 +215,27 @@ footer{margin-top:40px;color:var(--grafito);font-size:14px}
     <p class="clave">Siguiente paso: <a href="redes-neuronales.html">Neurona a neurona</a>, donde la neurona aprende con la sigmoide y una red completa resuelve problemas que una sola no puede.</p>
   </section>
 
-  <section class="leccion" aria-labelledby="l6">
+  <!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec" aria-labelledby="mj-ej"><h2 id="mj-ej">Ejemplo resuelto, paso a paso</h2>
+<p>Una neurona para decidir si hay señal de compra, con entradas de 1 o 0:</p><table><tr><th>Entrada</th><th>Hoy</th><th>Peso</th><th>Aporte</th></tr><tr><td>RSI por debajo de 30</td><td>1</td><td>2</td><td>2</td></tr><tr><td>Cruce de medias al alza</td><td>1</td><td>1,5</td><td>1,5</td></tr><tr><td>Volumen sobre su promedio</td><td>0</td><td>1</td><td>0</td></tr></table><ol class='mj-pasos'><li>Suma ponderada: 2 + 1,5 + 0 = 3,5.</li><li>Umbral: 3. Como 3,5 ≥ 3, la neurona dice «hay señal».</li><li>Con sigmoide, el margen 3,5 − 3 = 0,5 daría unos 0,62: «62 % seguro», en vez de un sí rotundo.</li></ol><p class='mj-res'>Los pesos los puso una persona. Si la neurona los aprende de datos pasados, valen las mismas advertencias de backtesting y sobreajuste.</p>
+</section>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Escribe en papel tu propia neurona para una decisión real (por ejemplo, abrir o no una operación) con tres entradas de sí o no, sus pesos y un umbral.</li><li>Pruébala con cinco situaciones pasadas de tu diario: ¿qué habría decidido y qué decidiste tú?</li><li>Ajusta un peso con la regla del simulador en los casos en que se equivocó y vuelve a probar.</li></ol>
+</section>
+<!--mejora-fin-->
+<section class="leccion" aria-labelledby="l6">
     <h2 id="l6">6. Comprueba que entendiste</h2>
     <div id="quiz"></div>
   </section>
@@ -358,7 +378,9 @@ footer{margin-top:40px;color:var(--grafito);font-size:14px}
     {q:"¿Qué pasa si subes mucho el umbral?",o:["La neurona se activa casi siempre","Los pesos se vuelven negativos","La neurona se vuelve exigente y casi nunca se activa"],c:2,e:"Un umbral alto pide una suma alta, así que solo las mejores combinaciones lo superan."},
     {q:"Cuando la neurona aprende, ¿qué es lo que cambia?",o:["Los pesos y el umbral","Las entradas","Lo que hizo Ana"],c:0,e:"Las entradas son los datos y no se tocan. Lo que se ajusta con cada error son los pesos y el umbral."},
     {q:"¿Por qué las redes reales prefieren la sigmoide al escalón?",o:["Porque es más rápida de calcular","Porque da una salida suave que permite ajustar los pesos poco a poco","Porque siempre da 1"],c:1,e:"Con el escalón, un cambio pequeño no se nota hasta que salta. La sigmoide refleja cada ajuste, y eso facilita aprender."}
-  ];
+  /*mejora*/,{"q": "Pesos: plata 3, amigo 2, lluvia −2. Umbral 2,5. Este sábado no tienes plata, sí va un amigo y no llueve. ¿Qué decide la neurona?", "o": ["Va: la suma es 2", "Va: la suma es 5", "No va: la suma es −2", "No va: la suma es 2 y no llega a 2,5"], "c": 3, "e": "0 × 3 + 1 × 2 + 0 × (−2) = 2. Como 2 < 2,5, la salida es 0."},
+{"q": "Una neurona tiene umbral 2,5. Si la escribes con sesgo, ¿cuánto vale b?", "o": ["2,5", "0", "−2,5", "1"], "c": 2, "e": "El sesgo es el umbral pasado al otro lado de la ecuación, con signo contrario."},
+{"q": "Con la regla de aprendizaje del simulador, la neurona dijo «no» y Ana sí fue. Ese sábado había plata y llovía, pero no iba ningún amigo. ¿Qué cambia?", "o": ["Suben todos los pesos", "Suben en 1 los pesos de plata y lluvia, y el umbral baja en 1", "Baja el peso del amigo", "Nada, porque acertó"], "c": 1, "e": "Solo se corrigen los pesos de los datos que estaban en 1, y el umbral se mueve para facilitar el «sí»."}/*fin-mejora*/];
   const qz=$("quiz");if(window.CUADERNO)CUADERNO.preguntas(preguntas);
   preguntas.forEach((p,k)=>{
     const d=document.createElement("div");d.className="pregunta";

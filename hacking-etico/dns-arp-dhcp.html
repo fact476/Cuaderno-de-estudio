@@ -151,6 +151,23 @@ dig ejemplo.com +trace
 # qué te entregó el DHCP
 nmcli device show | grep -E "IP4|DNS|GATEWAY"</code></pre>
 <p>Pregunta guía: ¿qué MAC tiene tu puerta de enlace? Anótala; si algún día cambia sin que hayas cambiado el router, algo pasa.</p></div>
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Anota en tu bitácora la MAC de tu puerta de enlace con <code>ip neigh</code>.</li><li>Recorre la resolución completa de un dominio con <code>dig ejemplo.com +trace</code> y nombra cada nivel (raíz, TLD, autoritativo).</li><li>Con <code>nmcli device show</code> identifica qué puerta de enlace y qué DNS te dio el DHCP.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="leer-trafico.html">Leer tráfico de red con un analizador</a></nav>
 <footer>Material de estudio personal. Practica solo en tu laboratorio propio o en plataformas que lo autorizan; entrar sin permiso a un sistema ajeno es delito (Ley 1273 de 2009). No es asesoría financiera.</footer>
@@ -240,7 +257,9 @@ const lg=$("dlog");$("dh").onclick=()=>{const s=$("snoop").checked;lg.innerHTML+
  lg.innerHTML+=s?'<span class="ok">OFFER     servidor falso (puerto 7) → descartado por snooping</span>\n':'<span class="mal">OFFER     servidor falso: IP .99, DNS = 192.168.56.66 (llegó primero)</span>\n';
  lg.innerHTML+=s?"OFFER     servidor legítimo: IP .51, DNS correcto\nREQUEST / ACK  dirección .51 asignada\n\n":"OFFER     servidor legítimo (llegó tarde, ignorada)\nREQUEST / ACK  el equipo usará el DNS falso\n\n";lg.scrollTop=lg.scrollHeight};
 
-quiz("quiz",[{"q": "¿Por qué ARP es fácil de envenenar?", "o": ["Porque usa cifrado débil", "Porque acepta respuestas sin verificar quién las manda", "Porque va por internet"], "c": 1, "e": "Se diseñó para redes de confianza."}, {"q": "¿Qué protege mejor tus datos si alguien logra ponerse en el medio?", "o": ["Cambiar la IP", "Que la conexión vaya cifrada (HTTPS, SSH)", "Apagar el wifi"], "c": 1, "e": "Verá bytes cifrados y no podrá alterarlos sin romper la verificación."}, {"q": "DHCP snooping…", "o": ["Cifra el DNS", "Solo acepta ofertas DHCP por el puerto del servidor legítimo", "Bloquea ARP"], "c": 1, "e": "Además construye la tabla que usa la inspección ARP dinámica."}, {"q": "¿Qué guarda un resolvedor DNS y por cuánto tiempo?", "o": ["Nada", "La respuesta, durante su TTL", "Tus contraseñas"], "c": 1, "e": "Por eso una respuesta falsa en caché afecta a muchos usuarios."}]);
+quiz("quiz",[{"q": "¿Por qué ARP es fácil de envenenar?", "o": ["Porque usa cifrado débil", "Porque acepta respuestas sin verificar quién las manda", "Porque va por internet"], "c": 1, "e": "Se diseñó para redes de confianza."}, {"q": "¿Qué protege mejor tus datos si alguien logra ponerse en el medio?", "o": ["Cambiar la IP", "Que la conexión vaya cifrada (HTTPS, SSH)", "Apagar el wifi"], "c": 1, "e": "Verá bytes cifrados y no podrá alterarlos sin romper la verificación."}, {"q": "DHCP snooping…", "o": ["Cifra el DNS", "Solo acepta ofertas DHCP por el puerto del servidor legítimo", "Bloquea ARP"], "c": 1, "e": "Además construye la tabla que usa la inspección ARP dinámica."}, {"q": "¿Qué guarda un resolvedor DNS y por cuánto tiempo?", "o": ["Nada", "La respuesta, durante su TTL", "Tus contraseñas"], "c": 1, "e": "Por eso una respuesta falsa en caché afecta a muchos usuarios."}/*mejora*/,{"q": "La MAC de tu puerta de enlace cambió de un día para otro sin que cambiaras el router. ¿Qué sospechas?", "o": ["Nada", "Que se acabó el plan de datos", "Posible envenenamiento ARP: otro equipo se hace pasar por el router", "Un error del DNS"], "c": 2, "e": "Por eso conviene anotar la MAC de la puerta de enlace y vigilarla (arpwatch)."},
+{"q": "En una red, aparece un segundo servidor DHCP que reparte su propio DNS. ¿Qué defensa lo frena en el switch?", "o": ["DNSSEC", "DHCP snooping: solo los puertos de confianza pueden dar ofertas", "Cambiar la contraseña del wifi", "HTTPS"], "c": 1, "e": "El switch descarta las ofertas DHCP que lleguen por puertos no marcados como confiables."},
+{"q": "¿Qué protege DNS sobre HTTPS (DoH) que el DNS clásico no?", "o": ["Que quien vea la red lea o altere tus consultas en el camino", "Nada", "La velocidad del wifi", "Las contraseñas guardadas"], "c": 0, "e": "DoH y DoT cifran la consulta; DNSSEC, en cambio, firma la respuesta para detectar falsificaciones."}/*fin-mejora*/]);
 })();
 </script>
 </body>

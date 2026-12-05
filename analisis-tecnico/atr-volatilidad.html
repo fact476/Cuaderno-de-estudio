@@ -146,6 +146,23 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
   <p class="clave">Activo nervioso: stop lejos y posición pequeña. Activo tranquilo: stop cerca y posición más grande. El riesgo en dinero queda igual. Esto se profundiza en Gestión del riesgo.</p>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Busca el ATR de 14 días de tres activos que sigas y divídelo entre el precio para tener el ATR en porcentaje.</li><li>Ordénalos del más tranquilo al más nervioso.</li><li>Con el mismo riesgo de 1 % de tu capital y un stop a 2 ATR, calcula cuántas acciones comprarías de cada uno. Compruébalo con la calculadora de arriba.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="volumen.html">Volumen y perfil de volumen</a></nav>
 <footer>Material de estudio personal con datos simulados. No es asesoría financiera.</footer>
@@ -245,7 +262,10 @@ quiz("quiz",[
 {q:"Ayer cerró en 100. Hoy abrió en 104, hizo máximo 106 y mínimo 103. ¿Cuál es el rango verdadero?",o:["3","6","4"],c:1,e:"El mayor de 106−103=3, |106−100|=6 y |103−100|=3 es 6."},
 {q:"¿Qué mide el ATR?",o:["La dirección de la tendencia","Cuánto se mueve el precio normalmente","El volumen promedio"],c:1,e:"El ATR mide la amplitud del movimiento, no su dirección."},
 {q:"Un activo duplica su ATR. Si quieres arriesgar el mismo dinero con un stop a 2 ATR, ¿qué haces?",o:["Compras el doble","Compras la mitad","Compras lo mismo"],c:1,e:"El stop queda el doble de lejos, así que con la mitad de acciones el riesgo en dinero se mantiene."}
-]);
+/*mejora*/,{"q": "Ayer cerró en 50. Hoy abrió en 48 con un hueco, hizo máximo 51 y mínimo 47. ¿Cuál es el rango verdadero?", "o": ["3", "1", "4", "5"], "c": 2, "e": "Máximo − mínimo = 4; |51 − 50| = 1; |47 − 50| = 3. El mayor es 4."},
+{"q": "Ayer cerró en 80. Hoy abrió en 86, hizo máximo 88 y mínimo 85. ¿Cuál es el rango verdadero?", "o": ["3", "5", "8", "6"], "c": 2, "e": "Máximo − mínimo = 3, pero desde el cierre de ayer hasta el máximo hay 8: el hueco cuenta."},
+{"q": "La acción A vale 30 y tiene ATR de 3. La B vale 300 y tiene ATR de 6. ¿Cuál es más nerviosa?", "o": ["La A: se mueve un 10 % diario frente al 2 % de la B", "La B, porque su ATR es mayor", "Son iguales", "No se puede saber"], "c": 0, "e": "Para comparar activos se divide el ATR entre el precio."},
+{"q": "Entras en 50 con un stop a 2 ATR. El ATR es 2 y quieres arriesgar 200 USD. ¿Cuántas acciones compras?", "o": ["50", "25", "100", "200"], "c": 0, "e": "Distancia al stop: 2 × 2 = 4. 200 ÷ 4 = 50 acciones."}/*fin-mejora*/]);
 })();
 </script>
 </body>

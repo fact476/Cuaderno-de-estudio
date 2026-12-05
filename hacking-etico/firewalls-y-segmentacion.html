@@ -151,6 +151,23 @@ sudo ufw allow from 192.168.56.0/24 to any port 80 proto tcp
 sudo ufw enable
 sudo ufw status numbered</code></pre>
 <p>Desde Kali, verifica con el simulador de la lección de TCP en mente: qué puertos deberían verse abiertos, cerrados o filtrados, y compruébalo.</p></div>
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Haz el laboratorio 5 en tu objetivo Debian y verifica con nmap desde Kali qué queda abierto.</li><li>Dibuja en papel tu red de casa por zonas (equipos de confianza, invitados, IoT) y qué debería hablar con qué.</li><li>Revisa <code>sudo ufw status numbered</code> y confirma que las reglas específicas están arriba.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="como-funciona-la-web.html">Cómo funciona la web: HTTP, cookies y sesiones</a></nav>
 <footer>Material de estudio personal. Practica solo en tu laboratorio propio o en plataformas que lo autorizan; entrar sin permiso a un sistema ajeno es delito (Ley 1273 de 2009). No es asesoría financiera.</footer>
@@ -250,7 +267,9 @@ function zonas(){const s=$("zonas");limpiar(s);const t=C("tinta"),g=C("grafito")
  s.appendChild(S("text",{x:320,y:222,"text-anchor":"middle","font-size":13,fill:a},"Cada salto entre zonas pasa por reglas explícitas"))}
 alTema(zonas);zonas();
 
-quiz("quiz",[{"q": "Un firewall evalúa reglas en orden. ¿Qué pasa cuando una coincide?", "o": ["Sigue evaluando todas", "Aplica esa y se detiene", "Aplica la última"], "c": 1, "e": "Por eso el orden importa tanto."}, {"q": "¿Para qué sirve una DMZ?", "o": ["Para acelerar la red", "Para aislar los servicios públicos de la red interna", "Para guardar copias"], "c": 1, "e": "Si comprometen la web, el atacante sigue lejos de los equipos internos."}, {"q": "Un IDS…", "o": ["Bloquea siempre", "Detecta y alerta, sin bloquear", "Cifra el tráfico"], "c": 1, "e": "Un IPS es el que bloquea en línea."}, {"q": "¿Qué política por defecto se recomienda para el tráfico entrante?", "o": ["Permitir", "Denegar", "Depende del día"], "c": 1, "e": "Solo se abre lo que hace falta, de forma explícita."}]);
+quiz("quiz",[{"q": "Un firewall evalúa reglas en orden. ¿Qué pasa cuando una coincide?", "o": ["Sigue evaluando todas", "Aplica esa y se detiene", "Aplica la última"], "c": 1, "e": "Por eso el orden importa tanto."}, {"q": "¿Para qué sirve una DMZ?", "o": ["Para acelerar la red", "Para aislar los servicios públicos de la red interna", "Para guardar copias"], "c": 1, "e": "Si comprometen la web, el atacante sigue lejos de los equipos internos."}, {"q": "Un IDS…", "o": ["Bloquea siempre", "Detecta y alerta, sin bloquear", "Cifra el tráfico"], "c": 1, "e": "Un IPS es el que bloquea en línea."}, {"q": "¿Qué política por defecto se recomienda para el tráfico entrante?", "o": ["Permitir", "Denegar", "Depende del día"], "c": 1, "e": "Solo se abre lo que hace falta, de forma explícita."}/*mejora*/,{"q": "Reglas en orden: 1) permitir todo desde 10.0.0.0/8; 2) denegar 10.0.5.7 al puerto 22. ¿Qué pasa con 10.0.5.7 al puerto 22?", "o": ["Se deniega", "Depende de la política por defecto", "Se registra y se descarta", "Se permite: la primera regla coincide y gana"], "c": 3, "e": "Las reglas específicas van antes de las generales."},
+{"q": "Comprometen el servidor web de la DMZ. Con buena segmentación, ¿a qué puede llegar el atacante?", "o": ["A toda la red interna", "Solo a la base de datos por su puerto permitido, y a nada más", "A internet completo", "A los correos"], "c": 1, "e": "La segmentación limita el movimiento lateral: cada zona solo habla lo estrictamente necesario."},
+{"q": "Un IPS descarta por error el tráfico de pagos legítimo. ¿Qué tipo de error es y qué costo tiene?", "o": ["Falso positivo; corta servicio real", "Falso negativo; ninguno", "Verdadero positivo", "No es un error"], "c": 0, "e": "Por eso muchas reglas nuevas se ponen primero en modo detección (IDS) antes de bloquear."}/*fin-mejora*/]);
 })();
 </script>
 </body>

@@ -141,6 +141,23 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
 <li>Desde Kali, haz varios inicios de sesión fallidos y pide rutas que no existen.</li>
 <li>En el servidor, encuentra tu rastro: <code>sudo tail -f /var/log/nginx/access.log</code> y <code>awk '{print $1, $9}' /var/log/nginx/access.log | sort | uniq -c | sort -rn</code>.</li>
 <li>Configura fail2ban con una regla para nginx y verifica que tu Kali queda bloqueada. Después, desbloquéala: <code>sudo fail2ban-client unban --all</code>.</li></ol></div>
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Haz el laboratorio 12: genera tráfico desde Kali y encuéntralo en el access.log.</li><li>Configura fail2ban para nginx y verifica el bloqueo; luego desbloquea.</li><li>Escribe un mini informe para el equipo azul: hora, IP del laboratorio y qué debió detectarse.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="ruta-de-laboratorios.html">Tu ruta hacia experto: plan, plataformas y certificaciones</a></nav>
 <footer>Material de estudio personal. Practica solo en tu laboratorio propio o en plataformas que lo autorizan; entrar sin permiso a un sistema ajeno es delito (Ley 1273 de 2009). No es asesoría financiera.</footer>
@@ -242,7 +259,9 @@ function rs(){const u=+$("um").value,ti=+$("ti").value;$("umv").textContent=num(
 const IR=[["Preparación","Registros activos y guardados fuera del servidor, contactos definidos, copias de seguridad probadas."],["Detección y análisis","Confirmar que es un incidente, qué alcance tiene y desde cuándo. Guardar evidencia antes de tocar nada."],["Contención","Aislar el equipo o bloquear la cuenta para frenar el daño, sin destruir evidencia."],["Erradicación","Quitar la causa: la contraseña robada, la vulnerabilidad, la cuenta creada por el intruso."],["Recuperación","Volver a operar con vigilancia reforzada; restaurar desde copias limpias."],["Lecciones aprendidas","Reunión sin culpables: qué falló, qué detección faltó, qué se cambia."]];
 let ik=0;function ir(){$("ir").innerHTML=IR.map((t,i)=>(i?'<span class="f">→</span>':"")+`<button class="n${i===ik?" on":""}" data-i="${i}">${t[0]}</button>`).join("");$("ir").querySelectorAll("button").forEach(b=>b.onclick=()=>{ik=+b.dataset.i;ir()});$("irt").textContent=IR[ik][1]}ir();
 
-quiz("quiz",[{"q": "Muchos 401 desde una IP y luego un 302 en /login sugieren…", "o": ["Un usuario despistado", "Fuerza bruta que finalmente acertó", "Un error del servidor"], "c": 1, "e": "El 302 es la redirección tras un inicio de sesión exitoso."}, {"q": "Peticiones a /.env, /backup.zip y /.git/config indican…", "o": ["Navegación normal", "Alguien buscando archivos de configuración expuestos", "Un buscador indexando"], "c": 1, "e": "Por eso esos archivos nunca deben estar en la carpeta pública."}, {"q": "¿Qué se hace primero al confirmar un incidente?", "o": ["Formatear el servidor", "Contener y guardar evidencia", "Publicarlo"], "c": 1, "e": "Formatear destruye la evidencia y no quita la causa."}, {"q": "Un umbral de alerta muy bajo produce…", "o": ["Más falsos positivos", "Menos alertas", "Nada"], "c": 0, "e": "Y un equipo que se acostumbra a ignorar alertas."}]);
+quiz("quiz",[{"q": "Muchos 401 desde una IP y luego un 302 en /login sugieren…", "o": ["Un usuario despistado", "Fuerza bruta que finalmente acertó", "Un error del servidor"], "c": 1, "e": "El 302 es la redirección tras un inicio de sesión exitoso."}, {"q": "Peticiones a /.env, /backup.zip y /.git/config indican…", "o": ["Navegación normal", "Alguien buscando archivos de configuración expuestos", "Un buscador indexando"], "c": 1, "e": "Por eso esos archivos nunca deben estar en la carpeta pública."}, {"q": "¿Qué se hace primero al confirmar un incidente?", "o": ["Formatear el servidor", "Contener y guardar evidencia", "Publicarlo"], "c": 1, "e": "Formatear destruye la evidencia y no quita la causa."}, {"q": "Un umbral de alerta muy bajo produce…", "o": ["Más falsos positivos", "Menos alertas", "Nada"], "c": 0, "e": "Y un equipo que se acostumbra a ignorar alertas."}/*mejora*/,{"q": "Una IP tiene 400 respuestas 404 en 2 minutos, todas a rutas como /admin, /backup, /.git. ¿Qué es?", "o": ["Un usuario perdido", "Un buscador normal", "Un error del servidor", "Alguien buscando rutas ocultas (enumeración)"], "c": 3, "e": "Muchos 404 seguidos a rutas sensibles desde una IP es la firma de una herramienta de enumeración."},
+{"q": "Bajas el umbral de alerta de 50 a 3 fallos de inicio de sesión. ¿Qué esperas?", "o": ["Menos alertas", "Nada cambia", "Se apaga el registro", "Detectas más ataques, pero también más falsos positivos (usuarios que olvidan la clave)"], "c": 3, "e": "Todo umbral equilibra detección y ruido."},
+{"q": "En un incidente, ¿qué haces primero con la máquina comprometida?", "o": ["Formatearla de inmediato", "Contenerla (aislarla de la red) y preservar la evidencia antes de limpiar", "Ignorarla", "Publicarlo en redes"], "c": 1, "e": "Si borras primero, pierdes la evidencia para saber cómo entraron."}/*fin-mejora*/]);
 })();
 </script>
 </body>

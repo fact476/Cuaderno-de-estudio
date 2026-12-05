@@ -150,6 +150,26 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
   </ul>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec" aria-labelledby="mj-ej"><h2 id="mj-ej">Ejemplo resuelto, paso a paso</h2>
+<p>Datos de enero de 2020 a diciembre de 2025. Walk-forward con <strong>2 años para optimizar</strong> y <strong>6 meses para probar</strong>, avanzando 6 meses cada vez.</p><table><tr><th>Ventana</th><th>Optimizar</th><th>Probar</th></tr><tr><td>1</td><td>ene 2020 – dic 2021</td><td>ene – jun 2022</td></tr><tr><td>2</td><td>jul 2020 – jun 2022</td><td>jul – dic 2022</td></tr><tr><td>3</td><td>ene 2021 – dic 2022</td><td>ene – jun 2023</td></tr><tr><td>…</td><td>…</td><td>…</td></tr><tr><td>8</td><td>jul 2023 – jun 2025</td><td>jul – dic 2025</td></tr></table><ol class='mj-pasos'><li>En cada ventana eliges los mejores parámetros solo con el tramo de optimizar.</li><li>Con esos parámetros corres el tramo de probar, que la optimización no vio.</li><li>El resultado final se arma pegando únicamente los ocho tramos de prueba: cuatro años de datos «nuevos».</li></ol>
+</section>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Toma una estrategia tuya con medias móviles u otro parámetro y córrela con el valor que usas y con valores vecinos (por ejemplo, ±2 en cada media).</li><li>Haz una tabla con el resultado de cada combinación. Si solo funciona tu valor exacto, es una señal de sobreajuste.</li><li>Aparta el último año de datos, optimiza con el resto y prueba una sola vez en ese año. Anota la diferencia.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="paper-a-real.html">Del paper trading a la cuenta real</a></nav>
 <footer>Material de estudio personal con datos simulados. No es asesoría financiera.</footer>
@@ -258,7 +278,9 @@ quiz("quiz",[
 {q:"¿Qué son los datos fuera de muestra?",o:["Datos que no se usaron para elegir la estrategia ni sus parámetros","Datos de otro bróker","Datos sin volumen"],c:0,e:"Son el examen nuevo: solo valen si no los miraste al diseñar."},
 {q:"El parámetro 14 da excelente resultado, pero 13 y 15 dan pérdidas. ¿Qué concluyes?",o:["Que 14 es mágico","Que probablemente es suerte","Que hay que usar 14,5"],c:1,e:"Un resultado real suele mantenerse en una zona de parámetros vecinos."},
 {q:"¿Qué hace el walk-forward?",o:["Optimiza en una ventana, prueba en la siguiente y repite avanzando","Prueba todo de una vez","Elimina los costos"],c:0,e:"El resultado se arma solo con los tramos de prueba, como pasaría en la vida real."}
-]);
+/*mejora*/,{"q": "Probaste 50 ideas distintas y te quedaste con la que mejor salió en el backtest. ¿Qué tan confiable es su resultado?", "o": ["Totalmente: es la mejor", "Está inflado por la selección; hay que confirmarlo con datos que no usaste", "No sirve para nada", "Es confiable si tiene muchas operaciones"], "c": 1, "e": "Entre muchas ideas alguna brilla por suerte. Solo los datos guardados dicen si la ventaja es real."},
+{"q": "Tienes 5 años de datos. ¿Cómo separas la prueba final?", "o": ["Usas todo para optimizar", "Apartas desde el principio el último tramo, por ejemplo un año, y no lo miras hasta el final", "Apartas días al azar después de optimizar", "No hace falta"], "c": 1, "e": "El tramo guardado tiene que ser posterior y no haber influido en ninguna decisión."},
+{"q": "Una estrategia tiene 8 parámetros y su backtest tiene 40 operaciones. ¿Qué te preocupa?", "o": ["Nada", "Que tiene pocos parámetros", "Que tiene demasiadas operaciones", "Muchas perillas para muy pocas operaciones: alto riesgo de sobreajuste"], "c": 3, "e": "Con 8 perillas es fácil acomodarse a 40 casos. Menos parámetros y cientos de operaciones dan más confianza."}/*fin-mejora*/]);
 })();
 </script>
 </body>

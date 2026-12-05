@@ -150,6 +150,23 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
   </ul>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Pon en tu calendario las próximas cuatro fechas de cambio de contrato (jueves ocho días antes del tercer viernes de marzo, junio, septiembre y diciembre).</li><li>El día del próximo cambio, abre los dos contratos y compara su volumen y la diferencia de precio.</li><li>Si tienes un bot, revisa cómo decide qué contrato operar y qué hace con sus niveles el día del cambio.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="horario-y-riesgo-nocturno.html">Mercado casi 24 horas y riesgo nocturno</a></nav>
 <footer>Material de estudio personal con datos simulados. No es asesoría financiera.</footer>
@@ -246,7 +263,9 @@ quiz("quiz",[
 {q:"¿Cuándo suele hacerse el cambio al siguiente contrato?",o:["El día del vencimiento","Unos ocho días antes del vencimiento","Un mes después"],c:1,e:"Desde el jueves ocho días antes del vencimiento, el volumen se concentra en el siguiente."},
 {q:"El contrato nuevo cotiza 50 puntos por encima. Tu stop estaba en 5.900 en el viejo. ¿Dónde lo pones en el nuevo?",o:["5.850","5.900","5.950"],c:2,e:"Mueves el stop la misma diferencia para conservar la distancia al precio."},
 {q:"¿Ganas o pierdes dinero por la diferencia de precio al rolar?",o:["Ganas siempre","Pierdes siempre","Ninguna de las dos: solo pagas comisiones y spread"],c:2,e:"Cierras uno y abres otro al mismo tiempo; la diferencia no es ganancia ni pérdida."}
-]);
+/*mejora*/,{"q": "¿Cuál es el símbolo del MES que vence en marzo de 2027?", "o": ["MESM7", "MESH7", "MESZ7", "MESU7"], "c": 1, "e": "Marzo es H y el año se escribe con su última cifra: MESH7."},
+{"q": "El MES de diciembre de 2026 vence el viernes 18. ¿Cuándo suele hacerse el cambio al siguiente contrato?", "o": ["El mismo viernes 18", "El jueves 10 de diciembre", "El 1 de diciembre", "En enero"], "c": 1, "e": "La fecha habitual es el jueves ocho días antes del vencimiento: 18 − 8 = jueves 10."},
+{"q": "El contrato nuevo cotiza 40 puntos por encima del viejo. Tu objetivo en el viejo era 6.100. ¿Dónde lo pones en el nuevo?", "o": ["6.060", "6.100", "6.140", "No hace falta moverlo"], "c": 2, "e": "Todos tus niveles se desplazan la misma diferencia: 6.100 + 40 = 6.140."}/*fin-mejora*/]);
 })();
 </script>
 </body>

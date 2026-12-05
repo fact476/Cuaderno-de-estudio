@@ -150,6 +150,23 @@ return factura</code></pre>
 <ol><li>PortSwigger Academy → Access control y → Authentication: laboratorios de IDOR, escalamiento de privilegios y fallas de inicio de sesión. Luego → JWT attacks.</li>
 <li>Juice Shop: hay retos para ver la canasta de compras de otro usuario y para entrar como administrador.</li>
 <li>En tu informe de práctica, para cada hallazgo, escribe la línea de código del servidor que faltaba.</li></ol></div>
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Haz el laboratorio 10 en PortSwigger (Access control, nivel aprendiz).</li><li>En Juice Shop, resuelve el reto de ver la canasta de otro usuario.</li><li>Escribe en tu bitácora la línea del servidor que faltaba en cada caso.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="criptografia-y-tls.html">Criptografía para la web: hashes, cifrado y TLS</a></nav>
 <footer>Material de estudio personal. Practica solo en tu laboratorio propio o en plataformas que lo autorizan; entrar sin permiso a un sistema ajeno es delito (Ley 1273 de 2009). No es asesoría financiera.</footer>
@@ -248,7 +265,9 @@ function jwt(){const rol=$("jr").value,v=$("jv").checked;const h={alg:"HS256",ty
  $("jx").innerHTML=v?"<span class='ok'>Rechazado.</span> El contenido cambió, así que la firma ya no coincide. Sin la clave secreta del servidor no se puede fabricar una firma válida.":"<span class='mal'>Aceptado como administrador.</span> El servidor leyó el contenido sin comprobar la firma. Cualquiera se vuelve administrador editando un texto en base64. Variantes de lo mismo: aceptar tokens con «alg: none» o claves secretas débiles que se adivinan."}
 $("jr").onchange=jwt;$("jv").onchange=jwt;jwt();
 
-quiz("quiz",[{"q": "¿Qué es un IDOR?", "o": ["Un tipo de cifrado", "Acceder a un recurso ajeno cambiando su identificador porque el servidor no verifica el dueño", "Un ataque de red"], "c": 1, "e": "Es la forma más común de pérdida de control de acceso."}, {"q": "¿Esconder el botón de administrador en la interfaz protege la función?", "o": ["Sí", "No: la ruta del servidor debe verificar el rol", "Solo en celulares"], "c": 1, "e": "La interfaz es del usuario; la decisión debe ser del servidor."}, {"q": "¿Cuál es la defensa más fuerte contra el robo de contraseñas por fuerza bruta?", "o": ["Cambiar el puerto", "Doble factor", "Ocultar el formulario"], "c": 1, "e": "Sin el segundo factor, la contraseña sola no sirve."}, {"q": "El contenido de un JWT…", "o": ["Va cifrado", "Se puede leer; la firma impide modificarlo si el servidor la verifica", "No se puede ver"], "c": 1, "e": "Nunca pongas secretos dentro de un JWT."}]);
+quiz("quiz",[{"q": "¿Qué es un IDOR?", "o": ["Un tipo de cifrado", "Acceder a un recurso ajeno cambiando su identificador porque el servidor no verifica el dueño", "Un ataque de red"], "c": 1, "e": "Es la forma más común de pérdida de control de acceso."}, {"q": "¿Esconder el botón de administrador en la interfaz protege la función?", "o": ["Sí", "No: la ruta del servidor debe verificar el rol", "Solo en celulares"], "c": 1, "e": "La interfaz es del usuario; la decisión debe ser del servidor."}, {"q": "¿Cuál es la defensa más fuerte contra el robo de contraseñas por fuerza bruta?", "o": ["Cambiar el puerto", "Doble factor", "Ocultar el formulario"], "c": 1, "e": "Sin el segundo factor, la contraseña sola no sirve."}, {"q": "El contenido de un JWT…", "o": ["Va cifrado", "Se puede leer; la firma impide modificarlo si el servidor la verifica", "No se puede ver"], "c": 1, "e": "Nunca pongas secretos dentro de un JWT."}/*mejora*/,{"q": "El botón de «Administración» está oculto para usuarios normales, pero la ruta /api/admin no revisa el rol. ¿Está protegida?", "o": ["Sí", "Sí, si nadie conoce la ruta", "No: esconder la interfaz no es control de acceso; el servidor debe verificar el rol en cada petición", "Solo con HTTPS"], "c": 2, "e": "Toda decisión de permisos se toma en el servidor."},
+{"q": "Un token JWT dice \"rol\":\"admin\" y el servidor no verifica la firma. ¿Qué pasa?", "o": ["Nada", "Cualquiera edita el contenido y se vuelve administrador", "El token caduca", "Se cifra solo"], "c": 1, "e": "El contenido del JWT se lee y edita libremente; solo la firma verificada garantiza que no cambió."},
+{"q": "¿Por qué devolver 404 y no 403 cuando alguien pide la factura de otro usuario?", "o": ["Por estética", "Porque es más rápido", "No hay diferencia", "Para no confirmar siquiera que ese recurso existe"], "c": 3, "e": "Un 403 confirma la existencia y facilita enumerar recursos."}/*fin-mejora*/]);
 })();
 </script>
 </body>

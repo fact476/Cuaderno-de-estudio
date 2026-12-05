@@ -154,6 +154,23 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
   <p id="vc" class="caja" aria-live="polite"></p>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Escoge un concepto que estés estudiando en este cuaderno.</li><li>Escribe un pedido con contexto, tarea, formato y límites, por ejemplo: «Soy docente, estudio trading con datos simulados; explícame X con un ejemplo numérico y hazme tres preguntas para comprobar que entendí».</li><li>Verifica una cifra o una afirmación de la respuesta con la fuente original y anota si coincidía.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="../seguridad/contrasenas-y-2fa.html">Contraseñas, gestores y doble factor</a></nav>
 <footer>Material de estudio personal con datos simulados. No es asesoría financiera.</footer>
@@ -251,7 +268,9 @@ quiz("quiz",[
 {q:"Un asistente te da una cifra del margen de un contrato. ¿Qué haces?",o:["La usas tal cual","La verificas en la fuente oficial o con tu bróker","La redondeas"],c:1,e:"Los datos que cambian con el tiempo, como márgenes y tarifas, siempre se confirman en la fuente."},
 {q:"¿Cuál pedido es mejor?",o:["«Hazme un backtest.»","Uno que dice tus datos, la regla exacta, los costos y qué quieres de resultado","«¿Mi estrategia es buena?»"],c:1,e:"Contexto, tarea, formato y límites mejoran mucho la respuesta."},
 {q:"¿Qué nunca debes pegar en un chat con un asistente?",o:["Una pregunta de pandas","Llaves de API, contraseñas o números de cuenta","Un resumen de tus resultados"],c:1,e:"Un secreto pegado en cualquier servicio ya no es secreto."}
-]);
+/*mejora*/,{"q": "Un asistente te escribe el código de un backtest. ¿Qué haces antes de confiar en su resultado?", "o": ["Usarlo tal cual: el código se ve bien", "Correrlo con un caso pequeño y verificar el resultado a mano", "Pedirle que lo mejore otra vez", "Publicarlo"], "c": 1, "e": "El código de un asistente puede tener errores sutiles, como mirar el futuro. Un caso pequeño revisado a mano los delata."},
+{"q": "El asistente te recomienda un libro con autor y año que nunca habías oído. ¿Qué haces?", "o": ["Citarlo en tus notas", "Asumir que existe", "Pedirle el PDF", "Buscarlo para confirmar que existe antes de usarlo"], "c": 3, "e": "Los modelos pueden inventar referencias que suenan reales."},
+{"q": "¿Cuál pedido da una revisión más honesta de tu estrategia?", "o": ["«¿Verdad que mi estrategia es buena?»", "«Dime que voy bien»", "«¿Me hago rico con esto?»", "«Dame cinco razones concretas por las que esta estrategia podría fallar y cómo comprobar cada una»"], "c": 3, "e": "Pedir los argumentos en contra corrige el sesgo de buscar lo que quieres oír."}/*fin-mejora*/]);
 })();
 </script>
 </body>

@@ -147,6 +147,23 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
 <ul class="lista-chk" id="hab"></ul>
 <p id="rhab" class="caja" aria-live="polite"></p>
 </section>
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Instala VirtualBox o KVM en tu Debian y crea una red solo anfitrión.</li><li>Importa Kali y verifica su SHA-256 antes de abrirla.</li><li>Levanta Juice Shop en 127.0.0.1:3000 y encuentra el marcador de puntos.</li><li>Haz una instantánea (snapshot) limpia de cada máquina antes de practicar.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="modelo-de-capas.html">El modelo de capas: cómo viaja un mensaje</a></nav>
 <footer>Material de estudio personal. Practica solo en tu laboratorio propio o en plataformas que lo autorizan; entrar sin permiso a un sistema ajeno es delito (Ley 1273 de 2009). No es asesoría financiera.</footer>
@@ -240,7 +257,9 @@ $("hab").innerHTML=HB.map((a,i)=>`<li><input type="checkbox" id="h${i}"><label f
 function rh(){const n=HB.filter((_,i)=>$("h"+i).checked).length;$("rhab").textContent=n+" de "+HB.length+" hábitos."+(n===HB.length?" Listo para practicar.":"")}
 HB.forEach((_,i)=>$("h"+i).addEventListener("change",rh));rh();
 
-quiz("quiz",[{"q": "¿Qué modo de red nunca debe usar un objetivo vulnerable?", "o": ["Red interna", "Solo anfitrión", "Adaptador puente"], "c": 2, "e": "En puente queda expuesto a toda tu red de la casa."}, {"q": "¿Para qué sirve una instantánea (snapshot)?", "o": ["Para copiar la red", "Para volver la máquina a un estado limpio en segundos", "Para acelerar la máquina"], "c": 1, "e": "En práctica romperás cosas; la instantánea te ahorra reinstalar."}, {"q": "¿Por qué publicar Juice Shop en 127.0.0.1:3000 y no en 3000 a secas?", "o": ["Es más rápido", "Así solo tu computador la ve, no el resto de la red", "Lo exige Docker"], "c": 1, "e": "Sin la dirección, Docker la abre en todas las interfaces de tu equipo."}, {"q": "Kali necesita actualizarse y también llegar a los objetivos. ¿Cómo?", "o": ["Todo en puente", "Dos adaptadores: NAT para salir y solo anfitrión para practicar", "Desactivar el firewall"], "c": 1, "e": "Cada adaptador cumple una función sin exponer los objetivos."}]);
+quiz("quiz",[{"q": "¿Qué modo de red nunca debe usar un objetivo vulnerable?", "o": ["Red interna", "Solo anfitrión", "Adaptador puente"], "c": 2, "e": "En puente queda expuesto a toda tu red de la casa."}, {"q": "¿Para qué sirve una instantánea (snapshot)?", "o": ["Para copiar la red", "Para volver la máquina a un estado limpio en segundos", "Para acelerar la máquina"], "c": 1, "e": "En práctica romperás cosas; la instantánea te ahorra reinstalar."}, {"q": "¿Por qué publicar Juice Shop en 127.0.0.1:3000 y no en 3000 a secas?", "o": ["Es más rápido", "Así solo tu computador la ve, no el resto de la red", "Lo exige Docker"], "c": 1, "e": "Sin la dirección, Docker la abre en todas las interfaces de tu equipo."}, {"q": "Kali necesita actualizarse y también llegar a los objetivos. ¿Cómo?", "o": ["Todo en puente", "Dos adaptadores: NAT para salir y solo anfitrión para practicar", "Desactivar el firewall"], "c": 1, "e": "Cada adaptador cumple una función sin exponer los objetivos."}/*mejora*/,{"q": "Vas a montar Metasploitable 2 en VirtualBox. ¿Qué modo de red eliges?", "o": ["Adaptador puente", "NAT con reenvío de puertos", "El que venga por defecto", "Red interna o solo anfitrión"], "c": 3, "e": "Es una máquina muy vulnerable: no debe quedar visible en la red de tu casa ni en internet."},
+{"q": "Corres Juice Shop con docker run -p 3000:3000 (sin 127.0.0.1). ¿Qué cambia?", "o": ["Queda escuchando en todas las interfaces: otros equipos de tu red pueden entrar", "Nada", "Solo funciona sin internet", "Se ejecuta más rápido"], "c": 0, "e": "Al poner 127.0.0.1:3000:3000, solo tu propio computador la ve."},
+{"q": "Descargaste la imagen de Kali. ¿Cómo sabes que nadie la alteró?", "o": ["Comparando su suma SHA-256 con la publicada en el sitio oficial", "Por el tamaño", "Abriéndola", "Por el nombre del archivo"], "c": 0, "e": "Si cambia un solo bit, el resumen SHA-256 cambia por completo."}/*fin-mejora*/]);
 })();
 </script>
 </body>

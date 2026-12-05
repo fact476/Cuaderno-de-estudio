@@ -131,6 +131,23 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
 
 <div class="lab"><h3>Laboratorio 7: un recorrido por el Top 10</h3>
 <p>Juice Shop tiene retos clasificados por categoría y dificultad (de una a seis estrellas). Plan sugerido: resuelve todos los de una y dos estrellas antes de pasar a los de tres. En PortSwigger Web Security Academy (gratis) cada tema trae teoría y laboratorios guiados en máquinas que ellos te prestan; empieza por "Access control", "SQL injection" y "Cross-site scripting".</p></div>
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Resuelve en Juice Shop todos los retos de una estrella y anota la categoría del Top 10 de cada uno.</li><li>Para cada reto, escribe en una frase cómo se corrige en el código.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="inyeccion-sql.html">Inyección SQL: por qué pasa y cómo se cierra</a></nav>
 <footer>Material de estudio personal. Practica solo en tu laboratorio propio o en plataformas que lo autorizan; entrar sin permiso a un sistema ajeno es delito (Ley 1273 de 2009). No es asesoría financiera.</footer>
@@ -228,7 +245,9 @@ function gn(){const g=G[orden[gi%G.length]];$("gq").textContent=g[0];$("gr").tex
 $("gb").innerHTML=T.map((t,i)=>`<button data-i="${i}" title="${t[1]}">${t[0]}</button>`).join("");
 $("gb").querySelectorAll("button").forEach(b=>b.onclick=()=>{const g=G[orden[gi%G.length]];n++;const i=+b.dataset.i;if(i===g[1]){ok++;$("gr").innerHTML=`<span class="ok">Correcto:</span> ${T[i][0]} · ${T[i][1]}.`;gi++;setTimeout(gn,1300)}else{$("gr").innerHTML=`<span class="mal">No es ${T[i][0]}.</span> Toca las categorías de arriba para repasar.`}$("gok").textContent=ok;$("gin").textContent=n});gn();
 
-quiz("quiz",[{"q": "¿Qué categoría encabeza el OWASP Top 10:2025?", "o": ["Inyección", "Pérdida de control de acceso", "Fallas criptográficas"], "c": 1, "e": "Se mantiene en el primer lugar e incluye ahora la SSRF."}, {"q": "¿Cuál es nueva en 2025?", "o": ["Fallas en la cadena de suministro de software", "Inyección", "Diseño inseguro"], "c": 0, "e": "La otra nueva es el manejo inadecuado de condiciones excepcionales."}, {"q": "«Fallar cerrado» significa…", "o": ["Ante un error, negar el acceso y registrarlo", "Cerrar la aplicación", "Apagar el servidor"], "c": 0, "e": "Es la defensa de A10."}, {"q": "¿En qué categoría cae XSS?", "o": ["A05 Inyección", "A02 Configuración", "A09 Registro"], "c": 0, "e": "Es código inyectado que el navegador interpreta."}]);
+quiz("quiz",[{"q": "¿Qué categoría encabeza el OWASP Top 10:2025?", "o": ["Inyección", "Pérdida de control de acceso", "Fallas criptográficas"], "c": 1, "e": "Se mantiene en el primer lugar e incluye ahora la SSRF."}, {"q": "¿Cuál es nueva en 2025?", "o": ["Fallas en la cadena de suministro de software", "Inyección", "Diseño inseguro"], "c": 0, "e": "La otra nueva es el manejo inadecuado de condiciones excepcionales."}, {"q": "«Fallar cerrado» significa…", "o": ["Ante un error, negar el acceso y registrarlo", "Cerrar la aplicación", "Apagar el servidor"], "c": 0, "e": "Es la defensa de A10."}, {"q": "¿En qué categoría cae XSS?", "o": ["A05 Inyección", "A02 Configuración", "A09 Registro"], "c": 0, "e": "Es código inyectado que el navegador interpreta."}/*mejora*/,{"q": "Una tienda deja ver el pedido de otro cliente cambiando el número en la URL. ¿Qué categoría es?", "o": ["Inyección", "Control de acceso roto", "Fallas criptográficas", "Registro insuficiente"], "c": 1, "e": "Es un IDOR: el servidor no verifica que el recurso sea del usuario de la sesión."},
+{"q": "Una aplicación usa una librería con una vulnerabilidad conocida de hace dos años. ¿Cómo se previene?", "o": ["Escondiendo la versión", "Inventario de dependencias y actualización con alertas automáticas (por ejemplo, Dependabot)", "Cambiando el puerto", "Con un captcha"], "c": 1, "e": "La categoría de componentes vulnerables o de la cadena de suministro se previene con inventario y parches."},
+{"q": "Hubo 3.000 intentos fallidos de inicio de sesión y nadie se enteró. ¿Qué categoría falla?", "o": ["Inyección", "Diseño inseguro", "Fallas de registro y alertas (monitoreo)", "XSS"], "c": 2, "e": "Sin registros ni alertas, un ataque puede durar meses sin ser visto."}/*fin-mejora*/]);
 })();
 </script>
 </body>

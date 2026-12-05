@@ -142,6 +142,23 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
   </ul>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Haz la lista de las posiciones de tu cuenta de práctica, o de las que tendrías.</li><li>Agrúpalas por sector, país y moneda. Cuenta cuántas apuestas distintas tienes de verdad.</li><li>En TradingView agrega a un gráfico el indicador «Correlation Coefficient» contra otro activo de tu lista y mira cuánto se mueven juntos.</li><li>Si dos posiciones casi siempre se mueven igual, súmalas como una sola al calcular tu riesgo total abierto.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="../futuros/que-es-un-futuro.html">Qué es un contrato de futuros</a></nav>
 <footer>Material de estudio personal con datos simulados. No es asesoría financiera.</footer>
@@ -238,7 +255,9 @@ quiz("quiz",[
 {q:"¿Qué significa una correlación de 0?",o:["Que los dos suben siempre","Que no hay relación entre sus movimientos","Que se mueven al contrario"],c:1,e:"Saber qué hizo uno no te dice nada del otro."},
 {q:"¿Por qué la diversificación decepciona en las crisis?",o:["Porque las correlaciones suben y todo cae junto","Porque los brókers cierran","Porque las acciones dejan de cotizar"],c:0,e:"En un pánico la gente vende de todo, y activos normalmente independientes se mueven juntos."},
 {q:"Tienes cinco acciones de bancos. ¿Cuántas apuestas distintas tienes, en la práctica?",o:["Cinco","Casi una sola, sobre el sector bancario","Ninguna"],c:1,e:"Comparten el mismo riesgo de sector, así que se comportan como una apuesta grande."}
-]);
+/*mejora*/,{"q": "Repartes el dinero en 4 activos con volatilidad de 25 % cada uno y correlación 0 entre ellos. ¿Qué volatilidad tiene la cartera?", "o": ["12,5 %", "25 %", "6,25 %", "100 %"], "c": 0, "e": "25 % × √(1/4) = 25 % × 0,5 = 12,5 %. Con correlación cero, diversificar reduce mucho el riesgo."},
+{"q": "Los mismos 4 activos, pero con correlación de 0,9. ¿Qué pasa con la volatilidad de la cartera?", "o": ["Queda casi igual: cerca de 24 %", "Baja a 12,5 %", "Sube a 50 %", "Se vuelve cero"], "c": 0, "e": "25 % × √(0,25 + 0,75 × 0,9) ≈ 24 %. Tener cuatro casi iguales es como tener uno."},
+{"q": "Tienes posiciones en Apple, Microsoft, Nvidia y un ETF del Nasdaq. ¿Cuántas apuestas distintas tienes, en la práctica?", "o": ["Cuatro", "Prácticamente una: tecnología de Estados Unidos", "Dos", "Ninguna"], "c": 1, "e": "Mismo sector, mismo país y misma moneda: en una caída del sector bajan juntas."}/*fin-mejora*/]);
 })();
 </script>
 </body>

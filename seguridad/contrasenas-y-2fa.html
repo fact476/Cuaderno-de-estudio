@@ -163,6 +163,23 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
   <p class="aviso">Nadie legítimo te pedirá el código por teléfono o chat. Si alguien lo pide, es un intento de robo.</p>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Activa el doble factor, de preferencia con app o llave, en tu correo principal, tu bróker y GitHub.</li><li>Instala un gestor de contraseñas (por ejemplo, Bitwarden) y usa su revisión de contraseñas repetidas o filtradas.</li><li>Cambia primero las de correo y bróker por contraseñas largas y distintas.</li><li>Guarda en papel los códigos de recuperación y la forma de entrar al gestor.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="endurecer-vps.html">Endurecer un VPS: SSH, firewall y fail2ban</a></nav>
 <footer>Material de estudio personal. Practica solo con cuentas y equipos propios. No es asesoría financiera.</footer>
@@ -256,7 +273,9 @@ quiz("quiz",[
 {q:"Usas la misma contraseña en un foro y en tu bróker. El foro sufre una filtración. ¿Qué pasa?",o:["Nada, son sitios distintos","Los atacantes la prueban en tu bróker y otros sitios","Solo cambia la contraseña del foro"],c:1,e:"Prueban automáticamente las contraseñas filtradas en muchos servicios."},
 {q:"¿Qué tipo de doble factor resiste mejor el phishing?",o:["SMS","Llave física o passkey","Correo"],c:1,e:"La llave física verifica el sitio real, así que no funciona en una página falsa."},
 {q:"Alguien que dice ser del bróker te pide por teléfono el código de tu app. ¿Qué haces?",o:["Se lo das para verificar","Cuelgas y no lo das nunca","Le das la mitad"],c:1,e:"Ningún servicio legítimo pide el código del doble factor."}
-]);
+/*mejora*/,{"q": "¿Cuál es más difícil de adivinar: 12 letras minúsculas al azar o una frase de 5 palabras elegidas al azar de una lista de 7.776?", "o": ["Las 12 letras", "La frase de 5 palabras", "Son iguales", "Depende del sitio"], "c": 1, "e": "12 × log₂(26) ≈ 56 bits; 5 × log₂(7.776) ≈ 65 bits. La frase es más fuerte y más fácil de recordar."},
+{"q": "Te llegan diez notificaciones seguidas para aprobar un inicio de sesión que no estás haciendo. ¿Qué haces?", "o": ["Aprobar una para que paren", "Ignorarlas sin hacer nada", "Desactivar el doble factor", "Rechazarlas todas y cambiar la contraseña de esa cuenta: alguien la tiene"], "c": 3, "e": "Bombardear con notificaciones busca que apruebes por cansancio. Que lleguen significa que la contraseña ya está comprometida."},
+{"q": "Perdiste el celular que tenía tu app de códigos (TOTP). ¿Qué te permite volver a entrar?", "o": ["Nada: perdiste la cuenta", "Los códigos de recuperación que guardaste al activar el doble factor", "Llamar a un desconocido", "Esperar 30 segundos"], "c": 1, "e": "Por eso al activar el doble factor se guardan en papel, en un lugar seguro, los códigos de recuperación."}/*fin-mejora*/]);
 })();
 </script>
 </body>

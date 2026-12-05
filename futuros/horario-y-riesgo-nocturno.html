@@ -144,6 +144,23 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
   </ul>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Escribe el horario del MES en hora de Bogotá para la época actual: apertura del domingo, pausa diaria y cierre del viernes. En diciembre Estados Unidos está en horario de invierno.</li><li>Abre un calendario económico (por ejemplo, el de Investing.com) y anota las fechas de esta semana con datos de empleo, inflación o tasas de interés de Estados Unidos.</li><li>Define tus reglas para la noche y el fin de semana: tamaño máximo, si dejas posiciones abiertas y qué tipo de orden usas.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="../automatizacion/datos-con-pandas.html">Datos de mercado con Python y pandas</a></nav>
 <footer>Material de estudio personal con datos simulados. No es asesoría financiera.</footer>
@@ -244,7 +261,9 @@ quiz("quiz",[
 {q:"¿Por qué es más riesgoso operar de madrugada?",o:["Hay menos volumen, spreads más amplios y las noticias mueven más el precio","Las comisiones son más altas","La bolsa no registra las operaciones"],c:0,e:"Con pocos participantes, el libro es delgado."},
 {q:"¿Qué tienen de especial los fines de semana?",o:["Nada, el mercado sigue abierto","El mercado cierra unas 49 horas y la reapertura puede saltar tu stop","Los precios no cambian"],c:1,e:"Lo que pase en el mundo se refleja de golpe el domingo."},
 {q:"Vas a mantener una posición durante la noche. ¿Qué es prudente?",o:["Aumentar el tamaño porque hay menos competencia","Reducir el tamaño y revisar el margen nocturno","Usar órdenes a mercado"],c:1,e:"El riesgo de noche es mayor y el margen suele ser más alto."}
-]);
+/*mejora*/,{"q": "En el verano de Estados Unidos, ¿a qué hora de Bogotá reabre el mercado el domingo?", "o": ["5:00 p. m.", "4:00 p. m.", "6:00 p. m.", "7:00 p. m."], "c": 0, "e": "Abre a las 5:00 p. m. de Chicago. En verano Chicago tiene la misma hora que Bogotá; en invierno sería a las 6:00 p. m. en Bogotá."},
+{"q": "Mantienes 2 MES comprados durante el fin de semana y el domingo el precio abre 40 puntos más abajo. ¿Cuánto pierdes de entrada?", "o": ["80 USD", "200 USD", "400 USD", "Nada, tenías stop"], "c": 2, "e": "40 × 5 × 2 = 400 USD. El stop se ejecuta después del hueco, no antes."},
+{"q": "Tienes un sistema automático para el MES. ¿Qué conviene dejar decidido por escrito?", "o": ["Nada: el mercado abre casi 24 horas", "Solo a qué hora se apaga el computador", "Qué hace en la pausa diaria, en la reapertura del domingo y antes de datos económicos fuertes", "Que opere más en la madrugada, cuando hay menos gente"], "c": 2, "e": "Son los momentos con huecos y poca liquidez; un bot debe tener reglas explícitas para ellos."}/*fin-mejora*/]);
 })();
 </script>
 </body>

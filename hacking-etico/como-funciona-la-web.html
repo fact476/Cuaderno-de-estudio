@@ -157,6 +157,23 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
 <li>Busca un producto e identifica la petición a la API: método, ruta, parámetros y código de respuesta.</li>
 <li>En la pestaña Aplicación → Cookies, revisa qué atributos tiene cada cookie.</li>
 <li>Siguiente nivel: instala Burp Suite Community, configúralo como proxy de tu navegador <strong>solo para tu laboratorio</strong> y repite. Burp te deja detener, leer y modificar cada petición: es la herramienta central del capítulo web.</li></ol></div>
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Haz el laboratorio 6 en Juice Shop: identifica método, código de estado y cookies de tres peticiones.</li><li>Revisa las cookies de Juice Shop en F12 → Aplicación y anota cuáles tienen Secure, HttpOnly y SameSite.</li><li>En PortSwigger Academy, lee el tema de introducción a HTTP.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="owasp-top-10.html">OWASP Top 10:2025</a></nav>
 <footer>Material de estudio personal. Practica solo en tu laboratorio propio o en plataformas que lo autorizan; entrar sin permiso a un sistema ajeno es delito (Ley 1273 de 2009). No es asesoría financiera.</footer>
@@ -251,7 +268,9 @@ function ck(){const s=$("cs").checked,h=$("ch").checked,ss=$("css").value,d=$("c
  $("ckr").innerHTML=R.map(r=>`<li><span class="${r[0]}">${r[0]==="ok"?"✓":r[0]==="mal"?"✗":"•"}</span> ${r[1]}</li>`).join("")}
 ["cs","ch","css","cd"].forEach(i=>$(i).addEventListener("change",ck));ck();
 
-quiz("quiz",[{"q": "¿Qué parte de una petición controla el usuario?", "o": ["Solo los formularios", "Todo: ruta, parámetros, cabeceras y cookies", "Nada"], "c": 1, "e": "Por eso toda validación de seguridad va en el servidor."}, {"q": "¿Qué atributo impide que un script de la página lea la cookie?", "o": ["Secure", "HttpOnly", "Path"], "c": 1, "e": "HttpOnly la oculta de document.cookie."}, {"q": "Tienes sesión y pides borrar un producto; recibes 403. ¿Qué significa?", "o": ["Que no existe", "Que estás autenticado pero sin permiso", "Que el servidor falló"], "c": 1, "e": "401 es «no sé quién eres»; 403 es «sé quién eres y no puedes»."}, {"q": "¿Qué protege SameSite?", "o": ["Contra peticiones forzadas desde otros sitios (CSRF)", "Contra la fuerza bruta", "Contra el robo del disco"], "c": 0, "e": "Controla si la cookie viaja en peticiones originadas en otro sitio."}]);
+quiz("quiz",[{"q": "¿Qué parte de una petición controla el usuario?", "o": ["Solo los formularios", "Todo: ruta, parámetros, cabeceras y cookies", "Nada"], "c": 1, "e": "Por eso toda validación de seguridad va en el servidor."}, {"q": "¿Qué atributo impide que un script de la página lea la cookie?", "o": ["Secure", "HttpOnly", "Path"], "c": 1, "e": "HttpOnly la oculta de document.cookie."}, {"q": "Tienes sesión y pides borrar un producto; recibes 403. ¿Qué significa?", "o": ["Que no existe", "Que estás autenticado pero sin permiso", "Que el servidor falló"], "c": 1, "e": "401 es «no sé quién eres»; 403 es «sé quién eres y no puedes»."}, {"q": "¿Qué protege SameSite?", "o": ["Contra peticiones forzadas desde otros sitios (CSRF)", "Contra la fuerza bruta", "Contra el robo del disco"], "c": 0, "e": "Controla si la cookie viaja en peticiones originadas en otro sitio."}/*mejora*/,{"q": "Pides /api/pedidos/55 con sesión iniciada y recibes 403. Sin sesión recibes 401. ¿Qué indica?", "o": ["El servidor distingue bien autenticación (401) de autorización (403)", "El servidor está caído", "Hay inyección SQL", "Te bloquearon la IP"], "c": 0, "e": "401: no sabe quién eres. 403: sabe quién eres, pero no tienes permiso."},
+{"q": "Una cookie de sesión no tiene HttpOnly. ¿Qué riesgo agrega?", "o": ["Ninguno", "Que caduca antes", "Que no viaja por HTTPS", "Si hay XSS, un script puede leerla y robar la sesión"], "c": 3, "e": "HttpOnly impide que JavaScript la lea; Secure obliga a HTTPS; SameSite limita envíos entre sitios."},
+{"q": "Un formulario esconde el precio en un campo oculto. ¿Puede el usuario cambiarlo?", "o": ["No, está oculto", "Sí: todo lo que viene en la petición lo controla el usuario; el servidor debe calcular el precio", "Solo con permiso", "Solo desde el celular"], "c": 1, "e": "Nunca confíes en datos del cliente para decisiones de negocio."}/*fin-mejora*/]);
 })();
 </script>
 </body>

@@ -148,6 +148,26 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
   </ul>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec" aria-labelledby="mj-ej"><h2 id="mj-ej">Ejemplo resuelto, paso a paso</h2>
+<p>Así se calcula la caída máxima de una cuenta:</p><table><tr><th>Semana</th><th>Capital</th><th>Máximo hasta ahí</th><th>Drawdown</th></tr><tr><td>1</td><td>10.000</td><td>10.000</td><td>0 %</td></tr><tr><td>2</td><td>10.800</td><td>10.800</td><td>0 %</td></tr><tr><td>3</td><td>10.200</td><td>10.800</td><td>5,6 %</td></tr><tr><td>4</td><td>9.700</td><td>10.800</td><td>10,2 %</td></tr><tr><td>5</td><td>10.900</td><td>10.900</td><td>0 %</td></tr></table><ol class='mj-pasos'><li>En cada fila, el máximo es el mayor capital visto hasta esa fecha.</li><li>Drawdown = (máximo − capital) ÷ máximo. En la semana 4: (10.800 − 9.700) ÷ 10.800 = 10,2 %.</li><li>La caída máxima del período es el mayor de todos: <strong>10,2 %</strong>, aunque la cuenta terminó ganando.</li></ol>
+</section>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Escribe tu plan de racha en tu diario: la caída que te hace pausar, cuándo reduces el tamaño a la mitad y qué revisas.</li><li>Saca el historial de tu cuenta de práctica (o la curva de capital de un backtest) y calcula su caída máxima con la tabla del ejemplo.</li><li>Pregúntate con honestidad: ¿habrías seguido operando esa estrategia durante esa caída?</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="correlacion.html">Correlación y diversificación de la cartera</a></nav>
 <footer>Material de estudio personal con datos simulados. No es asesoría financiera.</footer>
@@ -243,7 +263,9 @@ quiz("quiz",[
 {q:"Tu capital llegó a US$ 12.000 y ahora tienes US$ 9.000. ¿Cuál es tu drawdown?",o:["25 %","10 %","33 %"],c:0,e:"Perdiste 3.000 desde el máximo de 12.000: 3.000 ÷ 12.000 = 25 %."},
 {q:"Perdiste el 50 % del capital. ¿Cuánto necesitas ganar para volver al inicio?",o:["50 %","75 %","100 %"],c:2,e:"La mitad necesita duplicarse para volver al valor original."},
 {q:"Estás en una racha mala. ¿Qué es lo más peligroso?",o:["Reducir el tamaño","Pausar y revisar","Duplicar el tamaño para recuperar"],c:2,e:"Aumentar el riesgo en plena racha puede convertir una caída normal en una ruina."}
-]);
+/*mejora*/,{"q": "Tu capital subió de US$ 10.000 a 13.000 y luego bajó a 10.400. ¿Cuál es tu drawdown actual?", "o": ["4 %", "26 %", "Ninguno, sigues ganando", "20 %"], "c": 3, "e": "Se mide desde el máximo, no desde el inicio: (13.000 − 10.400) ÷ 13.000 = 20 %."},
+{"q": "Perdiste el 25 % del capital. ¿Cuánto necesitas ganar para volver al nivel anterior?", "o": ["Cerca del 33 %", "25 %", "50 %", "20 %"], "c": 0, "e": "1 ÷ (1 − 0,25) − 1 = 0,333: un 33 % sobre lo que te queda."},
+{"q": "Tu plan dice pausar en 15 % de caída. Vas en 12 %, llevas 5 pérdidas seguidas y te dan ganas de duplicar el tamaño para recuperar. ¿Qué haces?", "o": ["Duplicar: la racha tiene que acabar", "Quitar los stops", "Cambiar de estrategia hoy mismo", "Reducir el tamaño a la mitad y revisar en el diario si estás siguiendo las reglas"], "c": 3, "e": "Las rachas son normales; duplicar es la forma más común de convertir una caída en ruina."}/*fin-mejora*/]);
 })();
 </script>
 </body>

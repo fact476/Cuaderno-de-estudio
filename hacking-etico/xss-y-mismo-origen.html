@@ -145,6 +145,23 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
 <ol><li>Juice Shop tiene retos de XSS reflejado, almacenado y de DOM, de una a varias estrellas.</li>
 <li>PortSwigger Academy → Cross-site scripting: laboratorios por contexto (dentro de HTML, de un atributo, de JavaScript) y luego evasión de CSP.</li>
 <li>Para cada uno, escribe la corrección: qué función de codificación o qué API segura (<code>textContent</code>, plantillas que escapan por defecto) habría evitado el problema.</li></ol></div>
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>En PortSwigger Academy, resuelve los laboratorios de XSS reflejado y almacenado de nivel aprendiz.</li><li>Busca en tu propio código (o en una página tuya) cada uso de innerHTML y decide si recibe texto del usuario.</li><li>Revisa con F12 → Red qué cabeceras de seguridad (CSP, X-Content-Type-Options) envía un sitio tuyo.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="control-de-acceso.html">Control de acceso y autenticación</a></nav>
 <footer>Material de estudio personal. Practica solo en tu laboratorio propio o en plataformas que lo autorizan; entrar sin permiso a un sistema ajeno es delito (Ley 1273 de 2009). No es asesoría financiera.</footer>
@@ -239,7 +256,9 @@ function cs(){const on=k=>$("o_"+k).checked;const p=[];if(on("self"))p.push("def
  $("cspr").innerHTML=r.map(x=>`<li><span class="${x[0]?"ok":"mal"}">${x[0]?"✓":"✗"}</span> ${x[1]}</li>`).join("")}
 [...O.map(o=>"o_"+o[0]),"o_unsafe"].forEach(i=>$(i).addEventListener("change",cs));cs();
 
-quiz("quiz",[{"q": "En un XSS, ¿quién ejecuta el código inyectado?", "o": ["El servidor", "El navegador de la víctima", "La base de datos"], "c": 1, "e": "Por eso corre con la sesión y el origen de la víctima."}, {"q": "¿Cuál es la defensa principal contra XSS?", "o": ["Codificar la salida según el contexto", "Usar HTTPS", "Cambiar el puerto"], "c": 0, "e": "CSP y HttpOnly son capas adicionales."}, {"q": "¿Qué tipo de XSS le llega a cualquiera que abra la página?", "o": ["Reflejado", "Almacenado", "Ninguno"], "c": 1, "e": "Queda guardado en el servidor."}, {"q": "¿Qué hace inútil buena parte de una CSP contra XSS?", "o": ["object-src 'none'", "script-src 'unsafe-inline'", "frame-ancestors 'none'"], "c": 1, "e": "Permite de nuevo los scripts en línea."}]);
+quiz("quiz",[{"q": "En un XSS, ¿quién ejecuta el código inyectado?", "o": ["El servidor", "El navegador de la víctima", "La base de datos"], "c": 1, "e": "Por eso corre con la sesión y el origen de la víctima."}, {"q": "¿Cuál es la defensa principal contra XSS?", "o": ["Codificar la salida según el contexto", "Usar HTTPS", "Cambiar el puerto"], "c": 0, "e": "CSP y HttpOnly son capas adicionales."}, {"q": "¿Qué tipo de XSS le llega a cualquiera que abra la página?", "o": ["Reflejado", "Almacenado", "Ninguno"], "c": 1, "e": "Queda guardado en el servidor."}, {"q": "¿Qué hace inútil buena parte de una CSP contra XSS?", "o": ["object-src 'none'", "script-src 'unsafe-inline'", "frame-ancestors 'none'"], "c": 1, "e": "Permite de nuevo los scripts en línea."}/*mejora*/,{"q": "Un nombre de perfil con HTML se muestra a todos los que visitan la página. ¿Qué tipo de XSS sería?", "o": ["Reflejado", "Almacenado", "Basado en DOM", "No es XSS"], "c": 1, "e": "Se guarda y le aparece a cada visitante: el más grave de los tres."},
+{"q": "¿Qué cambio en el JavaScript corrige un XSS basado en DOM que usa innerHTML?", "o": ["Usar innerHTML dos veces", "Minificar el código", "Ponerlo en otro archivo", "Usar textContent (o codificar la salida) para insertar texto del usuario"], "c": 3, "e": "textContent nunca interpreta etiquetas: el texto se muestra tal cual."},
+{"q": "Una cabecera CSP dice script-src 'self'. ¿Qué logra?", "o": ["Nada", "Que solo se ejecuten scripts del propio origen; bloquea scripts en línea e inyectados", "Cifrar la página", "Bloquear imágenes"], "c": 1, "e": "CSP es una segunda capa: no reemplaza codificar la salida, pero limita el daño."}/*fin-mejora*/]);
 })();
 </script>
 </body>

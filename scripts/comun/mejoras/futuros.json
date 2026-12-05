@@ -1,0 +1,204 @@
+{
+ "futuros/que-es-un-futuro.html": {
+  "preguntas": [
+   {
+    "q": "La caficultora pactó vender 1.000 kilos a 10 USD el kilo. En junio el mercado paga 12 USD. ¿Cuánto recibe con el contrato?",
+    "o": [
+     "12.000 USD",
+     "2.000 USD",
+     "Nada, el contrato se cancela",
+     "10.000 USD"
+    ],
+    "c": 3,
+    "e": "Recibe lo pactado, 10.000. Dejó de ganar 2.000 frente al mercado, pero se quitó la incertidumbre desde febrero."
+   },
+   {
+    "q": "Un vendedor (corto) de un futuro de índice, a 5 USD por punto, entra a 5.000 y el índice cierra el día en 5.030. ¿Qué pasa en la liquidación diaria?",
+    "o": [
+     "Recibe 150 USD",
+     "Paga 150 USD",
+     "Paga 30 USD",
+     "No pasa nada hasta el vencimiento"
+    ],
+    "c": 1,
+    "e": "El precio subió 30 puntos en su contra: 30 × 5 = 150 salen de su cuenta y van a la del comprador ese mismo día."
+   },
+   {
+    "q": "Compraste un futuro y quieres salir antes del vencimiento. ¿Qué haces?",
+    "o": [
+     "Esperar al vencimiento: no hay otra forma",
+     "Pedirle a la cámara que lo anule",
+     "Vender un contrato igual: la operación contraria cierra la posición",
+     "Comprar otro contrato"
+    ],
+    "c": 2,
+    "e": "Como todos los contratos son idénticos, vender uno igual deja tu posición en cero."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Busca en la página de CME Group la ficha del «Micro E-mini S&P 500» y anota: tamaño del contrato, tick mínimo y meses de vencimiento. Compáralo con lo que viste aquí.</li><li>En tu plataforma de práctica, abre el gráfico del contrato activo y fíjate en su símbolo y su fecha de vencimiento.</li><li>Escribe con tus palabras un ejemplo de cobertura de algo que conozcas (un cultivo, una compra en dólares) y uno de especulación.</li></ol>"
+ },
+ "futuros/micro-e-mini.html": {
+  "preguntas": [
+   {
+    "q": "Compras 3 MES en 5.980,25 y vendes en 5.992,75. ¿Cuánto ganas, sin costos?",
+    "o": [
+     "62,50 USD",
+     "187,50 USD",
+     "1.875 USD",
+     "37,50 USD"
+    ],
+    "c": 1,
+    "e": "12,5 puntos × 5 USD × 3 contratos = 187,50. Son 50 ticks por contrato."
+   },
+   {
+    "q": "Tu stop está a 8 puntos de la entrada y operas 2 MES. ¿Cuánto arriesgas?",
+    "o": [
+     "80 USD",
+     "16 USD",
+     "40 USD",
+     "800 USD"
+    ],
+    "c": 0,
+    "e": "8 puntos × 5 USD × 2 contratos = 80 USD."
+   },
+   {
+    "q": "Tienes US$ 10.000 y arriesgas el 1 % por operación. Tu stop está a 10 puntos. ¿Cuántos MES abres?",
+    "o": [
+     "2",
+     "1",
+     "10",
+     "20"
+    ],
+    "c": 0,
+    "e": "Puedes perder 100. Cada contrato arriesga 10 × 5 = 50. 100 ÷ 50 = 2 contratos, sin importar el margen disponible."
+   },
+   {
+    "q": "¿Cuántos MES equivalen a un ES?",
+    "o": [
+     "10",
+     "5",
+     "50",
+     "100"
+    ],
+    "c": 0,
+    "e": "Un punto del MES vale 5 USD y uno del ES 50 USD: diez micros hacen un E-mini."
+   }
+  ],
+  "ejemplo": "<p>Vendes en corto <strong>2 MES en 6.050</strong> y recompras en <strong>6.041,50</strong>. Supón comisiones de 1 USD por contrato en cada lado.</p><ol class='mj-pasos'><li>Puntos a favor: 6.050 − 6.041,50 = 8,5 (en corto ganas cuando baja).</li><li>Ticks: 8,5 × 4 = 34 ticks por contrato.</li><li>Resultado bruto: 8,5 puntos × 5 USD × 2 contratos = 85 USD (o 34 ticks × 1,25 × 2 = 85).</li><li>Costos: 2 contratos × 2 lados × 1 USD = 4 USD. Neto: <strong>81 USD</strong>.</li></ol><p class='mj-res'>Si tu stop estaba en 6.058 (8 puntos), arriesgabas 80 USD: ganaste algo más de 1 R.</p>",
+  "practica": "<ol class='mj-pasos'><li>En tu cuenta de práctica busca el MES del vencimiento activo y anota su precio actual.</li><li>Calcula cuánto valen 1 punto, 1 tick y el contrato completo a ese precio.</li><li>Planea una operación ficticia: entrada, stop y objetivo en el gráfico. Calcula cuántos contratos tocan con 1 % de tu capital.</li><li>Si la haces en papel, anótala en tu diario en puntos, ticks, dinero y R.</li></ol>"
+ },
+ "futuros/apalancamiento-margen.html": {
+  "preguntas": [
+   {
+    "q": "Saldo US$ 4.000, 1 contrato MES y mantenimiento de US$ 1.640. ¿Cuántos puntos en contra aguantas antes de la llamada de margen?",
+    "o": [
+     "236",
+     "800",
+     "1.640",
+     "472"
+    ],
+    "c": 3,
+    "e": "(4.000 − 1.640) ÷ (5 × 1) = 472 puntos."
+   },
+   {
+    "q": "Con el índice en 6.000 un MES controla US$ 30.000. Si tu cuenta tiene US$ 3.000 y abres un contrato, ¿cuál es tu apalancamiento?",
+    "o": [
+     "10 veces",
+     "3 veces",
+     "30 veces",
+     "Ninguno"
+    ],
+    "c": 0,
+    "e": "30.000 ÷ 3.000 = 10: un movimiento de 1 % del índice es un 10 % de tu cuenta."
+   },
+   {
+    "q": "Tienes 3 MES comprados y el índice cae 2 % desde 6.000. ¿Cuánto pierdes?",
+    "o": [
+     "600 USD",
+     "1.200 USD",
+     "1.800 USD",
+     "3.600 USD"
+    ],
+    "c": 2,
+    "e": "2 % de 6.000 son 120 puntos × 5 USD × 3 contratos = 1.800 USD."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Busca en tu bróker el margen intradía y el margen nocturno del MES. Anota ambos y la fecha: cambian con la volatilidad.</li><li>Con el saldo de tu cuenta de práctica calcula, para 1, 2 y 3 contratos, cuántos puntos aguantas antes de la llamada de margen.</li><li>Compáralo con el ATR diario del índice. Si aguantas menos de 2 ATR, la posición es demasiado grande.</li></ol>"
+ },
+ "futuros/vencimientos-rollover.html": {
+  "preguntas": [
+   {
+    "q": "¿Cuál es el símbolo del MES que vence en marzo de 2027?",
+    "o": [
+     "MESM7",
+     "MESH7",
+     "MESZ7",
+     "MESU7"
+    ],
+    "c": 1,
+    "e": "Marzo es H y el año se escribe con su última cifra: MESH7."
+   },
+   {
+    "q": "El MES de diciembre de 2026 vence el viernes 18. ¿Cuándo suele hacerse el cambio al siguiente contrato?",
+    "o": [
+     "El mismo viernes 18",
+     "El jueves 10 de diciembre",
+     "El 1 de diciembre",
+     "En enero"
+    ],
+    "c": 1,
+    "e": "La fecha habitual es el jueves ocho días antes del vencimiento: 18 − 8 = jueves 10."
+   },
+   {
+    "q": "El contrato nuevo cotiza 40 puntos por encima del viejo. Tu objetivo en el viejo era 6.100. ¿Dónde lo pones en el nuevo?",
+    "o": [
+     "6.060",
+     "6.100",
+     "6.140",
+     "No hace falta moverlo"
+    ],
+    "c": 2,
+    "e": "Todos tus niveles se desplazan la misma diferencia: 6.100 + 40 = 6.140."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Pon en tu calendario las próximas cuatro fechas de cambio de contrato (jueves ocho días antes del tercer viernes de marzo, junio, septiembre y diciembre).</li><li>El día del próximo cambio, abre los dos contratos y compara su volumen y la diferencia de precio.</li><li>Si tienes un bot, revisa cómo decide qué contrato operar y qué hace con sus niveles el día del cambio.</li></ol>"
+ },
+ "futuros/horario-y-riesgo-nocturno.html": {
+  "preguntas": [
+   {
+    "q": "En el verano de Estados Unidos, ¿a qué hora de Bogotá reabre el mercado el domingo?",
+    "o": [
+     "5:00 p. m.",
+     "4:00 p. m.",
+     "6:00 p. m.",
+     "7:00 p. m."
+    ],
+    "c": 0,
+    "e": "Abre a las 5:00 p. m. de Chicago. En verano Chicago tiene la misma hora que Bogotá; en invierno sería a las 6:00 p. m. en Bogotá."
+   },
+   {
+    "q": "Mantienes 2 MES comprados durante el fin de semana y el domingo el precio abre 40 puntos más abajo. ¿Cuánto pierdes de entrada?",
+    "o": [
+     "80 USD",
+     "200 USD",
+     "400 USD",
+     "Nada, tenías stop"
+    ],
+    "c": 2,
+    "e": "40 × 5 × 2 = 400 USD. El stop se ejecuta después del hueco, no antes."
+   },
+   {
+    "q": "Tienes un sistema automático para el MES. ¿Qué conviene dejar decidido por escrito?",
+    "o": [
+     "Nada: el mercado abre casi 24 horas",
+     "Solo a qué hora se apaga el computador",
+     "Qué hace en la pausa diaria, en la reapertura del domingo y antes de datos económicos fuertes",
+     "Que opere más en la madrugada, cuando hay menos gente"
+    ],
+    "c": 2,
+    "e": "Son los momentos con huecos y poca liquidez; un bot debe tener reglas explícitas para ellos."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Escribe el horario del MES en hora de Bogotá para la época actual: apertura del domingo, pausa diaria y cierre del viernes. En diciembre Estados Unidos está en horario de invierno.</li><li>Abre un calendario económico (por ejemplo, el de Investing.com) y anota las fechas de esta semana con datos de empleo, inflación o tasas de interés de Estados Unidos.</li><li>Define tus reglas para la noche y el fin de semana: tamaño máximo, si dejas posiciones abiertas y qué tipo de orden usas.</li></ol>"
+ }
+}

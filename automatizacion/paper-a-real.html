@@ -156,6 +156,23 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
   <p>Registra para cada operación: fecha y hora, señal, precio esperado, precio obtenido, deslizamiento, resultado en R, y si hubo intervención manual y por qué. Al mes, ese diario dice más que cualquier backtest.</p>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Toma tus últimas 20 operaciones en papel y anota para cada una el precio esperado y el obtenido.</li><li>Calcula el deslizamiento promedio en ticks y compáralo con el que supuso tu backtest.</li><li>Escribe en un documento, antes de pasar a real: expectativa esperada, caída máxima aceptable, operaciones mínimas para evaluar y las condiciones para detenerte.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="../ia/la-neurona.html">La neurona, con un ejemplo</a></nav>
 <footer>Material de estudio personal con datos simulados. No es asesoría financiera.</footer>
@@ -245,7 +262,9 @@ quiz("quiz",[
 {q:"Tu estrategia gana en promedio 2 ticks por operación. ¿Qué te preocupa más?",o:["El deslizamiento","El color del gráfico","El horario del almuerzo"],c:0,e:"Con una ventaja tan pequeña, un tick de deslizamiento por lado se la come casi entera."},
 {q:"Pasas a real por primera vez. ¿Con qué tamaño?",o:["El máximo que permite el margen","El mínimo, aunque puedas más","El doble de lo que usabas en papel"],c:1,e:"Primero se valida que lo real se parezca a lo simulado; el tamaño viene después."},
 {q:"La caída real supera la máxima que escribiste. ¿Qué haces?",o:["Duplicas para recuperar","Detienes y revisas","Cambias los criterios para seguir"],c:1,e:"Los criterios escritos antes de empezar existen justo para este momento."}
-]);
+/*mejora*/,{"q": "En papel tu estrategia gana 3 ticks por operación. En real pagas 1 tick de deslizamiento y el equivalente a 0,5 tick de comisión por lado. ¿Qué queda?", "o": ["3 ticks", "0 ticks: la ventaja desaparece", "1,5 ticks", "2 ticks"], "c": 1, "e": "Cada operación tiene entrada y salida: 2 × (1 + 0,5) = 3 ticks de costo, igual a la ganancia."},
+{"q": "En la primera semana real el deslizamiento promedio es de 2 ticks y en el backtest supusiste 0,5. ¿Qué haces?", "o": ["Detener y revisar: el supuesto del backtest no se cumple", "Seguir: es mala suerte", "Subir el tamaño", "Quitar los stops"], "c": 0, "e": "Es una de las condiciones para detenerse que conviene escribir antes de empezar."},
+{"q": "¿Qué debe hacer el interruptor de apagado de un sistema automático?", "o": ["Cancelar órdenes abiertas y cerrar posiciones", "Apagar el monitor", "Solo pausar el log", "Reiniciar la estrategia"], "c": 0, "e": "Tiene que dejar la cuenta sin riesgo en segundos, y estar probado antes del primer día real."}/*fin-mejora*/]);
 })();
 </script>
 </body>

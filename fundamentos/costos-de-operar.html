@@ -152,6 +152,26 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
   </ul>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec" aria-labelledby="mj-ej"><h2 id="mj-ej">Ejemplo resuelto, paso a paso</h2>
+<p>Capital de <strong>US$ 5.000</strong>. Operas posiciones de <strong>US$ 2.000</strong>, <strong>20 veces al mes</strong>. Comisión de 1 USD por orden y un costo de spread y deslizamiento de 0,1 % del tamaño por cada operación completa.</p><ol class='mj-pasos'><li>Comisiones: una entrada y una salida = 2 órdenes × 1 USD = 2 USD.</li><li>Spread y deslizamiento: 0,1 % × 2.000 = 2 USD.</li><li>Costo por operación: 4 USD. Al mes: 4 × 20 = 80 USD. Al año: 960 USD.</li><li>Sobre tu capital: 960 ÷ 5.000 = <strong>19,2 % al año</strong>.</li></ol><p class='mj-res'>Solo para quedar en cero, la estrategia tendría que ganar casi un 20 % anual. Con 2 operaciones al mes el costo sería 96 USD, menos del 2 %.</p>
+</section>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Descarga la tabla completa de tarifas de tu bróker: comisión, mínimos, datos, cambio de moneda y retiros.</li><li>Toma tus últimas 10 operaciones (o 10 de práctica) y suma lo que pagaste en comisiones y lo que estimas de spread y deslizamiento.</li><li>Exprésalo como porcentaje de tu capital y proyéctalo a un año. ¿Cambia cuántas veces quieres operar?</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="sesiones-y-huecos.html">Sesiones, horarios y huecos de apertura</a></nav>
 <footer>Material de estudio personal con datos simulados. No es asesoría financiera.</footer>
@@ -241,7 +261,9 @@ quiz("quiz",[
 {q:"Tu bróker dice «cero comisiones». ¿Operar es gratis?",o:["Sí, completamente","No, sigues pagando spread, deslizamiento y cambio de moneda","Solo es gratis comprar"],c:1,e:"Los costos escondidos siguen ahí, y el bróker puede ganar con ellos."},
 {q:"¿Qué es el deslizamiento?",o:["La diferencia entre el precio esperado y el obtenido","La comisión mensual","El impuesto a la ganancia"],c:0,e:"Pasa sobre todo con órdenes a mercado y stops en mercados rápidos."},
 {q:"¿Cuál es la forma más sencilla de reducir los costos de un año?",o:["Operar más para promediar","Operar menos y con razones claras","Usar siempre órdenes a mercado"],c:1,e:"Cada operación cuesta. Menos operaciones, menos costos."}
-]);
+/*mejora*/,{"q": "Cada operación completa te cuesta 4 USD entre comisiones, spread y deslizamiento. Haces 20 al mes. ¿Cuánto pagas al año?", "o": ["80 USD", "960 USD", "240 USD", "4.800 USD"], "c": 1, "e": "4 × 20 = 80 al mes; × 12 = 960 al año. Con un capital de 5.000 son casi el 20 %."},
+{"q": "Tu stop de venta de 500 acciones estaba en 50,00 y se ejecutó en 49,92. ¿Cuánto te costó el deslizamiento?", "o": ["8 USD", "400 USD", "40 USD", "Nada"], "c": 2, "e": "0,08 × 500 = 40 USD que no estaban en tu plan."},
+{"q": "Desde Colombia, ¿cuál es la forma más barata de manejar el cambio de pesos a dólares?", "o": ["Convertir en cada operación", "Pagar con tarjeta de crédito", "El cambio no tiene costo", "Convertir pocas veces y en montos grandes"], "c": 3, "e": "Cada conversión tiene su spread y comisión; hacerlo pocas veces reduce ese costo."}/*fin-mejora*/]);
 })();
 </script>
 </body>

@@ -152,6 +152,23 @@ df["estrategia"] = df["senal"].shift(1) * df["retorno"]</code></pre>
   <p id="cc" class="caja" aria-live="polite"></p>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Toma un backtest tuyo y revísalo con la lista de un backtest honesto de arriba, punto por punto.</li><li>Busca en el código dónde se cruza la señal con el retorno y comprueba que haya un <code>shift(1)</code> o que la ejecución sea en la vela siguiente.</li><li>Vuelve a correrlo con costos realistas si no los tenía y anota cuánto cambió el resultado.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="sobreajuste.html">Sobreajuste y validación fuera de muestra</a></nav>
 <footer>Material de estudio personal con datos simulados. No es asesoría financiera.</footer>
@@ -246,7 +263,9 @@ quiz("quiz",[
 {q:"Tu backtest sube casi en línea recta con un precio que debería ser aleatorio. ¿Qué revisas primero?",o:["Si la señal usa datos del futuro","Si el gráfico está bien dibujado","Si el bróker es bueno"],c:0,e:"Una curva demasiado perfecta suele venir de usar información que no existía al momento de decidir."},
 {q:"¿Qué es el sesgo de supervivencia?",o:["Probar solo con las empresas que siguen existiendo hoy","Operar con miedo","Tener muchos stops"],c:0,e:"Al excluir a las quebradas, el pasado parece más amable de lo que fue."},
 {q:"¿Qué hace df[\"senal\"].shift(1)?",o:["Usa la señal de ayer para el retorno de hoy","Borra la primera señal","Duplica las señales"],c:0,e:"Desplaza la señal un día para que cada decisión cobre el retorno siguiente, como en la vida real."}
-]);
+/*mejora*/,{"q": "Tu backtest calcula la señal con el cierre de hoy y compra a ese mismo cierre. ¿Qué problema tiene?", "o": ["Ninguno", "Usa demasiados datos", "Supone que conocías el cierre antes de que ocurriera; lo honesto es ejecutar en la apertura siguiente", "Ignora el volumen"], "c": 2, "e": "Es una forma sutil de mirar el futuro: en la vida real solo sabes el cierre cuando ya pasó."},
+{"q": "Pruebas una estrategia en las 500 empresas que hoy forman el S&P 500, con datos de los últimos 20 años. ¿Qué sesgo tienes?", "o": ["Sobreajuste", "Ninguno", "Supervivencia: dejaste fuera las que salieron del índice o quebraron", "Costos"], "c": 2, "e": "Las empresas de hoy son las ganadoras; las que fracasaron en esos 20 años no están en tus datos."},
+{"q": "Una estrategia hace 3.000 operaciones y gana en promedio 0,05 % por operación antes de costos. Los costos reales son 0,1 % por operación. ¿Qué pasa?", "o": ["Pierde: los costos duplican la ventaja", "Gana poco pero gana", "Empata", "Gana más con más operaciones"], "c": 0, "e": "0,05 % − 0,1 % = −0,05 % por operación. Muchas operaciones con poca ventaja son las más frágiles."}/*fin-mejora*/]);
 })();
 </script>
 </body>

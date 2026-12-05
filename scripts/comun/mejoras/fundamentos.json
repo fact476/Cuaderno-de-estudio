@@ -1,0 +1,193 @@
+{
+ "fundamentos/como-funciona-bolsa.html": {
+  "preguntas": [
+   {
+    "q": "Del lado de la venta hay 100 acciones a 50,02 y 300 a 50,05. Compras 300 a mercado. ¿Cuál es tu precio promedio?",
+    "o": [
+     "50,04",
+     "50,02",
+     "50,05",
+     "50,035"
+    ],
+    "c": 0,
+    "e": "100 × 50,02 + 200 × 50,05 = 15.012; ÷ 300 = 50,04. Te comiste dos niveles del libro."
+   },
+   {
+    "q": "La mejor compra es 49,98 y la mejor venta 50,02. Pones una orden límite de compra en 50,00. ¿Qué pasa?",
+    "o": [
+     "Se ejecuta de inmediato",
+     "Se cancela sola",
+     "Sube el precio de la última operación",
+     "Tu orden pasa a ser la mejor compra y el spread se reduce a 0,02"
+    ],
+    "c": 3,
+    "e": "Una orden límite que no cruza el spread se queda esperando en el libro: ahora tú eres el comprador más dispuesto."
+   },
+   {
+    "q": "Llega un vendedor que quiere salir ya con 900 acciones, pero la mejor compra solo tiene 500. ¿Qué pasa con el precio?",
+    "o": [
+     "Baja: la orden recorre varios niveles de compra",
+     "Sube",
+     "No cambia",
+     "La bolsa la rechaza"
+    ],
+    "c": 0,
+    "e": "Vende 500 al mejor precio y el resto a compradores que pagan menos: la última operación queda más abajo."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>En tu bróker o plataforma abre la profundidad del mercado (nivel 2 o «libro») de un ETF muy negociado, como SPY, y de una acción pequeña.</li><li>Anota para cada uno la mejor compra, la mejor venta, el spread y cuántas acciones hay en los tres primeros niveles.</li><li>Calcula el spread como porcentaje del precio. ¿Cuál te costaría más comprar y vender de inmediato?</li></ol>"
+ },
+ "fundamentos/tipos-de-ordenes.html": {
+  "preguntas": [
+   {
+    "q": "Tienes acciones que cotizan en 110 y quieres vender automáticamente si llegan a 120. ¿Qué orden pones?",
+    "o": [
+     "Stop de venta en 120",
+     "Mercado",
+     "Stop de compra en 120",
+     "Límite de venta en 120"
+    ],
+    "c": 3,
+    "e": "Vender por encima del precio actual, a tu precio o mejor, es una orden límite de venta."
+   },
+   {
+    "q": "Una acción cotiza en 100 y quieres comprar solo si rompe 105. ¿Qué orden usas?",
+    "o": [
+     "Límite de compra en 105",
+     "Stop de compra en 105",
+     "Límite de venta en 105",
+     "Mercado ahora"
+    ],
+    "c": 1,
+    "e": "El stop de compra por encima se activa cuando el precio confirma la subida."
+   },
+   {
+    "q": "Tienes un stop límite de venta: stop 97 y límite 96,5. La acción abre en 92. ¿Qué pasa?",
+    "o": [
+     "Vendes en 97",
+     "Vendes en 92",
+     "No se vende y sigues adentro mientras cae",
+     "Vendes en 96,5"
+    ],
+    "c": 2,
+    "e": "El stop se activa, pero la orden límite pide 96,5 o más y el precio está en 92: no hay ejecución."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>En tu cuenta de práctica (paper) pon una compra límite por debajo del precio actual de un ETF y mira cómo aparece en las órdenes abiertas.</li><li>Pon también un stop de venta por debajo del precio y revisa qué vigencia le asignó la plataforma (día o hasta cancelar).</li><li>Cancela ambas. Luego revisa: ¿tienes órdenes vivas olvidadas en tu cuenta real o de práctica?</li></ol>"
+ },
+ "fundamentos/instrumentos.html": {
+  "preguntas": [
+   {
+    "q": "Compras 200 acciones a 25 USD y la empresa paga un dividendo de 1 USD por acción al año. ¿Cuánto recibes y qué rentabilidad por dividendo es?",
+    "o": [
+     "25 USD, 1 %",
+     "200 USD, 4 %",
+     "200 USD, 1 %",
+     "5.000 USD, 4 %"
+    ],
+    "c": 1,
+    "e": "200 × 1 = 200 USD al año. Inviertes 5.000: 200 ÷ 5.000 = 4 %."
+   },
+   {
+    "q": "Un ETF tiene cinco empresas en partes iguales. Una cae 50 % y las otras cuatro suben 10 %. ¿Cuánto le fue al ETF?",
+    "o": [
+     "−2 %",
+     "−50 %",
+     "+10 %",
+     "0 %"
+    ],
+    "c": 0,
+    "e": "(−50 + 10 + 10 + 10 + 10) ÷ 5 = −2 %. La empresa mala pesa solo una quinta parte."
+   },
+   {
+    "q": "Compras una opción y pagas una prima de 300 USD. Al vencer, el activo no llegó al precio necesario. ¿Cuánto pierdes?",
+    "o": [
+     "Nada",
+     "Los 300 USD de la prima",
+     "Más de 300 USD",
+     "El valor total del activo"
+    ],
+    "c": 1,
+    "e": "En una opción comprada lo máximo que pierdes es lo que pagaste, pero lo pierdes completo."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Busca la ficha de un ETF del S&P 500 (por ejemplo VOO o SPY): cuántas empresas tiene, su costo anual (expense ratio) y sus diez mayores posiciones.</li><li>Compara su caída en el peor año reciente con la de una sola acción que conozcas.</li><li>Escribe en una frase por qué empezarías con ETF y cuándo tendría sentido una acción individual.</li></ol>"
+ },
+ "fundamentos/costos-de-operar.html": {
+  "preguntas": [
+   {
+    "q": "Cada operación completa te cuesta 4 USD entre comisiones, spread y deslizamiento. Haces 20 al mes. ¿Cuánto pagas al año?",
+    "o": [
+     "80 USD",
+     "960 USD",
+     "240 USD",
+     "4.800 USD"
+    ],
+    "c": 1,
+    "e": "4 × 20 = 80 al mes; × 12 = 960 al año. Con un capital de 5.000 son casi el 20 %."
+   },
+   {
+    "q": "Tu stop de venta de 500 acciones estaba en 50,00 y se ejecutó en 49,92. ¿Cuánto te costó el deslizamiento?",
+    "o": [
+     "8 USD",
+     "400 USD",
+     "40 USD",
+     "Nada"
+    ],
+    "c": 2,
+    "e": "0,08 × 500 = 40 USD que no estaban en tu plan."
+   },
+   {
+    "q": "Desde Colombia, ¿cuál es la forma más barata de manejar el cambio de pesos a dólares?",
+    "o": [
+     "Convertir en cada operación",
+     "Pagar con tarjeta de crédito",
+     "El cambio no tiene costo",
+     "Convertir pocas veces y en montos grandes"
+    ],
+    "c": 3,
+    "e": "Cada conversión tiene su spread y comisión; hacerlo pocas veces reduce ese costo."
+   }
+  ],
+  "ejemplo": "<p>Capital de <strong>US$ 5.000</strong>. Operas posiciones de <strong>US$ 2.000</strong>, <strong>20 veces al mes</strong>. Comisión de 1 USD por orden y un costo de spread y deslizamiento de 0,1 % del tamaño por cada operación completa.</p><ol class='mj-pasos'><li>Comisiones: una entrada y una salida = 2 órdenes × 1 USD = 2 USD.</li><li>Spread y deslizamiento: 0,1 % × 2.000 = 2 USD.</li><li>Costo por operación: 4 USD. Al mes: 4 × 20 = 80 USD. Al año: 960 USD.</li><li>Sobre tu capital: 960 ÷ 5.000 = <strong>19,2 % al año</strong>.</li></ol><p class='mj-res'>Solo para quedar en cero, la estrategia tendría que ganar casi un 20 % anual. Con 2 operaciones al mes el costo sería 96 USD, menos del 2 %.</p>",
+  "practica": "<ol class='mj-pasos'><li>Descarga la tabla completa de tarifas de tu bróker: comisión, mínimos, datos, cambio de moneda y retiros.</li><li>Toma tus últimas 10 operaciones (o 10 de práctica) y suma lo que pagaste en comisiones y lo que estimas de spread y deslizamiento.</li><li>Exprésalo como porcentaje de tu capital y proyéctalo a un año. ¿Cambia cuántas veces quieres operar?</li></ol>"
+ },
+ "fundamentos/sesiones-y-huecos.html": {
+  "preguntas": [
+   {
+    "q": "En julio, ¿a qué hora de Bogotá cierra la sesión regular de la bolsa de Nueva York?",
+    "o": [
+     "3:00 p. m.",
+     "4:00 p. m.",
+     "5:00 p. m.",
+     "2:00 p. m."
+    ],
+    "c": 0,
+    "e": "Cierra a las 4:00 p. m. de Nueva York. En el verano de Estados Unidos Nueva York va una hora adelante de Bogotá: 3:00 p. m."
+   },
+   {
+    "q": "Compraste 200 acciones a 40 con stop en 38. Por una mala noticia abre en 35. ¿Cuánto pierdes?",
+    "o": [
+     "1.000 USD",
+     "400 USD, lo planeado",
+     "600 USD",
+     "Nada, el stop te protege"
+    ],
+    "c": 0,
+    "e": "Vendes en la apertura: (40 − 35) × 200 = 1.000 USD, más del doble de los 400 planeados."
+   },
+   {
+    "q": "Una empresa en la que tienes una posición grande publica resultados mañana antes de la apertura. ¿Qué es prudente?",
+    "o": [
+     "Aumentar la posición",
+     "Poner un stop más cerca",
+     "No hacer nada: el stop te cubre",
+     "Reducirla o salir antes del cierre de hoy"
+    ],
+    "c": 3,
+    "e": "Los resultados suelen producir huecos que saltan el stop; el tamaño es lo único que controlas."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Escribe el horario de la sesión regular en hora de Bogotá para la época actual. Recuerda: Estados Unidos cambia la hora en marzo y noviembre.</li><li>Busca en un calendario de resultados (earnings) cuándo publican las empresas que sigues este trimestre.</li><li>En el gráfico diario de una de ellas, encuentra los huecos de los últimos resultados y anota si se llenaron en los días siguientes.</li></ol>"
+ }
+}

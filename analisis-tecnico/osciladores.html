@@ -145,6 +145,26 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
   </ul>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec" aria-labelledby="mj-ej"><h2 id="mj-ej">Ejemplo resuelto, paso a paso</h2>
+<p>Cambios de los últimos 14 cierres: <strong>+1, +0,5, −0,5, +1, −1, +0,5, +1, −0,5, +0,5, +1, −1, +0,5, −0,5, +1</strong>.</p><ol class='mj-pasos'><li>Suma de subidas: 1 + 0,5 + 1 + 0,5 + 1 + 0,5 + 1 + 0,5 + 1 = 7.</li><li>Suma de bajadas (sin el signo): 0,5 + 1 + 0,5 + 1 + 0,5 = 3,5.</li><li>RS = 7 ÷ 3,5 = 2. RSI = 100 − 100 ÷ (1 + 2) = <strong>66,7</strong>.</li></ol><p class='mj-res'>Un impulso alcista, sin llegar a sobrecompra. Las plataformas usan una versión suavizada (la de Wilder), pero la idea es esta misma.</p>
+</section>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Agrega el RSI de 14 a dos gráficos diarios: uno con tendencia clara y uno que vaya de lado.</li><li>En cada uno cuenta cuántas veces el RSI pasó de 70 en los últimos seis meses y qué hizo el precio cinco días después.</li><li>Busca una divergencia entre precio y RSI y anota si el precio giró o no. Así compruebas tú mismo qué tanto sirve.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="atr-volatilidad.html">ATR: medir la volatilidad</a></nav>
 <footer>Material de estudio personal con datos simulados. No es asesoría financiera.</footer>
@@ -245,7 +265,9 @@ quiz("quiz",[
 {q:"El RSI está en 78. ¿Qué significa?",o:["Que el precio va a caer pronto","Que las subidas recientes han sido mucho más fuertes que las bajadas","Que hay que comprar"],c:1,e:"Describe el impulso reciente. En tendencia puede quedarse ahí mucho tiempo."},
 {q:"¿Qué es la línea MACD?",o:["La media de 12 días menos la de 26","El RSI de 26 días","El volumen promedio"],c:0,e:"Es la distancia entre dos medias exponenciales."},
 {q:"El precio hace un máximo más alto, pero el RSI hace uno más bajo. ¿Cómo se llama?",o:["Cruce dorado","Divergencia","Hueco"],c:1,e:"La divergencia muestra que la subida perdió fuerza, sin decir cuándo girará."}
-]);
+/*mejora*/,{"q": "En los últimos 14 días las subidas suman 6 y las bajadas 2. ¿Cuánto vale el RSI?", "o": ["25", "50", "75", "100"], "c": 2, "e": "RS = 6 ÷ 2 = 3. RSI = 100 − 100 ÷ (1 + 3) = 75."},
+{"q": "En una tendencia alcista fuerte, el RSI lleva tres semanas por encima de 70. ¿Qué concluyes?", "o": ["Que hay que vender en corto ya", "Que el impulso es fuerte; por sí sola, la sobrecompra no es una señal de venta", "Que el indicador está dañado", "Que el precio va a caer mañana"], "c": 1, "e": "En tendencia el RSI puede quedarse en la zona alta mucho tiempo mientras el precio sigue subiendo."},
+{"q": "El precio sigue subiendo, pero el histograma del MACD se hace cada vez más pequeño. ¿Qué indica?", "o": ["Que el precio va a caer seguro", "El impulso se está agotando, aunque no dice cuándo ni si va a girar", "Que hay que comprar más", "Nada"], "c": 1, "e": "El histograma mide la distancia entre MACD y su señal: si se encoge, la subida pierde fuerza."}/*fin-mejora*/]);
 })();
 </script>
 </body>

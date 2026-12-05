@@ -1,0 +1,192 @@
+{
+ "evaluacion-competencias/que-es-competencia.html": {
+  "preguntas": [
+   {
+    "q": "En Tecnología 8°, ¿qué tarea evidencia mejor la competencia y no solo el conocimiento?",
+    "o": [
+     "Escribir la fórmula de la ley de Ohm",
+     "Definir voltaje",
+     "Copiar un circuito del tablero",
+     "Calcular la resistencia para un LED con una batería de 9 V, montarlo y explicar la elección"
+    ],
+    "c": 3,
+    "e": "Saber hacer en contexto: usa el conocimiento para resolver un problema real y justifica."
+   },
+   {
+    "q": "Un estudiante sabe hacer un promedio en hoja de cálculo, pero no sabe cuándo conviene la mediana. ¿Qué conocimiento le falta?",
+    "o": [
+     "Declarativo",
+     "Procedimental",
+     "Ninguno",
+     "Condicional"
+    ],
+    "c": 3,
+    "e": "El condicional responde cuándo, dónde y por qué usar lo que sabe."
+   },
+   {
+    "q": "«Trabaja en equipo y argumenta sus decisiones» en Tecnología, Ética e Investigación. ¿Qué tipo de competencia es?",
+    "o": [
+     "Específica",
+     "Solo básica",
+     "Genérica",
+     "Laboral"
+    ],
+    "c": 2,
+    "e": "Es común a varias áreas: genérica."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Toma una evaluación tuya reciente y clasifica cada pregunta en declarativo, procedimental o condicional.</li><li>Si más de la mitad es declarativo, reescribe dos preguntas como casos donde el estudiante deba decidir.</li><li>Anota en tu bitácora qué cambió en las respuestas de los estudiantes.</li></ol>"
+ },
+ "evaluacion-competencias/modelo-triangular.html": {
+  "preguntas": [
+   {
+    "q": "Evalúas el proyecto de Arduino solo con la entrega final, sin observar el proceso. ¿Qué vértice del modelo falta?",
+    "o": [
+     "Cognición",
+     "Observación",
+     "Integración",
+     "Ninguno"
+    ],
+    "c": 1,
+    "e": "Sin observación, la evaluación solo mira el final y no el desempeño."
+   },
+   {
+    "q": "La nota del boletín es Alto, pero el estudiante no logra montar un circuito solo. ¿Qué propósito cumplió la nota y qué no demuestra?",
+    "o": [
+     "Certificar; nada",
+     "Aprender; todo",
+     "Ninguno",
+     "Acreditar; no demuestra que sea competente"
+    ],
+    "c": 3,
+    "e": "Acreditado no equivale a competente: la nota debe revisarse frente a las evidencias."
+   },
+   {
+    "q": "¿En qué nivel de Miller queda un estudiante que explica en un examen cómo programaría un sensor, pero nunca lo hizo?",
+    "o": [
+     "Hace",
+     "Demuestra cómo",
+     "Ninguno",
+     "Sabe cómo"
+    ],
+    "c": 3,
+    "e": "Un examen escrito llega a «sabe» y «sabe cómo»; la competencia se ve en «demuestra cómo» y «hace»."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Para tu próxima unidad, escribe una evidencia por cada vértice: observación (lista de chequeo en clase), integración (producto) y cognición (reto con dificultad real).</li><li>Ubica cada actividad evaluativa del período en un nivel de Miller y revisa que haya al menos una en «hace».</li></ol>"
+ },
+ "evaluacion-competencias/disenar-competencia.html": {
+  "preguntas": [
+   {
+    "q": "¿Cuál enunciado está mejor redactado como unidad de competencia?",
+    "o": [
+     "Aprender Arduino",
+     "Conocer los sensores",
+     "Ver videos de electrónica",
+     "Programa un sistema de alerta con Arduino y un sensor que responda a una necesidad del colegio, justificando sus decisiones"
+    ],
+    "c": 3,
+    "e": "Tiene verbo en tercera persona, objeto y condición de contexto y criterio."
+   },
+   {
+    "q": "Entregas el reto final el primer día y dejas que cada grupo se las arregle. ¿Cómo lo llama la autora?",
+    "o": [
+     "Autonomía",
+     "Aprendizaje por proyectos",
+     "Desasistencia",
+     "Evaluación formativa"
+    ],
+    "c": 2,
+    "e": "La autonomía se construye con un recorrido de apoyo que se retira poco a poco."
+   },
+   {
+    "q": "«Repite el circuito exacto que hicimos en clase». ¿Por qué no sirve como producto integrador?",
+    "o": [
+     "Sí sirve",
+     "No es inédita ni abierta: solo reproduce lo visto",
+     "Porque es muy difícil",
+     "Porque es en grupo"
+    ],
+    "c": 1,
+    "e": "El producto integrador exige transferir a una situación nueva."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Redacta con el constructor la unidad de competencia de tu próxima unidad de Tecnología 8°.</li><li>Verifica tu producto integrador con las características de la sección 4 (compleja, finalizada, interactiva, abierta, inédita).</li><li>Ordena tus actividades en preinstruccionales, coinstruccionales y posinstruccionales.</li></ol>"
+ },
+ "evaluacion-competencias/evidencias-criterios.html": {
+  "preguntas": [
+   {
+    "q": "Al calificar el proyecto de Arduino miras solo si el circuito funciona. ¿Qué tipos de evidencia dejas por fuera?",
+    "o": [
+     "Conocimiento, desempeño y actitud",
+     "Ninguno",
+     "Solo el producto",
+     "Solo la actitud"
+    ],
+    "c": 0,
+    "e": "El juicio se apoya en varias fuentes y tipos de evidencia, no en una sola."
+   },
+   {
+    "q": "«Propone una mejora al prototipo según los datos de la prueba». ¿Qué nivel de evidencia de conocimiento es?",
+    "o": [
+     "Interpretativo",
+     "Argumentativo",
+     "Propositivo",
+     "Ninguno"
+    ],
+    "c": 2,
+    "e": "Plantear soluciones o alternativas es el nivel propositivo."
+   },
+   {
+    "q": "Tu rúbrica tiene 12 criterios con el mismo peso. ¿Qué recomienda la autora?",
+    "o": [
+     "Pocos criterios, jerarquizados en prioritarios y complementarios",
+     "Agregar más",
+     "Promediarlos",
+     "Quitar la rúbrica"
+    ],
+    "c": 0,
+    "e": "Los prioritarios determinan el éxito y los complementarios la excelencia."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Toma una rúbrica tuya y marca qué criterios son prioritarios y cuáles complementarios.</li><li>Revisa que haya al menos una evidencia de cada tipo: conocimiento, desempeño, producto y actitud.</li><li>Elimina o fusiona los criterios que no sean independientes.</li></ol>"
+ },
+ "evaluacion-competencias/juicio-final.html": {
+  "preguntas": [
+   {
+    "q": "Un estudiante tiene Alto en dos criterios complementarios y Bajo en el prioritario, sin ningún avance evidenciado. ¿Cuál es el juicio?",
+    "o": [
+     "Aún no competente: el prioritario determina el éxito",
+     "Competente por promedio",
+     "Competente para todo",
+     "Superior"
+    ],
+    "c": 0,
+    "e": "Los criterios no se compensan: fallar el prioritario impide el juicio de competente."
+   },
+   {
+    "q": "Bajo en el prioritario, pero con un avance parcial documentado (por ejemplo, el código funciona y falta el montaje). ¿Qué juicio cabe?",
+    "o": [
+     "Incompetente",
+     "Competente",
+     "No se puede juzgar",
+     "Competente para (una parte)"
+    ],
+    "c": 3,
+    "e": "«Competente para» reconoce lo logrado y señala lo que falta."
+   },
+   {
+    "q": "¿Por qué el promedio aritmético no sirve para el juicio de competencia?",
+    "o": [
+     "Porque la competencia es integración, no suma, y los criterios están jerarquizados",
+     "Porque es difícil de calcular",
+     "Porque lo prohíbe el colegio",
+     "Sí sirve"
+    ],
+    "c": 0,
+    "e": "Promediar trata todos los criterios como intercambiables."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Toma tres estudiantes reales (sin nombres en el cuaderno) con resultados mixtos y emite el juicio con el simulador.</li><li>Compara con la nota que habrías puesto por promedio y anota la diferencia.</li><li>Escribe la retroalimentación de «competente para»: qué logró y qué evidencia le falta.</li></ol>"
+ }
+}

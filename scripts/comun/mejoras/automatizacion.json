@@ -1,0 +1,194 @@
+{
+ "automatizacion/datos-con-pandas.html": {
+  "preguntas": [
+   {
+    "q": "La columna close tiene 100, 110 y 99. ¿Qué devuelve df[\"close\"].pct_change()?",
+    "o": [
+     "0, 10, −11",
+     "NaN, 0.10, −0.10",
+     "NaN, 10, −11",
+     "0.10, −0.10, NaN"
+    ],
+    "c": 1,
+    "e": "El primer día no tiene anterior (NaN). Luego (110 − 100) ÷ 100 = 0,10 y (99 − 110) ÷ 110 = −0,10."
+   },
+   {
+    "q": "Con la fecha como índice, ¿qué devuelve df.loc[\"2026-03\"]?",
+    "o": [
+     "La fila 2026",
+     "Un error",
+     "La columna de marzo",
+     "Todas las filas de marzo de 2026"
+    ],
+    "c": 3,
+    "e": "Con un índice de fechas, pandas permite pedir un mes completo con un texto parcial."
+   },
+   {
+    "q": "Descargas velas de una hora en hora UTC y las comparas con tu gráfico en hora de Bogotá. Todo se ve corrido 5 horas. ¿Qué haces?",
+    "o": [
+     "Restar 5 a mano en cada fila",
+     "Borrar las horas",
+     "Nada, da igual",
+     "tz_localize(\"UTC\") y luego tz_convert(\"America/Bogota\")"
+    ],
+    "c": 3,
+    "e": "Primero se declara en qué zona vienen los datos y después se convierten. Así no te equivocas con los cambios de hora."
+   }
+  ],
+  "ejemplo": "<p>Cinco cierres: <strong>100, 102, 101, 105, 104</strong>. Queremos el retorno diario y la media de 3 días.</p><pre><code>df[\"retorno\"] = df[\"close\"].pct_change()\ndf[\"media_3\"] = df[\"close\"].rolling(3).mean()</code></pre><table><tr><th>Día</th><th>close</th><th>retorno</th><th>media_3</th></tr><tr><td>1</td><td>100</td><td>NaN</td><td>NaN</td></tr><tr><td>2</td><td>102</td><td>0,020</td><td>NaN</td></tr><tr><td>3</td><td>101</td><td>−0,0098</td><td>101,0</td></tr><tr><td>4</td><td>105</td><td>0,0396</td><td>102,7</td></tr><tr><td>5</td><td>104</td><td>−0,0095</td><td>103,3</td></tr></table><p class='mj-res'>Los NaN no son errores: el día 1 no tiene día anterior y la media de 3 necesita tres datos. Antes de sumar o promediar, decide si los quitas con <code>dropna()</code>.</p>",
+  "practica": "<ol class='mj-pasos'><li>En un cuaderno de Jupyter descarga dos años de precios diarios de un ETF del S&P 500 con yfinance.</li><li>Calcula el retorno diario, la media de 20 días y el porcentaje de días en que el cierre estuvo sobre su media.</li><li>Pasa los datos a semanales con <code>resample(\"W\").last()</code> y compara con el gráfico semanal de tu plataforma. ¿Coinciden?</li><li>Busca si hay días faltantes o duplicados con <code>df.index.duplicated().sum()</code> y <code>df.isna().sum()</code>.</li></ol>"
+ },
+ "automatizacion/api-del-broker.html": {
+  "preguntas": [
+   {
+    "q": "Tu programa envía una orden, no recibe respuesta a tiempo y la reintenta. ¿Qué evita que quedes con dos órdenes?",
+    "o": [
+     "Esperar más tiempo",
+     "Reiniciar el computador",
+     "Nada lo evita",
+     "Enviar el mismo identificador propio de la orden en el reintento"
+    ],
+    "c": 3,
+    "e": "Con el mismo id de cliente el bróker reconoce que es la misma orden y no la duplica."
+   },
+   {
+    "q": "Tu bot alcanzó el límite de pérdida diaria y la estrategia da una señal nueva muy buena. ¿Qué debe pasar?",
+    "o": [
+     "Enviarla con la mitad del tamaño",
+     "Bloquearla y registrar el motivo en el log",
+     "Subir el límite por hoy",
+     "Enviarla si la señal es fuerte"
+    ],
+    "c": 1,
+    "e": "Un límite duro solo sirve si nunca se salta; las excepciones son justo los días que más cuestan."
+   },
+   {
+    "q": "El bróker rechaza una orden por margen insuficiente. ¿Qué hace un programa bien hecho?",
+    "o": [
+     "Reintentar cada segundo hasta que entre",
+     "Registrar el rechazo, no reintentar en ciclo y avisarte",
+     "Duplicar la orden",
+     "Ignorarlo"
+    ],
+    "c": 1,
+    "e": "Reintentar sin cambiar nada repite el error y puede activar los límites de la API."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Toma uno de tus programas que se conecta al bróker y revísalo con esta lista, marcando sí o no: reconcilia órdenes y posiciones al conectar y reconectar; cada orden lleva id propio; hay máximo de contratos y de pérdida diaria; hay un interruptor de apagado probado; el log guarda hora, decisión y respuesta del bróker; las credenciales están fuera del código.</li><li>Elige el primer «no» y corrígelo en una rama de trabajo, probándolo en la cuenta de papel.</li></ol>"
+ },
+ "automatizacion/sesgos-del-backtest.html": {
+  "preguntas": [
+   {
+    "q": "Tu backtest calcula la señal con el cierre de hoy y compra a ese mismo cierre. ¿Qué problema tiene?",
+    "o": [
+     "Ninguno",
+     "Usa demasiados datos",
+     "Supone que conocías el cierre antes de que ocurriera; lo honesto es ejecutar en la apertura siguiente",
+     "Ignora el volumen"
+    ],
+    "c": 2,
+    "e": "Es una forma sutil de mirar el futuro: en la vida real solo sabes el cierre cuando ya pasó."
+   },
+   {
+    "q": "Pruebas una estrategia en las 500 empresas que hoy forman el S&P 500, con datos de los últimos 20 años. ¿Qué sesgo tienes?",
+    "o": [
+     "Sobreajuste",
+     "Ninguno",
+     "Supervivencia: dejaste fuera las que salieron del índice o quebraron",
+     "Costos"
+    ],
+    "c": 2,
+    "e": "Las empresas de hoy son las ganadoras; las que fracasaron en esos 20 años no están en tus datos."
+   },
+   {
+    "q": "Una estrategia hace 3.000 operaciones y gana en promedio 0,05 % por operación antes de costos. Los costos reales son 0,1 % por operación. ¿Qué pasa?",
+    "o": [
+     "Pierde: los costos duplican la ventaja",
+     "Gana poco pero gana",
+     "Empata",
+     "Gana más con más operaciones"
+    ],
+    "c": 0,
+    "e": "0,05 % − 0,1 % = −0,05 % por operación. Muchas operaciones con poca ventaja son las más frágiles."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Toma un backtest tuyo y revísalo con la lista de un backtest honesto de arriba, punto por punto.</li><li>Busca en el código dónde se cruza la señal con el retorno y comprueba que haya un <code>shift(1)</code> o que la ejecución sea en la vela siguiente.</li><li>Vuelve a correrlo con costos realistas si no los tenía y anota cuánto cambió el resultado.</li></ol>"
+ },
+ "automatizacion/sobreajuste.html": {
+  "preguntas": [
+   {
+    "q": "Probaste 50 ideas distintas y te quedaste con la que mejor salió en el backtest. ¿Qué tan confiable es su resultado?",
+    "o": [
+     "Totalmente: es la mejor",
+     "Está inflado por la selección; hay que confirmarlo con datos que no usaste",
+     "No sirve para nada",
+     "Es confiable si tiene muchas operaciones"
+    ],
+    "c": 1,
+    "e": "Entre muchas ideas alguna brilla por suerte. Solo los datos guardados dicen si la ventaja es real."
+   },
+   {
+    "q": "Tienes 5 años de datos. ¿Cómo separas la prueba final?",
+    "o": [
+     "Usas todo para optimizar",
+     "Apartas desde el principio el último tramo, por ejemplo un año, y no lo miras hasta el final",
+     "Apartas días al azar después de optimizar",
+     "No hace falta"
+    ],
+    "c": 1,
+    "e": "El tramo guardado tiene que ser posterior y no haber influido en ninguna decisión."
+   },
+   {
+    "q": "Una estrategia tiene 8 parámetros y su backtest tiene 40 operaciones. ¿Qué te preocupa?",
+    "o": [
+     "Nada",
+     "Que tiene pocos parámetros",
+     "Que tiene demasiadas operaciones",
+     "Muchas perillas para muy pocas operaciones: alto riesgo de sobreajuste"
+    ],
+    "c": 3,
+    "e": "Con 8 perillas es fácil acomodarse a 40 casos. Menos parámetros y cientos de operaciones dan más confianza."
+   }
+  ],
+  "ejemplo": "<p>Datos de enero de 2020 a diciembre de 2025. Walk-forward con <strong>2 años para optimizar</strong> y <strong>6 meses para probar</strong>, avanzando 6 meses cada vez.</p><table><tr><th>Ventana</th><th>Optimizar</th><th>Probar</th></tr><tr><td>1</td><td>ene 2020 – dic 2021</td><td>ene – jun 2022</td></tr><tr><td>2</td><td>jul 2020 – jun 2022</td><td>jul – dic 2022</td></tr><tr><td>3</td><td>ene 2021 – dic 2022</td><td>ene – jun 2023</td></tr><tr><td>…</td><td>…</td><td>…</td></tr><tr><td>8</td><td>jul 2023 – jun 2025</td><td>jul – dic 2025</td></tr></table><ol class='mj-pasos'><li>En cada ventana eliges los mejores parámetros solo con el tramo de optimizar.</li><li>Con esos parámetros corres el tramo de probar, que la optimización no vio.</li><li>El resultado final se arma pegando únicamente los ocho tramos de prueba: cuatro años de datos «nuevos».</li></ol>",
+  "practica": "<ol class='mj-pasos'><li>Toma una estrategia tuya con medias móviles u otro parámetro y córrela con el valor que usas y con valores vecinos (por ejemplo, ±2 en cada media).</li><li>Haz una tabla con el resultado de cada combinación. Si solo funciona tu valor exacto, es una señal de sobreajuste.</li><li>Aparta el último año de datos, optimiza con el resto y prueba una sola vez en ese año. Anota la diferencia.</li></ol>"
+ },
+ "automatizacion/paper-a-real.html": {
+  "preguntas": [
+   {
+    "q": "En papel tu estrategia gana 3 ticks por operación. En real pagas 1 tick de deslizamiento y el equivalente a 0,5 tick de comisión por lado. ¿Qué queda?",
+    "o": [
+     "3 ticks",
+     "0 ticks: la ventaja desaparece",
+     "1,5 ticks",
+     "2 ticks"
+    ],
+    "c": 1,
+    "e": "Cada operación tiene entrada y salida: 2 × (1 + 0,5) = 3 ticks de costo, igual a la ganancia."
+   },
+   {
+    "q": "En la primera semana real el deslizamiento promedio es de 2 ticks y en el backtest supusiste 0,5. ¿Qué haces?",
+    "o": [
+     "Detener y revisar: el supuesto del backtest no se cumple",
+     "Seguir: es mala suerte",
+     "Subir el tamaño",
+     "Quitar los stops"
+    ],
+    "c": 0,
+    "e": "Es una de las condiciones para detenerse que conviene escribir antes de empezar."
+   },
+   {
+    "q": "¿Qué debe hacer el interruptor de apagado de un sistema automático?",
+    "o": [
+     "Cancelar órdenes abiertas y cerrar posiciones",
+     "Apagar el monitor",
+     "Solo pausar el log",
+     "Reiniciar la estrategia"
+    ],
+    "c": 0,
+    "e": "Tiene que dejar la cuenta sin riesgo en segundos, y estar probado antes del primer día real."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Toma tus últimas 20 operaciones en papel y anota para cada una el precio esperado y el obtenido.</li><li>Calcula el deslizamiento promedio en ticks y compáralo con el que supuso tu backtest.</li><li>Escribe en un documento, antes de pasar a real: expectativa esperada, caída máxima aceptable, operaciones mínimas para evaluar y las condiciones para detenerte.</li></ol>"
+ }
+}

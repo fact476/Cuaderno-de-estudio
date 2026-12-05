@@ -149,6 +149,23 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
   </ul>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Escribe el horario de la sesión regular en hora de Bogotá para la época actual. Recuerda: Estados Unidos cambia la hora en marzo y noviembre.</li><li>Busca en un calendario de resultados (earnings) cuándo publican las empresas que sigues este trimestre.</li><li>En el gráfico diario de una de ellas, encuentra los huecos de los últimos resultados y anota si se llenaron en los días siguientes.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="../analisis-tecnico/velas-japonesas.html">El lenguaje de las velas</a></nav>
 <footer>Material de estudio personal con datos simulados. No es asesoría financiera.</footer>
@@ -253,7 +270,9 @@ quiz("quiz",[
 {q:"¿Qué es un hueco de apertura?",o:["Un día sin operaciones","Cuando el precio abre lejos del cierre anterior","Un error del bróker"],c:1,e:"Lo que pasó con la bolsa cerrada se refleja de golpe en la apertura."},
 {q:"Tienes stop en 95 y la acción abre en 88. ¿A qué precio vendes, aproximadamente?",o:["95","88","No vendes"],c:1,e:"El stop se activa y vende al primer precio disponible, que es el de apertura."},
 {q:"¿Por qué es más riesgoso operar antes de la apertura?",o:["Hay menos participantes y el spread es más amplio","Las comisiones son el doble","Las órdenes no se registran"],c:0,e:"Con pocos participantes, el libro es delgado y los precios saltan más."}
-]);
+/*mejora*/,{"q": "En julio, ¿a qué hora de Bogotá cierra la sesión regular de la bolsa de Nueva York?", "o": ["3:00 p. m.", "4:00 p. m.", "5:00 p. m.", "2:00 p. m."], "c": 0, "e": "Cierra a las 4:00 p. m. de Nueva York. En el verano de Estados Unidos Nueva York va una hora adelante de Bogotá: 3:00 p. m."},
+{"q": "Compraste 200 acciones a 40 con stop en 38. Por una mala noticia abre en 35. ¿Cuánto pierdes?", "o": ["1.000 USD", "400 USD, lo planeado", "600 USD", "Nada, el stop te protege"], "c": 0, "e": "Vendes en la apertura: (40 − 35) × 200 = 1.000 USD, más del doble de los 400 planeados."},
+{"q": "Una empresa en la que tienes una posición grande publica resultados mañana antes de la apertura. ¿Qué es prudente?", "o": ["Aumentar la posición", "Poner un stop más cerca", "No hacer nada: el stop te cubre", "Reducirla o salir antes del cierre de hoy"], "c": 3, "e": "Los resultados suelen producir huecos que saltan el stop; el tamaño es lo único que controlas."}/*fin-mejora*/]);
 })();
 </script>
 </body>

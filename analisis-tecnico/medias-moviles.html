@@ -145,6 +145,26 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
   <p class="clave">La media no es una pared: es una zona de referencia. El precio la toca, la atraviesa un poco y a veces la rompe del todo.</p>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec" aria-labelledby="mj-ej"><h2 id="mj-ej">Ejemplo resuelto, paso a paso</h2>
+<p>Media de <strong>3 días</strong>. Para la exponencial el factor es 2 ÷ (N + 1) = 2 ÷ 4 = <strong>0,5</strong>. Cierres: <strong>10, 12, 11</strong> y luego un salto a <strong>15</strong>.</p><ol class='mj-pasos'><li>Primera media de 3 días: (10 + 12 + 11) ÷ 3 = 11. La exponencial arranca con ese mismo valor: 11.</li><li>Llega el 15. Simple: (12 + 11 + 15) ÷ 3 = 12,67.</li><li>Exponencial: 11 + 0,5 × (15 − 11) = 13.</li></ol><p class='mj-res'>La exponencial (13) reaccionó más al salto que la simple (12,67): por eso gira antes. Con N más grande, el factor es más pequeño y las dos se suavizan.</p>
+</section>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>En TradingView abre el gráfico diario de un ETF del S&P 500 y agrega una media simple de 20, una de 50 y una exponencial de 20.</li><li>Marca los tres últimos cruces de la de 20 sobre la de 50. Para cada uno anota si el mercado estaba en tendencia o de lado y cuánto habrías ganado o perdido hasta el cruce contrario.</li><li>Busca dos retrocesos a la media de 20 dentro de una tendencia y anota dónde habría ido el stop.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="osciladores.html">RSI, MACD y otros osciladores</a></nav>
 <footer>Material de estudio personal con datos simulados. No es asesoría financiera.</footer>
@@ -248,7 +268,9 @@ quiz("quiz",[
 {q:"¿Qué diferencia a la media exponencial de la simple?",o:["Usa más días","Da más peso a los días recientes","Solo usa máximos"],c:1,e:"Por eso la exponencial gira antes cuando el precio cambia de dirección."},
 {q:"¿En qué tipo de mercado fallan más los cruces de medias?",o:["En tendencia fuerte","En mercado de lado","Nunca fallan"],c:1,e:"De lado, el precio cruza las medias muchas veces y genera señales falsas."},
 {q:"¿Por qué decimos que las medias móviles «llegan tarde»?",o:["Porque se calculan con datos que ya pasaron","Porque el bróker las envía con retraso","Porque solo se actualizan los lunes"],c:0,e:"Promedian el pasado, así que siempre reaccionan después del precio."}
-]);
+/*mejora*/,{"q": "Los últimos cinco cierres fueron 20, 22, 21, 23 y 24. Mañana cierra en 26. ¿Cuánto vale la media simple de 5 días mañana?", "o": ["22", "24", "26", "23,2"], "c": 3, "e": "Sale el 20 y entra el 26: (22 + 21 + 23 + 24 + 26) ÷ 5 = 116 ÷ 5 = 23,2."},
+{"q": "Una media exponencial de 9 días usa un factor de 0,2. Ayer valía 50 y hoy el precio cierra en 55. ¿Cuánto vale hoy?", "o": ["55", "51", "52,5", "50,2"], "c": 1, "e": "EMA = anterior + factor × (precio − anterior) = 50 + 0,2 × 5 = 51."},
+{"q": "En una tendencia alcista el precio está un 15 % por encima de su media de 20 días. ¿Qué implica para una entrada nueva?", "o": ["Es el mejor momento para comprar", "Que la tendencia terminó", "Nada, la media no importa", "Más riesgo: un retroceso normal hacia la media ya te pondría en pérdida"], "c": 3, "e": "Muchos operadores esperan el retroceso a la media para entrar con un stop más cercano."}/*fin-mejora*/]);
 })();
 </script>
 </body>

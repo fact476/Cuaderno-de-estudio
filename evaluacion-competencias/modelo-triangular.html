@@ -164,6 +164,23 @@ textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--hoja);b
 <div class="medidores"><div class="medidor"><span>Aciertos al primer intento</span><b id="c-tar">0</b></div></div>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Para tu próxima unidad, escribe una evidencia por cada vértice: observación (lista de chequeo en clase), integración (producto) y cognición (reto con dificultad real).</li><li>Ubica cada actividad evaluativa del período en un nivel de Miller y revisa que haya al menos una en «hace».</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 
 <section class="leccion" aria-labelledby="fuentes"><h2 id="fuentes">Para citar</h2><p class="fuente">Fuentes: Ruiz Iglesias, M. (2005), «Enfoque metodológico para la formación de competencias desde el ámbito educativo», <em>Enunciación</em>, Universidad Distrital; Ruiz Iglesias, M. (2008), «La evaluación de competencias»; Ruiz Iglesias, M. (s.f.), «La evaluación basada en competencias»; Ruiz Iglesias, M. (2010), <em>Enseñar en términos de competencias</em>, Trillas.</p></section>
@@ -290,7 +307,9 @@ quiz("quiz",[
  {q:"Según la autora, «acreditado» en el boletín…",o:["Es lo mismo que competente","No equivale a competente, pero debe ser coherente con las evidencias","No tiene relación con las evidencias"],c:1,e:"Son propósitos distintos, pero la acreditación se revisa a la luz de las evidencias."},
  {q:"Un estudiante resuelve bien los ejercicios del docente, pero nunca usa el porcentaje por su cuenta en una situación real. ¿En qué nivel de Miller está?",o:["Sabe","Demuestra cómo","Hace"],c:1,e:"Lo demuestra en condiciones controladas; aún no lo hace solo."},
  {q:"¿Qué tipo de tarea permite emitir un juicio sobre la competencia?",o:["Escindida","Semintegrada","Integrada"],c:2,e:"Solo la integrada articula conocimientos, saber hacer y actitud."},
- {q:"La dimensión de «autocompetencia» se refiere a…",o:["Conocer conceptos","Tomar decisiones creativas para resolver problemas","Trabajar con otros"],c:1,e:"Es la capacidad de decidir y crear ante lo nuevo."}]);
+ {q:"La dimensión de «autocompetencia» se refiere a…",o:["Conocer conceptos","Tomar decisiones creativas para resolver problemas","Trabajar con otros"],c:1,e:"Es la capacidad de decidir y crear ante lo nuevo."}/*mejora*/,{"q": "Evalúas el proyecto de Arduino solo con la entrega final, sin observar el proceso. ¿Qué vértice del modelo falta?", "o": ["Cognición", "Observación", "Integración", "Ninguno"], "c": 1, "e": "Sin observación, la evaluación solo mira el final y no el desempeño."},
+{"q": "La nota del boletín es Alto, pero el estudiante no logra montar un circuito solo. ¿Qué propósito cumplió la nota y qué no demuestra?", "o": ["Certificar; nada", "Aprender; todo", "Ninguno", "Acreditar; no demuestra que sea competente"], "c": 3, "e": "Acreditado no equivale a competente: la nota debe revisarse frente a las evidencias."},
+{"q": "¿En qué nivel de Miller queda un estudiante que explica en un examen cómo programaría un sensor, pero nunca lo hizo?", "o": ["Hace", "Demuestra cómo", "Ninguno", "Sabe cómo"], "c": 3, "e": "Un examen escrito llega a «sabe» y «sabe cómo»; la competencia se ve en «demuestra cómo» y «hace»."}/*fin-mejora*/]);
 
 })();
 </script>

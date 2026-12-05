@@ -45,6 +45,39 @@
 ],
 "c": 1,
 "e": "La cámara de compensación se pone en medio de cada negocio y lo garantiza."
+},
+{
+"q": "Del lado de la venta hay 100 acciones a 50,02 y 300 a 50,05. Compras 300 a mercado. ¿Cuál es tu precio promedio?",
+"o": [
+"50,04",
+"50,02",
+"50,05",
+"50,035"
+],
+"c": 0,
+"e": "100 × 50,02 + 200 × 50,05 = 15.012; ÷ 300 = 50,04. Te comiste dos niveles del libro."
+},
+{
+"q": "La mejor compra es 49,98 y la mejor venta 50,02. Pones una orden límite de compra en 50,00. ¿Qué pasa?",
+"o": [
+"Se ejecuta de inmediato",
+"Se cancela sola",
+"Sube el precio de la última operación",
+"Tu orden pasa a ser la mejor compra y el spread se reduce a 0,02"
+],
+"c": 3,
+"e": "Una orden límite que no cruza el spread se queda esperando en el libro: ahora tú eres el comprador más dispuesto."
+},
+{
+"q": "Llega un vendedor que quiere salir ya con 900 acciones, pero la mejor compra solo tiene 500. ¿Qué pasa con el precio?",
+"o": [
+"Baja: la orden recorre varios niveles de compra",
+"Sube",
+"No cambia",
+"La bolsa la rechaza"
+],
+"c": 0,
+"e": "Vende 500 al mejor precio y el resto a compradores que pagan menos: la última operación queda más abajo."
 }
 ]
 },
@@ -91,6 +124,39 @@
 ],
 "c": 0,
 "e": "La orden límite de compra se ejecuta a 95 o más barato. El stop de compra es para niveles por encima del precio actual."
+},
+{
+"q": "Tienes acciones que cotizan en 110 y quieres vender automáticamente si llegan a 120. ¿Qué orden pones?",
+"o": [
+"Stop de venta en 120",
+"Mercado",
+"Stop de compra en 120",
+"Límite de venta en 120"
+],
+"c": 3,
+"e": "Vender por encima del precio actual, a tu precio o mejor, es una orden límite de venta."
+},
+{
+"q": "Una acción cotiza en 100 y quieres comprar solo si rompe 105. ¿Qué orden usas?",
+"o": [
+"Límite de compra en 105",
+"Stop de compra en 105",
+"Límite de venta en 105",
+"Mercado ahora"
+],
+"c": 1,
+"e": "El stop de compra por encima se activa cuando el precio confirma la subida."
+},
+{
+"q": "Tienes un stop límite de venta: stop 97 y límite 96,5. La acción abre en 92. ¿Qué pasa?",
+"o": [
+"Vendes en 97",
+"Vendes en 92",
+"No se vende y sigues adentro mientras cae",
+"Vendes en 96,5"
+],
+"c": 2,
+"e": "El stop se activa, pero la orden límite pide 96,5 o más y el precio está en 92: no hay ejecución."
 }
 ]
 },
@@ -137,6 +203,39 @@
 ],
 "c": 0,
 "e": "Quien compra una opción solo arriesga la prima. Quien la vende sí puede perder mucho más."
+},
+{
+"q": "Compras 200 acciones a 25 USD y la empresa paga un dividendo de 1 USD por acción al año. ¿Cuánto recibes y qué rentabilidad por dividendo es?",
+"o": [
+"25 USD, 1 %",
+"200 USD, 4 %",
+"200 USD, 1 %",
+"5.000 USD, 4 %"
+],
+"c": 1,
+"e": "200 × 1 = 200 USD al año. Inviertes 5.000: 200 ÷ 5.000 = 4 %."
+},
+{
+"q": "Un ETF tiene cinco empresas en partes iguales. Una cae 50 % y las otras cuatro suben 10 %. ¿Cuánto le fue al ETF?",
+"o": [
+"−2 %",
+"−50 %",
+"+10 %",
+"0 %"
+],
+"c": 0,
+"e": "(−50 + 10 + 10 + 10 + 10) ÷ 5 = −2 %. La empresa mala pesa solo una quinta parte."
+},
+{
+"q": "Compras una opción y pagas una prima de 300 USD. Al vencer, el activo no llegó al precio necesario. ¿Cuánto pierdes?",
+"o": [
+"Nada",
+"Los 300 USD de la prima",
+"Más de 300 USD",
+"El valor total del activo"
+],
+"c": 1,
+"e": "En una opción comprada lo máximo que pierdes es lo que pagaste, pero lo pierdes completo."
 }
 ]
 },
@@ -173,6 +272,39 @@
 ],
 "c": 1,
 "e": "Cada operación cuesta. Menos operaciones, menos costos."
+},
+{
+"q": "Cada operación completa te cuesta 4 USD entre comisiones, spread y deslizamiento. Haces 20 al mes. ¿Cuánto pagas al año?",
+"o": [
+"80 USD",
+"960 USD",
+"240 USD",
+"4.800 USD"
+],
+"c": 1,
+"e": "4 × 20 = 80 al mes; × 12 = 960 al año. Con un capital de 5.000 son casi el 20 %."
+},
+{
+"q": "Tu stop de venta de 500 acciones estaba en 50,00 y se ejecutó en 49,92. ¿Cuánto te costó el deslizamiento?",
+"o": [
+"8 USD",
+"400 USD",
+"40 USD",
+"Nada"
+],
+"c": 2,
+"e": "0,08 × 500 = 40 USD que no estaban en tu plan."
+},
+{
+"q": "Desde Colombia, ¿cuál es la forma más barata de manejar el cambio de pesos a dólares?",
+"o": [
+"Convertir en cada operación",
+"Pagar con tarjeta de crédito",
+"El cambio no tiene costo",
+"Convertir pocas veces y en montos grandes"
+],
+"c": 3,
+"e": "Cada conversión tiene su spread y comisión; hacerlo pocas veces reduce ese costo."
 }
 ]
 },
@@ -219,6 +351,39 @@
 ],
 "c": 0,
 "e": "Con pocos participantes, el libro es delgado y los precios saltan más."
+},
+{
+"q": "En julio, ¿a qué hora de Bogotá cierra la sesión regular de la bolsa de Nueva York?",
+"o": [
+"3:00 p. m.",
+"4:00 p. m.",
+"5:00 p. m.",
+"2:00 p. m."
+],
+"c": 0,
+"e": "Cierra a las 4:00 p. m. de Nueva York. En el verano de Estados Unidos Nueva York va una hora adelante de Bogotá: 3:00 p. m."
+},
+{
+"q": "Compraste 200 acciones a 40 con stop en 38. Por una mala noticia abre en 35. ¿Cuánto pierdes?",
+"o": [
+"1.000 USD",
+"400 USD, lo planeado",
+"600 USD",
+"Nada, el stop te protege"
+],
+"c": 0,
+"e": "Vendes en la apertura: (40 − 35) × 200 = 1.000 USD, más del doble de los 400 planeados."
+},
+{
+"q": "Una empresa en la que tienes una posición grande publica resultados mañana antes de la apertura. ¿Qué es prudente?",
+"o": [
+"Aumentar la posición",
+"Poner un stop más cerca",
+"No hacer nada: el stop te cubre",
+"Reducirla o salir antes del cierre de hoy"
+],
+"c": 3,
+"e": "Los resultados suelen producir huecos que saltan el stop; el tamaño es lo único que controlas."
 }
 ]
 }
@@ -261,6 +426,28 @@
 ],
 "c": 0,
 "e": "Una ruptura sin volumen tiene poco respaldo y es más fácil de revertir. Conviene esperar confirmación."
+},
+{
+"q": "Una vela abrió en 50, hizo máximo 53, mínimo 49,5 y cerró en 52,5. ¿Cuánto mide su cuerpo y de qué color es?",
+"o": [
+"3,5 y roja",
+"3 y verde",
+"2,5 y verde",
+"0,5 y verde"
+],
+"c": 2,
+"e": "El cuerpo va de la apertura (50) al cierre (52,5): 2,5. Cerró por encima de la apertura: alcista, verde. Las mechas miden 0,5 cada una."
+},
+{
+"q": "Tras varios días de subida, en una resistencia aparece una estrella fugaz. ¿Qué haces?",
+"o": [
+"Tomarla como alerta de posible giro y esperar la confirmación de la vela siguiente",
+"Vender ya: el giro es seguro",
+"Comprar más",
+"Ignorarla: las velas no sirven"
+],
+"c": 0,
+"e": "Contexto más confirmación: el patrón en el lugar correcto es una pista, no una garantía."
 }
 ]
 },
@@ -307,6 +494,39 @@
 ],
 "c": 0,
 "e": "Promedian el pasado, así que siempre reaccionan después del precio."
+},
+{
+"q": "Los últimos cinco cierres fueron 20, 22, 21, 23 y 24. Mañana cierra en 26. ¿Cuánto vale la media simple de 5 días mañana?",
+"o": [
+"22",
+"24",
+"26",
+"23,2"
+],
+"c": 3,
+"e": "Sale el 20 y entra el 26: (22 + 21 + 23 + 24 + 26) ÷ 5 = 116 ÷ 5 = 23,2."
+},
+{
+"q": "Una media exponencial de 9 días usa un factor de 0,2. Ayer valía 50 y hoy el precio cierra en 55. ¿Cuánto vale hoy?",
+"o": [
+"55",
+"51",
+"52,5",
+"50,2"
+],
+"c": 1,
+"e": "EMA = anterior + factor × (precio − anterior) = 50 + 0,2 × 5 = 51."
+},
+{
+"q": "En una tendencia alcista el precio está un 15 % por encima de su media de 20 días. ¿Qué implica para una entrada nueva?",
+"o": [
+"Es el mejor momento para comprar",
+"Que la tendencia terminó",
+"Nada, la media no importa",
+"Más riesgo: un retroceso normal hacia la media ya te pondría en pérdida"
+],
+"c": 3,
+"e": "Muchos operadores esperan el retroceso a la media para entrar con un stop más cercano."
 }
 ]
 },
@@ -353,6 +573,39 @@
 ],
 "c": 1,
 "e": "La divergencia muestra que la subida perdió fuerza, sin decir cuándo girará."
+},
+{
+"q": "En los últimos 14 días las subidas suman 6 y las bajadas 2. ¿Cuánto vale el RSI?",
+"o": [
+"25",
+"50",
+"75",
+"100"
+],
+"c": 2,
+"e": "RS = 6 ÷ 2 = 3. RSI = 100 − 100 ÷ (1 + 3) = 75."
+},
+{
+"q": "En una tendencia alcista fuerte, el RSI lleva tres semanas por encima de 70. ¿Qué concluyes?",
+"o": [
+"Que hay que vender en corto ya",
+"Que el impulso es fuerte; por sí sola, la sobrecompra no es una señal de venta",
+"Que el indicador está dañado",
+"Que el precio va a caer mañana"
+],
+"c": 1,
+"e": "En tendencia el RSI puede quedarse en la zona alta mucho tiempo mientras el precio sigue subiendo."
+},
+{
+"q": "El precio sigue subiendo, pero el histograma del MACD se hace cada vez más pequeño. ¿Qué indica?",
+"o": [
+"Que el precio va a caer seguro",
+"El impulso se está agotando, aunque no dice cuándo ni si va a girar",
+"Que hay que comprar más",
+"Nada"
+],
+"c": 1,
+"e": "El histograma mide la distancia entre MACD y su señal: si se encoge, la subida pierde fuerza."
 }
 ]
 },
@@ -389,6 +642,50 @@
 ],
 "c": 1,
 "e": "El stop queda el doble de lejos, así que con la mitad de acciones el riesgo en dinero se mantiene."
+},
+{
+"q": "Ayer cerró en 50. Hoy abrió en 48 con un hueco, hizo máximo 51 y mínimo 47. ¿Cuál es el rango verdadero?",
+"o": [
+"3",
+"1",
+"4",
+"5"
+],
+"c": 2,
+"e": "Máximo − mínimo = 4; |51 − 50| = 1; |47 − 50| = 3. El mayor es 4."
+},
+{
+"q": "Ayer cerró en 80. Hoy abrió en 86, hizo máximo 88 y mínimo 85. ¿Cuál es el rango verdadero?",
+"o": [
+"3",
+"5",
+"8",
+"6"
+],
+"c": 2,
+"e": "Máximo − mínimo = 3, pero desde el cierre de ayer hasta el máximo hay 8: el hueco cuenta."
+},
+{
+"q": "La acción A vale 30 y tiene ATR de 3. La B vale 300 y tiene ATR de 6. ¿Cuál es más nerviosa?",
+"o": [
+"La A: se mueve un 10 % diario frente al 2 % de la B",
+"La B, porque su ATR es mayor",
+"Son iguales",
+"No se puede saber"
+],
+"c": 0,
+"e": "Para comparar activos se divide el ATR entre el precio."
+},
+{
+"q": "Entras en 50 con un stop a 2 ATR. El ATR es 2 y quieres arriesgar 200 USD. ¿Cuántas acciones compras?",
+"o": [
+"50",
+"25",
+"100",
+"200"
+],
+"c": 0,
+"e": "Distancia al stop: 2 × 2 = 4. 200 ÷ 4 = 50 acciones."
 }
 ]
 },
@@ -435,6 +732,39 @@
 ],
 "c": 1,
 "e": "Por convención, es la zona que concentra el 70 % del volumen de la sesión."
+},
+{
+"q": "Hoy se negociaron 3 millones de acciones y el promedio de 20 días es 1,2 millones. ¿Cuál es el volumen relativo?",
+"o": [
+"2,5",
+"0,4",
+"1,8",
+"3,6"
+],
+"c": 0,
+"e": "3 ÷ 1,2 = 2,5: el día llamó mucho la atención del mercado."
+},
+{
+"q": "Toda la mañana el precio se mantiene por debajo del VWAP. ¿Qué te dice?",
+"o": [
+"Que los vendedores dominan la sesión hasta ahora",
+"Que los compradores van ganando el día",
+"Que el volumen es bajo",
+"Que el precio va a subir"
+],
+"c": 0,
+"e": "Quien compró al precio promedio del día está perdiendo: el control lo tienen los vendedores."
+},
+{
+"q": "En el perfil de volumen hay una zona de precios con muy poco volumen. ¿Qué suele pasar cuando el precio llega ahí?",
+"o": [
+"Se frena mucho tiempo",
+"Se queda quieto",
+"Desaparece el volumen del día",
+"La atraviesa rápido"
+],
+"c": 3,
+"e": "Las zonas con poco negocio ofrecen poca resistencia; las de mucho volumen suelen frenar el precio."
 }
 ]
 }
@@ -486,6 +816,50 @@
 ],
 "c": 1,
 "e": "Mover el stop cambia el riesgo que calculaste. El stop es la decisión que tomaste con la cabeza fría."
+},
+{
+"q": "Capital US$ 15.000, riesgo 0,5 %, entrada 80 y stop 76. ¿Cuántas acciones compras?",
+"o": [
+"37",
+"18",
+"187",
+"19"
+],
+"c": 1,
+"e": "Puedes perder 75 (15.000 × 0,5 %). Cada acción arriesga 4 (80 − 76). 75 ÷ 4 = 18,75: se redondea hacia abajo, 18, para no pasarte del riesgo."
+},
+{
+"q": "Tu capital bajó de US$ 10.000 a US$ 8.000 y sigues arriesgando el 1 %. ¿Cuánto puedes perder en la próxima operación?",
+"o": [
+"US$ 100, como antes",
+"US$ 120, para recuperar",
+"US$ 80",
+"Nada hasta recuperar"
+],
+"c": 2,
+"e": "El porcentaje se aplica al capital actual: así las posiciones se achican solas en las rachas malas."
+},
+{
+"q": "Tienes tres posiciones abiertas que arriesgan 1,5 % cada una y tu tope de riesgo total es 5 %. ¿Abres una cuarta igual?",
+"o": [
+"Sí, cada una está bien",
+"Sí, si la señal es muy buena",
+"Solo si mueves los stops más lejos",
+"No: sumarías 6 %, por encima del tope"
+],
+"c": 3,
+"e": "3 × 1,5 % = 4,5 %; con otra llegarías a 6 %. El tope cuenta todas las posiciones juntas."
+},
+{
+"q": "Compraste 50 acciones a 50 con stop en 48, pero la acción abre en 45 por una mala noticia. ¿Cuánto pierdes aproximadamente?",
+"o": [
+"US$ 100 (1 R)",
+"US$ 50",
+"Nada, el stop te protege",
+"US$ 250 (2,5 R)"
+],
+"c": 3,
+"e": "El stop se ejecuta al primer precio disponible, 45: pierdes 5 por acción × 50 = 250. El stop limita la pérdida casi siempre, no siempre."
 }
 ]
 },
@@ -522,6 +896,50 @@
 ],
 "c": 0,
 "e": "Una corrección normal lo toca, aunque la tendencia siga intacta."
+},
+{
+"q": "Compras a 60 y el ATR es 2,5. ¿Dónde va un stop a 2 ATR?",
+"o": [
+"57,5",
+"50",
+"58",
+"55"
+],
+"c": 3,
+"e": "2 × 2,5 = 5 por debajo de la entrada: 60 − 5 = 55."
+},
+{
+"q": "Usas un stop móvil a 3 ATR del máximo. El máximo alcanzado es 130 y el ATR es 4. El precio retrocede a 125. ¿Dónde queda el stop?",
+"o": [
+"113",
+"121",
+"118",
+"125"
+],
+"c": 2,
+"e": "130 − 3 × 4 = 118. Un retroceso no lo baja: el stop móvil solo se mueve a tu favor."
+},
+{
+"q": "Dos acciones valen 50. La A tiene ATR de 1 y la B de 4. Con un stop fijo de 5 % (2,5), ¿cuál es más probable que te saque por ruido normal?",
+"o": [
+"La A",
+"Las dos por igual",
+"La B",
+"Ninguna"
+],
+"c": 2,
+"e": "El stop de 2,5 es más de dos ATR para A, pero apenas 0,6 ATR para B: cualquier movimiento normal de B lo toca."
+},
+{
+"q": "¿Cuándo conviene actualizar un stop móvil por ATR?",
+"o": [
+"Con cada movimiento del precio",
+"Solo cuando pierdes",
+"Una vez al mes",
+"Al cierre del día"
+],
+"c": 3,
+"e": "Actualizarlo al cierre evita reaccionar al ruido de dentro del día."
 }
 ]
 },
@@ -568,6 +986,50 @@
 ],
 "c": 1,
 "e": "Con pocas operaciones la suerte domina. Hacen falta muchas para separar la estrategia del azar."
+},
+{
+"q": "Una estrategia acierta el 40 %, gana 1,5 R de media y pierde 1 R. ¿Cuál es su expectativa por operación?",
+"o": [
+"0 R: empata (y con costos pierde)",
+"+0,6 R",
+"+0,4 R",
+"−0,6 R"
+],
+"c": 0,
+"e": "0,4 × 1,5 − 0,6 × 1 = 0,6 − 0,6 = 0. Sin ventaja, las comisiones y el deslizamiento la vuelven perdedora."
+},
+{
+"q": "Tu expectativa es +0,3 R, arriesgas US$ 100 por operación y haces 50 operaciones al año. ¿Cuánto esperas ganar en el año?",
+"o": [
+"US$ 300",
+"US$ 1.500",
+"US$ 5.000",
+"US$ 30"
+],
+"c": 1,
+"e": "0,3 R × 100 = 30 por operación en promedio; × 50 operaciones = 1.500, con mucha variación de un año a otro."
+},
+{
+"q": "Si ganas 2 R cuando aciertas y pierdes 1 R cuando fallas, ¿qué porcentaje de aciertos necesitas para empatar?",
+"o": [
+"50 %",
+"Cerca del 33 %",
+"25 %",
+"66 %"
+],
+"c": 1,
+"e": "Empatar es 2 × p = 1 × (1 − p): p = 1/3, un poco más del 33 %."
+},
+{
+"q": "Arriesgaste US$ 200 y la operación terminó perdiendo US$ 300. ¿Qué te dice ese −1,5 R?",
+"o": [
+"Que la estrategia es mala",
+"Que el R estaba mal calculado siempre",
+"Que algo hizo que el stop no limitara la pérdida: hueco, deslizamiento o un stop movido",
+"Nada, es normal en todas las operaciones"
+],
+"c": 2,
+"e": "Las pérdidas mayores a 1 R son la señal para revisar la ejecución en tu diario."
 }
 ]
 },
@@ -614,6 +1076,39 @@
 ],
 "c": 2,
 "e": "Aumentar el riesgo en plena racha puede convertir una caída normal en una ruina."
+},
+{
+"q": "Tu capital subió de US$ 10.000 a 13.000 y luego bajó a 10.400. ¿Cuál es tu drawdown actual?",
+"o": [
+"4 %",
+"26 %",
+"Ninguno, sigues ganando",
+"20 %"
+],
+"c": 3,
+"e": "Se mide desde el máximo, no desde el inicio: (13.000 − 10.400) ÷ 13.000 = 20 %."
+},
+{
+"q": "Perdiste el 25 % del capital. ¿Cuánto necesitas ganar para volver al nivel anterior?",
+"o": [
+"Cerca del 33 %",
+"25 %",
+"50 %",
+"20 %"
+],
+"c": 0,
+"e": "1 ÷ (1 − 0,25) − 1 = 0,333: un 33 % sobre lo que te queda."
+},
+{
+"q": "Tu plan dice pausar en 15 % de caída. Vas en 12 %, llevas 5 pérdidas seguidas y te dan ganas de duplicar el tamaño para recuperar. ¿Qué haces?",
+"o": [
+"Duplicar: la racha tiene que acabar",
+"Quitar los stops",
+"Cambiar de estrategia hoy mismo",
+"Reducir el tamaño a la mitad y revisar en el diario si estás siguiendo las reglas"
+],
+"c": 3,
+"e": "Las rachas son normales; duplicar es la forma más común de convertir una caída en ruina."
 }
 ]
 },
@@ -660,6 +1155,39 @@
 ],
 "c": 1,
 "e": "Comparten el mismo riesgo de sector, así que se comportan como una apuesta grande."
+},
+{
+"q": "Repartes el dinero en 4 activos con volatilidad de 25 % cada uno y correlación 0 entre ellos. ¿Qué volatilidad tiene la cartera?",
+"o": [
+"12,5 %",
+"25 %",
+"6,25 %",
+"100 %"
+],
+"c": 0,
+"e": "25 % × √(1/4) = 25 % × 0,5 = 12,5 %. Con correlación cero, diversificar reduce mucho el riesgo."
+},
+{
+"q": "Los mismos 4 activos, pero con correlación de 0,9. ¿Qué pasa con la volatilidad de la cartera?",
+"o": [
+"Queda casi igual: cerca de 24 %",
+"Baja a 12,5 %",
+"Sube a 50 %",
+"Se vuelve cero"
+],
+"c": 0,
+"e": "25 % × √(0,25 + 0,75 × 0,9) ≈ 24 %. Tener cuatro casi iguales es como tener uno."
+},
+{
+"q": "Tienes posiciones en Apple, Microsoft, Nvidia y un ETF del Nasdaq. ¿Cuántas apuestas distintas tienes, en la práctica?",
+"o": [
+"Cuatro",
+"Prácticamente una: tecnología de Estados Unidos",
+"Dos",
+"Ninguna"
+],
+"c": 1,
+"e": "Mismo sector, mismo país y misma moneda: en una caída del sector bajan juntas."
 }
 ]
 }
@@ -721,6 +1249,39 @@
 ],
 "c": 1,
 "e": "Como los contratos son estándar, se pueden vender en cualquier momento. La mayoría sale antes y se queda con la diferencia en dinero."
+},
+{
+"q": "La caficultora pactó vender 1.000 kilos a 10 USD el kilo. En junio el mercado paga 12 USD. ¿Cuánto recibe con el contrato?",
+"o": [
+"12.000 USD",
+"2.000 USD",
+"Nada, el contrato se cancela",
+"10.000 USD"
+],
+"c": 3,
+"e": "Recibe lo pactado, 10.000. Dejó de ganar 2.000 frente al mercado, pero se quitó la incertidumbre desde febrero."
+},
+{
+"q": "Un vendedor (corto) de un futuro de índice, a 5 USD por punto, entra a 5.000 y el índice cierra el día en 5.030. ¿Qué pasa en la liquidación diaria?",
+"o": [
+"Recibe 150 USD",
+"Paga 150 USD",
+"Paga 30 USD",
+"No pasa nada hasta el vencimiento"
+],
+"c": 1,
+"e": "El precio subió 30 puntos en su contra: 30 × 5 = 150 salen de su cuenta y van a la del comprador ese mismo día."
+},
+{
+"q": "Compraste un futuro y quieres salir antes del vencimiento. ¿Qué haces?",
+"o": [
+"Esperar al vencimiento: no hay otra forma",
+"Pedirle a la cámara que lo anule",
+"Vender un contrato igual: la operación contraria cierra la posición",
+"Comprar otro contrato"
+],
+"c": 2,
+"e": "Como todos los contratos son idénticos, vender uno igual deja tu posición en cero."
 }
 ]
 },
@@ -767,6 +1328,50 @@
 ],
 "c": 1,
 "e": "6.000 × US$ 5 = US$ 30.000. US$ 300.000 sería un ES."
+},
+{
+"q": "Compras 3 MES en 5.980,25 y vendes en 5.992,75. ¿Cuánto ganas, sin costos?",
+"o": [
+"62,50 USD",
+"187,50 USD",
+"1.875 USD",
+"37,50 USD"
+],
+"c": 1,
+"e": "12,5 puntos × 5 USD × 3 contratos = 187,50. Son 50 ticks por contrato."
+},
+{
+"q": "Tu stop está a 8 puntos de la entrada y operas 2 MES. ¿Cuánto arriesgas?",
+"o": [
+"80 USD",
+"16 USD",
+"40 USD",
+"800 USD"
+],
+"c": 0,
+"e": "8 puntos × 5 USD × 2 contratos = 80 USD."
+},
+{
+"q": "Tienes US$ 10.000 y arriesgas el 1 % por operación. Tu stop está a 10 puntos. ¿Cuántos MES abres?",
+"o": [
+"2",
+"1",
+"10",
+"20"
+],
+"c": 0,
+"e": "Puedes perder 100. Cada contrato arriesga 10 × 5 = 50. 100 ÷ 50 = 2 contratos, sin importar el margen disponible."
+},
+{
+"q": "¿Cuántos MES equivalen a un ES?",
+"o": [
+"10",
+"5",
+"50",
+"100"
+],
+"c": 0,
+"e": "Un punto del MES vale 5 USD y uno del ES 50 USD: diez micros hacen un E-mini."
 }
 ]
 },
@@ -813,6 +1418,39 @@
 ],
 "c": 1,
 "e": "El margen solo dice el máximo que te permiten, no lo que es prudente."
+},
+{
+"q": "Saldo US$ 4.000, 1 contrato MES y mantenimiento de US$ 1.640. ¿Cuántos puntos en contra aguantas antes de la llamada de margen?",
+"o": [
+"236",
+"800",
+"1.640",
+"472"
+],
+"c": 3,
+"e": "(4.000 − 1.640) ÷ (5 × 1) = 472 puntos."
+},
+{
+"q": "Con el índice en 6.000 un MES controla US$ 30.000. Si tu cuenta tiene US$ 3.000 y abres un contrato, ¿cuál es tu apalancamiento?",
+"o": [
+"10 veces",
+"3 veces",
+"30 veces",
+"Ninguno"
+],
+"c": 0,
+"e": "30.000 ÷ 3.000 = 10: un movimiento de 1 % del índice es un 10 % de tu cuenta."
+},
+{
+"q": "Tienes 3 MES comprados y el índice cae 2 % desde 6.000. ¿Cuánto pierdes?",
+"o": [
+"600 USD",
+"1.200 USD",
+"1.800 USD",
+"3.600 USD"
+],
+"c": 2,
+"e": "2 % de 6.000 son 120 puntos × 5 USD × 3 contratos = 1.800 USD."
 }
 ]
 },
@@ -859,6 +1497,39 @@
 ],
 "c": 2,
 "e": "Cierras uno y abres otro al mismo tiempo; la diferencia no es ganancia ni pérdida."
+},
+{
+"q": "¿Cuál es el símbolo del MES que vence en marzo de 2027?",
+"o": [
+"MESM7",
+"MESH7",
+"MESZ7",
+"MESU7"
+],
+"c": 1,
+"e": "Marzo es H y el año se escribe con su última cifra: MESH7."
+},
+{
+"q": "El MES de diciembre de 2026 vence el viernes 18. ¿Cuándo suele hacerse el cambio al siguiente contrato?",
+"o": [
+"El mismo viernes 18",
+"El jueves 10 de diciembre",
+"El 1 de diciembre",
+"En enero"
+],
+"c": 1,
+"e": "La fecha habitual es el jueves ocho días antes del vencimiento: 18 − 8 = jueves 10."
+},
+{
+"q": "El contrato nuevo cotiza 40 puntos por encima del viejo. Tu objetivo en el viejo era 6.100. ¿Dónde lo pones en el nuevo?",
+"o": [
+"6.060",
+"6.100",
+"6.140",
+"No hace falta moverlo"
+],
+"c": 2,
+"e": "Todos tus niveles se desplazan la misma diferencia: 6.100 + 40 = 6.140."
 }
 ]
 },
@@ -905,6 +1576,39 @@
 ],
 "c": 1,
 "e": "El riesgo de noche es mayor y el margen suele ser más alto."
+},
+{
+"q": "En el verano de Estados Unidos, ¿a qué hora de Bogotá reabre el mercado el domingo?",
+"o": [
+"5:00 p. m.",
+"4:00 p. m.",
+"6:00 p. m.",
+"7:00 p. m."
+],
+"c": 0,
+"e": "Abre a las 5:00 p. m. de Chicago. En verano Chicago tiene la misma hora que Bogotá; en invierno sería a las 6:00 p. m. en Bogotá."
+},
+{
+"q": "Mantienes 2 MES comprados durante el fin de semana y el domingo el precio abre 40 puntos más abajo. ¿Cuánto pierdes de entrada?",
+"o": [
+"80 USD",
+"200 USD",
+"400 USD",
+"Nada, tenías stop"
+],
+"c": 2,
+"e": "40 × 5 × 2 = 400 USD. El stop se ejecuta después del hueco, no antes."
+},
+{
+"q": "Tienes un sistema automático para el MES. ¿Qué conviene dejar decidido por escrito?",
+"o": [
+"Nada: el mercado abre casi 24 horas",
+"Solo a qué hora se apaga el computador",
+"Qué hace en la pausa diaria, en la reapertura del domingo y antes de datos económicos fuertes",
+"Que opere más en la madrugada, cuando hay menos gente"
+],
+"c": 2,
+"e": "Son los momentos con huecos y poca liquidez; un bot debe tener reglas explícitas para ellos."
 }
 ]
 }
@@ -956,6 +1660,39 @@
 ],
 "c": 1,
 "e": "Revisa si los precios están ajustados por divisiones antes de sacar conclusiones."
+},
+{
+"q": "La columna close tiene 100, 110 y 99. ¿Qué devuelve df[\"close\"].pct_change()?",
+"o": [
+"0, 10, −11",
+"NaN, 0.10, −0.10",
+"NaN, 10, −11",
+"0.10, −0.10, NaN"
+],
+"c": 1,
+"e": "El primer día no tiene anterior (NaN). Luego (110 − 100) ÷ 100 = 0,10 y (99 − 110) ÷ 110 = −0,10."
+},
+{
+"q": "Con la fecha como índice, ¿qué devuelve df.loc[\"2026-03\"]?",
+"o": [
+"La fila 2026",
+"Un error",
+"La columna de marzo",
+"Todas las filas de marzo de 2026"
+],
+"c": 3,
+"e": "Con un índice de fechas, pandas permite pedir un mes completo con un texto parcial."
+},
+{
+"q": "Descargas velas de una hora en hora UTC y las comparas con tu gráfico en hora de Bogotá. Todo se ve corrido 5 horas. ¿Qué haces?",
+"o": [
+"Restar 5 a mano en cada fila",
+"Borrar las horas",
+"Nada, da igual",
+"tz_localize(\"UTC\") y luego tz_convert(\"America/Bogota\")"
+],
+"c": 3,
+"e": "Primero se declara en qué zona vienen los datos y después se convierten. Así no te equivocas con los cambios de hora."
 }
 ]
 },
@@ -1002,6 +1739,39 @@
 ],
 "c": 1,
 "e": "Si no sabes si la orden llegó, el identificador permite preguntar por ella en vez de enviarla dos veces."
+},
+{
+"q": "Tu programa envía una orden, no recibe respuesta a tiempo y la reintenta. ¿Qué evita que quedes con dos órdenes?",
+"o": [
+"Esperar más tiempo",
+"Reiniciar el computador",
+"Nada lo evita",
+"Enviar el mismo identificador propio de la orden en el reintento"
+],
+"c": 3,
+"e": "Con el mismo id de cliente el bróker reconoce que es la misma orden y no la duplica."
+},
+{
+"q": "Tu bot alcanzó el límite de pérdida diaria y la estrategia da una señal nueva muy buena. ¿Qué debe pasar?",
+"o": [
+"Enviarla con la mitad del tamaño",
+"Bloquearla y registrar el motivo en el log",
+"Subir el límite por hoy",
+"Enviarla si la señal es fuerte"
+],
+"c": 1,
+"e": "Un límite duro solo sirve si nunca se salta; las excepciones son justo los días que más cuestan."
+},
+{
+"q": "El bróker rechaza una orden por margen insuficiente. ¿Qué hace un programa bien hecho?",
+"o": [
+"Reintentar cada segundo hasta que entre",
+"Registrar el rechazo, no reintentar en ciclo y avisarte",
+"Duplicar la orden",
+"Ignorarlo"
+],
+"c": 1,
+"e": "Reintentar sin cambiar nada repite el error y puede activar los límites de la API."
 }
 ]
 },
@@ -1038,6 +1808,39 @@
 ],
 "c": 0,
 "e": "Desplaza la señal un día para que cada decisión cobre el retorno siguiente, como en la vida real."
+},
+{
+"q": "Tu backtest calcula la señal con el cierre de hoy y compra a ese mismo cierre. ¿Qué problema tiene?",
+"o": [
+"Ninguno",
+"Usa demasiados datos",
+"Supone que conocías el cierre antes de que ocurriera; lo honesto es ejecutar en la apertura siguiente",
+"Ignora el volumen"
+],
+"c": 2,
+"e": "Es una forma sutil de mirar el futuro: en la vida real solo sabes el cierre cuando ya pasó."
+},
+{
+"q": "Pruebas una estrategia en las 500 empresas que hoy forman el S&P 500, con datos de los últimos 20 años. ¿Qué sesgo tienes?",
+"o": [
+"Sobreajuste",
+"Ninguno",
+"Supervivencia: dejaste fuera las que salieron del índice o quebraron",
+"Costos"
+],
+"c": 2,
+"e": "Las empresas de hoy son las ganadoras; las que fracasaron en esos 20 años no están en tus datos."
+},
+{
+"q": "Una estrategia hace 3.000 operaciones y gana en promedio 0,05 % por operación antes de costos. Los costos reales son 0,1 % por operación. ¿Qué pasa?",
+"o": [
+"Pierde: los costos duplican la ventaja",
+"Gana poco pero gana",
+"Empata",
+"Gana más con más operaciones"
+],
+"c": 0,
+"e": "0,05 % − 0,1 % = −0,05 % por operación. Muchas operaciones con poca ventaja son las más frágiles."
 }
 ]
 },
@@ -1084,6 +1887,39 @@
 ],
 "c": 0,
 "e": "El resultado se arma solo con los tramos de prueba, como pasaría en la vida real."
+},
+{
+"q": "Probaste 50 ideas distintas y te quedaste con la que mejor salió en el backtest. ¿Qué tan confiable es su resultado?",
+"o": [
+"Totalmente: es la mejor",
+"Está inflado por la selección; hay que confirmarlo con datos que no usaste",
+"No sirve para nada",
+"Es confiable si tiene muchas operaciones"
+],
+"c": 1,
+"e": "Entre muchas ideas alguna brilla por suerte. Solo los datos guardados dicen si la ventaja es real."
+},
+{
+"q": "Tienes 5 años de datos. ¿Cómo separas la prueba final?",
+"o": [
+"Usas todo para optimizar",
+"Apartas desde el principio el último tramo, por ejemplo un año, y no lo miras hasta el final",
+"Apartas días al azar después de optimizar",
+"No hace falta"
+],
+"c": 1,
+"e": "El tramo guardado tiene que ser posterior y no haber influido en ninguna decisión."
+},
+{
+"q": "Una estrategia tiene 8 parámetros y su backtest tiene 40 operaciones. ¿Qué te preocupa?",
+"o": [
+"Nada",
+"Que tiene pocos parámetros",
+"Que tiene demasiadas operaciones",
+"Muchas perillas para muy pocas operaciones: alto riesgo de sobreajuste"
+],
+"c": 3,
+"e": "Con 8 perillas es fácil acomodarse a 40 casos. Menos parámetros y cientos de operaciones dan más confianza."
 }
 ]
 },
@@ -1130,6 +1966,39 @@
 ],
 "c": 1,
 "e": "Los criterios escritos antes de empezar existen justo para este momento."
+},
+{
+"q": "En papel tu estrategia gana 3 ticks por operación. En real pagas 1 tick de deslizamiento y el equivalente a 0,5 tick de comisión por lado. ¿Qué queda?",
+"o": [
+"3 ticks",
+"0 ticks: la ventaja desaparece",
+"1,5 ticks",
+"2 ticks"
+],
+"c": 1,
+"e": "Cada operación tiene entrada y salida: 2 × (1 + 0,5) = 3 ticks de costo, igual a la ganancia."
+},
+{
+"q": "En la primera semana real el deslizamiento promedio es de 2 ticks y en el backtest supusiste 0,5. ¿Qué haces?",
+"o": [
+"Detener y revisar: el supuesto del backtest no se cumple",
+"Seguir: es mala suerte",
+"Subir el tamaño",
+"Quitar los stops"
+],
+"c": 0,
+"e": "Es una de las condiciones para detenerse que conviene escribir antes de empezar."
+},
+{
+"q": "¿Qué debe hacer el interruptor de apagado de un sistema automático?",
+"o": [
+"Cancelar órdenes abiertas y cerrar posiciones",
+"Apagar el monitor",
+"Solo pausar el log",
+"Reiniciar la estrategia"
+],
+"c": 0,
+"e": "Tiene que dejar la cuenta sin riesgo en segundos, y estar probado antes del primer día real."
 }
 ]
 }
@@ -1181,6 +2050,39 @@
 ],
 "c": 1,
 "e": "Con el escalón, un cambio pequeño no se nota hasta que salta. La sigmoide refleja cada ajuste, y eso facilita aprender."
+},
+{
+"q": "Pesos: plata 3, amigo 2, lluvia −2. Umbral 2,5. Este sábado no tienes plata, sí va un amigo y no llueve. ¿Qué decide la neurona?",
+"o": [
+"Va: la suma es 2",
+"Va: la suma es 5",
+"No va: la suma es −2",
+"No va: la suma es 2 y no llega a 2,5"
+],
+"c": 3,
+"e": "0 × 3 + 1 × 2 + 0 × (−2) = 2. Como 2 < 2,5, la salida es 0."
+},
+{
+"q": "Una neurona tiene umbral 2,5. Si la escribes con sesgo, ¿cuánto vale b?",
+"o": [
+"2,5",
+"0",
+"−2,5",
+"1"
+],
+"c": 2,
+"e": "El sesgo es el umbral pasado al otro lado de la ecuación, con signo contrario."
+},
+{
+"q": "Con la regla de aprendizaje del simulador, la neurona dijo «no» y Ana sí fue. Ese sábado había plata y llovía, pero no iba ningún amigo. ¿Qué cambia?",
+"o": [
+"Suben todos los pesos",
+"Suben en 1 los pesos de plata y lluvia, y el umbral baja en 1",
+"Baja el peso del amigo",
+"Nada, porque acertó"
+],
+"c": 1,
+"e": "Solo se corrigen los pesos de los datos que estaban en 1, y el umbral se mueve para facilitar el «sí»."
 }
 ]
 },
@@ -1310,6 +2212,39 @@
 ],
 "c": 0,
 "e": "El R² mide qué fracción de la variación de la respuesta explica el modelo."
+},
+{
+"q": "Quieres un modelo que diga si mañana será un día de volatilidad alta o normal. ¿Qué tipo de problema es?",
+"o": [
+"Regresión",
+"Ninguno",
+"Clasificación",
+"Las dos a la vez"
+],
+"c": 2,
+"e": "La respuesta es una categoría (alta o normal), aunque detrás haya números."
+},
+{
+"q": "Tienes datos de 2018 a 2025. ¿Cuál es la forma correcta de separar entrenamiento y prueba?",
+"o": [
+"Entrenar con 2018–2023 y probar con 2024–2025",
+"Elegir días al azar para la prueba",
+"Entrenar con 2024–2025 y probar con 2018–2023",
+"Usar todo para entrenar y probar"
+],
+"c": 0,
+"e": "En series de tiempo se entrena con el pasado y se prueba con lo que vino después; si no, el modelo ve el futuro."
+},
+{
+"q": "La recta ajustada dice: rango de mañana = 0,5 + 0,6 × rango de hoy (en %). Hoy el rango fue 2 %. ¿Qué estima para mañana?",
+"o": [
+"1,2 %",
+"1,7 %",
+"2,6 %",
+"0,5 %"
+],
+"c": 1,
+"e": "0,5 + 0,6 × 2 = 1,7 %. Un día movido anuncia otro algo menos movido."
 }
 ]
 },
@@ -1356,6 +2291,39 @@
 ],
 "c": 0,
 "e": "Cuando muchos operan la misma señal, el precio se ajusta y la ventaja se va."
+},
+{
+"q": "Tu modelo acierta el 55 %, el movimiento medio es de 4 ticks y cada operación cuesta 1 tick. ¿Cuánto esperas ganar por operación?",
+"o": [
+"−0,6 ticks",
+"+0,4 ticks",
+"+1 tick",
+"0 ticks"
+],
+"c": 0,
+"e": "0,55 × 4 − 0,45 × 4 = 0,4 ticks de ventaja, menos 1 de costo = −0,6. Pierde aunque acierte más de la mitad."
+},
+{
+"q": "Con movimientos de 4 ticks y costo de 1 tick por operación, ¿qué porcentaje de aciertos necesitas para empatar?",
+"o": [
+"62,5 %",
+"50 %",
+"55 %",
+"75 %"
+],
+"c": 0,
+"e": "4p − 4(1 − p) = 1 → 8p = 5 → p = 62,5 %."
+},
+{
+"q": "¿En cuál de estas tareas un modelo con datos de mercado tiene más posibilidades de servir?",
+"o": [
+"Predecir si el precio sube mañana",
+"Estimar la volatilidad de la próxima semana",
+"Adivinar el máximo del año",
+"Predecir la próxima noticia"
+],
+"c": 1,
+"e": "La volatilidad se agrupa y es mucho más predecible que la dirección."
 }
 ]
 },
@@ -1402,6 +2370,39 @@
 ],
 "c": 1,
 "e": "Un secreto pegado en cualquier servicio ya no es secreto."
+},
+{
+"q": "Un asistente te escribe el código de un backtest. ¿Qué haces antes de confiar en su resultado?",
+"o": [
+"Usarlo tal cual: el código se ve bien",
+"Correrlo con un caso pequeño y verificar el resultado a mano",
+"Pedirle que lo mejore otra vez",
+"Publicarlo"
+],
+"c": 1,
+"e": "El código de un asistente puede tener errores sutiles, como mirar el futuro. Un caso pequeño revisado a mano los delata."
+},
+{
+"q": "El asistente te recomienda un libro con autor y año que nunca habías oído. ¿Qué haces?",
+"o": [
+"Citarlo en tus notas",
+"Asumir que existe",
+"Pedirle el PDF",
+"Buscarlo para confirmar que existe antes de usarlo"
+],
+"c": 3,
+"e": "Los modelos pueden inventar referencias que suenan reales."
+},
+{
+"q": "¿Cuál pedido da una revisión más honesta de tu estrategia?",
+"o": [
+"«¿Verdad que mi estrategia es buena?»",
+"«Dime que voy bien»",
+"«¿Me hago rico con esto?»",
+"«Dame cinco razones concretas por las que esta estrategia podría fallar y cómo comprobar cada una»"
+],
+"c": 3,
+"e": "Pedir los argumentos en contra corrige el sesgo de buscar lo que quieres oír."
 }
 ]
 }
@@ -1453,6 +2454,39 @@
 ],
 "c": 1,
 "e": "Ningún servicio legítimo pide el código del doble factor."
+},
+{
+"q": "¿Cuál es más difícil de adivinar: 12 letras minúsculas al azar o una frase de 5 palabras elegidas al azar de una lista de 7.776?",
+"o": [
+"Las 12 letras",
+"La frase de 5 palabras",
+"Son iguales",
+"Depende del sitio"
+],
+"c": 1,
+"e": "12 × log₂(26) ≈ 56 bits; 5 × log₂(7.776) ≈ 65 bits. La frase es más fuerte y más fácil de recordar."
+},
+{
+"q": "Te llegan diez notificaciones seguidas para aprobar un inicio de sesión que no estás haciendo. ¿Qué haces?",
+"o": [
+"Aprobar una para que paren",
+"Ignorarlas sin hacer nada",
+"Desactivar el doble factor",
+"Rechazarlas todas y cambiar la contraseña de esa cuenta: alguien la tiene"
+],
+"c": 3,
+"e": "Bombardear con notificaciones busca que apruebes por cansancio. Que lleguen significa que la contraseña ya está comprometida."
+},
+{
+"q": "Perdiste el celular que tenía tu app de códigos (TOTP). ¿Qué te permite volver a entrar?",
+"o": [
+"Nada: perdiste la cuenta",
+"Los códigos de recuperación que guardaste al activar el doble factor",
+"Llamar a un desconocido",
+"Esperar 30 segundos"
+],
+"c": 1,
+"e": "Por eso al activar el doble factor se guardan en papel, en un lugar seguro, los códigos de recuperación."
 }
 ]
 },
@@ -1499,6 +2533,39 @@
 ],
 "c": 1,
 "e": "El firewall bloquea su puerto. Aun así, conviene que solo escuche en el propio servidor."
+},
+{
+"q": "Vas a activar el firewall ufw en un servidor al que entras por SSH. ¿Cuál es el orden correcto?",
+"o": [
+"Permitir SSH y luego activarlo",
+"Activarlo y luego permitir SSH",
+"Da igual el orden",
+"Reiniciar el servidor primero"
+],
+"c": 0,
+"e": "Si lo activas sin permitir SSH, cortas tu propia conexión y te quedas por fuera."
+},
+{
+"q": "sudo ss -tulpn muestra una base de datos escuchando en 0.0.0.0:5432 y solo la usa una aplicación del mismo servidor. ¿Qué haces?",
+"o": [
+"Nada",
+"Abrir el puerto en el firewall",
+"Cambiarle el puerto",
+"Hacer que escuche solo en 127.0.0.1 (o en el socket local)"
+],
+"c": 3,
+"e": "Si no se necesita afuera, no debe escuchar afuera. Cambiar el puerto no la protege."
+},
+{
+"q": "fail2ban bloquea una dirección tras 5 intentos fallidos. Un robot intenta 3 veces desde cada una de 100 direcciones distintas. ¿Qué pasa?",
+"o": [
+"Bloquea las 100",
+"No bloquea ninguna; por eso la defensa principal son las llaves SSH sin contraseñas",
+"Apaga el servidor",
+"Bloquea solo la primera"
+],
+"c": 1,
+"e": "fail2ban es una capa extra. Si no hay contraseñas que adivinar, los intentos no sirven de nada."
 }
 ]
 },
@@ -1545,6 +2612,39 @@
 ],
 "c": 1,
 "e": "Las salidas son parte del archivo .ipynb."
+},
+{
+"q": "Agregaste .env al .gitignore, pero el archivo ya se había subido en un commit anterior. ¿Está a salvo el secreto?",
+"o": [
+"Sí, .gitignore lo borra",
+"Sí, si el repositorio es privado",
+"Sí, después de un día",
+"No: sigue en el historial; hay que revocar y cambiar la llave"
+],
+"c": 3,
+"e": ".gitignore solo evita subidas futuras. Lo ya subido queda en el historial: lo seguro es revocar la llave."
+},
+{
+"q": "¿Cómo lee tu programa de Python un token sin escribirlo en el código?",
+"o": [
+"os.environ[\"TOKEN\"], cargado desde el entorno o un .env fuera del repositorio",
+"TOKEN = \"abc123\"",
+"Leyéndolo de un archivo público",
+"Pidiéndoselo al usuario por chat"
+],
+"c": 0,
+"e": "El código solo sabe el nombre de la variable; el valor vive en el entorno del servidor."
+},
+{
+"q": "Vas a compartir una captura de pantalla de tu terminal en un grupo. ¿Qué revisas?",
+"o": [
+"Nada",
+"Que tenga buena resolución",
+"Que no se vean tokens, contraseñas, direcciones, puertos ni números de cuenta",
+"Solo la hora"
+],
+"c": 2,
+"e": "Las capturas son una fuente común de filtraciones: se reenvían y quedan para siempre."
 }
 ]
 },
@@ -1591,6 +2691,39 @@
 ],
 "c": 1,
 "e": "Solo una restauración real demuestra que la copia sirve."
+},
+{
+"q": "Tu única copia es un disco externo siempre conectado que copia en espejo cada día. Un ransomware cifra tu computador. ¿Qué pasa con la copia?",
+"o": [
+"Te salva",
+"Se borra sola",
+"Probablemente también queda cifrada, porque estaba conectada y en espejo",
+"Nada"
+],
+"c": 2,
+"e": "Hace falta una copia desconectada o con historial de versiones."
+},
+{
+"q": "Tienes el código en GitHub y todo lo demás solo en tu portátil. Según la regla 3-2-1, ¿qué te falta proteger?",
+"o": [
+"Nada",
+"Solo el código",
+"Los datos, el diario de operaciones y las configuraciones: necesitan otra copia en otro medio y una fuera de casa",
+"El sistema operativo"
+],
+"c": 2,
+"e": "GitHub cubre el código, pero no tus datos limpios, tu diario ni tus reportes del bróker."
+},
+{
+"q": "Haces copias automáticas desde hace seis meses, pero nunca restauraste nada. ¿Qué sabes de ellas?",
+"o": [
+"Que funcionan",
+"En realidad nada: hasta que no restauras, no sabes si están completas",
+"Que están cifradas",
+"Que se pueden borrar"
+],
+"c": 1,
+"e": "Una copia que no restauraste no es una copia. Una prueba al mes basta."
 }
 ]
 },
@@ -1637,6 +2770,39 @@
 ],
 "c": 1,
 "e": "Es un fraude conocido que apunta a quienes ya fueron víctimas."
+},
+{
+"q": "Por WhatsApp, un «asesor» te muestra capturas de ganancias y te pide consignar a una cuenta personal para entrar «hoy, últimos cupos». ¿Qué es?",
+"o": [
+"Una oportunidad",
+"Fraude: prisa, ganancias mostradas y pago a una persona",
+"Un bróker regulado",
+"Una cuenta de práctica"
+],
+"c": 1,
+"e": "Junta varias señales de alerta a la vez: presión de tiempo, promesa y pago por fuera de una entidad vigilada."
+},
+{
+"q": "Un esquema promete 10 % mensual y paga puntual a los primeros. ¿De dónde sale ese dinero?",
+"o": [
+"De inversiones exitosas",
+"De la bolsa",
+"Del gobierno",
+"Del dinero que depositan los que llegan después"
+],
+"c": 3,
+"e": "Es un Ponzi: los pagos a los primeros sirven de testimonio para atraer a los siguientes, hasta que colapsa."
+},
+{
+"q": "Llega un correo de tu bróker con un enlace a «ibkr-verificacion.com» para confirmar tus datos. ¿Qué haces?",
+"o": [
+"Entrar y confirmar",
+"Responder el correo",
+"Reenviarlo a tus contactos",
+"No usar el enlace: entrar escribiendo la dirección oficial o desde la app, y reportar el correo"
+],
+"c": 3,
+"e": "Un dominio parecido al oficial es una señal clásica de phishing."
 }
 ]
 }
@@ -1734,6 +2900,39 @@
 ],
 "c": 1,
 "e": "Cada adaptador cumple una función sin exponer los objetivos."
+},
+{
+"q": "Vas a montar Metasploitable 2 en VirtualBox. ¿Qué modo de red eliges?",
+"o": [
+"Adaptador puente",
+"NAT con reenvío de puertos",
+"El que venga por defecto",
+"Red interna o solo anfitrión"
+],
+"c": 3,
+"e": "Es una máquina muy vulnerable: no debe quedar visible en la red de tu casa ni en internet."
+},
+{
+"q": "Corres Juice Shop con docker run -p 3000:3000 (sin 127.0.0.1). ¿Qué cambia?",
+"o": [
+"Queda escuchando en todas las interfaces: otros equipos de tu red pueden entrar",
+"Nada",
+"Solo funciona sin internet",
+"Se ejecuta más rápido"
+],
+"c": 0,
+"e": "Al poner 127.0.0.1:3000:3000, solo tu propio computador la ve."
+},
+{
+"q": "Descargaste la imagen de Kali. ¿Cómo sabes que nadie la alteró?",
+"o": [
+"Comparando su suma SHA-256 con la publicada en el sitio oficial",
+"Por el tamaño",
+"Abriéndola",
+"Por el nombre del archivo"
+],
+"c": 0,
+"e": "Si cambia un solo bit, el resumen SHA-256 cambia por completo."
 }
 ]
 },
@@ -1780,6 +2979,39 @@
 ],
 "c": 1,
 "e": "Eso es la encapsulación."
+},
+{
+"q": "Un equipo en tu red responde a peticiones ARP haciéndose pasar por el router. ¿En qué capa está el problema?",
+"o": [
+"Enlace (capa 2)",
+"Aplicación",
+"Transporte",
+"Física"
+],
+"c": 0,
+"e": "ARP vive en la capa de enlace; las defensas también: inspección ARP dinámica en el switch."
+},
+{
+"q": "Un firewall que solo filtra por IP y puerto, ¿puede ver una inyección SQL dentro de una petición HTTPS?",
+"o": [
+"No: la inyección está en la capa de aplicación y, además, cifrada",
+"Sí, siempre",
+"Solo si es UDP",
+"Solo los martes"
+],
+"c": 0,
+"e": "Para eso existen los WAF y, sobre todo, el código seguro: cada defensa ve solo sus capas."
+},
+{
+"q": "Envías 20 bytes de mensaje y en el cable viajan 74 bytes. ¿Qué ocupa el resto?",
+"o": [
+"Basura",
+"El cifrado",
+"Un error",
+"Los encabezados de cada capa (TCP, IP, Ethernet)"
+],
+"c": 3,
+"e": "Cada capa añade su sobre. En mensajes pequeños los encabezados pesan más que los datos."
 }
 ]
 },
@@ -1826,6 +3058,39 @@
 ],
 "c": 0,
 "e": "Con /24, los primeros 24 bits (tres octetos) son de red."
+},
+{
+"q": "¿Cuántos equipos caben en 192.168.56.0/26?",
+"o": [
+"64",
+"62",
+"254",
+"30"
+],
+"c": 1,
+"e": "6 bits de equipo: 2⁶ = 64 direcciones, menos la de red y la de difusión = 62."
+},
+{
+"q": "¿Están 10.0.5.20/23 y 10.0.4.200/23 en la misma red?",
+"o": [
+"No",
+"Solo si tienen el mismo router",
+"Sí: los dos están en 10.0.4.0/23 (de 10.0.4.0 a 10.0.5.255)",
+"Depende del DNS"
+],
+"c": 2,
+"e": "Una /23 abarca dos bloques de 256 seguidos que empiezan en número par: 4 y 5."
+},
+{
+"q": "Tu equipo muestra la dirección 169.254.33.7. ¿Qué pasó?",
+"o": [
+"Te hackearon",
+"No consiguió dirección por DHCP y se asignó una sola",
+"Es tu IP pública",
+"Estás en una VPN"
+],
+"c": 1,
+"e": "El rango 169.254.0.0/16 es autoasignado: revisa el cable, el wifi o el servidor DHCP."
 }
 ]
 },
@@ -1872,6 +3137,39 @@
 ],
 "c": 1,
 "e": "Así solo la aplicación local puede hablarle."
+},
+{
+"q": "Mandas un SYN a un puerto y no recibes nada; con otro puerto recibes RST. ¿Qué concluyes?",
+"o": [
+"Los dos están abiertos",
+"Los dos están filtrados",
+"El primero está filtrado (un firewall descarta) y el segundo cerrado (nadie escucha)",
+"El equipo está apagado"
+],
+"c": 2,
+"e": "RST significa que el equipo contestó sin servicio; el silencio, que algo en medio descarta."
+},
+{
+"q": "¿Por qué analizar puertos UDP es más lento y menos seguro que TCP?",
+"o": [
+"Un puerto UDP abierto muchas veces no contesta, igual que uno filtrado",
+"UDP es más nuevo",
+"UDP usa cifrado",
+"No hay puertos UDP"
+],
+"c": 0,
+"e": "Sin saludo de tres vías, no hay respuesta que confirme el estado."
+},
+{
+"q": "Como defensor, ¿qué política es mejor para puertos no permitidos: drop o reject?",
+"o": [
+"Siempre reject",
+"Drop hacia internet (da menos información y frena escaneos); reject dentro de la red para diagnosticar",
+"Ninguna",
+"Siempre permitir"
+],
+"c": 1,
+"e": "Drop hace más lento y confuso el reconocimiento; reject ayuda a tus propios usuarios a ver el error rápido."
 }
 ]
 },
@@ -1918,6 +3216,39 @@
 ],
 "c": 1,
 "e": "Por eso una respuesta falsa en caché afecta a muchos usuarios."
+},
+{
+"q": "La MAC de tu puerta de enlace cambió de un día para otro sin que cambiaras el router. ¿Qué sospechas?",
+"o": [
+"Nada",
+"Que se acabó el plan de datos",
+"Posible envenenamiento ARP: otro equipo se hace pasar por el router",
+"Un error del DNS"
+],
+"c": 2,
+"e": "Por eso conviene anotar la MAC de la puerta de enlace y vigilarla (arpwatch)."
+},
+{
+"q": "En una red, aparece un segundo servidor DHCP que reparte su propio DNS. ¿Qué defensa lo frena en el switch?",
+"o": [
+"DNSSEC",
+"DHCP snooping: solo los puertos de confianza pueden dar ofertas",
+"Cambiar la contraseña del wifi",
+"HTTPS"
+],
+"c": 1,
+"e": "El switch descarta las ofertas DHCP que lleguen por puertos no marcados como confiables."
+},
+{
+"q": "¿Qué protege DNS sobre HTTPS (DoH) que el DNS clásico no?",
+"o": [
+"Que quien vea la red lea o altere tus consultas en el camino",
+"Nada",
+"La velocidad del wifi",
+"Las contraseñas guardadas"
+],
+"c": 0,
+"e": "DoH y DoT cifran la consulta; DNSSEC, en cambio, firma la respuesta para detectar falsificaciones."
 }
 ]
 },
@@ -1964,6 +3295,39 @@
 ],
 "c": 1,
 "e": "El tráfico local no sale por la tarjeta de red."
+},
+{
+"q": "¿Qué filtro de Wireshark muestra solo el tráfico web sin cifrar hacia o desde 192.168.56.30?",
+"o": [
+"tls",
+"arp",
+"dns || tcp",
+"http && ip.addr == 192.168.56.30"
+],
+"c": 3,
+"e": "Combinas el protocolo con la dirección usando &&."
+},
+{
+"q": "En una captura de una sesión TLS, ¿qué puedes ver sin la clave?",
+"o": [
+"El usuario y la contraseña",
+"Direcciones, puertos, tamaños, tiempos y el nombre del sitio (SNI), pero no el contenido",
+"Todo",
+"Nada en absoluto"
+],
+"c": 1,
+"e": "TLS oculta el contenido, no los metadatos: eso también revela información."
+},
+{
+"q": "Ves muchos paquetes SYN desde una IP a puertos distintos, sin que se complete la conexión. ¿Qué es?",
+"o": [
+"Un escaneo de puertos",
+"Navegación normal",
+"Una descarga",
+"Una llamada de video"
+],
+"c": 0,
+"e": "El patrón de SYN sin ACK final a muchos puertos es la firma típica de un escaneo."
 }
 ]
 },
@@ -2010,6 +3374,39 @@
 ],
 "c": 1,
 "e": "Solo se abre lo que hace falta, de forma explícita."
+},
+{
+"q": "Reglas en orden: 1) permitir todo desde 10.0.0.0/8; 2) denegar 10.0.5.7 al puerto 22. ¿Qué pasa con 10.0.5.7 al puerto 22?",
+"o": [
+"Se deniega",
+"Depende de la política por defecto",
+"Se registra y se descarta",
+"Se permite: la primera regla coincide y gana"
+],
+"c": 3,
+"e": "Las reglas específicas van antes de las generales."
+},
+{
+"q": "Comprometen el servidor web de la DMZ. Con buena segmentación, ¿a qué puede llegar el atacante?",
+"o": [
+"A toda la red interna",
+"Solo a la base de datos por su puerto permitido, y a nada más",
+"A internet completo",
+"A los correos"
+],
+"c": 1,
+"e": "La segmentación limita el movimiento lateral: cada zona solo habla lo estrictamente necesario."
+},
+{
+"q": "Un IPS descarta por error el tráfico de pagos legítimo. ¿Qué tipo de error es y qué costo tiene?",
+"o": [
+"Falso positivo; corta servicio real",
+"Falso negativo; ninguno",
+"Verdadero positivo",
+"No es un error"
+],
+"c": 0,
+"e": "Por eso muchas reglas nuevas se ponen primero en modo detección (IDS) antes de bloquear."
 }
 ]
 },
@@ -2056,6 +3453,39 @@
 ],
 "c": 0,
 "e": "Controla si la cookie viaja en peticiones originadas en otro sitio."
+},
+{
+"q": "Pides /api/pedidos/55 con sesión iniciada y recibes 403. Sin sesión recibes 401. ¿Qué indica?",
+"o": [
+"El servidor distingue bien autenticación (401) de autorización (403)",
+"El servidor está caído",
+"Hay inyección SQL",
+"Te bloquearon la IP"
+],
+"c": 0,
+"e": "401: no sabe quién eres. 403: sabe quién eres, pero no tienes permiso."
+},
+{
+"q": "Una cookie de sesión no tiene HttpOnly. ¿Qué riesgo agrega?",
+"o": [
+"Ninguno",
+"Que caduca antes",
+"Que no viaja por HTTPS",
+"Si hay XSS, un script puede leerla y robar la sesión"
+],
+"c": 3,
+"e": "HttpOnly impide que JavaScript la lea; Secure obliga a HTTPS; SameSite limita envíos entre sitios."
+},
+{
+"q": "Un formulario esconde el precio en un campo oculto. ¿Puede el usuario cambiarlo?",
+"o": [
+"No, está oculto",
+"Sí: todo lo que viene en la petición lo controla el usuario; el servidor debe calcular el precio",
+"Solo con permiso",
+"Solo desde el celular"
+],
+"c": 1,
+"e": "Nunca confíes en datos del cliente para decisiones de negocio."
 }
 ]
 },
@@ -2102,6 +3532,39 @@
 ],
 "c": 0,
 "e": "Es código inyectado que el navegador interpreta."
+},
+{
+"q": "Una tienda deja ver el pedido de otro cliente cambiando el número en la URL. ¿Qué categoría es?",
+"o": [
+"Inyección",
+"Control de acceso roto",
+"Fallas criptográficas",
+"Registro insuficiente"
+],
+"c": 1,
+"e": "Es un IDOR: el servidor no verifica que el recurso sea del usuario de la sesión."
+},
+{
+"q": "Una aplicación usa una librería con una vulnerabilidad conocida de hace dos años. ¿Cómo se previene?",
+"o": [
+"Escondiendo la versión",
+"Inventario de dependencias y actualización con alertas automáticas (por ejemplo, Dependabot)",
+"Cambiando el puerto",
+"Con un captcha"
+],
+"c": 1,
+"e": "La categoría de componentes vulnerables o de la cadena de suministro se previene con inventario y parches."
+},
+{
+"q": "Hubo 3.000 intentos fallidos de inicio de sesión y nadie se enteró. ¿Qué categoría falla?",
+"o": [
+"Inyección",
+"Diseño inseguro",
+"Fallas de registro y alertas (monitoreo)",
+"XSS"
+],
+"c": 2,
+"e": "Sin registros ni alertas, un ataque puede durar meses sin ser visto."
 }
 ]
 },
@@ -2148,6 +3611,39 @@
 ],
 "c": 1,
 "e": "Es el principio de menor privilegio."
+},
+{
+"q": "Un desarrollador «arregla» la inyección quitando las comillas simples del texto. ¿Es suficiente?",
+"o": [
+"Sí",
+"Sí, si también quita espacios",
+"No: falla con números, otras codificaciones y contextos; la corrección es la consulta parametrizada",
+"Solo en MySQL"
+],
+"c": 2,
+"e": "Limpiar caracteres es una lista negra; separar código y datos cierra el problema de raíz."
+},
+{
+"q": "Al escribir una comilla en el buscador aparece un error 500 con texto de la base de datos. ¿Qué dos fallas revela?",
+"o": [
+"Ninguna",
+"Solo lentitud",
+"Posible inyección y exposición de errores internos al usuario",
+"Que falta HTTPS"
+],
+"c": 2,
+"e": "El error confirma que la entrada rompe la consulta y además filtra información de la tecnología."
+},
+{
+"q": "¿Qué capa reduce el daño si, aun así, hay una inyección?",
+"o": [
+"Un logo nuevo",
+"Más memoria RAM",
+"Que el usuario de la base de datos tenga solo los permisos mínimos (no administrador)",
+"Un dominio nuevo"
+],
+"c": 2,
+"e": "Mínimo privilegio: la aplicación no debería poder borrar tablas ni leer las de otros sistemas."
 }
 ]
 },
@@ -2194,6 +3690,39 @@
 ],
 "c": 1,
 "e": "Permite de nuevo los scripts en línea."
+},
+{
+"q": "Un nombre de perfil con HTML se muestra a todos los que visitan la página. ¿Qué tipo de XSS sería?",
+"o": [
+"Reflejado",
+"Almacenado",
+"Basado en DOM",
+"No es XSS"
+],
+"c": 1,
+"e": "Se guarda y le aparece a cada visitante: el más grave de los tres."
+},
+{
+"q": "¿Qué cambio en el JavaScript corrige un XSS basado en DOM que usa innerHTML?",
+"o": [
+"Usar innerHTML dos veces",
+"Minificar el código",
+"Ponerlo en otro archivo",
+"Usar textContent (o codificar la salida) para insertar texto del usuario"
+],
+"c": 3,
+"e": "textContent nunca interpreta etiquetas: el texto se muestra tal cual."
+},
+{
+"q": "Una cabecera CSP dice script-src 'self'. ¿Qué logra?",
+"o": [
+"Nada",
+"Que solo se ejecuten scripts del propio origen; bloquea scripts en línea e inyectados",
+"Cifrar la página",
+"Bloquear imágenes"
+],
+"c": 1,
+"e": "CSP es una segunda capa: no reemplaza codificar la salida, pero limita el daño."
 }
 ]
 },
@@ -2240,6 +3769,39 @@
 ],
 "c": 1,
 "e": "Nunca pongas secretos dentro de un JWT."
+},
+{
+"q": "El botón de «Administración» está oculto para usuarios normales, pero la ruta /api/admin no revisa el rol. ¿Está protegida?",
+"o": [
+"Sí",
+"Sí, si nadie conoce la ruta",
+"No: esconder la interfaz no es control de acceso; el servidor debe verificar el rol en cada petición",
+"Solo con HTTPS"
+],
+"c": 2,
+"e": "Toda decisión de permisos se toma en el servidor."
+},
+{
+"q": "Un token JWT dice \"rol\":\"admin\" y el servidor no verifica la firma. ¿Qué pasa?",
+"o": [
+"Nada",
+"Cualquiera edita el contenido y se vuelve administrador",
+"El token caduca",
+"Se cifra solo"
+],
+"c": 1,
+"e": "El contenido del JWT se lee y edita libremente; solo la firma verificada garantiza que no cambió."
+},
+{
+"q": "¿Por qué devolver 404 y no 403 cuando alguien pide la factura de otro usuario?",
+"o": [
+"Por estética",
+"Porque es más rápido",
+"No hay diferencia",
+"Para no confirmar siquiera que ese recurso existe"
+],
+"c": 3,
+"e": "Un 403 confirma la existencia y facilita enumerar recursos."
 }
 ]
 },
@@ -2286,6 +3848,39 @@
 ],
 "c": 1,
 "e": "Un buen resumen no deja adivinar entradas parecidas."
+},
+{
+"q": "Un informe dice: «las contraseñas estaban cifradas en base64». ¿Qué corriges?",
+"o": [
+"Nada",
+"Que debía ser hexadecimal",
+"Base64 no cifra: cualquiera lo revierte sin clave; deberían guardarse con Argon2id o bcrypt",
+"Que debía ser MD5"
+],
+"c": 2,
+"e": "Base64 es una codificación, no protege nada."
+},
+{
+"q": "Dos usuarios tienen la misma contraseña. Con bcrypt y sal, ¿cómo se ven sus resúmenes?",
+"o": [
+"Iguales",
+"Vacíos",
+"Iguales pero cifrados",
+"Distintos, porque cada uno tiene su sal"
+],
+"c": 3,
+"e": "La sal impide detectar contraseñas repetidas y usar tablas precalculadas."
+},
+{
+"q": "El navegador avisa que el certificado de un sitio no corresponde al dominio. ¿Qué haces?",
+"o": [
+"No continuar: puede ser un intermediario; revisa la red y el dominio",
+"Aceptar el riesgo",
+"Desactivar HTTPS",
+"Reiniciar el navegador"
+],
+"c": 0,
+"e": "El certificado es lo que garantiza que hablas con el sitio real."
 }
 ]
 },
@@ -2332,6 +3927,39 @@
 ],
 "c": 0,
 "e": "Y un equipo que se acostumbra a ignorar alertas."
+},
+{
+"q": "Una IP tiene 400 respuestas 404 en 2 minutos, todas a rutas como /admin, /backup, /.git. ¿Qué es?",
+"o": [
+"Un usuario perdido",
+"Un buscador normal",
+"Un error del servidor",
+"Alguien buscando rutas ocultas (enumeración)"
+],
+"c": 3,
+"e": "Muchos 404 seguidos a rutas sensibles desde una IP es la firma de una herramienta de enumeración."
+},
+{
+"q": "Bajas el umbral de alerta de 50 a 3 fallos de inicio de sesión. ¿Qué esperas?",
+"o": [
+"Menos alertas",
+"Nada cambia",
+"Se apaga el registro",
+"Detectas más ataques, pero también más falsos positivos (usuarios que olvidan la clave)"
+],
+"c": 3,
+"e": "Todo umbral equilibra detección y ruido."
+},
+{
+"q": "En un incidente, ¿qué haces primero con la máquina comprometida?",
+"o": [
+"Formatearla de inmediato",
+"Contenerla (aislarla de la red) y preservar la evidencia antes de limpiar",
+"Ignorarla",
+"Publicarlo en redes"
+],
+"c": 1,
+"e": "Si borras primero, pierdes la evidencia para saber cómo entraron."
 }
 ]
 },
@@ -2378,6 +4006,39 @@
 ],
 "c": 1,
 "e": "La autorización es lo que separa el hacking ético del delito."
+},
+{
+"q": "Llevas 3 semanas leyendo teoría y no has resuelto ningún laboratorio. ¿Qué ajustas?",
+"o": [
+"Seguir leyendo",
+"Comprar una certificación",
+"Cambiar la proporción: la mayor parte del tiempo, resolver laboratorios y escribir notas",
+"Dejarlo"
+],
+"c": 2,
+"e": "La habilidad se construye resolviendo y explicando, no solo leyendo."
+},
+{
+"q": "¿Qué certificación encaja primero si apenas empiezas en pentest práctico?",
+"o": [
+"OSCP",
+"CISSP",
+"eJPT",
+"BSCP"
+],
+"c": 2,
+"e": "eJPT es la entrada práctica; BSCP y OSCP vienen después."
+},
+{
+"q": "¿Qué hace más útil una nota de un laboratorio resuelto?",
+"o": [
+"Escribir con tus palabras la causa, la técnica de detección y la corrección",
+"Copiar la solución",
+"Guardar solo capturas",
+"Nada, no hace falta"
+],
+"c": 0,
+"e": "Explicar la causa y la defensa es lo que se transfiere a casos nuevos."
 }
 ]
 }
@@ -2439,6 +4100,39 @@
 ],
 "c": 0,
 "e": "Le Boterf (1994), citado por la autora para el enfoque constructivista."
+},
+{
+"q": "En Tecnología 8°, ¿qué tarea evidencia mejor la competencia y no solo el conocimiento?",
+"o": [
+"Escribir la fórmula de la ley de Ohm",
+"Definir voltaje",
+"Copiar un circuito del tablero",
+"Calcular la resistencia para un LED con una batería de 9 V, montarlo y explicar la elección"
+],
+"c": 3,
+"e": "Saber hacer en contexto: usa el conocimiento para resolver un problema real y justifica."
+},
+{
+"q": "Un estudiante sabe hacer un promedio en hoja de cálculo, pero no sabe cuándo conviene la mediana. ¿Qué conocimiento le falta?",
+"o": [
+"Declarativo",
+"Procedimental",
+"Ninguno",
+"Condicional"
+],
+"c": 3,
+"e": "El condicional responde cuándo, dónde y por qué usar lo que sabe."
+},
+{
+"q": "«Trabaja en equipo y argumenta sus decisiones» en Tecnología, Ética e Investigación. ¿Qué tipo de competencia es?",
+"o": [
+"Específica",
+"Solo básica",
+"Genérica",
+"Laboral"
+],
+"c": 2,
+"e": "Es común a varias áreas: genérica."
 }
 ]
 },
@@ -2495,6 +4189,39 @@
 ],
 "c": 1,
 "e": "Es la capacidad de decidir y crear ante lo nuevo."
+},
+{
+"q": "Evalúas el proyecto de Arduino solo con la entrega final, sin observar el proceso. ¿Qué vértice del modelo falta?",
+"o": [
+"Cognición",
+"Observación",
+"Integración",
+"Ninguno"
+],
+"c": 1,
+"e": "Sin observación, la evaluación solo mira el final y no el desempeño."
+},
+{
+"q": "La nota del boletín es Alto, pero el estudiante no logra montar un circuito solo. ¿Qué propósito cumplió la nota y qué no demuestra?",
+"o": [
+"Certificar; nada",
+"Aprender; todo",
+"Ninguno",
+"Acreditar; no demuestra que sea competente"
+],
+"c": 3,
+"e": "Acreditado no equivale a competente: la nota debe revisarse frente a las evidencias."
+},
+{
+"q": "¿En qué nivel de Miller queda un estudiante que explica en un examen cómo programaría un sensor, pero nunca lo hizo?",
+"o": [
+"Hace",
+"Demuestra cómo",
+"Ninguno",
+"Sabe cómo"
+],
+"c": 3,
+"e": "Un examen escrito llega a «sabe» y «sabe cómo»; la competencia se ve en «demuestra cómo» y «hace»."
 }
 ]
 },
@@ -2551,6 +4278,39 @@
 ],
 "c": 1,
 "e": "Confunde protagonismo del estudiante con dejarlo solo."
+},
+{
+"q": "¿Cuál enunciado está mejor redactado como unidad de competencia?",
+"o": [
+"Aprender Arduino",
+"Conocer los sensores",
+"Ver videos de electrónica",
+"Programa un sistema de alerta con Arduino y un sensor que responda a una necesidad del colegio, justificando sus decisiones"
+],
+"c": 3,
+"e": "Tiene verbo en tercera persona, objeto y condición de contexto y criterio."
+},
+{
+"q": "Entregas el reto final el primer día y dejas que cada grupo se las arregle. ¿Cómo lo llama la autora?",
+"o": [
+"Autonomía",
+"Aprendizaje por proyectos",
+"Desasistencia",
+"Evaluación formativa"
+],
+"c": 2,
+"e": "La autonomía se construye con un recorrido de apoyo que se retira poco a poco."
+},
+{
+"q": "«Repite el circuito exacto que hicimos en clase». ¿Por qué no sirve como producto integrador?",
+"o": [
+"Sí sirve",
+"No es inédita ni abierta: solo reproduce lo visto",
+"Porque es muy difícil",
+"Porque es en grupo"
+],
+"c": 1,
+"e": "El producto integrador exige transferir a una situación nueva."
 }
 ]
 },
@@ -2607,6 +4367,39 @@
 ],
 "c": 2,
 "e": "Plantea estrategias e hipótesis."
+},
+{
+"q": "Al calificar el proyecto de Arduino miras solo si el circuito funciona. ¿Qué tipos de evidencia dejas por fuera?",
+"o": [
+"Conocimiento, desempeño y actitud",
+"Ninguno",
+"Solo el producto",
+"Solo la actitud"
+],
+"c": 0,
+"e": "El juicio se apoya en varias fuentes y tipos de evidencia, no en una sola."
+},
+{
+"q": "«Propone una mejora al prototipo según los datos de la prueba». ¿Qué nivel de evidencia de conocimiento es?",
+"o": [
+"Interpretativo",
+"Argumentativo",
+"Propositivo",
+"Ninguno"
+],
+"c": 2,
+"e": "Plantear soluciones o alternativas es el nivel propositivo."
+},
+{
+"q": "Tu rúbrica tiene 12 criterios con el mismo peso. ¿Qué recomienda la autora?",
+"o": [
+"Pocos criterios, jerarquizados en prioritarios y complementarios",
+"Agregar más",
+"Promediarlos",
+"Quitar la rúbrica"
+],
+"c": 0,
+"e": "Los prioritarios determinan el éxito y los complementarios la excelencia."
 }
 ]
 },
@@ -2663,6 +4456,39 @@
 ],
 "c": 1,
 "e": "El Decreto 1290 le da esa facultad a cada institución."
+},
+{
+"q": "Un estudiante tiene Alto en dos criterios complementarios y Bajo en el prioritario, sin ningún avance evidenciado. ¿Cuál es el juicio?",
+"o": [
+"Aún no competente: el prioritario determina el éxito",
+"Competente por promedio",
+"Competente para todo",
+"Superior"
+],
+"c": 0,
+"e": "Los criterios no se compensan: fallar el prioritario impide el juicio de competente."
+},
+{
+"q": "Bajo en el prioritario, pero con un avance parcial documentado (por ejemplo, el código funciona y falta el montaje). ¿Qué juicio cabe?",
+"o": [
+"Incompetente",
+"Competente",
+"No se puede juzgar",
+"Competente para (una parte)"
+],
+"c": 3,
+"e": "«Competente para» reconoce lo logrado y señala lo que falta."
+},
+{
+"q": "¿Por qué el promedio aritmético no sirve para el juicio de competencia?",
+"o": [
+"Porque la competencia es integración, no suma, y los criterios están jerarquizados",
+"Porque es difícil de calcular",
+"Porque lo prohíbe el colegio",
+"Sí sirve"
+],
+"c": 0,
+"e": "Promediar trata todos los criterios como intercambiables."
 }
 ]
 }

@@ -143,6 +143,23 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
 <p class="retro" id="jr" aria-live="polite"></p>
 <div class="medidores"><div class="medidor"><span>Racha</span><b id="jracha">0</b></div><div class="medidor"><span>Aciertos</span><b id="jok">0</b></div></div>
 </section>
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>En tu Debian corre <code>ip link</code> (capa 2), <code>ip addr</code> (capa 3) y <code>ss -tuln</code> (capa 4). Anota qué ves en cada una.</li><li>Para cada comando, escribe en una frase a qué capa pertenece y por qué.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="ip-y-subredes.html">Direcciones IP, subredes y CIDR</a></nav>
 <footer>Material de estudio personal. Practica solo en tu laboratorio propio o en plataformas que lo autorizan; entrar sin permiso a un sistema ajeno es delito (Ley 1273 de 2009). No es asesoría financiera.</footer>
@@ -237,7 +254,9 @@ let act=0,racha=0,oks=0;
 function nueva(){act=Math.floor(Math.random()*PR.length);$("jq").textContent=PR[act][0];$("jr").textContent=""}
 OP.forEach(o=>{const b=document.createElement("button");b.textContent=o[0];b.onclick=()=>{if(o[1]===PR[act][1]){racha++;oks++;$("jr").innerHTML=`<span class="ok">Correcto:</span> ${PR[act][0]} es capa ${o[1]}.`;setTimeout(nueva,900)}else{racha=0;$("jr").innerHTML=`<span class="mal">No.</span> Piensa qué información maneja.`}$("jracha").textContent=racha;$("jok").textContent=oks};$("jb").appendChild(b)});nueva();
 
-quiz("quiz",[{"q": "¿Qué agrega la capa de transporte?", "o": ["Direcciones MAC", "Puertos de origen y destino", "El contenido de la página"], "c": 1, "e": "Los puertos dicen a qué programa va el segmento."}, {"q": "Un router decide por dónde mandar el paquete mirando…", "o": ["La dirección IP de destino", "La cookie", "El puerto"], "c": 0, "e": "Enrutar es trabajo de la capa 3."}, {"q": "La suplantación ARP es un problema de la capa…", "o": ["7", "4", "2"], "c": 2, "e": "ARP traduce IP a MAC dentro de la red local."}, {"q": "¿Por qué crece el tamaño del mensaje al bajar de capa?", "o": ["Por la compresión", "Cada capa agrega su encabezado", "Por el cifrado"], "c": 1, "e": "Eso es la encapsulación."}]);
+quiz("quiz",[{"q": "¿Qué agrega la capa de transporte?", "o": ["Direcciones MAC", "Puertos de origen y destino", "El contenido de la página"], "c": 1, "e": "Los puertos dicen a qué programa va el segmento."}, {"q": "Un router decide por dónde mandar el paquete mirando…", "o": ["La dirección IP de destino", "La cookie", "El puerto"], "c": 0, "e": "Enrutar es trabajo de la capa 3."}, {"q": "La suplantación ARP es un problema de la capa…", "o": ["7", "4", "2"], "c": 2, "e": "ARP traduce IP a MAC dentro de la red local."}, {"q": "¿Por qué crece el tamaño del mensaje al bajar de capa?", "o": ["Por la compresión", "Cada capa agrega su encabezado", "Por el cifrado"], "c": 1, "e": "Eso es la encapsulación."}/*mejora*/,{"q": "Un equipo en tu red responde a peticiones ARP haciéndose pasar por el router. ¿En qué capa está el problema?", "o": ["Enlace (capa 2)", "Aplicación", "Transporte", "Física"], "c": 0, "e": "ARP vive en la capa de enlace; las defensas también: inspección ARP dinámica en el switch."},
+{"q": "Un firewall que solo filtra por IP y puerto, ¿puede ver una inyección SQL dentro de una petición HTTPS?", "o": ["No: la inyección está en la capa de aplicación y, además, cifrada", "Sí, siempre", "Solo si es UDP", "Solo los martes"], "c": 0, "e": "Para eso existen los WAF y, sobre todo, el código seguro: cada defensa ve solo sus capas."},
+{"q": "Envías 20 bytes de mensaje y en el cable viajan 74 bytes. ¿Qué ocupa el resto?", "o": ["Basura", "El cifrado", "Un error", "Los encabezados de cada capa (TCP, IP, Ethernet)"], "c": 3, "e": "Cada capa añade su sobre. En mensajes pequeños los encabezados pesan más que los datos."}/*fin-mejora*/]);
 })();
 </script>
 </body>

@@ -152,6 +152,23 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
   </ul>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Anota el capital de tu cuenta de práctica (paper) y fija tu riesgo por operación: 1 %.</li><li>Elige tres acciones o ETF que sigas. En el gráfico diario marca dónde pondrías el stop: por debajo del último mínimo importante.</li><li>Calcula a mano cuántas acciones comprarías en cada caso y cuánto dinero quedaría invertido. Compruébalo con la calculadora de arriba.</li><li>Regístralo en tu diario: activo, entrada, stop, riesgo en dinero (1 R) y número de acciones.</li><li>Control: si alguna posición supera el 25 % de tu capital, el stop está muy cerca. ¿Tiene sentido ese stop en el gráfico?</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="stops-atr-trailing.html">Stops por ATR y stops que suben (trailing)</a></nav>
 <footer>Material de estudio personal con datos simulados. No es asesoría financiera.</footer>
@@ -245,7 +262,10 @@ quiz("quiz",[
 {q:"¿Qué se decide primero?",o:["El tamaño de la posición","El lugar del stop","La ganancia esperada"],c:1,e:"El stop sale del análisis del gráfico; el tamaño se calcula después."},
 {q:"¿Por qué conviene arriesgar un porcentaje pequeño en cada operación?",o:["Para ganar más rápido","Para sobrevivir a las rachas perdedoras normales","Porque el bróker lo exige"],c:1,e:"Con riesgo pequeño, una racha de pérdidas no destruye el capital y la estrategia tiene tiempo de funcionar."},
 {q:"Tu operación va perdiendo y se acerca al stop. ¿Qué haces?",o:["Mueves el stop más lejos","Respetas el stop","Compras más para promediar"],c:1,e:"Mover el stop cambia el riesgo que calculaste. El stop es la decisión que tomaste con la cabeza fría."}
-]);
+/*mejora*/,{"q": "Capital US$ 15.000, riesgo 0,5 %, entrada 80 y stop 76. ¿Cuántas acciones compras?", "o": ["37", "18", "187", "19"], "c": 1, "e": "Puedes perder 75 (15.000 × 0,5 %). Cada acción arriesga 4 (80 − 76). 75 ÷ 4 = 18,75: se redondea hacia abajo, 18, para no pasarte del riesgo."},
+{"q": "Tu capital bajó de US$ 10.000 a US$ 8.000 y sigues arriesgando el 1 %. ¿Cuánto puedes perder en la próxima operación?", "o": ["US$ 100, como antes", "US$ 120, para recuperar", "US$ 80", "Nada hasta recuperar"], "c": 2, "e": "El porcentaje se aplica al capital actual: así las posiciones se achican solas en las rachas malas."},
+{"q": "Tienes tres posiciones abiertas que arriesgan 1,5 % cada una y tu tope de riesgo total es 5 %. ¿Abres una cuarta igual?", "o": ["Sí, cada una está bien", "Sí, si la señal es muy buena", "Solo si mueves los stops más lejos", "No: sumarías 6 %, por encima del tope"], "c": 3, "e": "3 × 1,5 % = 4,5 %; con otra llegarías a 6 %. El tope cuenta todas las posiciones juntas."},
+{"q": "Compraste 50 acciones a 50 con stop en 48, pero la acción abre en 45 por una mala noticia. ¿Cuánto pierdes aproximadamente?", "o": ["US$ 100 (1 R)", "US$ 50", "Nada, el stop te protege", "US$ 250 (2,5 R)"], "c": 3, "e": "El stop se ejecuta al primer precio disponible, 45: pierdes 5 por acción × 50 = 250. El stop limita la pérdida casi siempre, no siempre."}/*fin-mejora*/]);
 })();
 </script>
 </body>

@@ -150,6 +150,23 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
   <p class="aviso">Error común: dejar una orden de compra «hasta cancelar» que se ejecuta semanas después, cuando ya no la querías.</p>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>En tu cuenta de práctica (paper) pon una compra límite por debajo del precio actual de un ETF y mira cómo aparece en las órdenes abiertas.</li><li>Pon también un stop de venta por debajo del precio y revisa qué vigencia le asignó la plataforma (día o hasta cancelar).</li><li>Cancela ambas. Luego revisa: ¿tienes órdenes vivas olvidadas en tu cuenta real o de práctica?</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="instrumentos.html">Acciones, ETFs y derivados</a></nav>
 <footer>Material de estudio personal con datos simulados. No es asesoría financiera.</footer>
@@ -257,7 +274,9 @@ quiz("quiz",[
 {q:"Tienes un stop de venta en 97 y la acción abre en 92 por una mala noticia. ¿Qué pasa?",o:["Vendes a 97","Vendes cerca de 92","La orden se cancela"],c:1,e:"El stop se activa y se convierte en orden a mercado: se ejecuta al primer precio disponible, que es cerca de 92."},
 {q:"¿Cuál es el riesgo de un stop límite en una caída brusca?",o:["Que se ejecute demasiado barato","Que no se ejecute y sigas adentro","Que cobre doble comisión"],c:1,e:"Si el precio salta por debajo de tu límite, la orden queda esperando y no te saca."},
 {q:"Quieres comprar solo si el precio baja a 95. ¿Qué orden pones?",o:["Límite de compra en 95","Stop de compra en 95","Mercado"],c:0,e:"La orden límite de compra se ejecuta a 95 o más barato. El stop de compra es para niveles por encima del precio actual."}
-]);
+/*mejora*/,{"q": "Tienes acciones que cotizan en 110 y quieres vender automáticamente si llegan a 120. ¿Qué orden pones?", "o": ["Stop de venta en 120", "Mercado", "Stop de compra en 120", "Límite de venta en 120"], "c": 3, "e": "Vender por encima del precio actual, a tu precio o mejor, es una orden límite de venta."},
+{"q": "Una acción cotiza en 100 y quieres comprar solo si rompe 105. ¿Qué orden usas?", "o": ["Límite de compra en 105", "Stop de compra en 105", "Límite de venta en 105", "Mercado ahora"], "c": 1, "e": "El stop de compra por encima se activa cuando el precio confirma la subida."},
+{"q": "Tienes un stop límite de venta: stop 97 y límite 96,5. La acción abre en 92. ¿Qué pasa?", "o": ["Vendes en 97", "Vendes en 92", "No se vende y sigues adentro mientras cae", "Vendes en 96,5"], "c": 2, "e": "El stop se activa, pero la orden límite pide 96,5 o más y el precio está en 92: no hay ejecución."}/*fin-mejora*/]);
 })();
 </script>
 </body>

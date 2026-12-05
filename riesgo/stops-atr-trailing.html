@@ -137,6 +137,26 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
   <p class="clave">El stop inicial limita la pérdida. El stop móvil limita cuánto de la ganancia devuelves.</p>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec" aria-labelledby="mj-ej"><h2 id="mj-ej">Ejemplo resuelto, paso a paso</h2>
+<p>Compras a <strong>100</strong>. El ATR es <strong>2</strong> y usas un stop móvil a <strong>3 ATR</strong> (6 puntos) del máximo alcanzado, actualizado al cierre.</p><table><tr><th>Día</th><th>Máximo del día</th><th>Máximo desde la entrada</th><th>Stop (máximo − 6)</th><th>Cierre</th></tr><tr><td>1</td><td>101</td><td>101</td><td>94 inicial, luego 95</td><td>100,5</td></tr><tr><td>2</td><td>104</td><td>104</td><td>98</td><td>103</td></tr><tr><td>3</td><td>103</td><td>104</td><td>98 (no baja)</td><td>101</td></tr><tr><td>4</td><td>108</td><td>108</td><td>102</td><td>107</td></tr><tr><td>5</td><td>107</td><td>108</td><td>102</td><td>101,5 → sales</td></tr></table><ol class='mj-pasos'><li>Stop inicial: 100 − 6 = 94. Arriesgas 6 por acción: eso es 1 R.</li><li>Cada cierre se recalcula con el máximo alcanzado: sube cuando hay máximos nuevos y se queda quieto cuando no.</li><li>El día 5 el cierre (101,5) queda por debajo del stop (102): sales cerca de 102.</li></ol><p class='mj-res'>Resultado: +2 por acción, es decir +0,33 R. Sin stop móvil habrías visto subir a 108 y volver a 101,5; el stop aseguró parte de la ganancia.</p>
+</section>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Abre en tu plataforma (TradingView o la del bróker) el gráfico diario de un activo que sigas y agrega el indicador ATR de 14 periodos.</li><li>Con el último cierre, calcula dónde irían un stop a 2 ATR, uno a 3 ATR y uno fijo de 5 %.</li><li>Mira los últimos 20 días: ¿cuál de los tres te habría sacado solo por ruido?</li><li>Anota en tu diario qué múltiplo de ATR vas a usar por defecto y por qué.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="multiplos-r.html">Múltiplos R y expectativa matemática</a></nav>
 <footer>Material de estudio personal con datos simulados. No es asesoría financiera.</footer>
@@ -231,7 +251,10 @@ quiz("quiz",[
 {q:"¿Qué ventaja tiene un stop por ATR frente a uno fijo en porcentaje?",o:["Se adapta a qué tan nervioso es el activo","Nunca se activa","Garantiza ganancia"],c:0,e:"El ATR mide el movimiento normal, así que el stop queda más lejos en activos nerviosos y más cerca en tranquilos."},
 {q:"El precio subió de 100 a 120 y luego bajó a 115. ¿Qué hace un stop móvil?",o:["Baja con el precio","Se queda donde estaba cuando el precio llegó a 120","Desaparece"],c:1,e:"El stop móvil solo sube. Cuando el precio retrocede, se queda quieto."},
 {q:"¿Cuál es el riesgo de un stop demasiado cerca?",o:["Que el ruido normal te saque antes de que la idea funcione","Que pierdas demasiado","Que no se ejecute nunca"],c:0,e:"Una corrección normal lo toca, aunque la tendencia siga intacta."}
-]);
+/*mejora*/,{"q": "Compras a 60 y el ATR es 2,5. ¿Dónde va un stop a 2 ATR?", "o": ["57,5", "50", "58", "55"], "c": 3, "e": "2 × 2,5 = 5 por debajo de la entrada: 60 − 5 = 55."},
+{"q": "Usas un stop móvil a 3 ATR del máximo. El máximo alcanzado es 130 y el ATR es 4. El precio retrocede a 125. ¿Dónde queda el stop?", "o": ["113", "121", "118", "125"], "c": 2, "e": "130 − 3 × 4 = 118. Un retroceso no lo baja: el stop móvil solo se mueve a tu favor."},
+{"q": "Dos acciones valen 50. La A tiene ATR de 1 y la B de 4. Con un stop fijo de 5 % (2,5), ¿cuál es más probable que te saque por ruido normal?", "o": ["La A", "Las dos por igual", "La B", "Ninguna"], "c": 2, "e": "El stop de 2,5 es más de dos ATR para A, pero apenas 0,6 ATR para B: cualquier movimiento normal de B lo toca."},
+{"q": "¿Cuándo conviene actualizar un stop móvil por ATR?", "o": ["Con cada movimiento del precio", "Solo cuando pierdes", "Una vez al mes", "Al cierre del día"], "c": 3, "e": "Actualizarlo al cierre evita reaccionar al ruido de dentro del día."}/*fin-mejora*/]);
 })();
 </script>
 </body>

@@ -140,6 +140,26 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
   <p class="clave">Con expectativa positiva casi todas las vidas terminan arriba, pero el camino es muy distinto. Veinte operaciones no prueban nada; cien empiezan a decir algo.</p>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec" aria-labelledby="mj-ej"><h2 id="mj-ej">Ejemplo resuelto, paso a paso</h2>
+<p>Estas son tus últimas 10 operaciones, ya convertidas a R: <strong>+2, −1, −1, +3, −1, +1,5, −1, −1, +2, −1</strong>.</p><ol class='mj-pasos'><li>Aciertos: 4 de 10, es decir 40 %. Fallos: 60 %.</li><li>Ganancia media: (2 + 3 + 1,5 + 2) ÷ 4 = 2,125 R. Pérdida media: 1 R.</li><li>Expectativa: 0,4 × 2,125 − 0,6 × 1 = 0,85 − 0,6 = <strong>+0,25 R</strong> por operación.</li><li>Comprobación: la suma de todo es 8,5 − 6 = 2,5 R en 10 operaciones, 0,25 R cada una.</li></ol><p class='mj-res'>Diez operaciones son pocas para confiar en ese número (recuerda las veinte vidas posibles). Con 100 ya empieza a decir algo.</p>
+</section>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Toma tus últimas 20 operaciones de práctica, o las de un backtest de tus bots.</li><li>Convierte cada resultado a R: resultado en dinero ÷ lo que arriesgabas en esa operación.</li><li>Calcula el porcentaje de aciertos, la ganancia media, la pérdida media y la expectativa.</li><li>Pon esos números en el simulador de arriba y mira las veinte vidas posibles. Anota la peor.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="rachas-y-drawdown.html">Rachas perdedoras y caída máxima</a></nav>
 <footer>Material de estudio personal con datos simulados. No es asesoría financiera.</footer>
@@ -237,7 +257,10 @@ quiz("quiz",[
 {q:"Aciertas 30 %, ganas 3 R cuando aciertas y pierdes 1 R cuando fallas. ¿La estrategia gana a la larga?",o:["Sí: 0,3 × 3 − 0,7 × 1 = +0,2 R","No, porque pierde más veces de las que gana","Empata"],c:0,e:"La expectativa es positiva aunque falle 7 de cada 10."},
 {q:"Con ganancias de 1 R y pérdidas de 1 R, ¿qué porcentaje de aciertos necesitas para empatar, sin costos?",o:["33 %","50 %","66 %"],c:1,e:"1 ÷ (1 + 1) = 50 %. Con costos necesitas un poco más."},
 {q:"Una estrategia con expectativa positiva tuvo 15 operaciones malas. ¿Qué concluyes?",o:["Que no sirve","Que 15 operaciones son muy pocas para juzgarla","Que hay que duplicar el tamaño"],c:1,e:"Con pocas operaciones la suerte domina. Hacen falta muchas para separar la estrategia del azar."}
-]);
+/*mejora*/,{"q": "Una estrategia acierta el 40 %, gana 1,5 R de media y pierde 1 R. ¿Cuál es su expectativa por operación?", "o": ["0 R: empata (y con costos pierde)", "+0,6 R", "+0,4 R", "−0,6 R"], "c": 0, "e": "0,4 × 1,5 − 0,6 × 1 = 0,6 − 0,6 = 0. Sin ventaja, las comisiones y el deslizamiento la vuelven perdedora."},
+{"q": "Tu expectativa es +0,3 R, arriesgas US$ 100 por operación y haces 50 operaciones al año. ¿Cuánto esperas ganar en el año?", "o": ["US$ 300", "US$ 1.500", "US$ 5.000", "US$ 30"], "c": 1, "e": "0,3 R × 100 = 30 por operación en promedio; × 50 operaciones = 1.500, con mucha variación de un año a otro."},
+{"q": "Si ganas 2 R cuando aciertas y pierdes 1 R cuando fallas, ¿qué porcentaje de aciertos necesitas para empatar?", "o": ["50 %", "Cerca del 33 %", "25 %", "66 %"], "c": 1, "e": "Empatar es 2 × p = 1 × (1 − p): p = 1/3, un poco más del 33 %."},
+{"q": "Arriesgaste US$ 200 y la operación terminó perdiendo US$ 300. ¿Qué te dice ese −1,5 R?", "o": ["Que la estrategia es mala", "Que el R estaba mal calculado siempre", "Que algo hizo que el stop no limitara la pérdida: hueco, deslizamiento o un stop movido", "Nada, es normal en todas las operaciones"], "c": 2, "e": "Las pérdidas mayores a 1 R son la señal para revisar la ejecución en tu diario."}/*fin-mejora*/]);
 })();
 </script>
 </body>

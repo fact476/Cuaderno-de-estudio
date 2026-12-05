@@ -153,6 +153,23 @@ openssl s_client -connect example.com:443 -servername example.com &lt;/dev/null 
 # resumen SHA-256 de un archivo (así se verifica la imagen de Kali)
 sha256sum kali-linux-*.7z</code></pre>
 <p>Para tu propio servidor, analizadores públicos de TLS califican la configuración; úsalos solo con dominios tuyos.</p></div>
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Haz el laboratorio 11: revisa la cadena de certificados de un sitio público con openssl.</li><li>Verifica con sha256sum un archivo que hayas descargado y compáralo con el publicado.</li><li>En Python, genera un hash con bcrypt de una contraseña de prueba y comprueba que verifica bien.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="deteccion-y-registros.html">Detección y respuesta: leer los registros</a></nav>
 <footer>Material de estudio personal. Practica solo en tu laboratorio propio o en plataformas que lo autorizan; entrar sin permiso a un sistema ajeno es delito (Ley 1273 de 2009). No es asesoría financiera.</footer>
@@ -247,7 +264,9 @@ const TL=[["Client Hello","El navegador propone versiones y algoritmos, y manda 
 let tk=0;function tl(){$("tfl").innerHTML=TL.map((t,i)=>(i?'<span class="f">→</span>':"")+`<span class="n${i===tk?" on":""}">${t[0]}</span>`).join("");$("tt").textContent=TL[tk][1]}
 $("tn").onclick=()=>{tk=(tk+1)%TL.length;tl()};tl();
 
-quiz("quiz",[{"q": "Una contraseña guardada en base64 está…", "o": ["Cifrada", "Codificada: cualquiera la revierte", "Resumida"], "c": 1, "e": "Base64 solo cambia la representación."}, {"q": "¿Por qué se usa bcrypt o Argon2id para contraseñas y no SHA-256?", "o": ["Porque son más cortos", "Porque son lentos a propósito y llevan sal", "Porque son más nuevos"], "c": 1, "e": "Cada intento del atacante sale caro."}, {"q": "¿Qué prueba el certificado en TLS?", "o": ["Que el sitio es seguro en todo", "Que el servidor controla el dominio al que te conectas", "Que no tiene virus"], "c": 1, "e": "Un sitio malicioso también puede tener certificado de su propio dominio."}, {"q": "Cambias una letra del texto y el SHA-256 cambia en unos 128 bits. Eso es…", "o": ["Un error", "El efecto avalancha", "Compresión"], "c": 1, "e": "Un buen resumen no deja adivinar entradas parecidas."}]);
+quiz("quiz",[{"q": "Una contraseña guardada en base64 está…", "o": ["Cifrada", "Codificada: cualquiera la revierte", "Resumida"], "c": 1, "e": "Base64 solo cambia la representación."}, {"q": "¿Por qué se usa bcrypt o Argon2id para contraseñas y no SHA-256?", "o": ["Porque son más cortos", "Porque son lentos a propósito y llevan sal", "Porque son más nuevos"], "c": 1, "e": "Cada intento del atacante sale caro."}, {"q": "¿Qué prueba el certificado en TLS?", "o": ["Que el sitio es seguro en todo", "Que el servidor controla el dominio al que te conectas", "Que no tiene virus"], "c": 1, "e": "Un sitio malicioso también puede tener certificado de su propio dominio."}, {"q": "Cambias una letra del texto y el SHA-256 cambia en unos 128 bits. Eso es…", "o": ["Un error", "El efecto avalancha", "Compresión"], "c": 1, "e": "Un buen resumen no deja adivinar entradas parecidas."}/*mejora*/,{"q": "Un informe dice: «las contraseñas estaban cifradas en base64». ¿Qué corriges?", "o": ["Nada", "Que debía ser hexadecimal", "Base64 no cifra: cualquiera lo revierte sin clave; deberían guardarse con Argon2id o bcrypt", "Que debía ser MD5"], "c": 2, "e": "Base64 es una codificación, no protege nada."},
+{"q": "Dos usuarios tienen la misma contraseña. Con bcrypt y sal, ¿cómo se ven sus resúmenes?", "o": ["Iguales", "Vacíos", "Iguales pero cifrados", "Distintos, porque cada uno tiene su sal"], "c": 3, "e": "La sal impide detectar contraseñas repetidas y usar tablas precalculadas."},
+{"q": "El navegador avisa que el certificado de un sitio no corresponde al dominio. ¿Qué haces?", "o": ["No continuar: puede ser un intermediario; revisa la red y el dominio", "Aceptar el riesgo", "Desactivar HTTPS", "Reiniciar el navegador"], "c": 0, "e": "El certificado es lo que garantiza que hablas con el sitio real."}/*fin-mejora*/]);
 })();
 </script>
 </body>

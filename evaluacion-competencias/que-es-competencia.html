@@ -167,6 +167,23 @@ textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--hoja);b
 <div class="medidores"><div class="medidor"><span>Aciertos al primer intento</span><b id="c-trad">0</b></div></div>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Toma una evaluación tuya reciente y clasifica cada pregunta en declarativo, procedimental o condicional.</li><li>Si más de la mitad es declarativo, reescribe dos preguntas como casos donde el estudiante deba decidir.</li><li>Anota en tu bitácora qué cambió en las respuestas de los estudiantes.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 
 <section class="leccion" aria-labelledby="fuentes"><h2 id="fuentes">Para citar</h2><p class="fuente">Fuentes: Ruiz Iglesias, M. (2005), «Enfoque metodológico para la formación de competencias desde el ámbito educativo», <em>Enunciación</em>, Universidad Distrital; Ruiz Iglesias, M. (2008), «La evaluación de competencias»; Ruiz Iglesias, M. (s.f.), «La evaluación basada en competencias»; Ruiz Iglesias, M. (2010), <em>Enseñar en términos de competencias</em>, Trillas.</p></section>
@@ -282,7 +299,9 @@ quiz("quiz",[
  {q:"Un estudiante sabe hacer una regla de tres, pero la usa en un problema que no es proporcional. ¿Qué conocimiento le falta?",o:["Declarativo","Procedimental","Condicional"],c:2,e:"Le falta saber cuándo conviene esa estrategia."},
  {q:"¿Qué enfoque evalúa con «competente / no competente» a partir de conductas observables?",o:["Conductista","Constructivista","Ecléctico"],c:0,e:"Es la lógica binaria del enfoque conductista."},
  {q:"¿En qué enfoque se ubica la propuesta de la autora?",o:["Funcional puro","Ecléctico de base constructivista","Conductista"],c:1,e:"Integra resultado, destreza y actuación en contexto."},
- {q:"¿Qué autor aporta la idea de que la persona competente dirige y controla su adaptación a las situaciones?",o:["Le Boterf","Miller","Bustamante"],c:0,e:"Le Boterf (1994), citado por la autora para el enfoque constructivista."}]);
+ {q:"¿Qué autor aporta la idea de que la persona competente dirige y controla su adaptación a las situaciones?",o:["Le Boterf","Miller","Bustamante"],c:0,e:"Le Boterf (1994), citado por la autora para el enfoque constructivista."}/*mejora*/,{"q": "En Tecnología 8°, ¿qué tarea evidencia mejor la competencia y no solo el conocimiento?", "o": ["Escribir la fórmula de la ley de Ohm", "Definir voltaje", "Copiar un circuito del tablero", "Calcular la resistencia para un LED con una batería de 9 V, montarlo y explicar la elección"], "c": 3, "e": "Saber hacer en contexto: usa el conocimiento para resolver un problema real y justifica."},
+{"q": "Un estudiante sabe hacer un promedio en hoja de cálculo, pero no sabe cuándo conviene la mediana. ¿Qué conocimiento le falta?", "o": ["Declarativo", "Procedimental", "Ninguno", "Condicional"], "c": 3, "e": "El condicional responde cuándo, dónde y por qué usar lo que sabe."},
+{"q": "«Trabaja en equipo y argumenta sus decisiones» en Tecnología, Ética e Investigación. ¿Qué tipo de competencia es?", "o": ["Específica", "Solo básica", "Genérica", "Laboral"], "c": 2, "e": "Es común a varias áreas: genérica."}/*fin-mejora*/]);
 
 })();
 </script>

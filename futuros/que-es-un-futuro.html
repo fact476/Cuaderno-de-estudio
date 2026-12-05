@@ -326,7 +326,24 @@ footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--regla);color:
   </section>
 
   <!-- 6 -->
-  <section class="leccion" id="repaso" aria-labelledby="h6">
+  <!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Busca en la página de CME Group la ficha del «Micro E-mini S&P 500» y anota: tamaño del contrato, tick mínimo y meses de vencimiento. Compáralo con lo que viste aquí.</li><li>En tu plataforma de práctica, abre el gráfico del contrato activo y fíjate en su símbolo y su fecha de vencimiento.</li><li>Escribe con tus palabras un ejemplo de cobertura de algo que conozcas (un cultivo, una compra en dólares) y uno de especulación.</li></ol>
+</section>
+<!--mejora-fin-->
+<section class="leccion" id="repaso" aria-labelledby="h6">
     <div class="leccion-cab"><span class="leccion-num" aria-hidden="true">6</span><h2 id="h6">Repaso</h2></div>
     <div class="texto"><p>Cinco preguntas para comprobar lo que quedó. Cada respuesta trae su explicación.</p></div>
     <div class="casos" id="preguntas"></div>
@@ -630,7 +647,9 @@ footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--regla);color:
     { p: "¿Qué es el margen inicial?", o: ["El precio total del contrato", "Un depósito de garantía", "La comisión del bróker"], a: 1, e: "Es una garantía para cubrir pérdidas diarias. No es lo que cuesta el contrato." },
     { p: "Cada punto vale 5 USD y el índice cae 40 puntos en un día. ¿Qué pasa con la cuenta del vendedor?", o: ["Recibe 200 USD", "Paga 200 USD", "Recibe 40 USD"], a: 0, e: "El vendedor gana cuando el precio baja: 40 × 5 = 200 USD que pasan del comprador al vendedor." },
     { p: "¿Por qué casi nadie recibe el producto físico de un futuro?", o: ["Porque está prohibido", "Porque cierran la posición antes del vencimiento", "Porque la bolsa se queda con el producto"], a: 1, e: "Como los contratos son estándar, se pueden vender en cualquier momento. La mayoría sale antes y se queda con la diferencia en dinero." }
-  ];
+  /*mejora*/,{"p": "La caficultora pactó vender 1.000 kilos a 10 USD el kilo. En junio el mercado paga 12 USD. ¿Cuánto recibe con el contrato?", "o": ["12.000 USD", "2.000 USD", "Nada, el contrato se cancela", "10.000 USD"], "a": 3, "e": "Recibe lo pactado, 10.000. Dejó de ganar 2.000 frente al mercado, pero se quitó la incertidumbre desde febrero."},
+{"p": "Un vendedor (corto) de un futuro de índice, a 5 USD por punto, entra a 5.000 y el índice cierra el día en 5.030. ¿Qué pasa en la liquidación diaria?", "o": ["Recibe 150 USD", "Paga 150 USD", "Paga 30 USD", "No pasa nada hasta el vencimiento"], "a": 1, "e": "El precio subió 30 puntos en su contra: 30 × 5 = 150 salen de su cuenta y van a la del comprador ese mismo día."},
+{"p": "Compraste un futuro y quieres salir antes del vencimiento. ¿Qué haces?", "o": ["Esperar al vencimiento: no hay otra forma", "Pedirle a la cámara que lo anule", "Vender un contrato igual: la operación contraria cierra la posición", "Comprar otro contrato"], "a": 2, "e": "Como todos los contratos son idénticos, vender uno igual deja tu posición en cero."}/*fin-mejora*/];
   if(window.CUADERNO)CUADERNO.preguntas(PREGUNTAS);
   tarjetas("#preguntas", PREGUNTAS, "#preg-puntaje", "Aciertos");
   $("#preg-reiniciar").addEventListener("click", function () { tarjetas("#preguntas", PREGUNTAS, "#preg-puntaje", "Aciertos"); });

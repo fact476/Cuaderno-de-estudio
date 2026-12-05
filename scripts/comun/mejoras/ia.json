@@ -1,0 +1,158 @@
+{
+ "ia/la-neurona.html": {
+  "preguntas": [
+   {
+    "q": "Pesos: plata 3, amigo 2, lluvia −2. Umbral 2,5. Este sábado no tienes plata, sí va un amigo y no llueve. ¿Qué decide la neurona?",
+    "o": [
+     "Va: la suma es 2",
+     "Va: la suma es 5",
+     "No va: la suma es −2",
+     "No va: la suma es 2 y no llega a 2,5"
+    ],
+    "c": 3,
+    "e": "0 × 3 + 1 × 2 + 0 × (−2) = 2. Como 2 < 2,5, la salida es 0."
+   },
+   {
+    "q": "Una neurona tiene umbral 2,5. Si la escribes con sesgo, ¿cuánto vale b?",
+    "o": [
+     "2,5",
+     "0",
+     "−2,5",
+     "1"
+    ],
+    "c": 2,
+    "e": "El sesgo es el umbral pasado al otro lado de la ecuación, con signo contrario."
+   },
+   {
+    "q": "Con la regla de aprendizaje del simulador, la neurona dijo «no» y Ana sí fue. Ese sábado había plata y llovía, pero no iba ningún amigo. ¿Qué cambia?",
+    "o": [
+     "Suben todos los pesos",
+     "Suben en 1 los pesos de plata y lluvia, y el umbral baja en 1",
+     "Baja el peso del amigo",
+     "Nada, porque acertó"
+    ],
+    "c": 1,
+    "e": "Solo se corrigen los pesos de los datos que estaban en 1, y el umbral se mueve para facilitar el «sí»."
+   }
+  ],
+  "ejemplo": "<p>Una neurona para decidir si hay señal de compra, con entradas de 1 o 0:</p><table><tr><th>Entrada</th><th>Hoy</th><th>Peso</th><th>Aporte</th></tr><tr><td>RSI por debajo de 30</td><td>1</td><td>2</td><td>2</td></tr><tr><td>Cruce de medias al alza</td><td>1</td><td>1,5</td><td>1,5</td></tr><tr><td>Volumen sobre su promedio</td><td>0</td><td>1</td><td>0</td></tr></table><ol class='mj-pasos'><li>Suma ponderada: 2 + 1,5 + 0 = 3,5.</li><li>Umbral: 3. Como 3,5 ≥ 3, la neurona dice «hay señal».</li><li>Con sigmoide, el margen 3,5 − 3 = 0,5 daría unos 0,62: «62 % seguro», en vez de un sí rotundo.</li></ol><p class='mj-res'>Los pesos los puso una persona. Si la neurona los aprende de datos pasados, valen las mismas advertencias de backtesting y sobreajuste.</p>",
+  "practica": "<ol class='mj-pasos'><li>Escribe en papel tu propia neurona para una decisión real (por ejemplo, abrir o no una operación) con tres entradas de sí o no, sus pesos y un umbral.</li><li>Pruébala con cinco situaciones pasadas de tu diario: ¿qué habría decidido y qué decidiste tú?</li><li>Ajusta un peso con la regla del simulador en los casos en que se equivocó y vuelve a probar.</li></ol>"
+ },
+ "ia/redes-neuronales.html": {
+  "practica": "<ol class='mj-pasos'><li>Entra a TensorFlow Playground (playground.tensorflow.org), el laboratorio de Google que inspira este tema.</li><li>Elige el conjunto de datos en espiral y busca la red más pequeña que lo resuelva: anota capas, neuronas, activación y épocas.</li><li>Repite con la tasa de aprendizaje muy alta y muy baja, y escribe en una frase qué pasó en cada caso.</li></ol>"
+ },
+ "ia/regresion-clasificacion.html": {
+  "preguntas": [
+   {
+    "q": "Quieres un modelo que diga si mañana será un día de volatilidad alta o normal. ¿Qué tipo de problema es?",
+    "o": [
+     "Regresión",
+     "Ninguno",
+     "Clasificación",
+     "Las dos a la vez"
+    ],
+    "c": 2,
+    "e": "La respuesta es una categoría (alta o normal), aunque detrás haya números."
+   },
+   {
+    "q": "Tienes datos de 2018 a 2025. ¿Cuál es la forma correcta de separar entrenamiento y prueba?",
+    "o": [
+     "Entrenar con 2018–2023 y probar con 2024–2025",
+     "Elegir días al azar para la prueba",
+     "Entrenar con 2024–2025 y probar con 2018–2023",
+     "Usar todo para entrenar y probar"
+    ],
+    "c": 0,
+    "e": "En series de tiempo se entrena con el pasado y se prueba con lo que vino después; si no, el modelo ve el futuro."
+   },
+   {
+    "q": "La recta ajustada dice: rango de mañana = 0,5 + 0,6 × rango de hoy (en %). Hoy el rango fue 2 %. ¿Qué estima para mañana?",
+    "o": [
+     "1,2 %",
+     "1,7 %",
+     "2,6 %",
+     "0,5 %"
+    ],
+    "c": 1,
+    "e": "0,5 + 0,6 × 2 = 1,7 %. Un día movido anuncia otro algo menos movido."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Con pandas y yfinance descarga dos años de un ETF del S&P 500 y calcula el rango diario en porcentaje: (máximo − mínimo) ÷ cierre.</li><li>Haz la dispersión del rango de hoy contra el de mañana y ajusta una recta con <code>numpy.polyfit</code>. Calcula el R².</li><li>Repite cambiando la dirección del precio (sube o baja mañana) como objetivo y compara con la tasa base. ¿Cuál de las dos preguntas tiene más señal?</li></ol>"
+ },
+ "ia/limites-de-la-prediccion.html": {
+  "preguntas": [
+   {
+    "q": "Tu modelo acierta el 55 %, el movimiento medio es de 4 ticks y cada operación cuesta 1 tick. ¿Cuánto esperas ganar por operación?",
+    "o": [
+     "−0,6 ticks",
+     "+0,4 ticks",
+     "+1 tick",
+     "0 ticks"
+    ],
+    "c": 0,
+    "e": "0,55 × 4 − 0,45 × 4 = 0,4 ticks de ventaja, menos 1 de costo = −0,6. Pierde aunque acierte más de la mitad."
+   },
+   {
+    "q": "Con movimientos de 4 ticks y costo de 1 tick por operación, ¿qué porcentaje de aciertos necesitas para empatar?",
+    "o": [
+     "62,5 %",
+     "50 %",
+     "55 %",
+     "75 %"
+    ],
+    "c": 0,
+    "e": "4p − 4(1 − p) = 1 → 8p = 5 → p = 62,5 %."
+   },
+   {
+    "q": "¿En cuál de estas tareas un modelo con datos de mercado tiene más posibilidades de servir?",
+    "o": [
+     "Predecir si el precio sube mañana",
+     "Estimar la volatilidad de la próxima semana",
+     "Adivinar el máximo del año",
+     "Predecir la próxima noticia"
+    ],
+    "c": 1,
+    "e": "La volatilidad se agrupa y es mucho más predecible que la dirección."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Juega 50 veces «adivina la siguiente vela» y anota tu porcentaje de aciertos.</li><li>Toma las señales de una estrategia tuya y calcula qué porcentaje acertó la dirección, comparado con la tasa base del mercado en el mismo período.</li><li>Con tus costos reales, calcula qué porcentaje de aciertos necesitarías para empatar.</li></ol>"
+ },
+ "ia/modelos-de-lenguaje.html": {
+  "preguntas": [
+   {
+    "q": "Un asistente te escribe el código de un backtest. ¿Qué haces antes de confiar en su resultado?",
+    "o": [
+     "Usarlo tal cual: el código se ve bien",
+     "Correrlo con un caso pequeño y verificar el resultado a mano",
+     "Pedirle que lo mejore otra vez",
+     "Publicarlo"
+    ],
+    "c": 1,
+    "e": "El código de un asistente puede tener errores sutiles, como mirar el futuro. Un caso pequeño revisado a mano los delata."
+   },
+   {
+    "q": "El asistente te recomienda un libro con autor y año que nunca habías oído. ¿Qué haces?",
+    "o": [
+     "Citarlo en tus notas",
+     "Asumir que existe",
+     "Pedirle el PDF",
+     "Buscarlo para confirmar que existe antes de usarlo"
+    ],
+    "c": 3,
+    "e": "Los modelos pueden inventar referencias que suenan reales."
+   },
+   {
+    "q": "¿Cuál pedido da una revisión más honesta de tu estrategia?",
+    "o": [
+     "«¿Verdad que mi estrategia es buena?»",
+     "«Dime que voy bien»",
+     "«¿Me hago rico con esto?»",
+     "«Dame cinco razones concretas por las que esta estrategia podría fallar y cómo comprobar cada una»"
+    ],
+    "c": 3,
+    "e": "Pedir los argumentos en contra corrige el sesgo de buscar lo que quieres oír."
+   }
+  ],
+  "practica": "<ol class='mj-pasos'><li>Escoge un concepto que estés estudiando en este cuaderno.</li><li>Escribe un pedido con contexto, tarea, formato y límites, por ejemplo: «Soy docente, estudio trading con datos simulados; explícame X con un ejemplo numérico y hazme tres preguntas para comprobar que entendí».</li><li>Verifica una cifra o una afirmación de la respuesta con la fuente original y anota si coincidía.</li></ol>"
+ }
+}

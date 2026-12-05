@@ -145,6 +145,23 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
   </ul>
 </section>
 
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>Busca en tu bróker el margen intradía y el margen nocturno del MES. Anota ambos y la fecha: cambian con la volatilidad.</li><li>Con el saldo de tu cuenta de práctica calcula, para 1, 2 y 3 contratos, cuántos puntos aguantas antes de la llamada de margen.</li><li>Compáralo con el ATR diario del índice. Si aguantas menos de 2 ATR, la posición es demasiado grande.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="vencimientos-rollover.html">Vencimientos y cambio de contrato (rollover)</a></nav>
 <footer>Material de estudio personal con datos simulados. No es asesoría financiera.</footer>
@@ -235,7 +252,9 @@ quiz("quiz",[
 {q:"Tu saldo baja del margen de mantenimiento. ¿Qué pasa?",o:["Nada hasta que cierres","Llamada de margen: depositas o te cierran la posición","La bolsa te devuelve el margen"],c:1,e:"Y muchos brókers cierran solos, al precio del momento."},
 {q:"Saldo US$ 6.000, mantenimiento total US$ 3.000, 3 contratos MES. ¿Cuántos puntos en contra aguantas?",o:["200","600","1.000"],c:0,e:"Colchón de US$ 3.000 dividido entre US$ 15 por punto (5 × 3) da 200 puntos."},
 {q:"¿Con qué deberías decidir cuántos contratos abrir?",o:["Con el margen disponible","Con el riesgo hasta tu stop","Con lo que ganaste la semana pasada"],c:1,e:"El margen solo dice el máximo que te permiten, no lo que es prudente."}
-]);
+/*mejora*/,{"q": "Saldo US$ 4.000, 1 contrato MES y mantenimiento de US$ 1.640. ¿Cuántos puntos en contra aguantas antes de la llamada de margen?", "o": ["236", "800", "1.640", "472"], "c": 3, "e": "(4.000 − 1.640) ÷ (5 × 1) = 472 puntos."},
+{"q": "Con el índice en 6.000 un MES controla US$ 30.000. Si tu cuenta tiene US$ 3.000 y abres un contrato, ¿cuál es tu apalancamiento?", "o": ["10 veces", "3 veces", "30 veces", "Ninguno"], "c": 0, "e": "30.000 ÷ 3.000 = 10: un movimiento de 1 % del índice es un 10 % de tu cuenta."},
+{"q": "Tienes 3 MES comprados y el índice cae 2 % desde 6.000. ¿Cuánto pierdes?", "o": ["600 USD", "1.200 USD", "1.800 USD", "3.600 USD"], "c": 2, "e": "2 % de 6.000 son 120 puntos × 5 USD × 3 contratos = 1.800 USD."}/*fin-mejora*/]);
 })();
 </script>
 </body>

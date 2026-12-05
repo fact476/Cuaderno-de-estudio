@@ -145,6 +145,23 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
 <div class="botones"><button id="comp">Comprobar</button><button id="otro">Otro ejercicio</button></div>
 <p class="retro" id="rej" aria-live="polite"></p>
 </section>
+<!--mejora-inicio--><style>
+.mj-sec{background:var(--hoja,#f8faf6);border:1px solid var(--regla,#c6d1ca);border-radius:6px;padding:20px;margin-top:22px}
+.mj-sec h2{font-family:var(--f-titulo,inherit);font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px}
+.mj-sec h3{font-size:18px;margin:14px 0 6px}
+.mj-real{border:2px dashed var(--alza,#1c6e52)}
+.mj-chico{font-size:14.5px;color:var(--grafito,#56666b)}
+.mj-pasos{counter-reset:mj;list-style:none;padding:0;margin:10px 0}
+.mj-pasos>li{counter-increment:mj;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--regla,#c6d1ca)}
+.mj-pasos>li::before{content:counter(mj);width:26px;height:26px;border-radius:50%;background:var(--tinta,#17262e);color:var(--hoja,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mj-sec code{font-size:.9em}
+.mj-sec .mj-res{border-left:4px solid var(--marcador,#f2cf4a);padding-left:12px;margin:10px 0}
+.mj-sec table{border-collapse:collapse;width:100%;font-size:15px}.mj-sec td,.mj-sec th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla,#c6d1ca)}
+</style>
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">Fuera de esta página, con tus propios datos o tu cuenta de práctica. Unos 15 a 20 minutos.</p>
+<ol class='mj-pasos'><li>En tu Debian corre <code>ip -4 addr</code> y calcula a mano la red, la difusión y cuántos equipos caben.</li><li>Comprueba tu cálculo con <code>ipcalc</code> (<code>sudo apt install ipcalc</code>).</li><li>Haz cinco ejercicios seguidos en la calculadora de esta página sin mirar la solución.</li></ol>
+</section>
+<!--mejora-fin-->
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
 <nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="tcp-udp-puertos.html">TCP, UDP y puertos</a></nav>
 <footer>Material de estudio personal. Practica solo en tu laboratorio propio o en plataformas que lo autorizan; entrar sin permiso a un sistema ajeno es delito (Ley 1273 de 2009). No es asesoría financiera.</footer>
@@ -239,7 +256,9 @@ function nuevo(){const p=[24,25,26,27,28,29,30,16,20,22][Math.floor(Math.random(
  $("ej").textContent=E.q;$("resp").value="";$("rej").textContent=""}
 $("comp").onclick=()=>{const r=$("resp").value.replace(/\s/g,"");$("rej").innerHTML=r===E.a?"<span class='ok'>Correcto.</span>":`<span class="mal">No.</span> La respuesta es ${E.a}. Usa la calculadora de arriba para ver por qué.`};$("otro").onclick=nuevo;nuevo();
 
-quiz("quiz",[{"q": "¿Cuántos equipos útiles caben en una /26?", "o": ["64", "62", "30"], "c": 1, "e": "2^(32−26) = 64 direcciones, menos red y difusión."}, {"q": "Un equipo tiene 169.254.12.7. ¿Qué pasó?", "o": ["Está en internet", "No obtuvo dirección por DHCP", "Es un servidor"], "c": 1, "e": "Es una dirección autoasignada de emergencia."}, {"q": "¿Qué rango es privado?", "o": ["172.20.0.0", "8.8.8.0", "200.1.1.0"], "c": 0, "e": "172.16.0.0/12 va de 172.16 a 172.31."}, {"q": "En 192.168.56.37/24, ¿qué parte identifica la red?", "o": ["192.168.56", "37", "Toda"], "c": 0, "e": "Con /24, los primeros 24 bits (tres octetos) son de red."}]);
+quiz("quiz",[{"q": "¿Cuántos equipos útiles caben en una /26?", "o": ["64", "62", "30"], "c": 1, "e": "2^(32−26) = 64 direcciones, menos red y difusión."}, {"q": "Un equipo tiene 169.254.12.7. ¿Qué pasó?", "o": ["Está en internet", "No obtuvo dirección por DHCP", "Es un servidor"], "c": 1, "e": "Es una dirección autoasignada de emergencia."}, {"q": "¿Qué rango es privado?", "o": ["172.20.0.0", "8.8.8.0", "200.1.1.0"], "c": 0, "e": "172.16.0.0/12 va de 172.16 a 172.31."}, {"q": "En 192.168.56.37/24, ¿qué parte identifica la red?", "o": ["192.168.56", "37", "Toda"], "c": 0, "e": "Con /24, los primeros 24 bits (tres octetos) son de red."}/*mejora*/,{"q": "¿Cuántos equipos caben en 192.168.56.0/26?", "o": ["64", "62", "254", "30"], "c": 1, "e": "6 bits de equipo: 2⁶ = 64 direcciones, menos la de red y la de difusión = 62."},
+{"q": "¿Están 10.0.5.20/23 y 10.0.4.200/23 en la misma red?", "o": ["No", "Solo si tienen el mismo router", "Sí: los dos están en 10.0.4.0/23 (de 10.0.4.0 a 10.0.5.255)", "Depende del DNS"], "c": 2, "e": "Una /23 abarca dos bloques de 256 seguidos que empiezan en número par: 4 y 5."},
+{"q": "Tu equipo muestra la dirección 169.254.33.7. ¿Qué pasó?", "o": ["Te hackearon", "No consiguió dirección por DHCP y se asignó una sola", "Es tu IP pública", "Estás en una VPN"], "c": 1, "e": "El rango 169.254.0.0/16 es autoasignado: revisa el cable, el wifi o el servidor DHCP."}/*fin-mejora*/]);
 })();
 </script>
 </body>
