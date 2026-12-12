@@ -4498,6 +4498,82 @@
 "titulo": "Linux en consola",
 "temas": [
 {
+"archivo": "linux/comandos-esenciales.html",
+"titulo": "Los 20 comandos esenciales",
+"preguntas": [
+{
+"q": "Escribes sudo usermod -aG adm tu_usuario y la terminal no muestra nada. ¿Qué pasó?",
+"o": [
+"Falló en silencio",
+"Salió bien: en Linux, si no hay mensaje, normalmente funcionó",
+"Quedó pendiente hasta reiniciar el equipo"
+],
+"c": 1,
+"e": "Las órdenes de Unix solo hablan cuando hay algo que contar, casi siempre un error."
+},
+{
+"q": "Justo después de agregarte al grupo adm, journalctl te sigue mostrando el aviso Hint. ¿Qué haces?",
+"o": [
+"Reinstalar systemd",
+"Cerrar sesión y volver a entrar (o abrir una sesión nueva con su - usuario)",
+"Repetir usermod con -G sin -a"
+],
+"c": 1,
+"e": "Los grupos se leen al iniciar sesión. Y ojo: -G sin -a te saca de los demás grupos."
+},
+{
+"q": "su - te dice «Fallo de autenticación» con tu contraseña de siempre, pero sudo sí funciona. ¿Por qué?",
+"o": [
+"su pide la contraseña de root, sudo pide la tuya",
+"Tu usuario está bloqueado",
+"SSH no permite su"
+],
+"c": 0,
+"e": "Son dos contraseñas distintas. En servidores se prefiere sudo porque deja registro de quién hizo qué."
+},
+{
+"q": "En un registro, el mismo error aparece a las 21:09:59, 21:19:59 y 21:29:59. ¿Qué te dice ese patrón?",
+"o": [
+"Tres fallas distintas sin relación",
+"Una tarea que se reintenta sola cada 10 minutos y sigue sin encontrar lo que necesita",
+"Que el reloj está mal"
+],
+"c": 1,
+"e": "Errores a intervalos fijos son reintentos. La causa está antes del primero."
+},
+{
+"q": "Quieres ver solo los errores de los últimos 15 minutos de un contenedor llamado web. ¿Qué orden usas?",
+"o": [
+"docker logs web | less",
+"docker logs --since 15m web 2>&1 | grep -i error",
+"grep error web"
+],
+"c": 1,
+"e": "--since recorta el tiempo, 2>&1 junta los errores con la salida normal y grep filtra."
+},
+{
+"q": "journalctl --list-boots muestra que un arranque terminó a las 18:06 y el siguiente empezó a las 20:52. ¿Qué es lo más probable?",
+"o": [
+"El equipo estuvo apagado, suspendido o colgado en ese lapso",
+"journalctl perdió datos",
+"Se cambió la zona horaria"
+],
+"c": 0,
+"e": "Un hueco entre arranques es tiempo sin registros: el equipo no estaba funcionando con normalidad."
+},
+{
+"q": "Vas a probar rm -r por primera vez. ¿Dónde es más sensato hacerlo?",
+"o": [
+"En /etc, para ver qué pasa",
+"En una carpeta de práctica que creaste tú, como ~/practica",
+"En /home completo"
+],
+"c": 1,
+"e": "rm no tiene papelera: se practica donde no hay nada que perder."
+}
+]
+},
+{
 "archivo": "linux/moverse-por-el-sistema.html",
 "titulo": "Moverse por el sistema de archivos",
 "preguntas": [

@@ -1,10 +1,10 @@
 {
   "titulo": "Cuaderno de estudio",
   "descripcion": "Plan de estudio personal con tutoriales interactivos, repaso espaciado y progreso que se sincroniza entre dispositivos. Por ahora: inglés, Linux en consola, trading, futuros, IA aplicada, seguridad informática, hacking ético y evaluación por competencias.",
-  "generado": "2026-12-05T15:41:36+00:00",
+  "generado": "2026-12-12T03:07:33+00:00",
   "totales": {
-    "temas": 82,
-    "listos": 71,
+    "temas": 83,
+    "listos": 72,
     "progreso": 0
   },
   "rutas": [
@@ -653,6 +653,14 @@
       "titulo": "Linux en consola",
       "descripcion": "Ruta de 8 semanas para manejar Debian sin entorno gráfico. Cada tema trae una terminal simulada en el navegador con misiones que se revisan solas: archivos, permisos, paquetes, tuberías, servicios, redes y SSH, scripts y cron, y un proyecto final de servidor.",
       "temas": [
+        {
+          "titulo": "Los 20 comandos esenciales",
+          "archivo": "linux/comandos-esenciales.html",
+          "nivel": "básico",
+          "estado": "listo",
+          "fecha": "2026-12-11",
+          "descripcion": "Las 20 órdenes que más se usan para manejar un servidor Debian, en tarjetas para repasar y con misiones en una terminal simulada: moverse, manejar archivos, buscar, administrar y diagnosticar un servidor con systemctl, journalctl y los registros."
+        },
         {
           "titulo": "Moverse por el sistema de archivos",
           "archivo": "linux/moverse-por-el-sistema.html",

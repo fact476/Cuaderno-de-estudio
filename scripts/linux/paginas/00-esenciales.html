@@ -1,0 +1,159 @@
+archivo: comandos-esenciales.html
+titulo: Los 20 comandos esenciales
+semana: Mapa del capítulo · empieza aquí y vuelve cuando quieras
+nivel: básico
+fecha: 2026-12-11
+descripcion: Las 20 órdenes que más se usan para manejar un servidor Debian, en tarjetas para repasar y con misiones en una terminal simulada: moverse, manejar archivos, buscar, administrar y diagnosticar un servidor con systemctl, journalctl y los registros.
+siguiente: moverse-por-el-sistema.html|Semana 1: Moverse por el sistema de archivos
+---
+<style>
+.mapa20{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:12px 0}
+.mapa20 button{font-family:var(--f-mono);font-size:14px;text-align:left;padding:8px 10px;border-color:var(--regla);background:var(--hoja)}
+.mapa20 button small{display:block;font-family:var(--f-texto,inherit);font-size:12px;opacity:.75}
+.mapa20 button.on{background:var(--marcador);color:var(--marcador-tinta);border-color:var(--marcador-tinta)}
+.mapa20 button.visto::after{content:" ✓";color:var(--alza)}
+#ficha{border:2px solid var(--regla);border-radius:6px;padding:12px 14px;min-height:90px}
+#ficha h3{margin:0 0 6px}
+.grupo20{font-weight:700;margin:14px 0 2px}
+</style>
+
+<p>Hay cientos de órdenes en Linux, pero con estas <strong>20</strong> se hace casi todo el trabajo diario de un servidor. Esta página es el mapa del capítulo: repásalas en tarjetas, practícalas en la terminal de abajo y luego profundiza en cada semana.</p>
+
+<div class="guia">
+<p><strong>Cómo usar esta página.</strong> Pulsa una tarjeta para ver qué hace la orden y un ejemplo; el botón <span class="mono">▶</span> lo ejecuta en el Debian simulado. Las <strong>misiones</strong> se marcan solas cuando las cumples.</p>
+<p>La meta para dominarlas: usar <strong>2 o 3 órdenes nuevas por sesión</strong> en tu máquina real, hasta que salgan sin pensar.</p>
+</div>
+
+<section class="leccion" aria-labelledby="l1">
+<h2 id="l1">1. Las 20 en tarjetas</h2>
+<div id="mapa"></div>
+<div id="ficha" aria-live="polite"><p>Elige una tarjeta.</p></div>
+<p class="clave">Si no sabes qué hace una orden: <code>man orden</code> (manual completo, sales con <kbd>q</kbd>) o <code>orden --help</code> (resumen rápido).</p>
+</section>
+
+<section class="leccion" aria-labelledby="l2">
+<h2 id="l2">2. Moverse y manejar archivos</h2>
+<p>Lo primero en cualquier servidor: saber dónde estás, qué hay y organizar tu espacio. Practica el borrado solo dentro de una carpeta de práctica: <code>rm</code> no tiene papelera.</p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="archivos"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l3">
+<h2 id="l3">3. Buscar y filtrar</h2>
+<p>La tubería <code>|</code> pasa la salida de una orden a la siguiente. Con <code>grep</code> al final, conviertes cualquier salida larga en solo lo que te importa.</p>
+<div class="cmds"><button class="ej" data-cmd="grep -i error registros/homelab.log">grep -i error registros/homelab.log</button><button class="ej" data-cmd="ps aux | grep cron">ps aux | grep cron</button></div>
+<p>En tu carpeta hay un registro de un servidor casero, <code>registros/homelab.log</code>. Léelo como un administrador.</p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="buscar"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l4">
+<h2 id="l4">4. Administrar: sudo, permisos, paquetes y grupos</h2>
+<div class="tabla-scroll"><table>
+<tr><th></th><th>Pide la contraseña de</th><th>Hace</th></tr>
+<tr><td class="mono">su -</td><td><strong>root</strong></td><td>te convierte en root hasta que escribas <code>exit</code></td></tr>
+<tr><td class="mono">sudo orden</td><td><strong>tu usuario</strong></td><td>ejecuta solo esa orden como root y queda registrado quién la hizo; por eso se prefiere en servidores</td></tr>
+</table></div>
+<p>Dos lecciones que se aprenden a golpes: <strong>1)</strong> si una orden no muestra nada, normalmente salió bien; <strong>2)</strong> cuando te agregan a un grupo, tu sesión no se entera hasta que cierras y vuelves a entrar.</p>
+<p>En este equipo tu usuario <strong>no</strong> está en el grupo <code>adm</code>, así que <code>journalctl</code> solo te muestra un aviso. Arréglalo.</p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="admin"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l5">
+<h2 id="l5">5. El servidor por dentro</h2>
+<p>El método para revisar cualquier servidor, siempre en este orden: <strong>¿está vivo?</strong> (servicios), <strong>¿qué pasó?</strong> (registros), <strong>¿le alcanza?</strong> (CPU, memoria y disco) y <strong>¿se comunica?</strong> (red).</p>
+<div class="cmds"><button class="ej" data-cmd="systemctl --failed">systemctl --failed</button><button class="ej" data-cmd="df -h">df -h</button><button class="ej" data-cmd="free -h">free -h</button><button class="ej" data-cmd="ip -br a">ip -br a</button></div>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="servidor"></ol>
+<div class="real"><h3>En tu servidor real</h3>
+<ol>
+<li>Entra por SSH desde otro equipo y repite la revisión de cuatro pasos: <code>systemctl --failed</code>, <code>journalctl -b -p err</code>, <code>htop</code> (o <code>free -h</code> y <code>df -h</code>) e <code>ip -br a</code>.</li>
+<li><code>journalctl --list-boots</code> muestra cada arranque del equipo. Un hueco largo entre el final de un arranque y el comienzo del siguiente delata un apagado o una suspensión.</li>
+<li>Si usas Docker: <code>docker ps</code>, <code>docker logs --tail 20 contenedor</code> y <code>docker logs --since 15m contenedor 2&gt;&amp;1 | grep -i error</code>. Si no sale nada, buena señal.</li>
+<li>Algunos programas escriben la hora de sus registros en <strong>UTC</strong> (en Colombia, 5 horas adelante). Tenlo presente antes de concluir a qué hora pasó algo.</li>
+</ol></div>
+</section>
+<!--SCRIPT-->
+const H=LAB.H;
+const C20=[
+ ["Moverse y ver",[
+  ["pwd","dónde estás","Muestra la ruta completa de la carpeta actual.","pwd"],
+  ["ls -la","qué hay","Lista todo, con permisos, dueño, tamaño y fecha. La <code>a</code> incluye los ocultos (los que empiezan con punto).","ls -la"],
+  ["cd","moverse","<code>cd carpeta</code> entra; <code>cd ..</code> sube un nivel; <code>cd</code> o <code>cd ~</code> vuelve a tu carpeta personal.","cd /etc"],
+  ["cat","leer corto","Muestra un archivo completo. Para archivos cortos.","cat /etc/hostname"],
+  ["less","leer largo","Lee página por página. Flechas para moverte, <kbd>/</kbd> para buscar y <kbd>q</kbd> para salir.","less /etc/os-release"]]],
+ ["Manejar archivos",[
+  ["mkdir","crear carpeta","Crea carpetas; con <code>-p</code> crea también las intermedias.","mkdir -p practica/dia1"],
+  ["cp","copiar","<code>cp origen destino</code>. Con <code>-r</code> copia carpetas completas.","cp /etc/hostname copia.txt"],
+  ["mv","mover o renombrar","Mover a otro nombre en la misma carpeta es renombrar.","mv copia.txt hostname.txt"],
+  ["rm","borrar","Borra para siempre, sin papelera. <code>-r</code> borra carpetas. Practica en una carpeta de prueba.","rm hostname.txt"],
+  ["nano","editar","Editor de texto en la terminal. <kbd>Ctrl</kbd>+<kbd>O</kbd> guarda y <kbd>Ctrl</kbd>+<kbd>X</kbd> sale.","nano apuntes.txt"]]],
+ ["Buscar y filtrar",[
+  ["grep","buscar texto","Busca líneas que contienen un texto. <code>-i</code> ignora mayúsculas, <code>-c</code> cuenta, <code>-v</code> invierte.","grep -i warning registros/homelab.log"],
+  ["|","tubería","Pasa la salida de una orden a la siguiente. La combinación más útil: <code>orden | grep algo</code>.","ls /etc | grep ssh"],
+  ["find","buscar archivos","Busca por nombre, tamaño o fecha. Pon el patrón entre comillas.","find /etc -name \"*.conf\""]]],
+ ["Administrar",[
+  ["sudo","como administrador","Ejecuta una orden como root con tu propia contraseña. Debes estar en el grupo <code>sudo</code>.","sudo whoami"],
+  ["chmod · chown","permisos y dueño","<code>chmod +x script.sh</code> lo vuelve ejecutable; <code>sudo chown usuario archivo</code> cambia el dueño.","ls -l revisar.sh"],
+  ["apt","paquetes","<code>sudo apt update</code> refresca la lista; <code>sudo apt upgrade</code> actualiza; <code>sudo apt install paquete</code> instala.","sudo apt update"]]],
+ ["El servidor por dentro",[
+  ["systemctl","servicios","<code>status</code>, <code>start</code>, <code>stop</code>, <code>restart</code>, <code>enable</code>. <code>systemctl --failed</code> lista lo que falló.","systemctl status ssh"],
+  ["journalctl","registros","<code>-u servicio</code> filtra; <code>-p err</code> solo errores; <code>-b</code> desde el arranque; <code>-n 20</code> últimas líneas.","journalctl -u ssh"],
+  ["htop · df · free","recursos","<code>htop</code> procesos en vivo (<kbd>q</kbd> sale), <code>df -h</code> disco y <code>free -h</code> memoria.","free -h"],
+  ["ip · ping","red","<code>ip -br a</code> muestra tus tarjetas e IP; <code>ping</code> prueba si otro equipo responde.","ip -br a"]]]
+];
+const mapa=document.getElementById("mapa"),ficha=document.getElementById("ficha");
+let n=0;
+C20.forEach(([g,ls])=>{const t=document.createElement("p");t.className="grupo20";t.textContent=g;mapa.appendChild(t);
+ const box=document.createElement("div");box.className="mapa20";mapa.appendChild(box);
+ ls.forEach(([cmd,corto,txt,ej])=>{n++;const num=n;const b=document.createElement("button");b.type="button";b.innerHTML=`${num}. ${LAB.esc(cmd)}<small>${corto}</small>`;
+  b.addEventListener("click",()=>{mapa.querySelectorAll(".mapa20 button").forEach(x=>x.classList.remove("on"));b.classList.add("on","visto");
+   ficha.innerHTML=`<h3 class="mono">${num}. ${LAB.esc(cmd)}</h3><p>${txt}</p><div class="cmds"><button class="ej" data-cmd="${LAB.esc(ej)}">${LAB.esc(ej)}</button></div>`});
+  box.appendChild(b)})});
+const casa=sh=>sh.users.estudiante.home;
+const LOG=["2026-12-10 18:14:11 ERROR red: Network is down",
+"2026-12-10 20:52:15 ERROR descubrimiento: Network unreachable",
+"2026-12-10 20:52:26 ERROR alertas: Could not contact DNS servers",
+"2026-12-10 20:54:45 WARNING bluetooth: Error stopping scanner",
+"2026-12-10 21:09:59 ERROR descubrimiento: Network unreachable",
+"2026-12-10 21:19:59 ERROR descubrimiento: Network unreachable",
+"2026-12-10 21:29:59 ERROR descubrimiento: Network unreachable",
+"2026-12-10 21:33:03 WARNING base de datos: was not shutdown cleanly",
+"2026-12-10 21:33:04 INFO base de datos: ended unfinished session",
+"2026-12-10 21:35:21 INFO arranque: servicios iniciados",
+"2026-12-10 21:42:48 INFO red: conectada"].join("\n")+"\n";
+LAB.iniciar({clave:"linux-esenciales-misiones",
+ preparar(sh){
+  sh.escribirCrudo(casa(sh)+"/registros/homelab.log",LOG,0o644,"estudiante","estudiante");
+  sh.chownR(casa(sh)+"/registros","estudiante","estudiante");
+  sh.escribirCrudo(casa(sh)+"/revisar.sh","#!/bin/bash\n# Revisión rápida del servidor\necho \"== Servicios caídos ==\"; systemctl --failed\necho \"== Disco ==\"; df -h /\necho \"== Memoria ==\"; free -h\n",0o644,"estudiante","estudiante");
+  sh.groups.adm.m=sh.groups.adm.m.filter(u=>u!=="estudiante");sh.tomarSesion("estudiante");
+ },
+ misiones:[
+  {id:"donde",g:"archivos",txt:"Muestra en qué carpeta estás y lista todo lo que hay, <strong>incluidos los ocultos</strong>.",pista:"<code>pwd</code> y después <code>ls -la</code>.",ok:sh=>H.usó(sh,/^\s*pwd\b/,{ok:true})&&sh.cmdLog.some(c=>/^\s*ls\s+-\w*a/.test(c.linea)&&/\.bashrc/.test(c.salida||""))},
+  {id:"practica",g:"archivos",txt:"Crea la carpeta <code>practica</code> y dentro un archivo <code>nota.txt</code> que diga <em>hola servidor</em>.",pista:"<code>mkdir practica</code> y <code>echo \"hola servidor\" &gt; practica/nota.txt</code>.",ok:sh=>/hola servidor/i.test(sh.leer(casa(sh)+"/practica/nota.txt")||"")},
+  {id:"copiar",g:"archivos",txt:"Dentro de <code>practica</code>, copia <code>nota.txt</code> como <code>copia.txt</code> y luego renombra la copia a <code>final.txt</code>.",pista:"<code>cd practica</code>, <code>cp nota.txt copia.txt</code> y <code>mv copia.txt final.txt</code>.",ok:sh=>{const d=casa(sh)+"/practica/";return sh.existe(d+"final.txt")&&!sh.existe(d+"copia.txt")&&H.usó(sh,/^\s*mv\b/,{ok:true})}},
+  {id:"editar",g:"archivos",txt:"Abre <code>practica/final.txt</code> con <code>nano</code>, agrégale una segunda línea y guarda.",pista:"<code>nano practica/final.txt</code> (o <code>nano final.txt</code> si estás adentro). Escribe, <kbd>Ctrl</kbd>+<kbd>O</kbd> para guardar y <kbd>Ctrl</kbd>+<kbd>X</kbd> para salir.",ok:sh=>H.usó(sh,/^\s*nano\b.*final\.txt/)&&(sh.leer(casa(sh)+"/practica/final.txt")||"").trim().split("\n").length>=2},
+  {id:"borrar",g:"archivos",txt:"Borra <code>practica/nota.txt</code>.",pista:"<code>rm practica/nota.txt</code>. Sin papelera: revisa dos veces antes de pulsar Enter.",ok:sh=>sh.existe(casa(sh)+"/practica/final.txt")&&!sh.existe(casa(sh)+"/practica/nota.txt")},
+  {id:"errores",g:"buscar",txt:"Muestra solo las líneas de <code>registros/homelab.log</code> que contienen <em>error</em>, sin importar mayúsculas.",pista:"<code>grep -i error registros/homelab.log</code>",ok:sh=>sh.cmdLog.some(c=>/grep\s+.*-\w*i/.test(c.linea)&&/error/i.test(c.linea)&&/Network unreachable/.test(c.salida||"")&&!/INFO/.test(c.salida||""))},
+  {id:"contar",g:"buscar",txt:"Cuenta cuántas veces aparece <em>Network unreachable</em> en el registro.",pista:"<code>grep -c \"Network unreachable\" registros/homelab.log</code>, o con tubería: <code>grep \"Network unreachable\" registros/homelab.log | wc -l</code>.",ok:sh=>sh.cmdLog.some(c=>/unreachable/i.test(c.linea)&&(/grep\s+.*-\w*c/.test(c.linea)||/\|\s*wc\s+-l/.test(c.linea))&&/^\s*4\s*$/.test(c.salida||""))},
+  {id:"tuberia",g:"buscar",txt:"Usa una tubería para listar solo los archivos de <code>/etc</code> cuyo nombre contiene <em>ssh</em>.",pista:"<code>ls /etc | grep ssh</code>",ok:sh=>sh.cmdLog.some(c=>/^\s*ls\b.*\/etc.*\|\s*grep\s+.*ssh/.test(c.linea)&&/ssh/.test(c.salida||""))},
+  {id:"buscarconf",g:"buscar",txt:"Encuentra con <code>find</code> los archivos que terminan en <code>.conf</code> dentro de <code>/etc</code>.",pista:"<code>find /etc -name \"*.conf\"</code>",ok:sh=>sh.cmdLog.some(c=>/^\s*find\s+\/etc\/?\s.*-name\s+["']?\*\.conf/.test(c.linea)&&/\.conf/.test(c.salida||""))},
+  {id:"ejecutable",g:"admin",txt:"Dale permiso de ejecución a <code>revisar.sh</code> y ejecútalo.",pista:"<code>chmod +x revisar.sh</code> y luego <code>./revisar.sh</code>.",ok:sh=>{const nd=sh.nodo(casa(sh)+"/revisar.sh");return nd&&(nd.m&0o100)&&H.usó(sh,/^\s*(\.\/|bash\s+)revisar\.sh/,{ok:true})}},
+  {id:"apt",g:"admin",txt:"Actualiza la lista de paquetes del sistema.",pista:"Necesita administrador: <code>sudo apt update</code>. En tu equipo real te pedirá tu propia contraseña.",ok:sh=>H.usó(sh,/sudo\s+apt(-get)?\s+update/,{ok:true})},
+  {id:"grupo",g:"admin",txt:"Agrega tu usuario al grupo <code>adm</code>, abre una sesión nueva y comprueba que <code>journalctl</code> ya te muestra los registros del sistema.",pista:"<code>sudo usermod -aG adm estudiante</code>. Luego <code>su - estudiante</code> (en el laboratorio la contraseña es <code>debian</code>; también sirve <code>newgrp adm</code>) y <code>journalctl -n 10</code>. Con <code>groups</code> confirmas.",ok:sh=>sh.cmdLog.some(c=>/^\s*journalctl\b/.test(c.linea)&&c.status===0&&c.salida&&!/Hint:/.test(c.salida)&&c.user==="estudiante")},
+  {id:"vivo",g:"servidor",txt:"Revisa si hay servicios caídos y mira el estado completo de <code>ssh</code>.",pista:"<code>systemctl --failed</code> y <code>systemctl status ssh</code>.",ok:sh=>H.usó(sh,/systemctl\s+(--failed|list-units\s+.*--failed)/)&&H.usó(sh,/systemctl\s+status\s+ssh/)},
+  {id:"registros",g:"servidor",txt:"Lee los registros del servicio <code>ssh</code> y luego solo los errores de todo el sistema.",pista:"<code>journalctl -u ssh</code> y <code>journalctl -p err</code>. Si ves el aviso <em>Hint</em>, primero cumple la misión del grupo <code>adm</code>.",ok:sh=>sh.cmdLog.some(c=>/journalctl\s+.*-\w*u\s*ssh/.test(c.linea)&&!/Hint:/.test(c.salida||""))&&sh.cmdLog.some(c=>/journalctl\s+.*-p\s*err/.test(c.linea)&&!/Hint:/.test(c.salida||""))},
+  {id:"recursos",g:"servidor",txt:"Revisa los recursos: el espacio en disco y la memoria, en formato legible.",pista:"<code>df -h</code> y <code>free -h</code>. Para verlo en vivo, <code>top</code> o <code>htop</code>.",ok:sh=>H.usó(sh,/^\s*df\s+-\w*h/,{ok:true})&&H.usó(sh,/^\s*free\s+-\w*h/,{ok:true})},
+  {id:"red",g:"servidor",txt:"Mira tus tarjetas de red en formato breve y prueba con 3 paquetes si responde <code>debian.org</code>.",pista:"<code>ip -br a</code> y <code>ping -c 3 debian.org</code>.",ok:sh=>H.usó(sh,/^\s*ip\s+-br?\w*\s+a/)&&H.usó(sh,/^\s*ping\s+.*-c\s*3/)}
+ ]});
+LAB.quiz("quiz",[
+ {q:"Escribes sudo usermod -aG adm tu_usuario y la terminal no muestra nada. ¿Qué pasó?",o:["Falló en silencio","Salió bien: en Linux, si no hay mensaje, normalmente funcionó","Quedó pendiente hasta reiniciar el equipo"],c:1,e:"Las órdenes de Unix solo hablan cuando hay algo que contar, casi siempre un error."},
+ {q:"Justo después de agregarte al grupo adm, journalctl te sigue mostrando el aviso Hint. ¿Qué haces?",o:["Reinstalar systemd","Cerrar sesión y volver a entrar (o abrir una sesión nueva con su - usuario)","Repetir usermod con -G sin -a"],c:1,e:"Los grupos se leen al iniciar sesión. Y ojo: -G sin -a te saca de los demás grupos."},
+ {q:"su - te dice «Fallo de autenticación» con tu contraseña de siempre, pero sudo sí funciona. ¿Por qué?",o:["su pide la contraseña de root, sudo pide la tuya","Tu usuario está bloqueado","SSH no permite su"],c:0,e:"Son dos contraseñas distintas. En servidores se prefiere sudo porque deja registro de quién hizo qué."},
+ {q:"En un registro, el mismo error aparece a las 21:09:59, 21:19:59 y 21:29:59. ¿Qué te dice ese patrón?",o:["Tres fallas distintas sin relación","Una tarea que se reintenta sola cada 10 minutos y sigue sin encontrar lo que necesita","Que el reloj está mal"],c:1,e:"Errores a intervalos fijos son reintentos. La causa está antes del primero."},
+ {q:"Quieres ver solo los errores de los últimos 15 minutos de un contenedor llamado web. ¿Qué orden usas?",o:["docker logs web | less","docker logs --since 15m web 2>&1 | grep -i error","grep error web"],c:1,e:"--since recorta el tiempo, 2>&1 junta los errores con la salida normal y grep filtra."},
+ {q:"journalctl --list-boots muestra que un arranque terminó a las 18:06 y el siguiente empezó a las 20:52. ¿Qué es lo más probable?",o:["El equipo estuvo apagado, suspendido o colgado en ese lapso","journalctl perdió datos","Se cambió la zona horaria"],c:0,e:"Un hueco entre arranques es tiempo sin registros: el equipo no estaba funcionando con normalidad."},
+ {q:"Vas a probar rm -r por primera vez. ¿Dónde es más sensato hacerlo?",o:["En /etc, para ver qué pasa","En una carpeta de práctica que creaste tú, como ~/practica","En /home completo"],c:1,e:"rm no tiene papelera: se practica donde no hay nada que perder."}
+]);

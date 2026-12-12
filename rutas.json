@@ -448,6 +448,11 @@
       "descripcion": "Ruta de 8 semanas para manejar Debian sin entorno gráfico. Cada tema trae una terminal simulada en el navegador con misiones que se revisan solas: archivos, permisos, paquetes, tuberías, servicios, redes y SSH, scripts y cron, y un proyecto final de servidor.",
       "temas": [
         {
+          "titulo": "Los 20 comandos esenciales",
+          "archivo": "linux/comandos-esenciales.html",
+          "nivel": "básico"
+        },
+        {
           "titulo": "Moverse por el sistema de archivos",
           "archivo": "linux/moverse-por-el-sistema.html",
           "nivel": "básico"
