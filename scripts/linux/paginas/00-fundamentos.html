@@ -1,0 +1,307 @@
+archivo: como-funciona-linux.html
+titulo: Cómo funciona Linux por dentro
+semana: Semana 0 · los conceptos antes de los comandos
+nivel: básico
+fecha: 2026-12-14
+descripcion: Los conceptos que dan sentido a los comandos: núcleo, distribución, shell y terminal; cómo arranca el equipo; por qué en Linux todo es un archivo; procesos y señales; variables de entorno y PATH; discos, particiones y montaje. Con misiones en la terminal simulada.
+siguiente: comandos-esenciales.html|Los 20 comandos esenciales
+---
+<style>
+.capas{display:flex;flex-direction:column;gap:4px;margin:12px 0}
+.capas button{text-align:left;padding:10px 12px;border-color:var(--regla);background:var(--hoja);font-size:15px}
+.capas button small{display:block;opacity:.75;font-size:12.5px}
+.capas button.on{background:var(--marcador);color:var(--marcador-tinta);border-color:var(--marcador-tinta)}
+.capas button[data-n="0"]{margin-left:0}.capas button[data-n="1"]{margin-left:4%}.capas button[data-n="2"]{margin-left:8%}.capas button[data-n="3"]{margin-left:12%}.capas button[data-n="4"]{margin-left:16%}.capas button[data-n="5"]{margin-left:20%}
+.pasos{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
+.pasos span{font-family:var(--f-mono);font-size:13px;padding:4px 8px;border:1px solid var(--regla);border-radius:4px;background:var(--hoja);opacity:.55}
+.pasos span.hecho{opacity:1}.pasos span.ahora{opacity:1;background:var(--marcador);color:var(--marcador-tinta);border-color:var(--marcador-tinta);font-weight:600}
+.reto{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--regla)}
+.reto select{font-family:var(--f-mono);font-size:14px;padding:4px}
+.reto .r{grid-column:1/-1;font-size:14px;min-height:0}
+.proc-card{border:2px solid var(--regla);border-radius:8px;padding:12px 14px;margin:10px 0;background:var(--hoja);font-family:var(--f-mono)}
+.proc-card .est{font-weight:700}
+.ruta-path{font-family:var(--f-mono);font-size:14px;margin:8px 0}
+.ruta-path div{padding:4px 8px;border-left:4px solid var(--regla);margin:3px 0}
+.ruta-path div.si{border-color:var(--alza);font-weight:600}.ruta-path div.no{opacity:.65}
+.disco{font-family:var(--f-mono);font-size:13.5px;margin:10px 0}
+.disco .part{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;align-items:center;margin:4px 0}
+.disco .part .b{height:22px;background:var(--suave);border:1px solid var(--grafito);border-radius:4px;overflow:hidden}
+.disco .part .b i{display:block;height:100%;background:var(--marcador)}
+.disco .part small{grid-column:2;opacity:.85;margin-top:-2px}
+</style>
+
+<p>Los comandos se aprenden más rápido cuando sabes <strong>qué está pasando por debajo</strong>. Esta semana cero no busca memorizar órdenes: busca que entiendas las piezas del sistema. Así, cuando escribas <code>systemctl</code>, <code>kill</code> o <code>chmod</code>, sabrás a quién le estás hablando y por qué responde lo que responde.</p>
+
+<div class="guia"><strong>Cómo estudiar esta página:</strong> lee cada concepto, juega con el esquema interactivo y luego cumple las misiones en la terminal de abajo (o de la derecha). Al final, el cuestionario te pide <em>aplicar</em> las ideas, no repetir definiciones. Tiempo sugerido: 2 sesiones de una hora.</div>
+
+<section class="leccion" aria-labelledby="l1">
+<h2 id="l1">1. Las capas: hardware, núcleo, shell y terminal</h2>
+<p>Cuando la gente dice "Linux" casi siempre habla de un sistema completo, pero en sentido estricto <strong>Linux es solo el núcleo (kernel)</strong>. Toca cada capa para ver qué hace:</p>
+<div class="dos">
+<div class="capas" id="capas"></div>
+<div class="caja" id="capa-info" aria-live="polite">Elige una capa.</div>
+</div>
+<div class="clave"><p><strong>La analogía del restaurante.</strong> El <em>hardware</em> es la cocina con sus hornos. El <em>núcleo</em> es el jefe de cocina: nadie más toca los hornos, él reparte el tiempo y los ingredientes entre todos los pedidos. Los <em>programas</em> son los cocineros que piden cosas al jefe. La <em>shell</em> es el mesero que entiende lo que pides y lo traduce en pedidos. La <em>terminal</em> es la mesa y la libreta donde escribes. La <em>distribución</em> (Debian) es el restaurante completo: escoge el jefe, los cocineros, el menú y cómo se reabastece la despensa (apt).</p></div>
+<div class="tabla-scroll"><table>
+<tr><th>Palabra</th><th>Qué es</th><th>En tu equipo</th></tr>
+<tr><td>Núcleo (kernel)</td><td>Programa central que controla CPU, memoria, discos y dispositivos. Los demás programas le piden todo mediante <em>llamadas al sistema</em>.</td><td class="mono">Linux 6.12</td></tr>
+<tr><td>Distribución</td><td>Núcleo + programas + gestor de paquetes + configuración, probados juntos.</td><td class="mono">Debian 13 "trixie"</td></tr>
+<tr><td>Shell</td><td>El intérprete de órdenes: lee lo que escribes, lo interpreta (variables, comodines, tuberías) y lanza los programas.</td><td class="mono">bash</td></tr>
+<tr><td>Terminal</td><td>La ventana o pantalla de texto donde hablas con la shell. Por SSH, es una terminal remota.</td><td class="mono">/dev/pts/0</td></tr>
+<tr><td>Espacio de usuario</td><td>Todo lo que no es núcleo: tus programas, servicios, la shell. Si un programa falla, el núcleo sigue vivo.</td><td class="mono">bash, sshd, cron…</td></tr>
+</table></div>
+<div class="cmds"><button class="ej" data-cmd="uname -r">uname -r</button><button class="ej" data-cmd="uname -a">uname -a</button><button class="ej" data-cmd="cat /etc/os-release">cat /etc/os-release</button><button class="ej" data-cmd="echo $SHELL">echo $SHELL</button><button class="ej" data-cmd="tty">tty</button><button class="ej" data-cmd="lsmod">lsmod</button></div>
+<p><strong>Módulos:</strong> el núcleo no carga todos los controladores de una vez. Los controladores de la tarjeta de red, de las USB o del Bluetooth son <em>módulos</em> que se cargan cuando hacen falta. <code>lsmod</code> los lista y <code>modinfo nombre</code> describe uno.</p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="capas"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l2">
+<h2 id="l2">2. El arranque: de encender a ver el prompt</h2>
+<p>Saber el orden del arranque te dice <strong>dónde buscar cuando el equipo no prende bien</strong>. Avanza paso por paso:</p>
+<div class="pasos" id="pasos"></div>
+<div class="caja" id="paso-info" aria-live="polite"></div>
+<div class="botones"><button type="button" id="paso-ant">← Anterior</button><button type="button" id="paso-sig">Siguiente paso →</button></div>
+<div class="tabla-scroll"><table>
+<tr><th>Si falla aquí…</th><th>Lo que ves</th><th>Dónde mirar</th></tr>
+<tr><td>Firmware</td><td>Nada en pantalla, pitidos</td><td>Hardware, configuración de la BIOS/UEFI</td></tr>
+<tr><td>GRUB</td><td>Pantalla <code>grub&gt;</code> o "no bootable device"</td><td>Disco, partición EFI, reinstalar GRUB</td></tr>
+<tr><td>Núcleo</td><td>"Kernel panic", no encuentra la raíz</td><td>Elige un núcleo anterior en el menú de GRUB</td></tr>
+<tr><td>systemd</td><td>Arranca pero algún servicio aparece en rojo <code>[FAILED]</code></td><td><code>systemctl --failed</code> y <code>journalctl -b</code></td></tr>
+</table></div>
+<div class="cmds"><button class="ej" data-cmd="ls /boot">ls /boot</button><button class="ej" data-cmd="cat /proc/cmdline">cat /proc/cmdline</button><button class="ej" data-cmd="systemd-analyze">systemd-analyze</button><button class="ej" data-cmd="systemd-analyze blame">systemd-analyze blame</button><button class="ej" data-cmd="sudo dmesg">sudo dmesg</button><button class="ej" data-cmd="ps -p 1">ps -p 1</button></div>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="arranque"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l3">
+<h2 id="l3">3. En Linux todo es un archivo</h2>
+<p>Esta es la idea que más simplifica Linux: casi todo se representa como un archivo dentro de un <strong>único árbol</strong> que empieza en <code>/</code>. No hay "C:" ni "D:"; los discos se cuelgan de carpetas. Los dispositivos son archivos en <code>/dev</code> y el núcleo te muestra su estado interno como archivos en <code>/proc</code> y <code>/sys</code>, que en realidad no ocupan disco: se generan al leerlos.</p>
+<div class="tabla-scroll"><table>
+<tr><th>Carpeta</th><th>Qué guarda</th></tr>
+<tr><td class="mono">/etc</td><td>Configuración del sistema (texto plano que se edita con nano)</td></tr>
+<tr><td class="mono">/home</td><td>Las carpetas personales de los usuarios</td></tr>
+<tr><td class="mono">/var</td><td>Lo que cambia: registros (<code>/var/log</code>), cachés, bases de datos, sitios web</td></tr>
+<tr><td class="mono">/usr</td><td>Los programas instalados y sus bibliotecas (<code>/usr/bin</code>)</td></tr>
+<tr><td class="mono">/boot</td><td>El núcleo, el initrd y GRUB</td></tr>
+<tr><td class="mono">/dev</td><td>Dispositivos: discos (<code>sda</code>), terminales (<code>tty</code>), <code>null</code>, <code>random</code></td></tr>
+<tr><td class="mono">/proc, /sys</td><td>Ventanas al núcleo: procesos, memoria, CPU, hardware</td></tr>
+<tr><td class="mono">/tmp</td><td>Temporales; se borran al reiniciar</td></tr>
+<tr><td class="mono">/opt, /srv</td><td>Programas aparte y datos que el servidor publica</td></tr>
+</table></div>
+<h3>Reto: ¿dónde lo buscarías?</h3>
+<div id="retos"></div>
+<div class="cmds"><button class="ej" data-cmd="ls /dev">ls /dev</button><button class="ej" data-cmd="file /dev/sda">file /dev/sda</button><button class="ej" data-cmd="cat /proc/cpuinfo">cat /proc/cpuinfo</button><button class="ej" data-cmd="cat /proc/meminfo">cat /proc/meminfo</button><button class="ej" data-cmd="cat /proc/uptime">cat /proc/uptime</button><button class="ej" data-cmd="echo prueba > /dev/null">echo prueba &gt; /dev/null</button></div>
+<p class="clave"><code>/dev/null</code> es el "agujero negro": todo lo que le escribes desaparece. Se usa para silenciar salidas, por ejemplo <code>orden 2&gt; /dev/null</code> esconde los errores.</p>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="archivos"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l4">
+<h2 id="l4">4. Programas, procesos y señales</h2>
+<p>Un <strong>programa</strong> es un archivo en disco (<code>/usr/bin/sleep</code>). Un <strong>proceso</strong> es ese programa <em>corriendo</em>, con su memoria, su dueño y un número único: el <strong>PID</strong>. El mismo programa puede ser muchos procesos a la vez.</p>
+<ul>
+<li>Todo proceso tiene un <strong>padre</strong> (su PPID). El primero de todos es <code>systemd</code>, con PID 1; de él cuelga el árbol completo.</li>
+<li>Cuando escribes una orden, tu shell <em>crea un hijo</em> que ejecuta el programa y espera a que termine. Con <code>&amp;</code> al final, no espera: el hijo queda en <strong>segundo plano</strong>.</li>
+<li>Un <strong>demonio</strong> (servicio) es un proceso sin terminal que vive en segundo plano, hijo de systemd. Eso lo verás a fondo en la semana 5.</li>
+</ul>
+<p>Para comunicarse con un proceso, el núcleo le envía <strong>señales</strong>. Prueba qué le pasa a este proceso con cada una:</p>
+<div class="proc-card" id="proc-card" aria-live="polite"></div>
+<div class="botones" id="senales"></div>
+<div class="tabla-scroll"><table>
+<tr><th>Señal</th><th>Número</th><th>Cómo se envía</th><th>Significa</th></tr>
+<tr><td class="mono">SIGINT</td><td>2</td><td>Ctrl+C</td><td>"Interrúmpete" (el programa puede atraparla)</td></tr>
+<tr><td class="mono">SIGTERM</td><td>15</td><td><code>kill PID</code></td><td>"Termina, por favor": deja que guarde y cierre bien</td></tr>
+<tr><td class="mono">SIGKILL</td><td>9</td><td><code>kill -9 PID</code></td><td>El núcleo lo mata sin preguntar. Último recurso: puede dejar archivos a medias</td></tr>
+<tr><td class="mono">SIGHUP</td><td>1</td><td><code>kill -HUP PID</code></td><td>"Se cortó la terminal"; muchos servicios la usan para recargar su configuración</td></tr>
+<tr><td class="mono">SIGSTOP / SIGCONT</td><td>19 / 18</td><td>Ctrl+Z / <code>fg</code>, <code>bg</code></td><td>Congelar y descongelar</td></tr>
+</table></div>
+<div class="cmds"><button class="ej" data-cmd="echo $$">echo $$</button><button class="ej" data-cmd="pstree -p">pstree -p</button><button class="ej" data-cmd="ps -ef">ps -ef</button><button class="ej" data-cmd="sleep 300 &amp;">sleep 300 &amp;</button><button class="ej" data-cmd="ps -o pid,ppid,cmd">ps -o pid,ppid,cmd</button><button class="ej" data-cmd="kill -l">kill -l</button></div>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="procesos"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l5">
+<h2 id="l5">5. Variables de entorno y el PATH</h2>
+<p>La shell guarda <strong>variables</strong>: nombres con un valor (<code>NOMBRE=valor</code>, sin espacios alrededor del igual) que lees con <code>$NOMBRE</code>. Hay dos tipos:</p>
+<ul>
+<li><strong>Variable de la shell:</strong> solo la ve tu shell actual.</li>
+<li><strong>Variable de entorno:</strong> la marcaste con <code>export</code>, así que la <em>heredan</em> los procesos hijos (los programas y scripts que lances). Un hijo nunca puede cambiar las variables de su padre.</li>
+</ul>
+<p>La más importante es <code>PATH</code>: la lista de carpetas, separadas por <code>:</code>, donde la shell busca los programas. Cuando escribes <code>ls</code>, bash revisa esas carpetas en orden y ejecuta el primer <code>ls</code> que encuentre. Por eso aparece <em>"orden no encontrada"</em> aunque el programa exista: no está en ninguna carpeta del PATH. Escribe un nombre y mira la búsqueda con el PATH actual de tu terminal:</p>
+<div class="campos"><label>Orden a buscar<input type="text" id="busca-ord" value="ls" autocapitalize="off" autocorrect="off" spellcheck="false"></label></div>
+<div class="ruta-path" id="busca-res" aria-live="polite"></div>
+<div class="tabla-scroll"><table>
+<tr><th>Orden</th><th>Hace</th></tr>
+<tr><td class="mono">printenv</td><td>las variables de entorno</td></tr>
+<tr><td class="mono">echo $PATH</td><td>dónde busca programas tu shell</td></tr>
+<tr><td class="mono">which orden</td><td>qué archivo se ejecutaría</td></tr>
+<tr><td class="mono">type orden</td><td>si es un programa, un alias o una orden interna de la shell (como <code>cd</code>)</td></tr>
+<tr><td class="mono">export VAR=valor</td><td>crea una variable de entorno</td></tr>
+<tr><td class="mono">~/.bashrc</td><td>archivo que bash lee al abrir cada terminal: ahí se ponen los cambios permanentes</td></tr>
+</table></div>
+<div class="cmds"><button class="ej" data-cmd="printenv">printenv</button><button class="ej" data-cmd="echo $PATH">echo $PATH</button><button class="ej" data-cmd="which ls">which ls</button><button class="ej" data-cmd="type cd">type cd</button><button class="ej" data-cmd="echo $HOME $USER">echo $HOME $USER</button></div>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="entorno"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l6">
+<h2 id="l6">6. Discos, particiones y montaje</h2>
+<p>Un <strong>disco</strong> (<code>/dev/sda</code>) se divide en <strong>particiones</strong> (<code>sda1</code>, <code>sda15</code>…). Cada partición lleva un <strong>sistema de archivos</strong>, que es la forma de organizar los datos: <code>ext4</code> en Linux, <code>vfat</code> en USB y en la partición de arranque, <code>ntfs</code> en Windows. Para usarla, se <strong>monta</strong>: se cuelga de una carpeta del árbol, llamada <em>punto de montaje</em>.</p>
+<div class="disco" aria-label="Esquema del disco del laboratorio">
+<div class="mono">/dev/sda · 60 GB</div>
+<div class="part"><strong>sda14</strong><div class="b"><i style="width:2%"></i></div><small>3 MB · sin sistema de archivos · la usa GRUB en equipos con BIOS</small></div>
+<div class="part"><strong>sda15</strong><div class="b"><i style="width:4%"></i></div><small>124 MB · vfat · montada en /boot/efi (arranque UEFI)</small></div>
+<div class="part"><strong>sda1</strong><div class="b"><i style="width:100%"></i></div><small>59 GB · ext4 · montada en / (todo el sistema)</small></div>
+</div>
+<div class="tabla-scroll"><table>
+<tr><th>Orden</th><th>Responde</th></tr>
+<tr><td class="mono">lsblk</td><td>qué discos y particiones hay, en árbol</td></tr>
+<tr><td class="mono">df -h</td><td>cuánto espacio queda en cada sistema de archivos montado</td></tr>
+<tr><td class="mono">findmnt</td><td>qué está montado, dónde y con qué opciones</td></tr>
+<tr><td class="mono">/etc/fstab</td><td>qué se monta solo al arrancar (identificado por UUID, que no cambia aunque cambies el disco de puerto)</td></tr>
+<tr><td class="mono">sudo mount /dev/sdb1 /mnt/usb</td><td>montar a mano (por ejemplo una USB)</td></tr>
+<tr><td class="mono">sudo umount /mnt/usb</td><td>desmontar antes de sacarla: así se escriben los datos pendientes</td></tr>
+</table></div>
+<div class="aviso"><p>Un error en <code>/etc/fstab</code> puede impedir que el equipo arranque. Antes de reiniciar después de editarlo, pruébalo con <code>sudo mount -a</code>: si no da error, está bien.</p></div>
+<div class="cmds"><button class="ej" data-cmd="lsblk">lsblk</button><button class="ej" data-cmd="df -h">df -h</button><button class="ej" data-cmd="findmnt">findmnt</button><button class="ej" data-cmd="cat /etc/fstab">cat /etc/fstab</button></div>
+<div class="mision-titulo"><h3>Misiones</h3><span></span></div>
+<ol class="misiones" data-grupo="discos"></ol>
+</section>
+
+<section class="leccion" aria-labelledby="l7">
+<h2 id="l7">7. El mapa: dónde sigue cada concepto</h2>
+<p>Los demás conceptos importantes ya tienen su semana, cada uno con sus comandos y misiones:</p>
+<div class="tabla-scroll"><table>
+<tr><th>Concepto</th><th>La idea en una línea</th><th>Dónde se practica</th></tr>
+<tr><td>Usuarios, grupos, root y sudo</td><td>Cada archivo y proceso tiene dueño; root puede todo, por eso se usa solo un momento con sudo.</td><td><a href="usuarios-y-permisos.html">Semana 2</a></td></tr>
+<tr><td>Permisos</td><td>Lectura, escritura y ejecución para dueño, grupo y otros.</td><td><a href="usuarios-y-permisos.html">Semana 2</a></td></tr>
+<tr><td>Paquetes y repositorios</td><td>Los programas vienen firmados de los repositorios de Debian; apt resuelve dependencias.</td><td><a href="paquetes-y-procesos.html">Semana 3</a></td></tr>
+<tr><td>Entrada, salida y tuberías</td><td>Herramientas pequeñas que se encadenan con <code>|</code>.</td><td><a href="texto-y-tuberias.html">Semana 4</a></td></tr>
+<tr><td>Servicios y systemd</td><td>Demonios que systemd arranca, vigila y revive; sus registros van al journal.</td><td><a href="servicios-y-registros.html">Semana 5</a></td></tr>
+<tr><td>Red, puertos y SSH</td><td>IP, puerta de enlace, DNS, puertos que escuchan y acceso remoto cifrado.</td><td><a href="redes-ssh-y-firewall.html">Semana 6</a></td></tr>
+<tr><td>Scripts y cron</td><td>Guardar órdenes en un archivo y programarlas.</td><td><a href="scripts-y-cron.html">Semana 7</a></td></tr>
+</table></div>
+<div class="real"><h3>Haz esto en tu máquina de prueba</h3>
+<ol>
+<li>Compara el núcleo y la versión: <code>uname -r</code> y <code>cat /etc/os-release</code>.</li>
+<li>Mide tu arranque con <code>systemd-analyze blame</code> y anota los tres servicios más lentos.</li>
+<li>Mira tu árbol de procesos con <code>pstree -p | less</code> (instala <code>psmisc</code> si no está).</li>
+<li>Crea <code>~/bin</code>, pon ahí un script tuyo y agrégalo al PATH en <code>~/.bashrc</code>. Abre otra terminal y compruébalo.</li>
+<li>Conecta una USB, mírala aparecer con <code>lsblk</code>, móntala en <code>/mnt</code>, lista su contenido y desmóntala.</li>
+</ol></div>
+</section>
+<!--SCRIPT-->
+const H=LAB.H;
+const casa=sh=>sh.users.estudiante.home;
+const $=id=>document.getElementById(id);
+
+/* 1. Capas */
+const CAPAS=[
+ ["Tú","escribes órdenes","Tú escribes una orden y lees la respuesta. Nada más: todo lo demás lo hacen las capas de abajo.",""],
+ ["Terminal","la ventana de texto","Recibe tus teclas y dibuja el texto. No entiende órdenes: solo se las pasa a la shell. Puede ser la pantalla negra del equipo (tty1), una ventana del escritorio o una sesión SSH (pts/0).","tty"],
+ ["Shell (bash)","el intérprete","Lee tu línea, expande variables y comodines, arma las tuberías y le pide al núcleo que lance cada programa. Algunas órdenes, como cd o export, son internas de la shell.","echo $SHELL"],
+ ["Programas y servicios","el espacio de usuario","ls, apt, nano, sshd, cron, tus scripts y tus bots. Ninguno toca el hardware directamente: le piden todo al núcleo con llamadas al sistema.","ps -ef"],
+ ["Núcleo (kernel Linux)","el que manda","Reparte la CPU entre procesos, asigna la memoria, maneja discos y red, aplica los permisos y habla con el hardware mediante controladores (módulos). Si un programa se cuelga, el núcleo sigue firme.","uname -r"],
+ ["Hardware","la máquina","CPU, RAM, disco, tarjeta de red, USB. Solo el núcleo le habla de forma directa.","lsblk"]];
+const cz=$("capas");
+CAPAS.forEach(([t,s,txt,cmd],i)=>{const b=document.createElement("button");b.type="button";b.dataset.n=i;b.innerHTML=`<strong>${t}</strong><small>${s}</small>`;
+ b.addEventListener("click",()=>{cz.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+  $("capa-info").innerHTML=`<strong>${t}</strong><p>${txt}</p>`+(cmd?`<div class="cmds"><button class="ej" data-cmd="${cmd}">${cmd}</button></div>`:"")});cz.appendChild(b)});
+
+/* 2. Arranque */
+const PASOS=[
+ ["Encendido","Llega la corriente. La CPU arranca ejecutando el <strong>firmware</strong> guardado en la placa base (UEFI, o BIOS en equipos viejos)."],
+ ["UEFI/BIOS","El firmware revisa el hardware (memoria, discos, teclado) y busca un disco del que arrancar. En UEFI lee la pequeña partición <code>vfat</code> montada luego en <code>/boot/efi</code>."],
+ ["GRUB","El <strong>gestor de arranque</strong>. Muestra el menú (Debian, modo de recuperación, núcleos anteriores) y carga en memoria el núcleo <code>/boot/vmlinuz-…</code> y el <code>initrd</code>, pasándole parámetros como <code>root=UUID=…</code> (los ves en <code>/proc/cmdline</code>)."],
+ ["Núcleo + initrd","El núcleo se descomprime, detecta el hardware y carga controladores. El <strong>initrd</strong> es un mini sistema temporal con lo necesario para encontrar y montar el disco real. Sus mensajes quedan en <code>sudo dmesg</code>."],
+ ["systemd (PID 1)","Con la raíz montada, el núcleo lanza el primer proceso: <code>systemd</code>, con PID 1. Es el padre de todos los demás y no puede morir: si muere, el sistema cae."],
+ ["Servicios","systemd arranca en paralelo los servicios habilitados (red, SSH, cron…) hasta llegar a un <em>target</em>: <code>multi-user.target</code> en un servidor sin escritorio, <code>graphical.target</code> con escritorio. <code>systemd-analyze</code> mide cuánto tardó."],
+ ["Inicio de sesión","Aparece <code>login:</code> en la consola (o te conectas por SSH). Al entrar, se abre tu shell bash, que lee <code>~/.bashrc</code> y te muestra el prompt. Listo."]];
+let paso=0;const pz=$("pasos");
+function pintaPaso(){pz.innerHTML=PASOS.map((p,i)=>`<span class="${i<paso?"hecho":i===paso?"ahora":""}">${i+1}. ${p[0]}</span>`).join("");
+ $("paso-info").innerHTML=`<strong>Paso ${paso+1} de ${PASOS.length}: ${PASOS[paso][0]}</strong><p>${PASOS[paso][1]}</p>`;
+ $("paso-ant").disabled=paso===0;$("paso-sig").textContent=paso===PASOS.length-1?"Volver a empezar ↺":"Siguiente paso →"}
+$("paso-sig").addEventListener("click",()=>{paso=paso===PASOS.length-1?0:paso+1;pintaPaso()});
+$("paso-ant").addEventListener("click",()=>{if(paso>0)paso--;pintaPaso()});pintaPaso();
+
+/* 3. Retos de carpetas */
+const OPC=["/etc","/home","/var/log","/usr/bin","/boot","/dev","/proc","/tmp"];
+const RETOS=[["La configuración del servidor SSH","/etc","Toda la configuración del sistema vive en /etc: /etc/ssh/sshd_config."],
+ ["Los registros de lo que pasó anoche","/var/log","/var guarda lo que cambia; los registros van en /var/log (y en el journal)."],
+ ["El programa nano","/usr/bin","Los programas instalados están en /usr/bin. Compruébalo con which nano."],
+ ["Las fotos de tu usuario","/home","Cada usuario tiene su casa en /home/nombre."],
+ ["El archivo del núcleo","/boot","/boot/vmlinuz-… es el núcleo que carga GRUB."],
+ ["El disco duro como dispositivo","/dev","/dev/sda es el disco; /dev/sda1 su primera partición."],
+ ["Cuánta memoria hay libre, según el núcleo","/proc","/proc/meminfo lo genera el núcleo cuando lo lees."],
+ ["Un archivo que puede borrarse al reiniciar","/tmp","/tmp es para temporales."]];
+const rz=$("retos");
+RETOS.forEach(([q,c,e],i)=>{const d=document.createElement("div");d.className="reto";
+ d.innerHTML=`<span>${q}</span><select aria-label="${q}"><option value="">elige…</option>${OPC.map(o=>`<option>${o}</option>`).join("")}</select><div class="r" aria-live="polite"></div>`;
+ d.querySelector("select").addEventListener("change",ev=>{const v=ev.target.value;const r=d.querySelector(".r");if(!v){r.textContent="";return}
+  r.innerHTML=v===c?`<span class="ok">✓ Correcto.</span> ${e}`:`✗ No es ${v}. Piensa: ¿es configuración, algo que cambia, un programa, un dispositivo…?`});rz.appendChild(d)});
+
+/* 4. Señales */
+let pe;const reiniciaProc=()=>{pe={estado:"corriendo",pid:4242,guardo:false};pintaProc()};
+function pintaProc(){const c=$("proc-card");const col={corriendo:"var(--alza)",congelado:"var(--azul)",terminado:"var(--grafito)",muerto:"var(--baja)"}[pe.estado];
+ c.style.borderColor=col;c.innerHTML=`PID ${pe.pid} · python3 procesar-fotos.py<br>Estado: <span class="est" style="color:${col}">${pe.estado}</span>${pe.nota?`<br><small>${pe.nota}</small>`:""}`}
+const SEN=[["Ctrl+C (SIGINT)",p=>{if(p.estado!=="corriendo"&&p.estado!=="congelado")return;p.estado="terminado";p.nota="El programa recibió la interrupción, guardó lo que llevaba y salió."}],
+ ["kill (SIGTERM)",p=>{if(p.estado==="terminado"||p.estado==="muerto")return;if(p.estado==="congelado"){p.nota="Está congelado: la señal queda pendiente hasta que siga (SIGCONT).";p.pend=true;return}p.estado="terminado";p.nota="Terminó con orden: cerró archivos y liberó todo. Es lo que debes intentar primero."}],
+ ["kill -9 (SIGKILL)",p=>{if(p.estado==="terminado"||p.estado==="muerto")return;p.estado="muerto";p.nota="El núcleo lo eliminó al instante, incluso congelado. No pudo guardar nada: la foto que procesaba quedó a medias."}],
+ ["Ctrl+Z (SIGSTOP)",p=>{if(p.estado!=="corriendo")return;p.estado="congelado";p.nota="Sigue en memoria pero no usa CPU. Con fg o bg (SIGCONT) continúa."}],
+ ["fg (SIGCONT)",p=>{if(p.estado!=="congelado")return;if(p.pend){p.estado="terminado";p.pend=false;p.nota="Al continuar, atendió el SIGTERM pendiente y terminó con orden."}else{p.estado="corriendo";p.nota="Continúa justo donde iba."}}],
+ ["Reiniciar ejemplo",p=>{}]];
+SEN.forEach(([t,f])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.addEventListener("click",()=>{if(t.startsWith("Reiniciar")){reiniciaProc();return}const antes=pe.estado;f(pe);if(pe.estado===antes&&!pe.pend&&!/pendiente/.test(pe.nota||""))pe.nota=`Con el proceso ${antes}, esa señal no cambia nada.`;pintaProc()});$("senales").appendChild(b)});
+reiniciaProc();
+
+/* 5. Búsqueda en el PATH */
+function buscaPath(){const sh=LAB.sh;if(!sh)return;const ord=($("busca-ord").value||"").trim();const out=$("busca-res");
+ if(!ord){out.innerHTML="";return}
+ const internas=["cd","export","alias","history","source","exit","echo","pwd","type","unset","read"];
+ const dirs=(sh.vars.PATH||"").split(":").filter(Boolean);let hallado=null;
+ const filas=dirs.map(d=>{if(hallado)return `<div class="no">${LAB.esc?LAB.esc(d):d}/${ord} · (ya no se busca)</div>`;
+  const n=sh.nodo(d+"/"+ord);const existe=(n&&n.t==="f")||(d==="/usr/bin"&&SIM.ORDENES[ord]&&!["cd","export","alias","history","source","exit","type","unset","read"].includes(ord));
+  if(existe){hallado=d;return `<div class="si">${d}/${ord} · ✓ aquí está, se ejecuta este</div>`}return `<div class="no">${d}/${ord} · no está</div>`});
+ let pre=internas.includes(ord)?`<div class="si">${ord} es una orden interna de bash: ni siquiera se busca en el PATH.</div>`:"";
+ out.innerHTML=`<div>PATH=${sh.vars.PATH||""}</div>`+(pre||filas.join("")+(hallado?"":`<div class="no">bash: ${ord}: orden no encontrada</div>`))}
+$("busca-ord").addEventListener("input",buscaPath);
+LAB.alCambio(buscaPath);
+
+/* Misiones */
+const salidaDe=(sh,re,re2)=>sh.cmdLog.some(c=>re.test(c.linea)&&c.status===0&&(!re2||re2.test(c.salida||"")));
+LAB.iniciar({clave:"linux-s0-misiones",
+ preparar(sh){},
+ alListo:buscaPath,
+ misiones:[
+  {id:"kernel",g:"capas",txt:"Averigua qué versión del <strong>núcleo</strong> usa este equipo.",pista:"<code>uname -r</code> (o <code>uname -a</code> para ver todo).",ok:sh=>salidaDe(sh,/^\s*uname\b/,/6\.12/)},
+  {id:"distro",g:"capas",txt:"Averigua qué <strong>distribución</strong> y versión es. Fíjate en que no es el mismo número que el del núcleo.",pista:"<code>cat /etc/os-release</code> o <code>lsb_release -a</code>.",ok:sh=>salidaDe(sh,/(os-release|lsb_release)/,/trixie/)},
+  {id:"shell",g:"capas",txt:"Muestra qué <strong>shell</strong> estás usando y en qué <strong>terminal</strong> estás.",pista:"<code>echo $SHELL</code> y luego <code>tty</code>.",ok:sh=>salidaDe(sh,/\$SHELL|\$0/,/bash/)&&H.usó(sh,/^\s*tty\b/,{ok:true})},
+  {id:"modulo",g:"capas",txt:"Lista los <strong>módulos</strong> cargados en el núcleo y pide la descripción del controlador de la tarjeta de red (<code>e1000</code>).",pista:"<code>lsmod</code> y luego <code>modinfo e1000</code>.",ok:sh=>H.usó(sh,/^\s*lsmod\b/,{ok:true})&&H.usó(sh,/^\s*modinfo\s+e1000\b/,{ok:true})},
+  {id:"boot",g:"arranque",txt:"Mira los archivos que carga GRUB: el núcleo y el initrd.",pista:"<code>ls /boot</code> (o <code>ls -lh /boot</code> para ver tamaños).",ok:sh=>salidaDe(sh,/^\s*ls\b.*\/boot\/?\s*$/,/vmlinuz/)},
+  {id:"analyze",g:"arranque",txt:"Averigua cuánto tardó el arranque y qué servicio fue el más lento.",pista:"<code>systemd-analyze</code> y después <code>systemd-analyze blame</code>.",ok:sh=>H.usó(sh,/^\s*systemd-analyze\s*$/,{ok:true})&&H.usó(sh,/^\s*systemd-analyze\s+blame/,{ok:true})},
+  {id:"dmesg",g:"arranque",txt:"Lee los mensajes que dejó el núcleo al arrancar. Necesitarás permisos de administrador.",pista:"<code>sudo dmesg</code>. Sin sudo verás que no te deja.",ok:sh=>salidaDe(sh,/^\s*sudo\s+dmesg\b/,/Linux version/)},
+  {id:"pid1",g:"arranque",txt:"Comprueba qué programa tiene el <strong>PID 1</strong>.",pista:"<code>ps -p 1</code>",ok:sh=>salidaDe(sh,/^\s*ps\b.*-p\s*1\b/,/systemd|init/)},
+  {id:"dev",g:"archivos",txt:"Lista los dispositivos de <code>/dev</code> y pregúntale a <code>file</code> qué es <code>/dev/sda</code>.",pista:"<code>ls /dev</code> y <code>file /dev/sda</code>.",ok:sh=>salidaDe(sh,/^\s*ls\b.*\/dev\/?\s*$/,/sda/)&&salidaDe(sh,/^\s*file\b.*\/dev\/sda/,/special/)},
+  {id:"proc",g:"archivos",txt:"Lee en <code>/proc</code> cuánta memoria tiene el equipo y qué procesador es.",pista:"<code>cat /proc/meminfo</code> y <code>cat /proc/cpuinfo</code>.",ok:sh=>salidaDe(sh,/\/proc\/meminfo/,/MemTotal/)&&salidaDe(sh,/\/proc\/cpuinfo/,/model name/)},
+  {id:"null",g:"archivos",txt:"Manda el texto <em>adiós</em> al agujero negro <code>/dev/null</code>. No debería verse nada.",pista:"<code>echo adiós &gt; /dev/null</code>",ok:sh=>H.usó(sh,/^\s*echo\b.*>\s*\/dev\/null\s*$/,{ok:true})},
+  {id:"mipid",g:"procesos",txt:"Muestra el <strong>PID de tu propia shell</strong>.",pista:"La variable especial <code>$$</code>: <code>echo $$</code>.",ok:sh=>{const b=sh.procs.find(p=>p.cmd==="-bash");return !!b&&sh.cmdLog.some(c=>/\$\$/.test(c.linea)&&(c.salida||"").includes(String(b.pid)))}},
+  {id:"arbol",g:"procesos",txt:"Lanza <code>sleep 500</code> en segundo plano y ubícalo en el <strong>árbol de procesos</strong> con su PID: ¿quién es su padre?",pista:"<code>sleep 500 &amp;</code> y luego <code>pstree -p</code> (o <code>ps -o pid,ppid,cmd</code>).",ok:sh=>H.usó(sh,/sleep\s+\d+\s*&\s*$/)&&sh.cmdLog.some(c=>/^\s*(pstree|ps\b.*-o|ps\s+-ef)/.test(c.linea)&&/sleep/.test(c.salida||""))},
+  {id:"term",g:"procesos",txt:"Termina ese <code>sleep</code> con la señal correcta para un cierre ordenado (no la 9).",pista:"<code>kill PID</code> envía SIGTERM (15). Revisa con <code>pstree</code> que ya no esté.",ok:sh=>!sh.procs.some(p=>/^sleep/.test(p.cmd))&&H.usó(sh,/^\s*kill\s+(-15\s+|-TERM\s+|-SIGTERM\s+)?%?\d+\s*$/,{ok:true})},
+  {id:"export",g:"entorno",txt:"Crea la variable <code>COLOR=azul</code> y comprueba que un hijo (<code>bash -c 'echo $COLOR'</code>) <strong>no</strong> la ve. Luego expórtala y comprueba que <strong>sí</strong> la ve.",pista:"<code>COLOR=azul</code>, <code>bash -c 'echo $COLOR'</code> (sale vacío), <code>export COLOR</code> y otra vez <code>bash -c 'echo $COLOR'</code>.",ok:sh=>{let vacio=false,lleno=false;for(const c of sh.cmdLog){if(/^\s*bash\s+-c\s+'[^']*\$COLOR/.test(c.linea)){if((c.salida||"").trim()==="")vacio=true;else if(vacio&&/azul/.test(c.salida))lleno=true}}return vacio&&lleno}},
+  {id:"ruta",g:"entorno",txt:"Crea la carpeta <code>~/bin</code> con un script ejecutable llamado <code>saludo</code> que imprima <em>hola</em>. Agrega <code>~/bin</code> al PATH y ejecútalo escribiendo solo <code>saludo</code>.",pista:"<code>mkdir ~/bin</code>, <code>echo 'echo hola' &gt; ~/bin/saludo</code>, <code>chmod +x ~/bin/saludo</code>, <code>export PATH=$PATH:~/bin</code> y <code>saludo</code>.",ok:sh=>sh.cmdLog.some(c=>/^\s*saludo\s*$/.test(c.linea)&&c.status===0&&/hola/i.test(c.salida||""))},
+  {id:"bashrc",g:"entorno",txt:"Haz el cambio del PATH <strong>permanente</strong>, agregando la línea al final de <code>~/.bashrc</code>.",pista:"<code>echo 'export PATH=$PATH:~/bin' &gt;&gt; ~/.bashrc</code> (fíjate: dos &gt; para agregar sin borrar). Revisa con <code>tail -1 ~/.bashrc</code>.",ok:sh=>/export\s+PATH=.*bin/.test(sh.leer(casa(sh)+"/.bashrc")||"")},
+  {id:"lsblk",g:"discos",txt:"Mira qué discos y particiones tiene el equipo y dónde está montada cada una.",pista:"<code>lsblk</code>",ok:sh=>H.usó(sh,/^\s*lsblk\b/,{ok:true})},
+  {id:"raiz",g:"discos",txt:"Averigua qué partición está montada en <code>/</code>, con qué sistema de archivos y cuánto espacio libre le queda.",pista:"<code>findmnt /</code> y <code>df -h</code>.",ok:sh=>salidaDe(sh,/^\s*findmnt\s+\/\s*$/,/ext4/)&&H.usó(sh,/^\s*df\s+-\w*h/,{ok:true})},
+  {id:"fstab",g:"discos",txt:"Lee el archivo que dice qué se monta solo al arrancar.",pista:"<code>cat /etc/fstab</code>. Fíjate en los UUID.",ok:sh=>salidaDe(sh,/\/etc\/fstab/,/UUID/)}
+ ]});
+LAB.quiz("quiz",[
+ {q:"Un compañero dice que actualizó \"Linux\" de la versión 12 a la 13. ¿Qué actualizó realmente?",o:["El núcleo, de 12 a 13","La distribución Debian, de 12 a 13; el núcleo tiene su propia numeración (por ejemplo 6.12)","La shell bash"],c:1,e:"Debian 13 es la distribución. uname -r muestra el núcleo, que se numera aparte."},
+ {q:"Escribes htop y sale \"orden no encontrada\", pero sabes que el archivo está en /opt/htop/bin. ¿Por qué?",o:["Porque el archivo está dañado","Porque /opt/htop/bin no está en el PATH","Porque necesitas sudo"],c:1,e:"bash solo busca en las carpetas del PATH. Ejecútalo con la ruta completa o agrega esa carpeta al PATH."},
+ {q:"Pusiste export API=xyz en una terminal. Abres otra terminal nueva y $API está vacía. ¿Qué pasó?",o:["export no funciona","Cada terminal es una shell distinta; para que sea permanente hay que ponerlo en ~/.bashrc","La variable se borró por seguridad"],c:1,e:"Las variables viven en el proceso y sus hijos. Una terminal nueva no es hija de la otra."},
+ {q:"Un proceso que escribe en una base de datos no responde. ¿Qué haces primero?",o:["kill -9 PID","kill PID y esperar unos segundos; solo si no obedece, kill -9","Reiniciar el equipo"],c:1,e:"SIGTERM le deja cerrar bien. SIGKILL puede dejar datos a medias."},
+ {q:"El equipo arranca, pero aparece un servicio en rojo con [FAILED]. ¿En qué etapa está el problema?",o:["En el firmware","En GRUB","En systemd y los servicios: revisa systemctl --failed y journalctl -b"],c:2,e:"Si llegaste a ver servicios, el firmware, GRUB y el núcleo ya hicieron su parte."},
+ {q:"Conectas una USB y no aparece en ninguna carpeta. ¿Qué falta?",o:["Formatearla","Montarla en una carpeta, por ejemplo con sudo mount /dev/sdb1 /mnt","Instalar un controlador desde internet"],c:1,e:"En Linux un disco se usa colgándolo del árbol. lsblk te dice su nombre."},
+ {q:"¿Por qué /proc/meminfo ocupa 0 bytes en disco pero al leerlo muestra datos?",o:["Está comprimido","Lo genera el núcleo en el momento en que lo lees","Es un error del sistema de archivos"],c:1,e:"/proc y /sys son ventanas al núcleo, no archivos guardados."},
+ {q:"Matas el proceso con PID 1. ¿Qué pasaría en un equipo real?",o:["Nada, se reinicia solo","El sistema entero cae, porque systemd es el padre de todo (por eso el núcleo no lo deja morir)","Solo se cierra tu sesión"],c:1,e:"PID 1 es systemd. El núcleo lo protege: ignora las señales que no sabe manejar."},
+ {q:"Vas a editar /etc/fstab para montar un disco al arrancar. ¿Qué haces antes de reiniciar?",o:["Nada","Probar con sudo mount -a que no haya errores","Borrar la línea de la raíz"],c:1,e:"Un fstab con errores puede dejar el equipo sin arrancar. mount -a lo prueba en caliente."}
+]);

@@ -1,10 +1,10 @@
 {
   "titulo": "Cuaderno de estudio",
   "descripcion": "Plan de estudio personal con tutoriales interactivos, repaso espaciado y progreso que se sincroniza entre dispositivos. Por ahora: inglés, Linux en consola, trading, futuros, IA aplicada, seguridad informática, hacking ético y evaluación por competencias.",
-  "generado": "2026-12-12T03:07:33+00:00",
+  "generado": "2026-12-14T12:53:40+00:00",
   "totales": {
-    "temas": 83,
-    "listos": 72,
+    "temas": 84,
+    "listos": 73,
     "progreso": 0
   },
   "rutas": [
@@ -651,8 +651,16 @@
     {
       "id": "linux",
       "titulo": "Linux en consola",
-      "descripcion": "Ruta de 8 semanas para manejar Debian sin entorno gráfico. Cada tema trae una terminal simulada en el navegador con misiones que se revisan solas: archivos, permisos, paquetes, tuberías, servicios, redes y SSH, scripts y cron, y un proyecto final de servidor.",
+      "descripcion": "Ruta de 9 semanas para manejar Debian sin entorno gráfico. Empieza con la semana 0 de conceptos (núcleo, arranque, archivos, procesos, PATH y discos) y sigue con una terminal simulada en el navegador con misiones que se revisan solas: archivos, permisos, paquetes, tuberías, servicios, redes y SSH, scripts y cron, y un proyecto final de servidor.",
       "temas": [
+        {
+          "titulo": "Cómo funciona Linux por dentro",
+          "archivo": "linux/como-funciona-linux.html",
+          "nivel": "básico",
+          "estado": "listo",
+          "fecha": "2026-12-14",
+          "descripcion": "Los conceptos que dan sentido a los comandos: núcleo, distribución, shell y terminal; cómo arranca el equipo; por qué en Linux todo es un archivo; procesos y señales; variables de entorno y PATH; discos, particiones y montaje. Con misiones en la terminal simulada."
+        },
         {
           "titulo": "Los 20 comandos esenciales",
           "archivo": "linux/comandos-esenciales.html",

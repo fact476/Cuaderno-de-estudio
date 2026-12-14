@@ -4498,6 +4498,102 @@
 "titulo": "Linux en consola",
 "temas": [
 {
+"archivo": "linux/como-funciona-linux.html",
+"titulo": "Cómo funciona Linux por dentro",
+"preguntas": [
+{
+"q": "Un compañero dice que actualizó \"Linux\" de la versión 12 a la 13. ¿Qué actualizó realmente?",
+"o": [
+"El núcleo, de 12 a 13",
+"La distribución Debian, de 12 a 13; el núcleo tiene su propia numeración (por ejemplo 6.12)",
+"La shell bash"
+],
+"c": 1,
+"e": "Debian 13 es la distribución. uname -r muestra el núcleo, que se numera aparte."
+},
+{
+"q": "Escribes htop y sale \"orden no encontrada\", pero sabes que el archivo está en /opt/htop/bin. ¿Por qué?",
+"o": [
+"Porque el archivo está dañado",
+"Porque /opt/htop/bin no está en el PATH",
+"Porque necesitas sudo"
+],
+"c": 1,
+"e": "bash solo busca en las carpetas del PATH. Ejecútalo con la ruta completa o agrega esa carpeta al PATH."
+},
+{
+"q": "Pusiste export API=xyz en una terminal. Abres otra terminal nueva y $API está vacía. ¿Qué pasó?",
+"o": [
+"export no funciona",
+"Cada terminal es una shell distinta; para que sea permanente hay que ponerlo en ~/.bashrc",
+"La variable se borró por seguridad"
+],
+"c": 1,
+"e": "Las variables viven en el proceso y sus hijos. Una terminal nueva no es hija de la otra."
+},
+{
+"q": "Un proceso que escribe en una base de datos no responde. ¿Qué haces primero?",
+"o": [
+"kill -9 PID",
+"kill PID y esperar unos segundos; solo si no obedece, kill -9",
+"Reiniciar el equipo"
+],
+"c": 1,
+"e": "SIGTERM le deja cerrar bien. SIGKILL puede dejar datos a medias."
+},
+{
+"q": "El equipo arranca, pero aparece un servicio en rojo con [FAILED]. ¿En qué etapa está el problema?",
+"o": [
+"En el firmware",
+"En GRUB",
+"En systemd y los servicios: revisa systemctl --failed y journalctl -b"
+],
+"c": 2,
+"e": "Si llegaste a ver servicios, el firmware, GRUB y el núcleo ya hicieron su parte."
+},
+{
+"q": "Conectas una USB y no aparece en ninguna carpeta. ¿Qué falta?",
+"o": [
+"Formatearla",
+"Montarla en una carpeta, por ejemplo con sudo mount /dev/sdb1 /mnt",
+"Instalar un controlador desde internet"
+],
+"c": 1,
+"e": "En Linux un disco se usa colgándolo del árbol. lsblk te dice su nombre."
+},
+{
+"q": "¿Por qué /proc/meminfo ocupa 0 bytes en disco pero al leerlo muestra datos?",
+"o": [
+"Está comprimido",
+"Lo genera el núcleo en el momento en que lo lees",
+"Es un error del sistema de archivos"
+],
+"c": 1,
+"e": "/proc y /sys son ventanas al núcleo, no archivos guardados."
+},
+{
+"q": "Matas el proceso con PID 1. ¿Qué pasaría en un equipo real?",
+"o": [
+"Nada, se reinicia solo",
+"El sistema entero cae, porque systemd es el padre de todo (por eso el núcleo no lo deja morir)",
+"Solo se cierra tu sesión"
+],
+"c": 1,
+"e": "PID 1 es systemd. El núcleo lo protege: ignora las señales que no sabe manejar."
+},
+{
+"q": "Vas a editar /etc/fstab para montar un disco al arrancar. ¿Qué haces antes de reiniciar?",
+"o": [
+"Nada",
+"Probar con sudo mount -a que no haya errores",
+"Borrar la línea de la raíz"
+],
+"c": 1,
+"e": "Un fstab con errores puede dejar el equipo sin arrancar. mount -a lo prueba en caliente."
+}
+]
+},
+{
 "archivo": "linux/comandos-esenciales.html",
 "titulo": "Los 20 comandos esenciales",
 "preguntas": [

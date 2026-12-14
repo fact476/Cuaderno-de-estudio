@@ -439,7 +439,18 @@ const MAN={
  uname:["uname -a","Información del núcleo (kernel)."],
  hostname:["hostname [-I]","Nombre del equipo. -I muestra sus direcciones IP."],
  file:["file archivo","Dice qué tipo de archivo es."],
- ln:["ln -s destino enlace","Crea un enlace simbólico (un acceso directo)."]
+ ln:["ln -s destino enlace","Crea un enlace simbólico (un acceso directo)."],
+ "systemd-analyze":["systemd-analyze [blame|critical-chain]","Cuánto tardó el arranque.","blame           qué servicio tardó más","critical-chain  la cadena que más demoró el arranque"],
+ mount:["mount [dispositivo punto]","Sin argumentos lista lo montado. Con argumentos (y sudo) monta un disco en una carpeta."],
+ umount:["umount punto","Desmonta un disco (antes de sacar una USB)."],
+ findmnt:["findmnt [punto]","Muestra en árbol qué está montado y dónde."],
+ pstree:["pstree [-p]","Muestra los procesos como árbol familiar. -p agrega los PID."],
+ lsmod:["lsmod","Lista los módulos (controladores) cargados en el núcleo."],
+ modinfo:["modinfo módulo","Describe un módulo del núcleo."],
+ tty:["tty","Dice en qué terminal estás."],
+ lsblk:["lsblk","Lista discos y particiones en árbol, con dónde está montada cada una."],
+ dmesg:["dmesg","Mensajes del núcleo desde el arranque (requiere sudo)."],
+ lsb_release:["lsb_release -a","Nombre y versión de la distribución."]
 };
 
 /* ---------- utilidades de rutas ---------- */
@@ -473,7 +484,7 @@ constructor(opts={}){
   this.proc("root","/sbin/init",null,1);this.proc("root","/lib/systemd/systemd-journald","systemd-journald");
   this.svcs["systemd-journald"]={d:"Journal Service",active:true,enabled:true,static:true,exec:"/lib/systemd/systemd-journald"};
   this.instalarServicio("ssh",true);this.instalarServicio("cron",true);this.instalarServicio("NetworkManager",true);
-  this.proc("estudiante","-bash",null);
+  {const b=this.proc("estudiante","-bash",null);const ss=this.procs.find(x=>x.svc==="ssh");if(ss)b.ppid=ss.pid;}
   this.log("kernel","Linux version 6.12.48+deb13-amd64 (debian-kernel@lists.debian.org)",6,0);
   this.log("systemd","Reached target graphical.target - Graphical Interface.",6,0);
   this.log("ssh","Server listening on 0.0.0.0 port 22.",6,0,"sshd");
@@ -514,6 +525,14 @@ construirFS(){
   this.nodo("/etc/group",true).gen=()=>Object.entries(this.groups).map(([n,g])=>`${n}:x:${g.gid}:${g.m.join(",")}`).join("\n")+"\n";
   const sh=this.nodo("/etc/shadow",true);sh.m=0o640;sh.g="shadow";sh.gen=()=>Object.entries(this.users).map(([n,u])=>`${n}:${u.pass?"$y$j9T$"+btoaSeguro(n+u.pass).slice(0,22)+"...":"*"}:20427:0:99999:7:::`).join("\n")+"\n";
   f("/proc/cpuinfo","processor\t: 0\nmodel name\t: Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz\ncpu cores\t: 4\n");
+  f("/proc/meminfo","MemTotal:        3923456 kB\nMemFree:         2104832 kB\nMemAvailable:    3271680 kB\nBuffers:           45056 kB\nCached:           987136 kB\nSwapTotal:       1048572 kB\nSwapFree:        1048572 kB\n");
+  f("/proc/uptime","2840.17 10921.55\n");
+  f("/proc/loadavg","0.08 0.05 0.01 1/112 1230\n");
+  f("/proc/cmdline","BOOT_IMAGE=/boot/vmlinuz-6.12.48+deb13-amd64 root=UUID=3f1c9a2e-0b7d-4c55-9e21-8a7d41c0e5aa ro quiet\n");
+  f("/proc/filesystems","nodev\tsysfs\nnodev\ttmpfs\nnodev\tproc\n\text4\n\tvfat\n");
+  f("/sys/class/net/enp0s3/address","08:00:27:4c:9a:1e\n");
+  f("/sys/class/power_supply/README","(en un portátil aquí verías BAT0 con la carga de la batería)\n");
+  ["tty","zero","random","urandom","sda1","sda14","sda15","sr0"].forEach(n=>{this.root.c.dev.c[n]={t:"f",m:/^sd|sr/.test(n)?0o660:0o666,u:"root",g:/^sd/.test(n)?"disk":/^sr/.test(n)?"cdrom":"root",d:"",mt:this.t,kb:0}});
   f("/proc/version","Linux version 6.12.48+deb13-amd64 (gcc-14 (Debian 14.2.0-19) 14.2.0)\n");
   f("/boot/vmlinuz-6.12.48+deb13-amd64","",0o644,"root","root",{kb:11000});
   f("/boot/initrd.img-6.12.48+deb13-amd64","",0o644,"root","root",{kb:62000});
@@ -733,7 +752,7 @@ fondo(t,sink){
   const w=t.split(/\s+/);let cmd=t;let cpu=0;
   if(w[0]==="sleep")cmd="sleep "+(w[1]||"1");
   else if(w[0]==="yes")cpu=99.5;
-  const p=this.proc(this.user,cmd,null,null,cpu,0.1);p.fondo=true;
+  const p=this.proc(this.user,cmd,null,null,cpu,0.1);p.fondo=true;const bp=this.procs.find(x=>x.cmd==="-bash");if(bp)p.ppid=bp.pid;
   sink.out(`[${this.procs.filter(x=>x.fondo).length}] ${p.pid}\n`);return 0;
 }
 tuberia(t,sink){
@@ -777,7 +796,7 @@ expandir(s,sink){
   empujar();
   if(pendR)throw new ErrSint("error sintáctico cerca del elemento inesperado `newline'");
   // asignaciones al inicio
-  while(palabras.length&&/^[A-Za-z_][A-Za-z0-9_]*=/.test(palabras[0].s)&&!palabras[0].glob){const w=palabras.shift().s;const k=w.indexOf("=");asig.push([w.slice(0,k),w.slice(k+1)])}
+  while(palabras.length&&/^[A-Za-z_][A-Za-z0-9_]*=/.test(palabras[0].s)&&!palabras[0].glob){const w=palabras.shift().s;const k=w.indexOf("=");asig.push([w.slice(0,k),this.tildeAsig(w.slice(k+1))])}
   // comodines
   const fin=[];for(const w of palabras){if(w.glob){const m=this.comodin(w.s);if(m.length)fin.push(...m);else fin.push(w.s)}else fin.push(w.s)}
   return{args:fin,redir,asig};
@@ -847,8 +866,9 @@ simple(t,entrada,sink){
   const io={tty,out,err,stdin:entrada};
   const prevVars={};asig.forEach(([k,v])=>{prevVars[k]=this.vars[k];this.vars[k]=v});
   let st;
+  this.asigActual=asig.map(x=>x[0]);
   try{st=this.correr(args,io)}
-  finally{asig.forEach(([k])=>{if(prevVars[k]===undefined)delete this.vars[k];else this.vars[k]=prevVars[k]})}
+  finally{this.asigActual=[];asig.forEach(([k])=>{if(prevVars[k]===undefined)delete this.vars[k];else this.vars[k]=prevVars[k]})}
   if(destino!=null){const e=this.escribir(destino,buf,"a");if(e)sink.err(`bash: ${destino}: ${e}\n`)}
   if(destErr!=null)this.escribir(destErr,bufErr,"a");
   return st==null?0:st;
@@ -890,17 +910,18 @@ python(txt,a,io,ruta){
   return st;
 }
 /* ----- scripts de bash: if, for, while, funciones ----- */
+tildeAsig(v){const h=this.home();return v.replace(/(^|:)~(?=\/|:|$)/g,(m,a)=>a+h)}
 script(txt,args,io,nombre,mismoEntorno){
   if(this.depth>12){io.err("bash: demasiados niveles de recursión\n");return 1}
   let sent;try{sent=this.sentencias(txt)}catch(e){io.err(`${nombre}: ${e.message}\n`);return 2}
   let arbol;try{arbol=this.armar(sent,0,[]).nodos}catch(e){io.err(`${nombre}: línea ${e.linea||"?"}: ${e.message}\n`);return 2}
   const guarda={pos:this.pos,arg0:this.arg0,vars:mismoEntorno?null:Object.assign({},this.vars),cwd:mismoEntorno?null:this.cwd,funcs:mismoEntorno?null:Object.assign({},this.funcs),status:this.status};
-  if(!mismoEntorno){this.pos=args;this.arg0=nombre}
+  if(!mismoEntorno){this.pos=args;this.arg0=nombre;guarda.exp=new Set(this.exported);const tmp=this.asigActual||[];this.vars=Object.fromEntries(Object.entries(this.vars).filter(([k])=>this.exported.has(k)||tmp.includes(k)))}
   this.depth++;this.pasos=0;let st=0;
   try{st=this.bloque(arbol,io)}catch(e){if(e&&e.salir!=null)st=e.salir;else if(e instanceof ErrSint){io.err(`${nombre}: ${e.message}\n`);st=2}else throw e}
   finally{this.depth--;if(!mismoEntorno){this.pos=guarda.pos;this.arg0=guarda.arg0;
       // las variables que se exportaron se mantienen solo dentro del script
-      this.vars=guarda.vars;this.cwd=guarda.cwd;this.funcs=guarda.funcs}}
+      this.vars=guarda.vars;if(guarda.exp)this.exported=guarda.exp;this.cwd=guarda.cwd;this.funcs=guarda.funcs}}
   return st;
 }
 sentencias(txt){
@@ -1117,7 +1138,7 @@ O("alias",function(a,io){if(!a.length){io.out(Object.entries(this.aliases).map((
   for(const x of a){const i=x.indexOf("=");if(i<0){if(this.aliases[x])io.out(`alias ${x}='${this.aliases[x]}'\n`);else{io.err(`bash: alias: ${x}: no se encontró\n`);return 1}continue}this.aliases[x.slice(0,i)]=x.slice(i+1)}return 0});
 O("unalias",function(a){a.forEach(x=>delete this.aliases[x]);return 0});
 O("export",function(a,io){if(!a.length||a[0]==="-p"){io.out([...this.exported].map(k=>`declare -x ${k}="${this.var(k)}"`).join("\n")+"\n");return 0}
-  for(const x of a){const i=x.indexOf("=");if(i>=0){this.vars[x.slice(0,i)]=x.slice(i+1);this.exported.add(x.slice(0,i))}else this.exported.add(x)}return 0});
+  for(const x of a){const i=x.indexOf("=");if(i>=0){this.vars[x.slice(0,i)]=this.tildeAsig(x.slice(i+1));this.exported.add(x.slice(0,i))}else this.exported.add(x)}return 0});
 O("unset",function(a){a.forEach(x=>{delete this.vars[x];delete this.funcs[x]});return 0});
 O("env printenv",function(a,io){if(a[0]){const v=this.var(a[0]);if(!v)return 1;io.out(v+"\n");return 0}io.out([...this.exported].map(k=>`${k}=${this.var(k)}`).join("\n")+"\n");return 0});
 O("set",function(a,io){if(!a.length){io.out(Object.entries(this.vars).map(([k,v])=>`${k}=${v}`).join("\n")+"\n")}return 0});
@@ -1218,7 +1239,7 @@ O("ln",function(a,io){const {f,resto}=this.opts(a);if(!f.has("s")){io.err(C("dim
   const [dest,link]=resto;if(!dest||!link){io.err("ln: falta un operando\n");return 1}const pd=this.padreDe(link);if(pd.err||!this.puede(pd.p,2)){io.err(`ln: no se pudo crear el enlace simbólico '${link}': Permiso denegado\n`);return 1}
   if(pd.p.c[pd.nombre]){io.err(`ln: no se pudo crear el enlace simbólico '${link}': El archivo ya existe\n`);return 1}
   pd.p.c[pd.nombre]={t:"l",m:0o777,u:this.user,g:this.grupoDe(),dest:this.abs(dest),mt:this.t};return 0});
-O("file",function(a,io){for(const p of a){const r=this.acceder(p);if(r.err){io.out(`${p}: cannot open \`${p}' (No such file or directory)\n`);continue}const n=r.n;let t;
+O("file",function(a,io){for(const p of a){const r=this.acceder(p);if(r.err){io.out(`${p}: cannot open \`${p}' (No such file or directory)\n`);continue}const n=r.n;let t;const ab=this.abs(p);if(/^\/dev\/./.test(ab)){io.out(/^\/dev\/(sd|sr)/.test(ab)?`${p}: block special (8/0)\n`:`${p}: character special (1/3)\n`);continue}
   if(n.t==="d")t="directory";else if(n.bin)t="ELF 64-bit LSB pie executable, x86-64, dynamically linked, stripped";else{const x=this.leerNodo(n);
     if(!x)t="empty";else if(/^#!.*bash/.test(x))t="Bourne-Again shell script, Unicode text, UTF-8 text executable";else if(/^#!.*python/.test(x))t="Python script, ASCII text executable";else if(/^\s*</.test(x))t="HTML document, ASCII text";else if(/[^\x00-\x7f]/.test(x))t="Unicode text, UTF-8 text";else t="ASCII text";
     if(n.kb&&!x)t=/\.(gz|tgz)$/.test(p)?"gzip compressed data":/\.zip$/.test(p)?"Zip archive data":/\.(jpg|jpeg)$/.test(p)?"JPEG image data":/\.png$/.test(p)?"PNG image data":/\.mp4$/.test(p)?"ISO Media, MP4":"data"}
@@ -1275,6 +1296,12 @@ O("free",function(a,io){const f=this.opts(a).f;const usado=Math.round(820+this.p
   const g=m=>f.has("h")?(m>=1024?(m/1024).toFixed(1).replace(".",",")+"Gi":m+"Mi"):String(m*1024);
   io.out(`               total       usado       libre  compartido   búf/caché  disponible\nMem:  ${lpad(g(3910),14)} ${lpad(g(usado),11)} ${lpad(g(3910-usado-1180),11)} ${lpad(g(24),11)} ${lpad(g(1180),11)} ${lpad(g(3910-usado),11)}\nInter: ${lpad(g(975),13)} ${lpad(g(0),11)} ${lpad(g(975),11)}\n`);return 0});
 O("ps",function(a,io){
+  {const ip=a.indexOf("-p");if(ip>=0){const pid=+a[ip+1];const q=this.procs.find(x=>x.pid===pid);if(!q){io.out("    PID TTY          TIME CMD\n");return 1}
+    const nom=q.pid===1?"systemd":q.cmd.replace(/^-/,"").split(/\s+/)[0].split("/").pop();
+    if(a.includes("-o")){io.out("    PID    PPID CMD\n"+`${lpad(q.pid,7)} ${lpad(q.pid===1?0:q.ppid,7)} ${q.pid===1?"/sbin/init":q.cmd}\n`);return 0}
+    io.out("    PID TTY          TIME CMD\n"+`${lpad(q.pid,7)} ${q.cmd==="-bash"?"pts/0   ":"?       "} 00:00:00 ${nom}\n`);return 0}
+   if(a.includes("-o")){const mios=this.procs.filter(x=>x.user===this.user&&(x.cmd==="-bash"||x.fondo));const bp=this.procs.find(x=>x.cmd==="-bash");
+    io.out("    PID    PPID CMD\n"+mios.map(x=>`${lpad(x.pid,7)} ${lpad(x.ppid,7)} ${x.cmd}`).join("\n")+`\n${lpad(this.nextPid,7)} ${lpad(bp?bp.pid:1,7)} ps ${a.join(" ")}\n`);return 0}}
   const todo=a.some(x=>/^-?(aux|ef|e|A|ax)$/.test(x));const lista=todo?this.procs:this.procs.filter(p=>p.user===this.user&&(p.cmd==="-bash"||p.fondo));
   if(a.some(x=>/ef/.test(x))){io.out("UID          PID    PPID  C STIME TTY          TIME CMD\n"+lista.map(p=>`${rpad(p.user.slice(0,8),8)} ${lpad(p.pid,7)} ${lpad(p.ppid,7)}  0 ${hora(p.start).slice(0,5)} ?        00:00:00 ${p.cmd}`).join("\n")+"\n");return 0}
   if(todo){io.out("USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND\n"+lista.map(p=>`${rpad(p.user.slice(0,8),8)} ${lpad(p.pid,7)} ${lpad(p.cpu.toFixed(1),4)} ${lpad(p.mem.toFixed(1),4)} ${lpad(Math.round(p.mem*39000+9000),6)} ${lpad(Math.round(p.mem*39000),5)} ${p.cmd==="-bash"?"pts/0   ":"?       "} ${p.cpu>50?"R ":"Ss"}   ${hora(p.start).slice(0,5)}   ${p.cpu>50?"4:12":"0:00"} ${p.cmd}`).join("\n")+"\n");return 0}
@@ -1849,7 +1876,7 @@ O("python3 python",function(a,io){if(!a.length){io.out("Python 3.13.5 (main, Jun
   if(a[0]==="-m"&&a[1]==="http.server"){io.out(`Serving HTTP on 0.0.0.0 port ${a[2]||8000} (http://0.0.0.0:${a[2]||8000}/) ...\n`+C("dim","(en tu equipo se queda sirviendo archivos hasta Ctrl+C)")+"\n");return 0}
   if(a[0]==="--version"||a[0]==="-V"){io.out("Python 3.13.5\n");return 0}
   const r=this.acceder(a[0]);if(r.err){io.err(`python3: can't open file '${this.abs(a[0])}': [Errno 2] No such file or directory\n`);return 2}return this.python(this.leerNodo(r.n),a.slice(1),io,a[0])});
-O("bash sh",function(a,io,c){if(!a.length||a[0]==="-i"){io.out(C("dim","(ya estás dentro de bash)")+"\n");return 0}if(a[0]==="-c")return this.lista(a[1]||"",io);
+O("bash sh",function(a,io,c){if(!a.length||a[0]==="-i"){io.out(C("dim","(ya estás dentro de bash)")+"\n");return 0}if(a[0]==="-c")return this.script(a[1]||"",a.slice(2),io,"bash");
   const {f,resto}=this.opts(a);const ruta=resto[0];const r=this.acceder(ruta);if(r.err){io.err(`${c}: ${ruta}: ${r.err}\n`);return 127}if(!this.puede(r.n,4)){io.err(`${c}: ${ruta}: Permiso denegado\n`);return 126}
   if(f.has("n")){try{this.armar(this.sentencias(this.leerNodo(r.n)),0,[]);return 0}catch(e){io.err(`${ruta}: línea ${e.linea||"?"}: ${e.message}\n`);return 2}}
   if(f.has("x")){this.traza=true}try{return this.script(this.leerNodo(r.n),resto.slice(1),io,ruta)}finally{this.traza=false}});
@@ -1876,6 +1903,33 @@ O("lsblk",function(a,io){io.out("NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nsd
 O("lscpu",function(a,io){io.out("Arquitectura:                x86_64\nCPU(s):                      4\nNombre del modelo:           Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz\nHilo(s) de procesamiento por núcleo: 2\n");return 0});
 O("dmesg",function(a,io){if(this.necesitaRoot(io,"dmesg","dmesg: fallo al leer el búfer del núcleo: Operación no permitida\n"))return 1;io.out("[    0.000000] Linux version 6.12.48+deb13-amd64\n[    1.204331] e1000: enp0s3 NIC Link is Up 1000 Mbps Full Duplex\n[    2.118422] EXT4-fs (sda1): mounted filesystem with ordered data mode\n");return 0});
 O("timedatectl",function(a,io){io.out(`               Local time: ${fechaCorta(this.t)} -05\n           Universal time: ${new Date(this.t).toUTCString()}\n                Time zone: America/Bogota (-05, -0500)\nSystem clock synchronized: yes\n              NTP service: active\n`);return 0});
+
+O("systemd-analyze",function(a,io){
+  if(a[0]==="blame"){io.out("4.102s NetworkManager-wait-online.service\n1.214s apt-daily-upgrade.service\n 812ms systemd-journald.service\n 640ms NetworkManager.service\n 402ms ssh.service\n 233ms systemd-logind.service\n 118ms cron.service\n  97ms systemd-tmpfiles-setup.service\n");return 0}
+  if(a[0]==="critical-chain"){io.out("The time when unit became active or started is printed after the \"@\" character.\n\nmulti-user.target @6.344s\n└─ssh.service @5.940s +402ms\n  └─network.target @5.930s\n    └─NetworkManager.service @5.288s +640ms\n      └─basic.target @5.270s\n        └─sysinit.target @5.262s\n");return 0}
+  io.out("Startup finished in 3.812s (firmware) + 2.105s (loader) + 1.734s (kernel) + 6.344s (userspace) = 13.996s \nmulti-user.target reached after 6.344s in userspace.\n");return 0});
+O("mount findmnt",function(a,io,c){
+  if(c==="mount"&&a.filter(x=>!x.startsWith("-")).length){if(this.necesitaRoot(io,"mount","mount: sólo root puede hacer eso.\n"))return 32;io.out(C("dim","(en el laboratorio no hay discos extra que montar; en tu equipo: sudo mount /dev/sdb1 /mnt/usb)")+"\n");return 0}
+  const F=[["/","/dev/sda1","ext4","rw,relatime,errors=remount-ro"],["/proc","proc","proc","rw,nosuid,nodev,noexec"],["/sys","sysfs","sysfs","rw,nosuid,nodev,noexec"],["/dev","udev","devtmpfs","rw,nosuid,relatime"],["/run","tmpfs","tmpfs","rw,nosuid,nodev,size=392M"],["/boot/efi","/dev/sda15","vfat","rw,relatime"],["/tmp","tmpfs","tmpfs","rw,nosuid,nodev"]];
+  let L=F;const filtro=a.find(x=>!x.startsWith("-"));if(filtro)L=F.filter(r=>r[0]===filtro||r[1]===filtro);
+  if(c==="findmnt"){if(filtro&&!L.length)return 1;io.out("TARGET      SOURCE     FSTYPE   OPTIONS\n"+L.map(r=>`${rpad(r[0],11)} ${rpad(r[1],10)} ${rpad(r[2],8)} ${r[3]}`).join("\n")+"\n");return 0}
+  io.out(L.map(r=>`${r[1]} on ${r[0]} type ${r[2]} (${r[3]})`).join("\n")+"\n");return 0});
+O("umount",function(a,io){if(this.necesitaRoot(io,"umount","umount: sólo root puede hacer eso.\n"))return 32;const x=a[0]||"";if(x==="/"||x==="/dev/sda1"){io.err(`umount: ${x}: el destino está ocupado.\n`);return 32}io.out(C("dim","(en tu equipo, desmonta así una USB antes de sacarla)")+"\n");return 0});
+O("pstree",function(a,io){
+  const conPid=a.some(x=>/^-\w*p/.test(x));const nom=p=>{const n=p.pid===1?"systemd":p.cmd.replace(/^-/,"").split(/\s+/)[0].split("/").pop();return conPid?`${n}(${p.pid})`:n};
+  const hijos=pid=>this.procs.filter(p=>p.pid!==1&&p.ppid===pid);
+  const bp=this.procs.find(p=>p.cmd==="-bash");
+  const lineas=[];const raiz=this.procs.find(p=>p.pid===1);
+  const yo={pid:-1,cmd:"pstree",virtual:true};const nomY=()=>conPid?`pstree(${this.nextPid})`:"pstree";
+  const pinta=(p,pref,ult,prim)=>{let et=p.virtual?nomY():nom(p);let hs=p.virtual?[]:hijos(p.pid);
+    if(p===bp){if(hs.length)hs=hs.concat([yo]);else et+="───"+nomY()}
+    lineas.push(prim?et:pref+(ult?"└─":"├─")+et);hs.forEach((h,i)=>pinta(h,prim?"":pref+(ult?"  ":"│ "),i===hs.length-1,false))};
+  pinta(raiz,"",true,true);
+  io.out(lineas.join("\n")+"\n");io.out(C("dim","(el pstree real dibuja el árbol más compacto; aquí cada hijo va en su línea)")+"\n");return 0});
+O("lsmod",function(a,io){io.out("Module                  Size  Used by\ne1000                 180224  0\next4                 1097728  1\nsnd_hda_intel          61440  0\nusb_storage            86016  0\nbluetooth            1032192  0\nvfat                   24576  1\n");return 0});
+O("modinfo",function(a,io){const m=a[0];if(!m){io.err("modinfo: ERROR: falta el nombre del módulo\n");return 1}const D={e1000:"Intel(R) PRO/1000 Network Driver",ext4:"Fourth Extended Filesystem",usb_storage:"USB Mass Storage driver for Linux",bluetooth:"Bluetooth Core",vfat:"VFAT filesystem support",snd_hda_intel:"Intel HDA driver"};if(!D[m]){io.err(`modinfo: ERROR: Module ${m} not found.\n`);return 1}io.out(`filename:       /lib/modules/6.12.48+deb13-amd64/kernel/.../${m}.ko.xz\ndescription:    ${D[m]}\nlicense:        GPL\n`);return 0});
+O("tty",function(a,io){io.out("/dev/pts/0\n");return 0});
+O("lsb_release",function(a,io){io.out("Distributor ID:\tDebian\nDescription:\tDebian GNU/Linux 13 (trixie)\nRelease:\t13\nCodename:\ttrixie\n");return 0});
 
 return {Shell,REPO,MAN,ORDENES,cronCoincide,esc,humano,C,fechaCorta,loc};
 })();

@@ -445,8 +445,13 @@
     {
       "id": "linux",
       "titulo": "Linux en consola",
-      "descripcion": "Ruta de 8 semanas para manejar Debian sin entorno gráfico. Cada tema trae una terminal simulada en el navegador con misiones que se revisan solas: archivos, permisos, paquetes, tuberías, servicios, redes y SSH, scripts y cron, y un proyecto final de servidor.",
+      "descripcion": "Ruta de 9 semanas para manejar Debian sin entorno gráfico. Empieza con la semana 0 de conceptos (núcleo, arranque, archivos, procesos, PATH y discos) y sigue con una terminal simulada en el navegador con misiones que se revisan solas: archivos, permisos, paquetes, tuberías, servicios, redes y SSH, scripts y cron, y un proyecto final de servidor.",
       "temas": [
+        {
+          "titulo": "Cómo funciona Linux por dentro",
+          "archivo": "linux/como-funciona-linux.html",
+          "nivel": "básico"
+        },
         {
           "titulo": "Los 20 comandos esenciales",
           "archivo": "linux/comandos-esenciales.html",
