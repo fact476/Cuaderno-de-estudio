@@ -210,3 +210,171 @@ var PROG = (function () {
     }
   } catch (e) {}
 })();
+
+/* Navegación general: barra fija arriba con el menú de todo el cuaderno (capítulos, temas,
+   progreso, búsqueda y anterior/siguiente). Se arma sola en todas las páginas menos la portada. */
+(function () {
+  "use strict";
+  var yo = document.currentScript && document.currentScript.src;
+  if (!yo) return;
+  var raiz = new URL("./", yo).href;
+  var aqui = location.href.split("#")[0].split("?")[0];
+  if (aqui.indexOf(raiz) !== 0) return;
+  var rel = decodeURIComponent(aqui.slice(raiz.length));
+  if (rel === "" || rel === "index.html") return;
+
+  var CSS = "" +
+    ".nav-cdn{position:sticky;top:0;z-index:250;display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top,0px));background:var(--papel,#edf0ea);border-bottom:1px solid var(--regla,#c6d1ca);font:15px/1.3 var(--f-texto,system-ui,sans-serif);color:var(--tinta,#17262e)}" +
+    ".nav-cdn button,.menu-cdn button{font:inherit;cursor:pointer;border:1.5px solid var(--regla,#c6d1ca);border-radius:6px;background:var(--hoja,#f8faf6);color:var(--tinta,#17262e);padding:6px 10px}" +
+    ".nav-cdn .bt-cdn{background:var(--marcador,#f2cf4a);color:var(--marcador-tinta,#2b2400);border-color:var(--marcador-tinta,#2b2400);font-weight:700;white-space:nowrap}" +
+    ".nav-cdn .cap{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:14px;opacity:.85}" +
+    ".nav-cdn a.fl{font-size:24px;line-height:1;padding:0 6px;color:var(--tinta,#17262e);text-decoration:none}" +
+    ".nav-cdn a.fl[aria-disabled=true]{opacity:.25;pointer-events:none}" +
+    "body.con-nav-cdn nav.volver{display:none}" +
+    ".fondo-cdn{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.4)}" +
+    ".menu-cdn{position:fixed;top:0;left:0;bottom:0;z-index:401;width:min(380px,90vw);overflow-y:auto;background:var(--hoja,#f8faf6);color:var(--tinta,#17262e);border-right:2px solid var(--regla,#c6d1ca);box-shadow:6px 0 24px rgba(0,0,0,.25);padding:14px 14px 48px;padding-top:calc(14px + env(safe-area-inset-top,0px));font:15px/1.4 var(--f-texto,system-ui,sans-serif);transform:translateX(-105%);transition:transform .2s ease}" +
+    ".menu-cdn.abierto{transform:none}" +
+    ".menu-cdn .cab{display:flex;justify-content:space-between;align-items:center;gap:8px}" +
+    ".menu-cdn .cab strong{font-family:var(--f-titulo,inherit);font-size:19px}" +
+    ".menu-cdn input{width:100%;font:inherit;padding:8px 10px;margin:10px 0 6px;border:1.5px solid var(--regla,#c6d1ca);border-radius:6px;background:var(--papel,#fff);color:inherit}" +
+    ".menu-cdn .rap{display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0 8px;font-size:14px}" +
+    ".menu-cdn a{color:var(--tinta,#17262e)}" +
+    ".menu-cdn .cont{background:var(--suave,#e7ece6);border-radius:6px;padding:8px 10px;margin:8px 0;font-size:14px}" +
+    ".menu-cdn .cont a{font-weight:700}" +
+    ".menu-cdn details{border-bottom:1px solid var(--regla,#c6d1ca)}" +
+    ".menu-cdn summary{cursor:pointer;padding:10px 4px;display:flex;justify-content:space-between;gap:8px;font-weight:700;list-style:none}" +
+    ".menu-cdn summary::-webkit-details-marker{display:none}" +
+    ".menu-cdn summary::before{content:'▸';margin-right:6px;transition:transform .15s}" +
+    ".menu-cdn details[open] summary::before{transform:rotate(90deg)}" +
+    ".menu-cdn summary .t{flex:1}" +
+    ".menu-cdn summary small{font-family:var(--f-mono,monospace);font-weight:400;font-size:12px;opacity:.75;white-space:nowrap}" +
+    ".menu-cdn ol{list-style:none;margin:0 0 8px;padding:0}" +
+    ".menu-cdn li a,.menu-cdn li span.np{display:flex;justify-content:space-between;gap:8px;padding:7px 8px 7px 22px;border-radius:5px;text-decoration:none}" +
+    ".menu-cdn li a:hover{background:var(--suave,#e7ece6)}" +
+    ".menu-cdn li span.np{opacity:.5}" +
+    ".menu-cdn li.actual a{background:var(--marcador,#f2cf4a);color:var(--marcador-tinta,#2b2400);font-weight:700}" +
+    ".menu-cdn li .m{font-family:var(--f-mono,monospace);font-size:12px;white-space:nowrap;opacity:.8}" +
+    ".menu-cdn li .m.ok{color:var(--alza,#1c6e52);opacity:1;font-weight:700}" +
+    ".menu-cdn .vacio{font-size:14px;opacity:.7;padding:8px 4px}" +
+    "@media (prefers-reduced-motion:reduce){.menu-cdn{transition:none}}";
+
+  function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function sinTilde(s) { return (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+  function idDe(t) { return t.archivo.replace(/\.html$/, ""); }
+  function estadoDe(t) { var L = window.PROG && PROG.leccion(idDe(t)); return L ? (L.completado ? "ok" : (L.visto ? "visto" : "")) : ""; }
+
+  function iniciar(cat) {
+    var rutas = cat.rutas || [], rutaAqui = null, temaAqui = null;
+    rutas.forEach(function (r) { r.temas.forEach(function (t) { if (t.archivo === rel) { rutaAqui = r; temaAqui = t; } }); });
+    var listos = rutaAqui ? rutaAqui.temas.filter(function (t) { return t.estado === "listo"; }) : [];
+    var i = temaAqui ? listos.indexOf(temaAqui) : -1;
+    var ant = i > 0 ? listos[i - 1] : null, sig = i >= 0 && i < listos.length - 1 ? listos[i + 1] : null;
+
+    var st = el("style"); st.textContent = CSS; document.head.appendChild(st);
+
+    /* menú lateral */
+    var fondo = el("div", "fondo-cdn"); fondo.hidden = true;
+    var menu = el("nav", "menu-cdn"); menu.id = "menu-cdn"; menu.hidden = true; menu.setAttribute("aria-label", "Todos los temas del cuaderno");
+    var cab = el("div", "cab"); cab.appendChild(el("strong", "", "Cuaderno de estudio"));
+    var cerrarB = el("button", "", "✕"); cerrarB.type = "button"; cerrarB.setAttribute("aria-label", "Cerrar menú"); cab.appendChild(cerrarB);
+    menu.appendChild(cab);
+    var buscar = el("input"); buscar.type = "search"; buscar.placeholder = "Buscar tema…"; buscar.setAttribute("aria-label", "Buscar tema en todo el cuaderno");
+    menu.appendChild(buscar);
+    var rap = el("div", "rap");
+    [["Inicio", "index.html"], ["Repaso mixto", "repaso/mixto.html"], ["Sincronizar", "sincronizar.html"]].forEach(function (x) { var a = el("a", "", x[0]); a.href = raiz + x[1]; rap.appendChild(a); });
+    menu.appendChild(rap);
+    var cont = el("div", "cont"); menu.appendChild(cont);
+    var lista = el("div"); menu.appendChild(lista);
+    var vacio = el("p", "vacio", "Ningún tema coincide."); vacio.hidden = true; menu.appendChild(vacio);
+    document.body.appendChild(fondo); document.body.appendChild(menu);
+
+    function pintar() {
+      lista.innerHTML = "";
+      rutas.forEach(function (r) {
+        var d = el("details"); d.dataset.ruta = r.id; if (r === rutaAqui) d.open = true;
+        var s = el("summary"); var ok = r.temas.filter(function (t) { return estadoDe(t) === "ok"; }).length;
+        var nListos = r.temas.filter(function (t) { return t.estado === "listo"; }).length;
+        s.appendChild(el("span", "t", r.titulo)); s.appendChild(el("small", "", ok + "/" + nListos + " dominados"));
+        d.appendChild(s);
+        var ol = el("ol");
+        r.temas.forEach(function (t) {
+          var li = el("li"); li.dataset.busca = sinTilde(t.titulo + " " + r.titulo + " " + (t.descripcion || ""));
+          if (t.estado === "listo") {
+            var a = el("a"); a.href = raiz + t.archivo; a.appendChild(el("span", "", t.titulo));
+            var e = estadoDe(t); var m = el("span", "m" + (e === "ok" ? " ok" : ""), e === "ok" ? "✓" : e === "visto" ? "visto" : "");
+            a.appendChild(m);
+            if (t === temaAqui) { li.className = "actual"; a.setAttribute("aria-current", "page"); }
+            li.appendChild(a);
+          } else {
+            var sp = el("span", "np"); sp.appendChild(el("span", "", t.titulo)); sp.appendChild(el("span", "m", "pronto")); li.appendChild(sp);
+          }
+          ol.appendChild(li);
+        });
+        d.appendChild(ol); lista.appendChild(d);
+      });
+      /* continuar */
+      cont.innerHTML = "";
+      var ultimo = null, tUlt = 0;
+      if (window.PROG) rutas.forEach(function (r) { r.temas.forEach(function (t) { var L = PROG.leccion(idDe(t)); if (L && L.visto > tUlt && t !== temaAqui) { tUlt = L.visto; ultimo = t; } }); });
+      var pend = listos.filter(function (t) { return estadoDe(t) !== "ok" && t !== temaAqui; })[0];
+      if (ultimo) { cont.appendChild(document.createTextNode("Seguir donde ibas: ")); var a1 = el("a", "", ultimo.titulo); a1.href = raiz + ultimo.archivo; cont.appendChild(a1); }
+      if (pend) { if (ultimo) cont.appendChild(el("br")); cont.appendChild(document.createTextNode("Siguiente sin dominar aquí: ")); var a2 = el("a", "", pend.titulo); a2.href = raiz + pend.archivo; cont.appendChild(a2); }
+      cont.hidden = !cont.childNodes.length;
+      filtrar();
+    }
+    function filtrar() {
+      var q = sinTilde(buscar.value.trim()), hay = false;
+      lista.querySelectorAll("details").forEach(function (d) {
+        var vis = 0;
+        d.querySelectorAll("li").forEach(function (li) { var v = !q || q.split(/\s+/).every(function (w) { return li.dataset.busca.indexOf(w) >= 0; }); li.hidden = !v; if (v) vis++; });
+        d.hidden = !vis; if (vis) hay = true;
+        if (q) d.open = !!vis; else d.open = d.dataset.ruta === (rutaAqui && rutaAqui.id) || d.dataset.abierto === "1";
+      });
+      vacio.hidden = hay;
+    }
+    lista.addEventListener("toggle", function (e) { if (!buscar.value) e.target.dataset.abierto = e.target.open ? "1" : ""; }, true);
+    buscar.addEventListener("input", filtrar);
+
+    var disparador = null;
+    function abrir(desde) {
+      disparador = desde || null; pintar(); fondo.hidden = false; menu.hidden = false;
+      requestAnimationFrame(function () { menu.classList.add("abierto"); });
+      if (desde) desde.setAttribute("aria-expanded", "true");
+      setTimeout(function () { var a = menu.querySelector("li.actual a"); if (a) a.scrollIntoView({ block: "center" }); (window.matchMedia("(pointer:fine)").matches ? buscar : (a || buscar)).focus({ preventScroll: true }); }, 60);
+    }
+    function cerrar() {
+      menu.classList.remove("abierto"); fondo.hidden = true;
+      setTimeout(function () { if (!menu.classList.contains("abierto")) menu.hidden = true; }, 220);
+      if (disparador) { disparador.setAttribute("aria-expanded", "false"); disparador.focus(); }
+    }
+    fondo.addEventListener("click", cerrar); cerrarB.addEventListener("click", cerrar);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.classList.contains("abierto")) cerrar(); });
+    window.CUADERNO_MENU = { abrir: abrir, cerrar: cerrar };
+
+    /* barra superior; el capítulo Linux ya trae la suya: ahí solo se agrega el botón */
+    var barraLinux = document.querySelector(".barra-curso");
+    if (barraLinux) {
+      var b = el("button", "", "📚 Cuaderno"); b.type = "button"; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "menu-cdn");
+      b.title = "Todos los temas del cuaderno";
+      b.addEventListener("click", function () { abrir(b); });
+      var vieja = barraLinux.querySelector('a[href="../index.html"]');
+      if (vieja) barraLinux.replaceChild(b, vieja); else barraLinux.insertBefore(b, barraLinux.firstChild);
+      return;
+    }
+    var barra = el("header", "nav-cdn"); barra.setAttribute("aria-label", "Navegación del cuaderno");
+    var bt = el("button", "bt-cdn", "☰ Temas"); bt.type = "button"; bt.setAttribute("aria-expanded", "false"); bt.setAttribute("aria-controls", "menu-cdn");
+    bt.addEventListener("click", function () { abrir(bt); });
+    barra.appendChild(bt);
+    var cap = el("a", "cap", rutaAqui ? rutaAqui.titulo : "Cuaderno de estudio"); cap.href = raiz + "index.html"; cap.style.color = "inherit"; cap.style.textDecoration = "none"; cap.title = "Ir al inicio del cuaderno";
+    barra.appendChild(cap);
+    function flecha(t, txt, nombre) { var a = el("a", "fl", txt); if (t) { a.href = raiz + t.archivo; a.title = nombre + ": " + t.titulo; a.setAttribute("aria-label", nombre + ": " + t.titulo); } else { a.setAttribute("aria-disabled", "true"); a.setAttribute("aria-label", "No hay tema " + nombre.toLowerCase()); } return a; }
+    if (rutaAqui) { barra.appendChild(flecha(ant, "‹", "Tema anterior")); barra.appendChild(flecha(sig, "›", "Tema siguiente")); }
+    document.body.insertBefore(barra, document.body.firstChild);
+    document.body.classList.add("con-nav-cdn");
+  }
+
+  function arrancar() {
+    fetch(raiz + "catalogo.json").then(function (r) { return r.json(); }).then(iniciar).catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arrancar); else arrancar();
+})();
