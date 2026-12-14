@@ -7,7 +7,7 @@ Cada tutorial publicado sigue siendo un solo .html autocontenido; esta carpeta e
   paginas/     contenido de cada tema (cabecera, HTML y script con las misiones)
 Uso:  python3 scripts/linux/build.py   y luego  python3 scripts/generar_catalogo.py
 """
-import re, pathlib, html
+import re, pathlib, html, json
 B=pathlib.Path(__file__).parent
 OUT=B.parent.parent/"linux"  # carpeta del capítulo en la raíz del repo
 OUT.mkdir(exist_ok=True)
@@ -15,18 +15,85 @@ css=(B/"comun.css").read_text().replace("<style>","").replace("</style>","")+(B/
 motor=(B/"motor.js").read_text()
 ui=(B/"ui.js").read_text()
 TECLAS=[("tab","Tab"),("up","↑"),("down","↓"),("|","|"),("/","/"),("-","-"),("~","~"),(">",">"),("$","$"),("*","*"),('"','"'),("'","'"),("&&","&&"),("ctrlc","Ctrl+C")]
-def armar(src):
+def leer(src):
     t=src.read_text()
     cab,resto=t.split("\n---\n",1)
     meta=dict(l.split(":",1) for l in cab.strip().splitlines())
     meta={k.strip():v.strip().strip('"') for k,v in meta.items()}
     cuerpo,js=resto.split("<!--SCRIPT-->",1)
+    m=re.search(r'clave:"([^"]+)"',js)
+    meta["clave"]=m.group(1) if m else ""
+    meta["total"]=len(re.findall(r'\{id:"',js))
+    sem=re.search(r"Semana (\d+)",meta["semana"])
+    meta["corto"]=f"Semana {sem.group(1)}" if sem else "Mapa"
+    return meta,cuerpo,js
+FUENTES=sorted((B/"paginas").glob("*.html"))
+METAS={f:leer(f)[0] for f in FUENTES}
+# orden del curso: el de rutas.json
+_r=json.loads((B.parent.parent/"rutas.json").read_text())
+_orden=[t["archivo"].split("/",1)[1] for x in _r["rutas"] if x["id"]=="linux" for t in x["temas"]]
+CURSO=sorted(METAS.values(),key=lambda m:_orden.index(m["archivo"]) if m["archivo"] in _orden else 99)
+CURSO_JS=json.dumps([{"a":m["archivo"],"t":m["titulo"],"s":m["corto"],"k":m["clave"],"n":m["total"]} for m in CURSO],ensure_ascii=False)
+MENU_CSS="""
+.barra-curso{position:sticky;top:0;z-index:45;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-16px -16px 0;padding:10px 16px;background:var(--papel);border-bottom:1px solid var(--regla)}
+.barra-curso a{color:var(--tinta);font-weight:700;text-decoration:none;border-bottom:1.5px solid currentColor}
+.barra-curso .esp{flex:1}
+.barra-curso a[aria-label]{font-size:24px;line-height:1;border:0;padding:0 6px}
+.barra-curso button{font-size:14px;padding:6px 10px}
+.barra-curso .bt-menu{background:var(--marcador);color:var(--marcador-tinta);border-color:var(--marcador-tinta);font-weight:700}
+.fondo-menu{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.35)}
+.menu-curso{position:fixed;top:0;left:0;bottom:0;z-index:301;width:min(360px,88vw);background:var(--hoja);border-right:2px solid var(--regla);box-shadow:6px 0 24px rgba(0,0,0,.25);overflow-y:auto;padding:14px 16px 40px;transform:translateX(-105%);transition:transform .2s ease}
+.menu-curso.abierto{transform:none}
+.menu-curso h2{font-size:20px;margin:14px 0 6px}
+.menu-curso .cab{display:flex;justify-content:space-between;align-items:center}
+.menu-curso ol{list-style:none;margin:0;padding:0}
+.menu-curso li a{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:6px;align-items:center;padding:8px 6px;border-radius:6px;color:var(--tinta);text-decoration:none;border-bottom:1px solid var(--regla)}
+.menu-curso li a:hover{background:var(--suave)}
+.menu-curso li a .sem{font-family:var(--f-mono);font-size:12px;opacity:.75}
+.menu-curso li a .pr{font-family:var(--f-mono);font-size:12px;opacity:.8;white-space:nowrap}
+.menu-curso li a .pr.lista{color:var(--alza);opacity:1;font-weight:700}
+.menu-curso li.actual a{background:var(--marcador);color:var(--marcador-tinta);font-weight:700}
+.menu-curso .secciones a{display:block;padding:6px 6px;color:var(--tinta);text-decoration:none;border-left:3px solid var(--regla);margin:2px 0}
+.menu-curso .secciones a:hover{border-left-color:var(--marcador);background:var(--suave)}
+.menu-curso .total{font-size:14px;margin:4px 0 0}
+.nav-curso{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0}
+.nav-curso a{color:var(--tinta);font-weight:700;text-decoration:none;border-bottom:1.5px solid currentColor}
+@media (prefers-reduced-motion:reduce){.menu-curso{transition:none}}
+"""
+MENU_JS="""
+(function(){
+"use strict";
+const CURSO=__CURSO__;const AQUI="__AQUI__";
+const leerM=k=>{let v=[];try{v=JSON.parse(localStorage.getItem(k)||"[]")}catch(e){}if(window.PROG&&PROG.misiones){try{v=v.concat(PROG.misiones(k)||[])}catch(e){}}return new Set(v).size};
+const m=document.getElementById("menu-curso"),f=document.getElementById("fondo-menu"),bt=document.getElementById("bt-menu");
+function pintar(){let hechas=0,tot=0;
+  document.getElementById("menu-lista").innerHTML=CURSO.map(c=>{const h=Math.min(leerM(c.k),c.n);hechas+=h;tot+=c.n;const lista=c.n&&h>=c.n;
+    return `<li class="${c.a===AQUI?"actual":""}"><a href="${c.a}"${c.a===AQUI?' aria-current="page"':""}><span class="sem">${c.s}</span><span>${c.t}</span><span class="pr${lista?" lista":""}">${lista?"✓":h+"/"+c.n}</span></a></li>`}).join("");
+  document.getElementById("menu-total").textContent=`Llevas ${hechas} de ${tot} misiones del curso (${tot?Math.round(hechas/tot*100):0} %).`;
+  document.getElementById("menu-secc").innerHTML=[...document.querySelectorAll(".hoja h2[id]")].map(h=>`<a href="#${h.id}">${h.textContent}</a>`).join("")}
+function abrir(){pintar();f.hidden=false;m.hidden=false;requestAnimationFrame(()=>m.classList.add("abierto"));bt.setAttribute("aria-expanded","true");const a=m.querySelector("li.actual a")||m.querySelector("a");if(a)a.focus()}
+function cerrar(){m.classList.remove("abierto");f.hidden=true;bt.setAttribute("aria-expanded","false");setTimeout(()=>{if(!m.classList.contains("abierto"))m.hidden=true},220);bt.focus()}
+bt.addEventListener("click",()=>m.classList.contains("abierto")?cerrar():abrir());
+f.addEventListener("click",cerrar);document.getElementById("menu-cerrar").addEventListener("click",cerrar);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&m.classList.contains("abierto"))cerrar()});
+document.getElementById("menu-secc").addEventListener("click",e=>{if(e.target.closest("a"))cerrar()});
+})();
+"""
+def armar(src):
+    meta,cuerpo,js=leer(src)
     teclas="".join(f'<button type="button" data-k="{html.escape(k,quote=True)}" aria-label="{html.escape(v,quote=True)}">{html.escape(v)}</button>' for k,v in TECLAS)
-    sig=meta.get("siguiente","")
-    nav_sig=""
-    if sig:
-        a,tit=sig.split("|",1)
-        nav_sig=f'<nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="{a.strip()}">{tit.strip()}</a></nav>'
+    i=[m["archivo"] for m in CURSO].index(meta["archivo"])
+    ant=CURSO[i-1] if i>0 else None
+    sigm=CURSO[i+1] if i+1<len(CURSO) else None
+    nav_sig='<nav class="nav-curso" aria-label="Temas del curso">'+(f'<a href="{ant["archivo"]}">← {ant["corto"]}: {ant["titulo"]}</a>' if ant else '<span></span>')+(f'<a href="{sigm["archivo"]}">{sigm["corto"]}: {sigm["titulo"]} →</a>' if sigm else '<a href="../index.html">Volver al cuaderno →</a>')+'</nav>'
+    barra=('<header class="barra-curso"><a href="../index.html">← Cuaderno</a><span class="esp"></span>'
+      +(f'<a href="{ant["archivo"]}" aria-label="Tema anterior: {html.escape(ant["titulo"],quote=True)}" title="{html.escape(ant["titulo"],quote=True)}">‹</a>' if ant else '')
+      +f'<button type="button" class="bt-menu" id="bt-menu" aria-expanded="false" aria-controls="menu-curso">☰ Temas · {meta["corto"]}</button>'
+      +(f'<a href="{sigm["archivo"]}" aria-label="Tema siguiente: {html.escape(sigm["titulo"],quote=True)}" title="{html.escape(sigm["titulo"],quote=True)}">›</a>' if sigm else '')+'</header>')
+    menu=('<div class="fondo-menu" id="fondo-menu" hidden></div><nav class="menu-curso" id="menu-curso" aria-label="Temas del curso de Linux" hidden>'
+      '<div class="cab"><strong>Linux en consola</strong><button type="button" id="menu-cerrar" aria-label="Cerrar menú">✕</button></div>'
+      '<p class="total" id="menu-total"></p><h2>Temas</h2><ol id="menu-lista"></ol><h2>En esta página</h2><div class="secciones" id="menu-secc"></div></nav>')
+    menu_js=MENU_JS.replace("__CURSO__",CURSO_JS).replace("__AQUI__",meta["archivo"])
     page=f'''<!doctype html>
 <html lang="es">
 <head>
@@ -39,13 +106,13 @@ def armar(src):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@400;600&display=swap">
-<style>{css}</style>
+<style>{css}{MENU_CSS}</style>
 <script src="../progreso.js"></script>
 <script src="../practica.js"></script>
 </head>
 <body class="con-consola">
 <div class="hoja">
-<nav class="volver" aria-label="Navegación"><a href="../index.html">← Cuaderno de estudio</a></nav>
+{barra}
 <p class="etiqueta">{meta["semana"]}</p>
 <h1>{meta["titulo"]}</h1>
 {cuerpo.strip()}
@@ -72,6 +139,8 @@ def armar(src):
 <script>
 {ui}
 </script>
+{menu}
+<script>{menu_js}</script>
 <script>
 (function(){{
 "use strict";
@@ -83,5 +152,5 @@ def armar(src):
 '''
     (OUT/meta["archivo"]).write_text(page)
     return meta["archivo"],len(page)
-for src in sorted((B/"paginas").glob("*.html")):
+for src in FUENTES:
     print(*armar(src))

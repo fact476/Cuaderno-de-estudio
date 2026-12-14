@@ -197,13 +197,38 @@ kbd{font-family:var(--f-mono);font-size:.82em;border:1px solid var(--regla);bord
   .consola.cerrada{top:auto;height:52px;border-top:2px solid #2a3a3e;border-radius:8px 0 0 0}
   .editor{left:auto;width:min(46vw,660px)}
 }
+
+.barra-curso{position:sticky;top:0;z-index:45;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-16px -16px 0;padding:10px 16px;background:var(--papel);border-bottom:1px solid var(--regla)}
+.barra-curso a{color:var(--tinta);font-weight:700;text-decoration:none;border-bottom:1.5px solid currentColor}
+.barra-curso .esp{flex:1}
+.barra-curso a[aria-label]{font-size:24px;line-height:1;border:0;padding:0 6px}
+.barra-curso button{font-size:14px;padding:6px 10px}
+.barra-curso .bt-menu{background:var(--marcador);color:var(--marcador-tinta);border-color:var(--marcador-tinta);font-weight:700}
+.fondo-menu{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.35)}
+.menu-curso{position:fixed;top:0;left:0;bottom:0;z-index:301;width:min(360px,88vw);background:var(--hoja);border-right:2px solid var(--regla);box-shadow:6px 0 24px rgba(0,0,0,.25);overflow-y:auto;padding:14px 16px 40px;transform:translateX(-105%);transition:transform .2s ease}
+.menu-curso.abierto{transform:none}
+.menu-curso h2{font-size:20px;margin:14px 0 6px}
+.menu-curso .cab{display:flex;justify-content:space-between;align-items:center}
+.menu-curso ol{list-style:none;margin:0;padding:0}
+.menu-curso li a{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:6px;align-items:center;padding:8px 6px;border-radius:6px;color:var(--tinta);text-decoration:none;border-bottom:1px solid var(--regla)}
+.menu-curso li a:hover{background:var(--suave)}
+.menu-curso li a .sem{font-family:var(--f-mono);font-size:12px;opacity:.75}
+.menu-curso li a .pr{font-family:var(--f-mono);font-size:12px;opacity:.8;white-space:nowrap}
+.menu-curso li a .pr.lista{color:var(--alza);opacity:1;font-weight:700}
+.menu-curso li.actual a{background:var(--marcador);color:var(--marcador-tinta);font-weight:700}
+.menu-curso .secciones a{display:block;padding:6px 6px;color:var(--tinta);text-decoration:none;border-left:3px solid var(--regla);margin:2px 0}
+.menu-curso .secciones a:hover{border-left-color:var(--marcador);background:var(--suave)}
+.menu-curso .total{font-size:14px;margin:4px 0 0}
+.nav-curso{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0}
+.nav-curso a{color:var(--tinta);font-weight:700;text-decoration:none;border-bottom:1.5px solid currentColor}
+@media (prefers-reduced-motion:reduce){.menu-curso{transition:none}}
 </style>
 <script src="../progreso.js"></script>
 <script src="../practica.js"></script>
 </head>
 <body class="con-consola">
 <div class="hoja">
-<nav class="volver" aria-label="Navegación"><a href="../index.html">← Cuaderno de estudio</a></nav>
+<header class="barra-curso"><a href="../index.html">← Cuaderno</a><span class="esp"></span><a href="scripts-y-cron.html" aria-label="Tema anterior: Scripts de bash y tareas programadas" title="Scripts de bash y tareas programadas">‹</a><button type="button" class="bt-menu" id="bt-menu" aria-expanded="false" aria-controls="menu-curso">☰ Temas · Semana 8</button></header>
 <p class="etiqueta">Semana 8 de 8</p>
 <h1>Proyecto final: tu propio servidor</h1>
 <p>Te entregan un Debian recién instalado. Tu trabajo: dejarlo como un servidor de verdad, igual que harías con tu máquina de prueba o con un VPS. No hay ejemplos para copiar: cada misión usa algo de las semanas anteriores. El tablero de abajo muestra el estado del servidor en vivo.</p>
@@ -248,7 +273,7 @@ kbd{font-family:var(--f-mono);font-size:.82em;border:1px solid var(--regla);bord
 <p>Siguientes pasos naturales: <strong>fail2ban</strong> para bloquear intentos repetidos de SSH, <strong>HTTPS</strong> con certbot cuando tengas un dominio, y <strong>actualizaciones automáticas</strong> de seguridad con el paquete unattended-upgrades.</p></div>
 </section>
 <section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
-<nav class="siguiente" aria-label="Siguiente tema">Siguiente tema: <a href="../index.html">Volver al cuaderno</a></nav>
+<nav class="nav-curso" aria-label="Temas del curso"><a href="scripts-y-cron.html">← Semana 7: Scripts de bash y tareas programadas</a><a href="../index.html">Volver al cuaderno →</a></nav>
 <footer>Material de estudio personal. La terminal es una simulación de Debian 13 que corre en tu navegador: se comporta como la real en lo esencial, con salidas simplificadas. Lo que hagas aquí no toca ningún equipo. No es asesoría financiera.</footer>
 </div>
 <aside id="consola" class="consola" aria-label="Terminal del laboratorio">
@@ -2076,6 +2101,26 @@ const H={
 return {iniciar,correr,alCambio,quiz,abrir,H,esc,get sh(){return sh},set sh(v){sh=v}};
 })();
 
+</script>
+<div class="fondo-menu" id="fondo-menu" hidden></div><nav class="menu-curso" id="menu-curso" aria-label="Temas del curso de Linux" hidden><div class="cab"><strong>Linux en consola</strong><button type="button" id="menu-cerrar" aria-label="Cerrar menú">✕</button></div><p class="total" id="menu-total"></p><h2>Temas</h2><ol id="menu-lista"></ol><h2>En esta página</h2><div class="secciones" id="menu-secc"></div></nav>
+<script>
+(function(){
+"use strict";
+const CURSO=[{"a": "como-funciona-linux.html", "t": "Cómo funciona Linux por dentro", "s": "Semana 0", "k": "linux-s0-misiones", "n": 20}, {"a": "comandos-esenciales.html", "t": "Los 20 comandos esenciales", "s": "Mapa", "k": "linux-esenciales-misiones", "n": 16}, {"a": "moverse-por-el-sistema.html", "t": "Moverse por el sistema de archivos", "s": "Semana 1", "k": "linux-s1-misiones", "n": 12}, {"a": "usuarios-y-permisos.html", "t": "Usuarios, grupos y permisos", "s": "Semana 2", "k": "linux-s2-misiones", "n": 11}, {"a": "paquetes-y-procesos.html", "t": "Paquetes y procesos", "s": "Semana 3", "k": "linux-s3-misiones", "n": 11}, {"a": "texto-y-tuberias.html", "t": "Texto, tuberías y redirecciones", "s": "Semana 4", "k": "linux-s4-misiones", "n": 9}, {"a": "servicios-y-registros.html", "t": "Servicios con systemd y registros", "s": "Semana 5", "k": "linux-s5-misiones", "n": 10}, {"a": "redes-ssh-y-firewall.html", "t": "Redes, SSH y cortafuegos", "s": "Semana 6", "k": "linux-s6-misiones", "n": 10}, {"a": "scripts-y-cron.html", "t": "Scripts de bash y tareas programadas", "s": "Semana 7", "k": "linux-s7-misiones", "n": 8}, {"a": "proyecto-servidor.html", "t": "Proyecto final: tu propio servidor", "s": "Semana 8", "k": "linux-s8-misiones", "n": 11}];const AQUI="proyecto-servidor.html";
+const leerM=k=>{let v=[];try{v=JSON.parse(localStorage.getItem(k)||"[]")}catch(e){}if(window.PROG&&PROG.misiones){try{v=v.concat(PROG.misiones(k)||[])}catch(e){}}return new Set(v).size};
+const m=document.getElementById("menu-curso"),f=document.getElementById("fondo-menu"),bt=document.getElementById("bt-menu");
+function pintar(){let hechas=0,tot=0;
+  document.getElementById("menu-lista").innerHTML=CURSO.map(c=>{const h=Math.min(leerM(c.k),c.n);hechas+=h;tot+=c.n;const lista=c.n&&h>=c.n;
+    return `<li class="${c.a===AQUI?"actual":""}"><a href="${c.a}"${c.a===AQUI?' aria-current="page"':""}><span class="sem">${c.s}</span><span>${c.t}</span><span class="pr${lista?" lista":""}">${lista?"✓":h+"/"+c.n}</span></a></li>`}).join("");
+  document.getElementById("menu-total").textContent=`Llevas ${hechas} de ${tot} misiones del curso (${tot?Math.round(hechas/tot*100):0} %).`;
+  document.getElementById("menu-secc").innerHTML=[...document.querySelectorAll(".hoja h2[id]")].map(h=>`<a href="#${h.id}">${h.textContent}</a>`).join("")}
+function abrir(){pintar();f.hidden=false;m.hidden=false;requestAnimationFrame(()=>m.classList.add("abierto"));bt.setAttribute("aria-expanded","true");const a=m.querySelector("li.actual a")||m.querySelector("a");if(a)a.focus()}
+function cerrar(){m.classList.remove("abierto");f.hidden=true;bt.setAttribute("aria-expanded","false");setTimeout(()=>{if(!m.classList.contains("abierto"))m.hidden=true},220);bt.focus()}
+bt.addEventListener("click",()=>m.classList.contains("abierto")?cerrar():abrir());
+f.addEventListener("click",cerrar);document.getElementById("menu-cerrar").addEventListener("click",cerrar);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&m.classList.contains("abierto"))cerrar()});
+document.getElementById("menu-secc").addEventListener("click",e=>{if(e.target.closest("a"))cerrar()});
+})();
 </script>
 <script>
 (function(){
