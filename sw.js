@@ -3,7 +3,7 @@
    - Fuentes y librerías de CDN: la copia guardada al instante y se actualiza por detrás.
    - Al instalarse descarga todos los temas del catálogo para estudiar sin conexión.
    - Nunca toca la sincronización con Google (Apps Script): esa va siempre directo a la red. */
-var VERSION = "cuaderno-2026-12-14b";
+var VERSION = "cuaderno-2026-12-14c";
 var BASE = ["./", "index.html", "progreso.js", "practica.js", "catalogo.json", "manifest.webmanifest",
   "sincronizar.html", "repaso/mixto.html", "repaso/preguntas.json",
   "iconos/icono-192.png", "iconos/icono-512.png", "iconos/favicon-32.png"];
@@ -38,7 +38,9 @@ self.addEventListener("fetch", function (e) {
   var url = new URL(req.url);
   if (/(^|\.)script\.google(usercontent)?\.com$/.test(url.hostname)) return;
   if (url.origin === self.location.origin) {
-    e.respondWith(fetch(req).then(function (r) {
+    // no-cache: siempre pregunta al servidor si hay versión nueva (evita los 10 min de caché de GitHub Pages)
+    var fresco = req.headers.has("range") ? fetch(req) : fetch(req.url, { cache: "no-cache", credentials: "same-origin" });
+    e.respondWith(fresco.then(function (r) {
       if (r.ok) { var copia = r.clone(); caches.open(VERSION).then(function (c) { c.put(req, copia); }); }
       return r;
     }).catch(function () {
