@@ -221,7 +221,7 @@ var PROG = (function () {
   var aqui = location.href.split("#")[0].split("?")[0];
   if (aqui.indexOf(raiz) !== 0) return;
   var rel = decodeURIComponent(aqui.slice(raiz.length));
-  if (rel === "" || rel === "index.html") return;
+  var esInicio = rel === "" || rel === "index.html";
 
   var CSS = "" +
     ".nav-cdn{position:sticky;top:0;z-index:250;display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top,0px));background:var(--papel,#edf0ea);border-bottom:1px solid var(--regla,#c6d1ca);font:15px/1.3 var(--f-texto,system-ui,sans-serif);color:var(--tinta,#17262e)}" +
@@ -365,7 +365,7 @@ var PROG = (function () {
     var bt = el("button", "bt-cdn", "☰ Temas"); bt.type = "button"; bt.setAttribute("aria-expanded", "false"); bt.setAttribute("aria-controls", "menu-cdn");
     bt.addEventListener("click", function () { abrir(bt); });
     barra.appendChild(bt);
-    var cap = el("a", "cap", rutaAqui ? rutaAqui.titulo : "Cuaderno de estudio"); cap.href = raiz + "index.html"; cap.style.color = "inherit"; cap.style.textDecoration = "none"; cap.title = "Ir al inicio del cuaderno";
+    var cap = el("a", "cap", rutaAqui ? rutaAqui.titulo : esInicio ? "Todos los capítulos y temas" : "Cuaderno de estudio"); cap.href = raiz + "index.html"; cap.style.color = "inherit"; cap.style.textDecoration = "none"; cap.title = "Ir al inicio del cuaderno";
     barra.appendChild(cap);
     function flecha(t, txt, nombre) { var a = el("a", "fl", txt); if (t) { a.href = raiz + t.archivo; a.title = nombre + ": " + t.titulo; a.setAttribute("aria-label", nombre + ": " + t.titulo); } else { a.setAttribute("aria-disabled", "true"); a.setAttribute("aria-label", "No hay tema " + nombre.toLowerCase()); } return a; }
     if (rutaAqui) { barra.appendChild(flecha(ant, "‹", "Tema anterior")); barra.appendChild(flecha(sig, "›", "Tema siguiente")); }

@@ -3,7 +3,7 @@
    - Fuentes y librerías de CDN: la copia guardada al instante y se actualiza por detrás.
    - Al instalarse descarga todos los temas del catálogo para estudiar sin conexión.
    - Nunca toca la sincronización con Google (Apps Script): esa va siempre directo a la red. */
-var VERSION = "cuaderno-2026-12-14";
+var VERSION = "cuaderno-2026-12-14b";
 var BASE = ["./", "index.html", "progreso.js", "practica.js", "catalogo.json", "manifest.webmanifest",
   "sincronizar.html", "repaso/mixto.html", "repaso/preguntas.json",
   "iconos/icono-192.png", "iconos/icono-512.png", "iconos/favicon-32.png"];
