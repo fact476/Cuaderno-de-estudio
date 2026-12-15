@@ -305,6 +305,11 @@ footer{margin-top:28px;color:var(--grafito);font-size:14px}
 .hv-umbral span{position:absolute;right:0;top:-19px;font-size:11px;font-family:var(--f-mono);background:var(--hoja);padding:0 4px}
 .hv-ruta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
 .hv-ruta .vis-paso{text-align:left}
+
+.hv-tabla{font-family:var(--f-mono);font-size:12.5px;border:1px solid var(--regla);border-radius:6px;overflow-x:auto;margin-top:8px}
+.hv-tr{display:grid;grid-template-columns:3em 9em 9em 6em minmax(14em,1fr);gap:6px;padding:4px 8px;border-top:1px solid var(--regla);min-width:560px}
+.hv-th{font-weight:700;background:var(--suave);border-top:0}
+.hv-capa input{flex:none}
 </style>
 <section class="leccion vis-sec" aria-labelledby="l0"><h2 id="l0">Míralo funcionar</h2><p class="vis-intro">Ana está autenticada. ¿Puede ver cualquier factura? Depende de una sola revisión.</p><div data-vis="acceso"></div></section>
 <script>
@@ -487,10 +492,128 @@ C.ruta=function(el){const b=caja(el,"Tu mapa hacia experto","Marca lo que vas te
     <div class="vis-dice">${sig<0?"¡Ruta completa! El siguiente paso es especializarte y practicar cada semana.":`Vas en: <b>${R[sig][0]}</b> (${R[sig][1]}). Toca una etapa para marcarla como terminada. Solo se guarda en este navegador.`}</div>`}
   b.addEventListener("click",e=>{const x=e.target.closest("[data-i]");if(!x)return;const i=+x.dataset.i;hecho=hecho.includes(i)?hecho.filter(z=>z!==i):[...hecho,i];try{localStorage.setItem(K,JSON.stringify(hecho))}catch(e){}pintar()});pintar()};
 
+
+/* ===== Segunda pasada: un dibujo por lección ===== */
+
+/* Sombreros */
+C.sombreros=function(el){const b=caja(el,"¿Qué sombrero es?","Clasifica cada caso");const K=[["Una empresa te contrata, firma el alcance y te pide revisar su web.","blanco","Hay autorización escrita y un alcance: es hacking ético."],["Encuentras una falla en la web de una tienda sin permiso y se la reportas «de buena fe».","gris","Aunque la intención sea buena, entraste sin permiso: puede ser delito. Lo correcto es un programa de recompensas o divulgación responsable."],["Alguien entra a una base de datos y vende la información.","negro","Acceso sin permiso con fines de lucro o daño: delito."],["Participas en un programa de recompensas (bug bounty) siguiendo sus reglas.","blanco","Las reglas del programa son tu autorización."],["Pruebas contraseñas en la red wifi del vecino «para aprender».","negro","Sin autorización es acceso abusivo, sin importar la intención. Practica en tu laboratorio."]];let i=0,r=null;
+  const pintar=()=>{const k=K[i];b.innerHTML=`<p class="vis-linea" style="white-space:normal;font-size:16px">${esc(k[0])}</p><div class="vis-fila">${["blanco","gris","negro"].map(x=>`<button type="button" class="${r===x?(x===k[1]?"on":""):""}" data-r="${x}">Sombrero ${x}</button>`).join("")}</div><div class="vis-dice">${r==null?"¿Qué sombrero describe este caso?":(r===k[1]?"✔ Correcto. ":"✘ Era sombrero <b>"+k[1]+"</b>. ")+esc(k[2])}</div><div class="vis-fila" style="margin-top:8px"><span class="vis-nota">Caso ${i+1} de ${K.length}</span><button type="button" data-a="sig" ${r==null?"disabled":""}>Siguiente caso</button></div>`};
+  b.addEventListener("click",e=>{const x=e.target.closest("[data-r]"),a=e.target.closest("[data-a]");if(x&&r==null)r=x.dataset.r;else if(a){i=(i+1)%K.length;r=null}else return;pintar()});pintar()};
+
+/* Instantáneas del laboratorio */
+C.snapshots=function(el){const b=caja(el,"Instantáneas: romper sin miedo","Prueba el ciclo");let st={limpia:true,snap:false,rota:false};let msg="Una instantánea (snapshot) congela la máquina virtual tal como está. Si algo se daña, vuelves a ese punto en segundos.";
+  const pintar=()=>{b.innerHTML=`<div class="vis-red"><div class="vis-nodo ${st.rota?"mal":"on"}"><b>VM objetivo</b><span>${st.rota?"dañada tras la práctica":"funcionando"}</span></div><div class="vis-nodo ${st.snap?"on":""}"><b>Instantánea</b><span>${st.snap?"«limpia» guardada":"no hay"}</span></div></div>
+    <div class="vis-fila" style="margin-top:10px"><button type="button" data-a="snap">1. Tomar instantánea</button><button type="button" data-a="romper">2. Practicar (y romperla)</button><button type="button" data-a="volver">3. Restaurar</button></div><div class="vis-dice">${msg}</div>`};
+  b.addEventListener("click",e=>{const a=e.target.closest("[data-a]");if(!a)return;const k=a.dataset.a;
+    if(k==="snap"){st.snap=true;msg=st.rota?"Ojo: guardaste la máquina ya dañada. La instantánea se toma ANTES de practicar.":"Listo: guardaste el estado limpio. Ahora practica tranquilo."}
+    else if(k==="romper"){st.rota=true;msg="La práctica dejó la máquina inservible. Pasa en los laboratorios: es normal."}
+    else{if(!st.snap)msg="Sin instantánea no hay a dónde volver: te tocaría reinstalar todo.";else{st.rota=false;msg="Restaurada al estado limpio en segundos. Este es el hábito número uno del laboratorio."}}pintar()});pintar()};
+
+/* OSI frente a TCP/IP */
+C.osi=function(el){const b=caja(el,"OSI (7 capas) frente a TCP/IP (4 capas)","Toca un protocolo");let sel=null;
+  const OSI=["7 Aplicación","6 Presentación","5 Sesión","4 Transporte","3 Red","2 Enlace de datos","1 Física"];const TCP=[["Aplicación",[0,1,2]],["Transporte",[3]],["Internet",[4]],["Acceso a la red",[5,6]]];
+  const P=[["HTTP",0],["DNS",0],["SSH",0],["TLS",1],["TCP",3],["UDP",3],["IP",4],["ICMP (ping)",4],["ARP",5],["Ethernet",5],["Wi-Fi (802.11)",5],["Cable / fibra / radio",6]];
+  const pintar=()=>{const c=sel==null?-1:P[sel][1];b.innerHTML=`<div class="vis-g2"><div class="vis-capas">${OSI.map((x,i)=>`<div class="hv-capa ${i===c?"on":""}"><b>OSI ${x}</b></div>`).join("")}</div><div class="vis-capas">${TCP.map(([n,r])=>`<div class="hv-capa ${r.includes(c)?"on":""}" style="min-height:${r.length*38}px"><b>TCP/IP: ${n}</b><span class="vis-nota">= OSI ${r.map(k=>7-k).join(", ")}</span></div>`).join("")}</div></div>
+    <div class="vis-fila" style="margin-top:10px">${P.map((x,i)=>`<button type="button" class="vis-cmd ${i===sel?"on":""}" data-i="${i}">${esc(x[0])}</button>`).join("")}</div><div class="vis-dice">${sel==null?"OSI es el modelo para estudiar y nombrar fallas («es un problema de capa 2»); TCP/IP es el que de verdad usa internet. Toca un protocolo para ubicarlo en los dos.":`<b>${esc(P[sel][0])}</b> vive en la capa ${7-c} de OSI (${OSI[c].slice(2)}).`}</div>`};
+  b.addEventListener("click",e=>{const x=e.target.closest("[data-i]");if(x){sel=+x.dataset.i;pintar()}});pintar()};
+
+/* Clasificador de direcciones */
+C.clasificaip=function(el){const b=caja(el,"¿Qué tipo de dirección es?","Escribe una IP");let v="192.168.1.37";
+  function tipo(ip){const p=ip.split(".").map(Number);if(p.length!==4||p.some(x=>isNaN(x)||x<0||x>255))return["No es una IPv4 válida","Cuatro números de 0 a 255 separados por puntos.","mal"];
+    const[a,b2]=p;if(a===10)return["Privada (10.0.0.0/8)","Redes internas grandes. No viaja por internet.","on"];if(a===172&&b2>=16&&b2<=31)return["Privada (172.16.0.0/12)","Redes internas; común en contenedores y VPN.","on"];if(a===192&&b2===168)return["Privada (192.168.0.0/16)","La típica red de casa u oficina pequeña.","on"];if(a===127)return["Loopback (127.0.0.0/8)","La máquina hablando consigo misma.",""];if(a===169&&b2===254)return["Enlace local / APIPA (169.254.0.0/16)","Señal de que DHCP falló: el equipo se asignó una dirección solo.","mal"];
+    if((a===192&&b2===0&&p[2]===2)||(a===198&&b2===51&&p[2]===100)||(a===203&&b2===0&&p[2]===113))return["De documentación","Reservada para ejemplos y manuales: nunca está en uso real.",""];if(a>=224&&a<=239)return["Multidifusión","Un emisor, varios receptores.",""];return["Pública","Visible en internet. Escanearla sin permiso es atacar a un tercero.","mal"]}
+  const pintar=foco=>{const t=tipo(v.trim());b.innerHTML=`<label>Dirección<input type="text" value="${esc(v)}" data-a="v" inputmode="decimal"></label><div class="vis-fila" style="margin:8px 0">${["10.0.0.5","172.20.3.4","192.168.1.37","127.0.0.1","169.254.10.2","203.0.113.45","8.8.8.8"].map(x=>`<button type="button" class="vis-cmd" data-p="${x}">${x}</button>`).join("")}</div><div class="vis-nodo ${t[2]}" style="text-align:left"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>`;if(foco){const n=b.querySelector("input");n.focus();n.setSelectionRange(n.value.length,n.value.length)}};
+  b.addEventListener("input",e=>{if(e.target.matches('[data-a="v"]')){v=e.target.value;pintar(1)}});b.addEventListener("click",e=>{const x=e.target.closest("[data-p]");if(x){v=x.dataset.p;pintar()}});pintar()};
+
+/* TCP vs UDP con pérdida */
+C.perdida=function(el){const b=caja(el,"Si se pierde un paquete...","Envía 6 paquetes");let corriendo=false,res=null;
+  const pintar=()=>{const fila=(n,d)=>`<div class="vis-proc" style="grid-template-columns:5em minmax(0,1fr)"><b>${n}</b><div class="vis-fila" style="gap:4px">${(d||[]).map(x=>`<span class="vis-chip ${x==="perdido"?"":"fuerte"}" style="${x==="perdido"?"border-color:var(--baja);color:var(--baja)":x==="reenviado"?"border-color:var(--alza)":""}">${x}</span>`).join("")}</div></div>`;
+    b.innerHTML=`${fila("TCP",res&&res.tcp)}${fila("UDP",res&&res.udp)}<div class="vis-fila"><button type="button" data-a="ir" ${corriendo?"disabled":""}>Enviar 6 paquetes (se pierde el 3)</button></div><div class="vis-dice">${!res?"Mismo envío por TCP y por UDP; en el camino se pierde el paquete 3.":"<b>TCP</b> notó que faltaba el 3 (no llegó su acuse) y lo reenvió: llega todo y en orden, aunque un poco más tarde. <b>UDP</b> no se entera: el 3 simplemente no llega. Por eso una videollamada usa UDP (mejor seguir que esperar) y una descarga usa TCP."}</div>`};
+  b.addEventListener("click",e=>{if(!e.target.closest('[data-a="ir"]'))return;corriendo=true;res={tcp:[],udp:[]};let k=1;const t=()=>{if(k===3){res.tcp.push("perdido");res.udp.push("perdido")}else{res.tcp.push("#"+k);res.udp.push("#"+k)}if(k===4)res.tcp.push("reenviado #3");k++;pintar();if(k<=6)setTimeout(t,380);else{corriendo=false;pintar()}};t()});pintar()};
+
+/* Puertos de memoria */
+C.puertos=function(el){const b=caja(el,"Puertos que debes reconocer al instante","Pon a prueba tu memoria");
+  const P=[[22,"SSH"],[25,"SMTP (correo saliente)"],[53,"DNS"],[80,"HTTP"],[443,"HTTPS"],[3389,"RDP (escritorio remoto)"],[445,"SMB (archivos de Windows)"],[3306,"MySQL"],[21,"FTP"],[23,"Telnet (inseguro)"]];let ab=new Set(),pts=0;
+  const pintar=()=>{b.innerHTML=`<div class="vis-tarjetas" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr))">${P.map(([p,n],i)=>`<button type="button" class="vis-tj ${ab.has(i)?"on":""}" data-i="${i}" style="text-align:center"><h4 style="font-size:22px">${p}</h4><p>${ab.has(i)?esc(n):"¿qué servicio?"}</p></button>`).join("")}</div><div class="vis-dice">Piensa la respuesta y luego toca la tarjeta. Llevas ${ab.size} de ${P.length}. ${ab.size===P.length?"¡Completo! Repasa mañana: la memoria se fija repitiendo.":""}</div><div class="vis-fila" style="margin-top:6px"><button type="button" data-a="tapar">Tapar todas</button></div>`};
+  b.addEventListener("click",e=>{const x=e.target.closest("[data-i]"),a=e.target.closest("[data-a]");if(x)ab.add(+x.dataset.i);else if(a)ab=new Set();else return;pintar()});pintar()};
+
+/* Registros DNS */
+C.registrosdns=function(el){const b=caja(el,"Los tipos de registro DNS","Toca uno");let s=0;
+  const R=[["A","Nombre → dirección IPv4","ejemplo.org.  A  93.184.215.14","Es el más común: a dónde conectarse."],["AAAA","Nombre → dirección IPv6","ejemplo.org.  AAAA  2606:2800:21f:cb07::1",""],["CNAME","Alias de otro nombre","www.ejemplo.org.  CNAME  ejemplo.org.","Un CNAME que apunta a un servicio dado de baja permite el «secuestro de subdominio»."],["MX","Servidor de correo del dominio","ejemplo.org.  MX  10 correo.ejemplo.org.",""],["TXT","Texto libre: verificaciones y políticas","ejemplo.org.  TXT  \"v=spf1 include:_spf.ejemplo.org -all\"","SPF, DKIM y DMARC viven aquí: protegen contra correos falsificados."],["NS","Quién es el servidor autoritativo","ejemplo.org.  NS  ns1.ejemplo.org.",""]];
+  const pintar=()=>{const r=R[s];b.innerHTML=`<div class="vis-fila">${R.map((x,i)=>`<button type="button" class="${i===s?"on":""}" data-i="${i}">${x[0]}</button>`).join("")}</div><div class="vis-linea" style="margin-top:10px">${esc(r[2])}</div><div class="vis-dice"><b>${r[0]}:</b> ${esc(r[1])}. ${esc(r[3])}</div><p class="vis-nota">En tu laboratorio, consúltalos con <code>dig ejemplo.org ${r[0]}</code>.</p>`};
+  b.addEventListener("click",e=>{const x=e.target.closest("[data-i]");if(x){s=+x.dataset.i;pintar()}});pintar()};
+
+/* Filtros de visualización */
+C.filtros=function(el){const b=caja(el,"Filtrar una captura","Elige un filtro");
+  const T=[[1,"192.168.1.37","192.168.1.1","DNS","Consulta A debian.org"],[2,"192.168.1.1","192.168.1.37","DNS","Respuesta 151.101.130.132"],[3,"192.168.1.37","192.168.1.50","TCP","51544 → 80 [SYN]"],[4,"192.168.1.50","192.168.1.37","TCP","80 → 51544 [SYN, ACK]"],[5,"192.168.1.37","192.168.1.50","HTTP","GET /login HTTP/1.1"],[6,"192.168.1.37","192.168.1.50","HTTP","POST /login HTTP/1.1"],[7,"192.168.1.20","192.168.1.50","TCP","40122 → 22 [SYN]"],[8,"192.168.1.50","192.168.1.20","TCP","22 → 40122 [RST, ACK]"],[9,"192.168.1.37","192.168.1.255","ARP","¿Quién tiene 192.168.1.1?"]];
+  const F=[["(sin filtro)",()=>true],["dns",t=>t[3]==="DNS"],["http",t=>t[3]==="HTTP"],['http.request.method == "POST"',t=>t[4].startsWith("POST")],["tcp.flags.syn == 1",t=>t[4].includes("SYN")],["tcp.flags.reset == 1",t=>t[4].includes("RST")],["ip.addr == 192.168.1.20",t=>t[1].endsWith(".20")||t[2].endsWith(".20")],["arp",t=>t[3]==="ARP"]];let f=0;
+  const EX=["Todo lo capturado: así de revuelto se ve al principio.","Solo resoluciones de nombres.","Solo tráfico web sin cifrar.","Solo envíos de formularios: aquí viajarían usuario y contraseña si no hay HTTPS.","Inicios de conexión: útil para ver quién intenta conectarse a qué.","Rechazos: un puerto cerrado. Muchos seguidos desde una IP sugieren un escaneo.","Todo lo que hizo un equipo específico.","Preguntas ARP: muchas respuestas distintas para la misma IP son señal de envenenamiento."];
+  const pintar=()=>{const L=T.filter(F[f][1]);b.innerHTML=`<div class="vis-fila">${F.map((x,i)=>`<button type="button" class="vis-cmd ${i===f?"on":""}" data-i="${i}">${esc(x[0])}</button>`).join("")}</div><div class="hv-tabla"><div class="hv-tr hv-th"><span>N.º</span><span>Origen</span><span>Destino</span><span>Protocolo</span><span>Información</span></div>${L.map(t=>`<div class="hv-tr"><span>${t[0]}</span><span>${t[1]}</span><span>${t[2]}</span><span>${t[3]}</span><span>${esc(t[4])}</span></div>`).join("")}</div><div class="vis-dice"><b>${L.length} de ${T.length} paquetes.</b> ${EX[f]}</div>`};
+  b.addEventListener("click",e=>{const x=e.target.closest("[data-i]");if(x){f=+x.dataset.i;pintar()}});pintar()};
+
+/* IDS frente a IPS */
+C.idsips=function(el){const b=caja(el,"IDS mira, IPS bloquea","Lanza un tráfico");let m="ids",r=null;
+  const pintar=()=>{const mal=r==="malo";b.innerHTML=`<div class="vis-fila" style="margin-bottom:8px"><button type="button" class="${m==="ids"?"on":""}" data-m="ids">IDS (detección)</button><button type="button" class="${m==="ips"?"on":""}" data-m="ips">IPS (prevención)</button></div>
+    <div class="vis-red"><div class="vis-nodo"><b>Internet</b></div>${m==="ips"?`<div class="vis-nodo ${r?(mal?"mal":"on"):""}"><b>IPS en línea</b><span>todo pasa por él</span></div>`:""}<div class="vis-nodo ${r&&mal&&m==="ids"?"mal":r?"on":""}"><b>Servidor</b><span>${r?(mal&&m==="ips"?"no recibió nada":mal?"recibió el ataque":"recibió tráfico normal"):""}</span></div>${m==="ids"?`<div class="vis-nodo ${r&&mal?"mal":""}"><b>IDS al costado</b><span>recibe una copia</span></div>`:""}</div>
+    <div class="vis-fila" style="margin-top:8px"><button type="button" data-r="bueno">Tráfico normal</button><button type="button" data-r="malo">Tráfico que coincide con una firma de ataque</button></div>
+    <div class="vis-dice">${!r?(m==="ids"?"El IDS escucha una copia del tráfico: no puede frenar nada, pero avisa.":"El IPS está en el camino: puede bloquear, pero si se equivoca (falso positivo) corta tráfico legítimo."):!mal?"Pasó sin alertas.":m==="ids"?"El ataque <b>llegó</b> al servidor, pero el IDS generó una <b>alerta</b> para que alguien responda.":"El IPS <b>descartó</b> el paquete: el servidor ni se enteró, y queda registro."}</div>`};
+  b.addEventListener("click",e=>{const x=e.target.closest("[data-m]"),y=e.target.closest("[data-r]");if(x){m=x.dataset.m;r=null}else if(y)r=y.dataset.r;else return;pintar()});pintar()};
+
+/* Códigos de estado HTTP */
+C.estados=function(el){const b=caja(el,"Los códigos de estado, por familias","Toca un código");let s=null;
+  const F=[["1xx","Información","#56666b",[[101,"Cambiando de protocolo (por ejemplo a WebSocket)."]]],["2xx","Todo bien","#1c6e52",[[200,"OK: aquí está lo que pediste."],[201,"Creado: el recurso nuevo existe."],[204,"Sin contenido: hecho, nada que devolver."]]],["3xx","Ve a otro lado","#1b62ad",[[301,"Se mudó para siempre."],[302,"Ve temporalmente a otra dirección (típico después del login)."],[304,"No cambió: usa tu copia guardada."]]],["4xx","Error tuyo (del cliente)","#b26a00",[[400,"Petición mal formada."],[401,"No autenticado: ¿quién eres?"],[403,"Autenticado pero sin permiso."],[404,"No existe."],[429,"Demasiadas peticiones: te frenaron (protege contra fuerza bruta)."]]],["5xx","Error del servidor","#b8432f",[[500,"Algo falló adentro. Si muestra detalles técnicos, es una mala configuración (A02)."],[502,"El intermediario no obtuvo respuesta válida."],[503,"Servicio no disponible."]]]];
+  const pintar=()=>{b.innerHTML=`<div class="vis-g2" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">${F.map(f=>`<div class="vis-tj" style="border-color:${f[2]}"><h4 style="color:${f[2]}">${f[0]} · ${f[1]}</h4>${f[3].map(([c])=>`<button type="button" class="vis-cmd ${s===c?"on":""}" data-c="${c}">${c}</button>`).join(" ")}</div>`).join("")}</div><div class="vis-dice">${s==null?"El primer dígito ya te dice casi todo. En seguridad importan mucho 401, 403, 404, 429 y 500.":(()=>{for(const f of F)for(const[c,d]of f[3])if(c===s)return`<b>${c}</b> (${f[1]}): ${esc(d)}`})()}</div>`};
+  b.addEventListener("click",e=>{const x=e.target.closest("[data-c]");if(x){s=+x.dataset.c;pintar()}});pintar()};
+
+/* Defensa en capas contra inyección */
+C.capasdef=function(el){const b=caja(el,"Defensa en capas","Activa y desactiva capas");
+  const L=[["param","Consultas parametrizadas","Detiene la inyección de raíz: el dato nunca es código."],["valid","Validación de entrada","Rechaza lo que no tiene sentido (un id que no es número)."],["priv","Usuario de BD con mínimo privilegio","Si algo pasa, la app solo puede leer sus tablas, no borrar todo."],["waf","Cortafuegos de aplicaciones (WAF)","Frena patrones conocidos; útil, pero se puede evadir."],["log","Registros y alertas","No evita el ataque, pero permite verlo y responder."]];let on=new Set(["valid","waf","log"]);
+  const pintar=()=>{const nivel=on.has("param")?"bajo":on.has("valid")||on.has("waf")?"medio":"alto";const dano=on.has("priv")?"limitado":"total";
+    b.innerHTML=`<div class="vis-capas">${L.map(([k,t,d])=>`<label class="hv-capa ${on.has(k)?"on":""}"><input type="checkbox" ${on.has(k)?"checked":""} data-k="${k}"> <b>${t}</b><span class="vis-nota" style="flex-basis:100%;margin:0">${d}</span></label>`).join("")}</div>
+    <div class="vis-g2" style="margin-top:10px"><div class="vis-nodo ${nivel==="bajo"?"on":"mal"}"><b>Riesgo de inyección: ${nivel}</b><span>${nivel==="bajo"?"la causa está corregida":nivel==="medio"?"filtros que alguien puede saltar":"sin protección"}</span></div><div class="vis-nodo ${dano==="limitado"?"on":"mal"}"><b>Daño si alguien lo logra: ${dano}</b><span>${on.has("log")?"y quedaría registrado":"y nadie se enteraría"}</span></div></div>
+    <div class="vis-dice">${on.has("param")?"Con parámetros la falla desaparece. Las otras capas quedan como respaldo, por si en otra parte del código alguien se equivoca.":"Sin parámetros, el resto son parches: el WAF y la validación ayudan, pero la falla sigue ahí. Activa «Consultas parametrizadas»."}</div>`};
+  b.addEventListener("change",e=>{const x=e.target.closest("[data-k]");if(!x)return;x.checked?on.add(x.dataset.k):on.delete(x.dataset.k);pintar()});pintar()};
+
+/* Tres tipos de XSS */
+C.tiposxss=function(el){secuencia(el,"Tres tipos de XSS",[
+ {nombre:"Reflejado",actores:["Víctima","Sitio vulnerable"],intro:"El código va dentro de un enlace y el sitio lo devuelve tal cual en su respuesta.",msgs:[{de:"Víctima",a:"Sitio vulnerable",t:"GET /buscar?q=<código>",d:"La víctima abre un enlace preparado (por correo, por ejemplo)."},{de:"Sitio vulnerable",a:"Víctima",t:"«Resultados para <código>»",d:"El sitio pega la búsqueda en la página sin escaparla: el navegador la interpreta.",mal:1}]},
+ {nombre:"Almacenado",actores:["Atacante","Sitio vulnerable","Otros visitantes"],intro:"El código queda guardado en el sitio y le aparece a todos los que visiten esa página.",msgs:[{de:"Atacante",a:"Sitio vulnerable",t:"Comentario con <código>",d:"Lo guarda en la base de datos sin problema."},{de:"Sitio vulnerable",a:"Otros visitantes",t:"Página con el comentario",d:"Cada visitante recibe el código: es el tipo más grave.",mal:1}]},
+ {nombre:"Basado en DOM",actores:["Víctima","JavaScript de la página"],intro:"El servidor ni se entera: el propio JavaScript de la página mete el dato con innerHTML.",msgs:[{de:"Víctima",a:"JavaScript de la página",t:"Abre /#<código>",d:"El dato está en la URL, después del #."},{de:"JavaScript de la página",a:"JavaScript de la página",t:"innerHTML = location.hash",d:"El script lo inserta como HTML. Corrección: textContent en vez de innerHTML.",mal:1}]}])};
+
+/* Política del mismo origen */
+C.origen=function(el){const b=caja(el,"¿Es el mismo origen?","Compara dos direcciones");let a="https://tienda.ejemplo.org/carrito",c="https://tienda.ejemplo.org:8443/api";
+  function partes(u){try{const x=new URL(u);return[x.protocol.replace(":",""),x.hostname,x.port||(x.protocol==="https:"?"443":"80")]}catch(e){return null}}
+  const pintar=foco=>{const A=partes(a),B=partes(c);const fila=(n,i)=>A&&B?`<div class="vis-puerto ${A[i]===B[i]?"on":"mal"}"><span>${n}</span><span class="mono">${esc(A[i])} · ${esc(B[i])}</span><b>${A[i]===B[i]?"igual":"distinto"}</b></div>`:"";const igual=A&&B&&A.every((x,i)=>x===B[i]);
+    b.innerHTML=`<div class="vis-g2"><label>Página que carga<input type="text" value="${esc(a)}" data-a="a"></label><label>Recurso al que quiere leer<input type="text" value="${esc(c)}" data-a="c"></label></div>${fila("Esquema",0)}${fila("Dominio",1)}${fila("Puerto",2)}
+    <div class="vis-dice">${!A||!B?"Escribe dos direcciones completas (con https://).":igual?"<b>Mismo origen</b>: el JavaScript de una puede leer las respuestas de la otra.":"<b>Origen distinto</b>: el navegador NO deja que el script lea la respuesta, salvo que el servidor lo permita con CORS. Así una web maliciosa no puede leer tu correo abierto en otra pestaña."}</div>`;if(foco){const n=b.querySelector(`[data-a="${foco}"]`);n.focus();n.setSelectionRange(n.value.length,n.value.length)}};
+  b.addEventListener("input",e=>{const k=e.target.dataset.a;if(k==="a")a=e.target.value;else if(k==="c")c=e.target.value;else return;pintar(k)});pintar()};
+
+/* Inicio de sesión con doble factor */
+C.mfa=function(el){const b=caja(el,"Con la contraseña robada, ¿entra?","Activa el doble factor");let mfa=false,i=-1;
+  const pintar=()=>{const P=[["Contraseña correcta","El atacante la consiguió en una filtración de otro sitio (reutilizada)."],mfa?["Segundo factor","El sistema pide el código de la app del celular del dueño."]:["Sin segundo factor","El sistema confía solo en la contraseña."],mfa?["Acceso negado","Sin el celular, la contraseña sola no sirve. El dueño recibe un aviso."]:["Acceso concedido","El atacante entra a la cuenta."]];
+    b.innerHTML=`<label class="vis-fila"><input type="checkbox" ${mfa?"checked":""} data-a="mfa"> Activar doble factor (MFA)</label><div class="vis-pasos" style="margin-top:8px">${P.map((p,k)=>`<div class="vis-paso ${k<=i?(k===2?(mfa?"ok":"mal"):"on"):""}"><b>${k+1}. ${p[0]}</b><small>${k<=i?p[1]:""}</small></div>`).join("")}</div><div class="vis-fila" style="margin-top:8px"><button type="button" data-a="sig" ${i>=2?"disabled":""}>Siguiente</button><button type="button" data-a="ini">Empezar</button></div><div class="vis-dice">Una contraseña filtrada es lo más común del mundo. El doble factor convierte esa filtración en un simple aviso.</div>`};
+  b.addEventListener("click",e=>{const a=e.target.closest('[data-a="sig"],[data-a="ini"]');if(!a)return;i=a.dataset.a==="sig"?i+1:-1;pintar()});b.addEventListener("change",e=>{if(e.target.matches('[data-a="mfa"]')){mfa=e.target.checked;i=-1;pintar()}});pintar()};
+
+/* Sal y costo del hash de contraseñas */
+C.sal=function(el){const b=caja(el,"Sal y costo: por qué lento es bueno","Mueve el costo");let costo=10,sal=true;
+  const pintar=()=>{const ms=Math.round(1*2**(costo-6));const intentosSeg=Math.round(1000/ms*1000);const años=(1e10/(intentosSeg))/(3600*24*365);
+    b.innerHTML=`<label class="vis-fila"><b>Costo de bcrypt: ${costo}</b><input type="range" min="4" max="14" value="${costo}" data-a="c" style="flex:1" aria-label="Costo"></label>
+    <div class="vis-g2"><div class="vis-nodo"><b>${ms} ms</b><span>tarda tu servidor en verificar UNA contraseña</span></div><div class="vis-nodo ${años>1?"on":"mal"}"><b>${intentosSeg.toLocaleString("es-CO")} intentos/s</b><span>un atacante con 1000 núcleos · probar 10 mil millones: ${años<1?Math.round(años*365)+" días":Math.round(años).toLocaleString("es-CO")+" años"}</span></div></div>
+    <label class="vis-fila" style="margin-top:8px"><input type="checkbox" ${sal?"checked":""} data-a="s"> Usar una sal distinta por usuario</label>
+    <div class="vis-tarjetas" style="margin-top:6px">${["ana · clave: Verano2026","luis · clave: Verano2026"].map((u,i)=>`<div class="vis-tj"><h4>${u}</h4><p class="mono">${sal?(i?"$2b$..g7Qk1Lm0Ze":"$2b$..pX93aRt7Wq"):"$2b$..AAAAAAAAAA"}</p></div>`).join("")}</div>
+    <div class="vis-dice">${sal?"Con sal, la misma contraseña produce hashes distintos: no se puede atacar a todos los usuarios de una vez ni usar tablas precalculadas.":"Sin sal, contraseñas iguales dan el mismo hash: quien descifre uno los descifra todos."} Cada +1 en el costo duplica el tiempo para ti… y para el atacante.</div>`};
+  b.addEventListener("input",e=>{if(e.target.matches('[data-a="c"]')){costo=+e.target.value;pintar()}});b.addEventListener("change",e=>{if(e.target.matches('[data-a="s"]')){sal=e.target.checked;pintar()}});pintar()};
+
+/* Ciclo de respuesta a incidentes */
+C.incidentes=function(el){const b=caja(el,"El ciclo de respuesta a incidentes","Recorre el caso");let i=-1;
+  const P=[["Preparación","Antes del problema: registros activos, copias de seguridad probadas, lista de contactos y un plan escrito."],["Detección y análisis","Salta la alerta de fuerza bruta. ¿Es real? Se revisan los registros: 198 fallos desde una IP y un acceso exitoso a las 03:12."],["Contención","Bloquear la IP, cerrar la sesión sospechosa y cambiar la contraseña afectada. Primero frenar, después investigar."],["Erradicación y recuperación","Revisar qué hizo el intruso, quitar lo que dejó, restaurar desde una copia limpia y vigilar de cerca."],["Lecciones aprendidas","¿Por qué funcionó? La cuenta no tenía doble factor ni límite de intentos. Se corrige y se ajusta el plan."]];
+  const pintar=()=>{b.innerHTML=`<div class="vis-pasos">${P.map((p,k)=>`<button type="button" class="vis-paso ${k===i?"on":k<i?"ok":""}" data-k="${k}"><b>${k+1}. ${p[0]}</b></button>`).join("")}</div><div class="vis-dice">${i<0?"Un caso de punta a punta: un acceso por fuerza bruta a un servidor de tu laboratorio.":`<b>${P[i][0]}:</b> ${P[i][1]}`}</div><div class="vis-fila" style="margin-top:8px"><button type="button" data-a="sig" ${i>=P.length-1?"disabled":""}>Siguiente fase</button><span class="vis-nota">El ciclo vuelve a empezar: lo aprendido mejora la preparación.</span></div>`};
+  b.addEventListener("click",e=>{const k=e.target.closest("[data-k]"),a=e.target.closest('[data-a="sig"]');if(k)i=+k.dataset.k;else if(a)i++;else return;pintar()});pintar()};
+
 function montar(){document.querySelectorAll("[data-vis]").forEach(el=>{if(el.dataset.listo)return;const f=C[el.dataset.vis];if(!f)return;el.dataset.listo=1;f(el)})}
 return{montar,C};
 })();
-HVIS.montar();
+HVIS.montar();if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",HVIS.montar);
 
 </script><!--visual-fin-->
 <section class="leccion" aria-labelledby="l1">
@@ -514,7 +637,7 @@ return factura</code></pre>
 <label>Protección del inicio de sesión<select id="pr"><option value="100">Ninguna (100 intentos/s)</option><option value="0.0833">Límite de 5 intentos por minuto</option><option value="lock">Bloqueo temporal tras 10 fallos</option><option value="mfa">Doble factor (MFA)</option></select></label>
 </div>
 <div class="medidores"><div class="medidor"><span>Combinaciones</span><b id="b1"></b></div><div class="medidor"><span>Tiempo esperado</span><b id="b2"></b></div></div>
-<p class="caja" id="b3" aria-live="polite"></p>
+<p class="caja" id="b3" aria-live="polite"></p><!--vis-l--><div data-vis="mfa"></div><!--/vis-l-->
 </section>
 
 <section class="leccion" aria-labelledby="l3">

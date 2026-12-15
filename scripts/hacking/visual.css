@@ -64,3 +64,8 @@
 .hv-umbral span{position:absolute;right:0;top:-19px;font-size:11px;font-family:var(--f-mono);background:var(--hoja);padding:0 4px}
 .hv-ruta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
 .hv-ruta .vis-paso{text-align:left}
+
+.hv-tabla{font-family:var(--f-mono);font-size:12.5px;border:1px solid var(--regla);border-radius:6px;overflow-x:auto;margin-top:8px}
+.hv-tr{display:grid;grid-template-columns:3em 9em 9em 6em minmax(14em,1fr);gap:6px;padding:4px 8px;border-top:1px solid var(--regla);min-width:560px}
+.hv-th{font-weight:700;background:var(--suave);border-top:0}
+.hv-capa input{flex:none}

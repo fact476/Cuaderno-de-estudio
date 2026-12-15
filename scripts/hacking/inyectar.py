@@ -33,10 +33,36 @@ PAGINAS = {
  "deteccion-y-registros.html": (["alertas"], "Un ataque de fuerza bruta en un registro simulado. Ajusta la regla de alerta."),
  "ruta-de-laboratorios.html": (["ruta"], "Tu recorrido completo, etapa por etapa."),
 }
+# dibujos dentro de las lecciones: página -> {id de la lección: [tipos]}
+LECCIONES = {
+ "que-es-hacking-etico.html": {"l2": ["sombreros"]},
+ "laboratorio-propio.html": {"l2": ["snapshots"]},
+ "modelo-de-capas.html": {"l2": ["osi"]},
+ "ip-y-subredes.html": {"l2": ["clasificaip"]},
+ "tcp-udp-puertos.html": {"l2": ["perdida"], "l4": ["puertos"]},
+ "dns-arp-dhcp.html": {"l1": ["registrosdns"]},
+ "leer-trafico.html": {"l2": ["filtros"]},
+ "firewalls-y-segmentacion.html": {"l3": ["idsips"]},
+ "como-funciona-la-web.html": {"l2": ["estados"]},
+ "inyeccion-sql.html": {"l3": ["capasdef"]},
+ "xss-y-mismo-origen.html": {"l2": ["tiposxss"], "l3": ["origen"]},
+ "control-de-acceso.html": {"l2": ["mfa"]},
+ "criptografia-y-tls.html": {"l2": ["sal"]},
+ "deteccion-y-registros.html": {"l3": ["incidentes"]},
+}
+MARCA_L = re.compile(r"<!--vis-l-->.*?<!--/vis-l-->", re.S)
 MARCA = re.compile(r"<!--visual-inicio-->.*?<!--visual-fin-->\n?", re.S)
 for nombre, (vis, intro) in PAGINAS.items():
     p = CARPETA / nombre
-    t = MARCA.sub("", p.read_text())
+    t = MARCA_L.sub("", MARCA.sub("", p.read_text()))
+    for lid, vs in LECCIONES.get(nombre, {}).items():
+        h = re.search(r'<h2 id="%s">.*?</h2>' % lid, t, re.S)
+        if not h:
+            print("AVISO sin lección", lid, nombre); continue
+        resto = t[h.end():]
+        mm = re.search(r"</p>", resto)
+        pos = h.end() + (mm.end() if mm and mm.start() < 1500 else 0)
+        t = t[:pos] + "<!--vis-l-->" + "".join(f'<div data-vis="{v}"></div>' for v in vs) + "<!--/vis-l-->" + t[pos:]
     m = re.search(r'<section class="leccion" aria-labelledby="l1">', t)
     if not m:
         print("AVISO sin lección 1:", nombre); continue
