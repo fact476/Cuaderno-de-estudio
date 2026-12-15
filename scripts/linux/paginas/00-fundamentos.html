@@ -37,6 +37,7 @@ siguiente: comandos-esenciales.html|Los 20 comandos esenciales
 <section class="leccion" aria-labelledby="l1">
 <h2 id="l1">1. Las capas: hardware, núcleo, shell y terminal</h2>
 <p>Cuando la gente dice "Linux" casi siempre habla de un sistema completo, pero en sentido estricto <strong>Linux es solo el núcleo (kernel)</strong>. Toca cada capa para ver qué hace:</p>
+<div data-vis="capas"></div>
 <div class="dos">
 <div class="capas" id="capas"></div>
 <div class="caja" id="capa-info" aria-live="polite">Elige una capa.</div>
@@ -59,6 +60,7 @@ siguiente: comandos-esenciales.html|Los 20 comandos esenciales
 <section class="leccion" aria-labelledby="l2">
 <h2 id="l2">2. El arranque: de encender a ver el prompt</h2>
 <p>Saber el orden del arranque te dice <strong>dónde buscar cuando el equipo no prende bien</strong>. Avanza paso por paso:</p>
+<div data-vis="arranque"></div>
 <div class="pasos" id="pasos"></div>
 <div class="caja" id="paso-info" aria-live="polite"></div>
 <div class="botones"><button type="button" id="paso-ant">← Anterior</button><button type="button" id="paso-sig">Siguiente paso →</button></div>
@@ -77,6 +79,7 @@ siguiente: comandos-esenciales.html|Los 20 comandos esenciales
 <section class="leccion" aria-labelledby="l3">
 <h2 id="l3">3. En Linux todo es un archivo</h2>
 <p>Esta es la idea que más simplifica Linux: casi todo se representa como un archivo dentro de un <strong>único árbol</strong> que empieza en <code>/</code>. No hay "C:" ni "D:"; los discos se cuelgan de carpetas. Los dispositivos son archivos en <code>/dev</code> y el núcleo te muestra su estado interno como archivos en <code>/proc</code> y <code>/sys</code>, que en realidad no ocupan disco: se generan al leerlos.</p>
+<div data-vis="arbol"></div>
 <div class="tabla-scroll"><table>
 <tr><th>Carpeta</th><th>Qué guarda</th></tr>
 <tr><td class="mono">/etc</td><td>Configuración del sistema (texto plano que se edita con nano)</td></tr>
@@ -100,6 +103,7 @@ siguiente: comandos-esenciales.html|Los 20 comandos esenciales
 <section class="leccion" aria-labelledby="l4">
 <h2 id="l4">4. Programas, procesos y señales</h2>
 <p>Un <strong>programa</strong> es un archivo en disco (<code>/usr/bin/sleep</code>). Un <strong>proceso</strong> es ese programa <em>corriendo</em>, con su memoria, su dueño y un número único: el <strong>PID</strong>. El mismo programa puede ser muchos procesos a la vez.</p>
+<div data-vis="procesos"></div>
 <ul>
 <li>Todo proceso tiene un <strong>padre</strong> (su PPID). El primero de todos es <code>systemd</code>, con PID 1; de él cuelga el árbol completo.</li>
 <li>Cuando escribes una orden, tu shell <em>crea un hijo</em> que ejecuta el programa y espera a que termine. Con <code>&amp;</code> al final, no espera: el hijo queda en <strong>segundo plano</strong>.</li>
@@ -124,6 +128,7 @@ siguiente: comandos-esenciales.html|Los 20 comandos esenciales
 <section class="leccion" aria-labelledby="l5">
 <h2 id="l5">5. Variables de entorno y el PATH</h2>
 <p>La shell guarda <strong>variables</strong>: nombres con un valor (<code>NOMBRE=valor</code>, sin espacios alrededor del igual) que lees con <code>$NOMBRE</code>. Hay dos tipos:</p>
+<div data-vis="path"></div>
 <ul>
 <li><strong>Variable de la shell:</strong> solo la ve tu shell actual.</li>
 <li><strong>Variable de entorno:</strong> la marcaste con <code>export</code>, así que la <em>heredan</em> los procesos hijos (los programas y scripts que lances). Un hijo nunca puede cambiar las variables de su padre.</li>
@@ -148,6 +153,7 @@ siguiente: comandos-esenciales.html|Los 20 comandos esenciales
 <section class="leccion" aria-labelledby="l6">
 <h2 id="l6">6. Discos, particiones y montaje</h2>
 <p>Un <strong>disco</strong> (<code>/dev/sda</code>) se divide en <strong>particiones</strong> (<code>sda1</code>, <code>sda15</code>…). Cada partición lleva un <strong>sistema de archivos</strong>, que es la forma de organizar los datos: <code>ext4</code> en Linux, <code>vfat</code> en USB y en la partición de arranque, <code>ntfs</code> en Windows. Para usarla, se <strong>monta</strong>: se cuelga de una carpeta del árbol, llamada <em>punto de montaje</em>.</p>
+<div data-vis="discos"></div>
 <div class="disco" aria-label="Esquema del disco del laboratorio">
 <div class="mono">/dev/sda · 60 GB</div>
 <div class="part"><strong>sda14</strong><div class="b"><i style="width:2%"></i></div><small>3 MB · sin sistema de archivos · la usa GRUB en equipos con BIOS</small></div>

@@ -18,6 +18,7 @@ siguiente: scripts-y-cron.html|Scripts de bash y tareas programadas
 <tr><td>Puerta de enlace</td><td>el router: por ahí sale todo lo que va a internet</td><td class="mono">ip r</td></tr>
 <tr><td>DNS</td><td>traduce nombres como debian.org a números IP</td><td class="mono">cat /etc/resolv.conf</td></tr>
 </table></div>
+<div data-vis="red"></div>
 <div class="cmds"><button class="ej" data-cmd="ip a">ip a</button><button class="ej" data-cmd="ip r">ip r</button><button class="ej" data-cmd="cat /etc/resolv.conf">cat /etc/resolv.conf</button><button class="ej" data-cmd="nmcli device status">nmcli device status</button></div>
 <p>En <code>ip a</code> fíjate en la interfaz que no es <code>lo</code> (lo es el propio equipo, 127.0.0.1): la línea <code>inet</code> tiene tu IP. Si tienes Wi-Fi, <code>nmtui</code> te da un menú de texto para conectarte, o <code>nmcli device wifi connect "RED" password "CLAVE"</code>.</p>
 <div class="mision-titulo"><h3>Misiones</h3><span></span></div>
@@ -27,6 +28,7 @@ siguiente: scripts-y-cron.html|Scripts de bash y tareas programadas
 <section class="leccion" aria-labelledby="l2">
 <h2 id="l2">2. "No hay internet": diagnóstico por escalones</h2>
 <p>Se prueba de adentro hacia afuera; el primer escalón que falla te dice dónde está el problema.</p>
+<div data-vis="escalones"></div>
 <div class="tabla-scroll"><table>
 <tr><th>Escalón</th><th>Prueba</th><th>Si falla…</th></tr>
 <tr><td>1. Interfaz</td><td class="mono">ip a</td><td>sin <code>inet</code> o en DOWN: cable, Wi-Fi o NetworkManager</td></tr>
@@ -43,6 +45,7 @@ siguiente: scripts-y-cron.html|Scripts de bash y tareas programadas
 <section class="leccion" aria-labelledby="l3">
 <h2 id="l3">3. Puertos: qué está escuchando</h2>
 <p>Cada servicio de red espera conexiones en un <strong>puerto</strong>: SSH en el 22, la web en el 80 y 443. <code>sudo ss -tulpn</code> lista todo lo que escucha: <code>t</code> TCP, <code>u</code> UDP, <code>l</code> escuchando, <code>p</code> qué programa, <code>n</code> números en vez de nombres.</p>
+<div data-vis="puertos"></div>
 <div class="cmds"><button class="ej" data-cmd="sudo ss -tulpn">sudo ss -tulpn</button><button class="ej" data-cmd="ss -tn">ss -tn</button></div>
 <p>En la columna de dirección, <code>0.0.0.0</code> significa "acepto desde cualquier red" y <code>127.0.0.1</code> "solo desde este mismo equipo". Una base de datos debería escuchar solo en 127.0.0.1.</p>
 </section>
@@ -50,6 +53,7 @@ siguiente: scripts-y-cron.html|Scripts de bash y tareas programadas
 <section class="leccion" aria-labelledby="l4">
 <h2 id="l4">4. SSH con llaves</h2>
 <p>SSH abre una terminal cifrada en otro equipo: <code>ssh usuario@IP</code>. Con contraseña funciona, pero lo correcto es usar un <strong>par de llaves</strong>: una privada que nunca sale de tu equipo y una pública que copias al servidor. Es más seguro y no tienes que escribir contraseñas.</p>
+<div data-vis="llaves"></div>
 <div class="flujo"><span class="n">ssh-keygen -t ed25519</span><span class="f">→</span><span class="n">ssh-copy-id usuario@servidor</span><span class="f">→</span><span class="n">ssh usuario@servidor</span><span class="f">→</span><span class="n">desactivar contraseñas</span></div>
 <p>En este laboratorio hay otro equipo, <code>servidor-lab</code> (192.168.1.50), para practicar. La primera vez que te conectas, SSH te muestra la huella del servidor y pregunta si confías: se responde <code>yes</code> (en inglés).</p>
 <p class="aviso">Antes de desactivar las contraseñas, comprueba que entras con llave. Si no, te quedas por fuera de tu propio servidor.</p>

@@ -11,6 +11,7 @@ siguiente: redes-ssh-y-firewall.html|Redes, SSH y cortafuegos
 <section class="leccion" aria-labelledby="l1">
 <h2 id="l1">1. Activo y habilitado no son lo mismo</h2>
 <p>Un servicio tiene dos interruptores independientes:</p>
+<div data-vis="servicios"></div>
 <div class="tabla-scroll"><table>
 <tr><th></th><th>Habilitado (enable)</th><th>Deshabilitado (disable)</th></tr>
 <tr><th>Activo (start)</th><td>Corre ahora y arrancará al encender. Lo normal para un servidor.</td><td>Corre ahora, pero al reiniciar no vuelve.</td></tr>
@@ -34,6 +35,7 @@ siguiente: redes-ssh-y-firewall.html|Redes, SSH y cortafuegos
 <section class="leccion" aria-labelledby="l2">
 <h2 id="l2">2. Leer los registros con journalctl</h2>
 <p>Todo lo que los servicios escriben queda en el <strong>journal</strong>. Cuando algo falla, la respuesta casi siempre está ahí.</p>
+<div data-vis="registro"></div>
 <div class="tabla-scroll"><table>
 <tr><th>Orden</th><th>Muestra</th></tr>
 <tr><td class="mono">journalctl -u ssh</td><td>solo los registros de un servicio</td></tr>

@@ -11,6 +11,7 @@ siguiente: servicios-y-registros.html|Servicios con systemd y registros
 <section class="leccion" aria-labelledby="l1">
 <h2 id="l1">1. Entrada, salida y errores</h2>
 <p>Todo programa tiene tres canales: <strong>entrada</strong> (stdin, 0), <strong>salida</strong> (stdout, 1) y <strong>errores</strong> (stderr, 2). Por defecto la entrada es el teclado y las dos salidas van a la pantalla, pero puedes redirigirlas.</p>
+<div data-vis="flujos"></div>
 <svg class="grafico" viewBox="0 0 640 170" role="img" aria-label="Los tres canales de un programa"><title>stdin entra al programa; stdout y stderr salen</title>
 <rect x="250" y="55" width="140" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="320" y="91" text-anchor="middle" font-size="17" fill="currentColor">programa</text>
 <line x1="70" y1="85" x2="245" y2="85" stroke="currentColor" stroke-width="2" marker-end="url(#fl)"/><text x="60" y="80" text-anchor="end" font-size="14" fill="currentColor">0 stdin</text><text x="60" y="98" text-anchor="end" font-size="12" fill="currentColor" opacity=".7">teclado o &lt;</text>
@@ -33,6 +34,7 @@ siguiente: servicios-y-registros.html|Servicios con systemd y registros
 <section class="leccion" aria-labelledby="l2">
 <h2 id="l2">2. Tuberías: la salida de uno es la entrada del otro</h2>
 <p>La barra vertical <code>|</code> conecta la salida de una orden con la entrada de la siguiente. Arma aquí una tubería sobre el registro del servidor web y mira qué sale en cada paso.</p>
+<div data-vis="tuberias"></div>
 <div class="caja mono" id="tb-linea" aria-live="polite"></div>
 <div class="etapas" id="tb-ops" role="group" aria-label="Etapas disponibles"></div>
 <div class="botones"><button type="button" id="tb-quitar">Quitar la última</button><button type="button" id="tb-borrar">Empezar de nuevo</button><button type="button" id="tb-llevar">Ejecutar en la terminal</button></div>

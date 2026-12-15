@@ -23,6 +23,7 @@ siguiente: texto-y-tuberias.html|Texto, tuberías y redirecciones
 <section class="leccion" aria-labelledby="l1">
 <h2 id="l1">1. Cómo funciona apt</h2>
 <p>Tu equipo guarda una <strong>lista</strong> de los paquetes que hay en los repositorios (definidos en <code>/etc/apt/sources.list</code>). Esa lista envejece, así que el ciclo siempre empieza por refrescarla.</p>
+<div data-vis="apt"></div>
 <div class="flujo" aria-label="Ciclo de apt">
 <span class="n">sudo apt update</span><span class="f">→</span><span class="n">apt list --upgradable</span><span class="f">→</span><span class="n">sudo apt upgrade</span><span class="f">→</span><span class="n">sudo apt install …</span>
 </div>
@@ -45,6 +46,7 @@ siguiente: texto-y-tuberias.html|Texto, tuberías y redirecciones
 <section class="leccion" aria-labelledby="l2">
 <h2 id="l2">2. Procesos: qué está corriendo</h2>
 <p>Cada programa en ejecución es un <strong>proceso</strong> con un número único, el <strong>PID</strong>. El PID 1 es <code>systemd</code>, el que arranca todo lo demás.</p>
+<div data-vis="procesos"></div>
 <div class="tabla-scroll"><table>
 <tr><th>Columna de ps aux</th><th>Significa</th></tr>
 <tr><td class="mono">USER</td><td>quién lo ejecuta</td></tr>
@@ -69,7 +71,8 @@ siguiente: texto-y-tuberias.html|Texto, tuberías y redirecciones
 <section class="leccion" aria-labelledby="l3">
 <h2 id="l3">3. Disco y memoria</h2>
 <div class="tarjetas">
-<div class="tarjeta"><h3>df -h</h3><p>Espacio usado y libre de cada disco. Fíjate en la línea montada en <code>/</code>.</p></div>
+<div class="tarjeta"><h3>df -h</h3><p>Espacio usado y libre de cada disco. Fíjate en la línea montada en <code>/</code>.</p>
+<div data-vis="discos"></div></div>
 <div class="tarjeta"><h3>du -sh ruta</h3><p>Cuánto ocupa una carpeta. <code>du -sh *</code> lo dice para cada cosa del directorio actual.</p></div>
 <div class="tarjeta"><h3>free -h</h3><p>Memoria RAM. Mira <em>disponible</em>, no <em>libre</em>: Linux usa la RAM sobrante como caché y la suelta cuando hace falta.</p></div>
 </div>

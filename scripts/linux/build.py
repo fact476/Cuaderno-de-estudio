@@ -11,9 +11,10 @@ import re, pathlib, html, json
 B=pathlib.Path(__file__).parent
 OUT=B.parent.parent/"linux"  # carpeta del capítulo en la raíz del repo
 OUT.mkdir(exist_ok=True)
-css=(B/"comun.css").read_text().replace("<style>","").replace("</style>","")+(B/"ui.css").read_text()
+css=(B/"comun.css").read_text().replace("<style>","").replace("</style>","")+(B/"ui.css").read_text()+(B/"visual.css").read_text()
 motor=(B/"motor.js").read_text()
 ui=(B/"ui.js").read_text()
+visual=(B/"visual.js").read_text()
 TECLAS=[("tab","Tab"),("up","↑"),("down","↓"),("|","|"),("/","/"),("-","-"),("~","~"),(">",">"),("$","$"),("*","*"),('"','"'),("'","'"),("&&","&&"),("ctrlc","Ctrl+C")]
 def leer(src):
     t=src.read_text()
@@ -139,6 +140,9 @@ def armar(src):
 <script>
 {ui}
 </script>
+<script>
+{visual}
+</script>
 {menu}
 <script>{menu_js}</script>
 <script>
@@ -147,6 +151,7 @@ def armar(src):
 {js.strip()}
 }})();
 </script>
+<script>VIS.montar();</script>
 </body>
 </html>
 '''

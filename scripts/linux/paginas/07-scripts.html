@@ -21,6 +21,7 @@ echo "Hoy es $(date +%F) y estás en $(pwd)"</code></pre>
 <li>Se crea con <code>nano hola.sh</code>, se le da permiso con <code>chmod +x hola.sh</code> y se ejecuta con <code>./hola.sh</code>.</li>
 </ol>
 <p>El <code>./</code> hace falta porque la carpeta actual no está en el PATH (la lista de lugares donde la shell busca programas). Es una medida de seguridad.</p>
+<div data-vis="script"></div>
 <h3>Variables y argumentos</h3>
 <div class="tabla-scroll"><table>
 <tr><th>Escribes</th><th>Significa</th></tr>
@@ -57,6 +58,7 @@ while [ $n -le 3 ]; do
 done</code></pre></div>
 </div>
 <p>Los corchetes son una orden (<code>test</code>), por eso <strong>necesitan espacios</strong>: <code>[ -f x ]</code>, no <code>[-f x]</code>.</p>
+<div data-vis="decidir"></div>
 <div class="tabla-scroll"><table>
 <tr><th>Prueba</th><th>Es verdad si…</th><th>Prueba</th><th>Es verdad si…</th></tr>
 <tr><td class="mono">-f ruta</td><td>existe y es archivo</td><td class="mono">a -eq b</td><td>números iguales</td></tr>
@@ -91,6 +93,7 @@ echo "Respaldo creado: $archivo"</code></pre>
 <section class="leccion" aria-labelledby="l4">
 <h2 id="l4">4. cron: que se ejecute solo</h2>
 <p>Cada usuario tiene su <strong>crontab</strong>, una tabla de tareas. Se edita con <code>crontab -e</code> y se lista con <code>crontab -l</code>. Cada línea tiene cinco campos de tiempo y luego la orden:</p>
+<div data-vis="cron"></div>
 <pre><code>┌──── minuto (0-59)
 │  ┌───── hora (0-23)
 │  │ ┌────── día del mes (1-31)

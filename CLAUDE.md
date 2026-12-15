@@ -52,7 +52,8 @@ Capítulo Inglés: los `.html` de `ingles/` se generan con `python3 scripts/ingl
 Las lecciones planeadas están en `rutas.json`; para crear una, copiar una página de `paginas/`.
 
 Capítulo Linux: los `.html` de `linux/` se generan. Se edita la fuente en `scripts/linux/`
-(`motor.js` es el Debian simulado, `ui.js` la terminal y las misiones, `paginas/` el contenido)
+(`motor.js` es el Debian simulado, `ui.js` la terminal y las misiones, `visual.js` y `visual.css` los dibujos
+interactivos conectados a la terminal —se insertan con `<div data-vis="tipo"></div>` en una página—, `paginas/` el contenido)
 y se corre `python3 scripts/linux/build.py`. No editar a mano los archivos de `linux/`.
 
 ## Reglas

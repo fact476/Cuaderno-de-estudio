@@ -11,6 +11,7 @@ siguiente: paquetes-y-procesos.html|Paquetes y procesos
 <section class="leccion" aria-labelledby="l1">
 <h2 id="l1">1. ¿Quién eres?</h2>
 <p>Cada usuario tiene un número (UID) y pertenece a uno o varios grupos. El usuario <strong>root</strong> (UID 0) puede hacerlo todo; los demás solo lo que sus permisos les dejan.</p>
+<div data-vis="usuarios"></div>
 <div class="cmds"><button class="ej" data-cmd="whoami">whoami</button><button class="ej" data-cmd="id">id</button><button class="ej" data-cmd="groups">groups</button><button class="ej" data-cmd="grep estudiante /etc/passwd">grep estudiante /etc/passwd</button></div>
 <p>Cada línea de <code>/etc/passwd</code> describe un usuario, con campos separados por dos puntos:</p>
 <pre><code>estudiante:x:1000:1000:Estudiante,,,:/home/estudiante:/bin/bash
@@ -25,6 +26,7 @@ siguiente: paquetes-y-procesos.html|Paquetes y procesos
 <section class="leccion" aria-labelledby="l2">
 <h2 id="l2">2. sudo: ser administrador solo un momento</h2>
 <p>En Debian no se trabaja como root todo el tiempo. Tu usuario pertenece al grupo <code>sudo</code>, y anteponer <code>sudo</code> a una orden la ejecuta como root, previa contraseña. Queda registrado quién hizo qué.</p>
+<div data-vis="sudo"></div>
 <div class="cmds"><button class="ej" data-cmd="cat /etc/shadow">cat /etc/shadow</button><button class="ej" data-cmd="sudo head -n 3 /etc/shadow">sudo head -n 3 /etc/shadow</button><button class="ej" data-cmd="sudo whoami">sudo whoami</button></div>
 <div class="tarjetas">
 <div class="tarjeta"><h3>sudo orden</h3><p>Lo normal: una orden como root y vuelves a ser tú.</p></div>
@@ -55,6 +57,7 @@ siguiente: paquetes-y-procesos.html|Paquetes y procesos
 <section class="leccion" aria-labelledby="l4">
 <h2 id="l4">4. Leer permisos</h2>
 <p>Cada archivo tiene tres grupos de permisos: para el <strong>dueño</strong> (u), para el <strong>grupo</strong> (g) y para los <strong>otros</strong> (o). Cada uno puede leer (r=4), escribir (w=2) y ejecutar (x=1). Sumando se obtiene el número que usa <code>chmod</code>.</p>
+<div data-vis="permisos"></div>
 <div class="dos">
 <div>
 <div class="rejilla-perm" id="perm" role="group" aria-label="Calculadora de permisos">

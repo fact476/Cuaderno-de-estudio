@@ -34,6 +34,7 @@ siguiente: moverse-por-el-sistema.html|Semana 1: Moverse por el sistema de archi
 <section class="leccion" aria-labelledby="l2">
 <h2 id="l2">2. Moverse y manejar archivos</h2>
 <p>Lo primero en cualquier servidor: saber dónde estás, qué hay y organizar tu espacio. Practica el borrado solo dentro de una carpeta de práctica: <code>rm</code> no tiene papelera.</p>
+<div data-vis="arbol"></div>
 <div class="mision-titulo"><h3>Misiones</h3><span></span></div>
 <ol class="misiones" data-grupo="archivos"></ol>
 </section>
@@ -41,6 +42,7 @@ siguiente: moverse-por-el-sistema.html|Semana 1: Moverse por el sistema de archi
 <section class="leccion" aria-labelledby="l3">
 <h2 id="l3">3. Buscar y filtrar</h2>
 <p>La tubería <code>|</code> pasa la salida de una orden a la siguiente. Con <code>grep</code> al final, conviertes cualquier salida larga en solo lo que te importa.</p>
+<div data-vis="tuberias"></div>
 <div class="cmds"><button class="ej" data-cmd="grep -i error registros/homelab.log">grep -i error registros/homelab.log</button><button class="ej" data-cmd="ps aux | grep cron">ps aux | grep cron</button></div>
 <p>En tu carpeta hay un registro de un servidor casero, <code>registros/homelab.log</code>. Léelo como un administrador.</p>
 <div class="mision-titulo"><h3>Misiones</h3><span></span></div>
@@ -54,6 +56,8 @@ siguiente: moverse-por-el-sistema.html|Semana 1: Moverse por el sistema de archi
 <tr><td class="mono">su -</td><td><strong>root</strong></td><td>te convierte en root hasta que escribas <code>exit</code></td></tr>
 <tr><td class="mono">sudo orden</td><td><strong>tu usuario</strong></td><td>ejecuta solo esa orden como root y queda registrado quién la hizo; por eso se prefiere en servidores</td></tr>
 </table></div>
+<div data-vis="permisos"></div>
+<div data-vis="sudo"></div>
 <p>Dos lecciones que se aprenden a golpes: <strong>1)</strong> si una orden no muestra nada, normalmente salió bien; <strong>2)</strong> cuando te agregan a un grupo, tu sesión no se entera hasta que cierras y vuelves a entrar.</p>
 <p>En este equipo tu usuario <strong>no</strong> está en el grupo <code>adm</code>, así que <code>journalctl</code> solo te muestra un aviso. Arréglalo.</p>
 <div class="mision-titulo"><h3>Misiones</h3><span></span></div>
@@ -63,6 +67,8 @@ siguiente: moverse-por-el-sistema.html|Semana 1: Moverse por el sistema de archi
 <section class="leccion" aria-labelledby="l5">
 <h2 id="l5">5. El servidor por dentro</h2>
 <p>El método para revisar cualquier servidor, siempre en este orden: <strong>¿está vivo?</strong> (servicios), <strong>¿qué pasó?</strong> (registros), <strong>¿le alcanza?</strong> (CPU, memoria y disco) y <strong>¿se comunica?</strong> (red).</p>
+<div data-vis="servicios"></div>
+<div data-vis="puertos"></div>
 <div class="cmds"><button class="ej" data-cmd="systemctl --failed">systemctl --failed</button><button class="ej" data-cmd="df -h">df -h</button><button class="ej" data-cmd="free -h">free -h</button><button class="ej" data-cmd="ip -br a">ip -br a</button></div>
 <div class="mision-titulo"><h3>Misiones</h3><span></span></div>
 <ol class="misiones" data-grupo="servidor"></ol>
