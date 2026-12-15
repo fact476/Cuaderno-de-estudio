@@ -1,0 +1,66 @@
+
+/* extras del capítulo Hacking ético (la base viene de scripts/linux/visual.css) */
+.vis-sec .vis-intro{margin:0 0 4px}
+.hs{border:1px solid var(--regla);border-radius:8px;background:var(--suave);padding:8px 6px;overflow-x:auto}
+.hs-actores{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:4px;min-width:420px}
+.hs-actores div{text-align:center;font-weight:700;font-size:13px;background:var(--hoja);border:1.5px solid var(--tinta);border-radius:6px;padding:6px 4px}
+.hs-cuerpo{position:relative;min-width:420px;padding:6px 0}
+.hs-vida{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--regla)}
+.hs-fila{position:relative;height:40px;opacity:.12;transition:opacity .35s}
+.hs-fila.ver{opacity:1}
+.hs-flecha{position:absolute;top:22px;height:2px;background:var(--tinta)}
+.hs-fila.on .hs-flecha{background:var(--azul);height:3px}
+.hs-fila.mal .hs-flecha{background:var(--baja)}
+.hs-flecha.der::after,.hs-flecha.izq::after{content:"";position:absolute;top:-5px;border:6px solid transparent}
+.hs-flecha.der::after{right:-2px;border-left:9px solid currentColor;color:var(--tinta)}
+.hs-flecha.izq::after{left:-2px;border-right:9px solid currentColor;color:var(--tinta)}
+.hs-fila.on .hs-flecha::after{color:var(--azul)}
+.hs-flecha.difu{background:repeating-linear-gradient(90deg,var(--tinta) 0 6px,transparent 6px 10px)}
+.hs-et{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:var(--f-mono);font-size:12px;font-weight:600;background:var(--suave);padding:0 4px}
+.hs-fila.on .hs-et{background:var(--marcador);color:var(--marcador-tinta);border-radius:4px}
+.hv-paquete{display:flex;flex-wrap:wrap;gap:3px;margin:12px 0;min-height:44px}
+.hv-paquete span{color:#fff;font-family:var(--f-mono);font-size:13px;padding:10px 10px;border-radius:5px;animation:hvaparece .4s ease-out}
+@keyframes hvaparece{from{opacity:0;transform:translateY(-6px)}}
+.hv-red256{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px;margin:10px 0}
+.hv-ip{aspect-ratio:1;min-height:0;padding:0;border:0;border-radius:2px}
+.hv-ip.par{background:#9cc6b3}.hv-ip.imp{background:#a9bfe0}
+.hv-ip.red{background:#1b62ad}.hv-ip.bc{background:#b8432f}
+.hv-ip.sel{outline:2px solid var(--tinta);outline-offset:1px}
+.hv-ley{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle;margin:0 2px 0 8px}
+.hv-ley.red{background:#1b62ad}.hv-ley.bc{background:#b8432f}.hv-ley.par{background:#9cc6b3}.hv-ley.imp{background:#a9bfe0}
+.hv-ley.cod2{background:var(--tinta)}.hv-ley.str2{background:var(--alza)}
+.hv-hex{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;font-family:var(--f-mono);font-size:12px;align-content:start}
+.hv-hex span{text-align:center;padding:3px 0;border-radius:3px;cursor:pointer}
+.hv-hex .eth{background:color-mix(in srgb,#b8432f 22%,transparent)}.hv-hex .ip{background:color-mix(in srgb,#6d4fc2 22%,transparent)}.hv-hex .tcp{background:color-mix(in srgb,#1b62ad 22%,transparent)}.hv-hex .app{background:color-mix(in srgb,#1c6e52 22%,transparent)}
+.hv-hex span.sel{background:var(--marcador);color:var(--marcador-tinta);font-weight:700}
+.hv-campos details{margin-bottom:6px}.hv-campos summary{font-weight:700;cursor:pointer;min-height:28px}
+.hv-campos button{display:block;width:100%;text-align:left;font-size:13px;padding:4px 8px;margin:2px 0;border-width:1px}
+.hv-zonas{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr);gap:8px;align-items:center}
+@media(max-width:640px){.hv-zonas{grid-template-columns:minmax(0,1fr)}}
+.hv-dos{display:grid;gap:8px}
+.hv-fw{border:3px solid var(--tinta);border-radius:10px;padding:12px;text-align:center;background:repeating-linear-gradient(45deg,var(--suave) 0 8px,var(--hoja) 8px 16px)}
+.hv-fw b{display:block}.hv-fw span{font-family:var(--f-mono);font-size:13px}
+.hv-fw.ok{border-color:var(--alza)}.hv-fw.no{border-color:var(--baja)}
+.hv-capas{display:grid;gap:5px}
+.hv-capa{border:1.5px solid var(--regla);border-radius:6px;padding:6px 8px;font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.hv-capa b{flex:1 1 140px}
+.hv-capa.on{border-color:var(--tinta);background:var(--marcador);color:var(--marcador-tinta)}
+.hv-sql{font-family:var(--f-mono);font-size:15px;background:var(--suave);border-radius:6px;padding:10px 12px;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+.hv-sql .cod{color:var(--tinta);font-weight:700}
+.hv-sql .str{color:var(--alza);background:color-mix(in srgb,var(--alza) 12%,transparent);border-radius:3px}
+.hv-sql .param{background:var(--marcador);color:var(--marcador-tinta);border-radius:4px;padding:0 6px;font-weight:700}
+.hv-dato{font-family:var(--f-mono);background:color-mix(in srgb,var(--alza) 15%,transparent);border-radius:4px;padding:1px 6px}
+.hv-dom{font-family:var(--f-mono);font-size:13px;background:var(--suave);border-radius:6px;padding:8px;margin-top:4px;min-height:70px}
+.hv-nodo{border-left:3px solid var(--regla);padding:2px 8px;margin:3px 0 3px 14px}
+.hv-nodo:first-child{margin-left:0}
+.hv-nodo.txt{border-color:var(--alza)}.hv-nodo.el{border-color:var(--azul)}.hv-nodo.mal{border-color:var(--baja);background:color-mix(in srgb,var(--baja) 12%,transparent)}
+.hv-hash{font-family:var(--f-mono);font-size:13px;word-break:break-all;background:var(--suave);border-radius:6px;padding:8px;margin-top:8px}
+.hv-hash .dif{color:var(--baja);font-weight:700}
+.hv-barras{position:relative;display:flex;align-items:flex-end;gap:3px;height:170px;border-bottom:2px solid var(--tinta);margin:14px 0 4px}
+.hv-b{flex:1;background:var(--azul);border-radius:3px 3px 0 0;position:relative;min-width:0}
+.hv-b.alto{background:var(--baja)}
+.hv-b span{position:absolute;top:-17px;left:0;right:0;text-align:center;font-family:var(--f-mono);font-size:10px}
+.hv-umbral{position:absolute;left:0;right:0;border-top:2px dashed var(--tinta)}
+.hv-umbral span{position:absolute;right:0;top:-19px;font-size:11px;font-family:var(--f-mono);background:var(--hoja);padding:0 4px}
+.hv-ruta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.hv-ruta .vis-paso{text-align:left}

@@ -56,6 +56,10 @@ Capítulo Linux: los `.html` de `linux/` se generan. Se edita la fuente en `scri
 interactivos conectados a la terminal —se insertan con `<div data-vis="tipo"></div>` en una página—, `paginas/` el contenido)
 y se corre `python3 scripts/linux/build.py`. No editar a mano los archivos de `linux/`.
 
+Capítulo Hacking ético: los tutoriales de `hacking-etico/` se hacen a mano, pero la sección «Míralo funcionar»
+(dibujos interactivos) se inserta con `python3 scripts/hacking/inyectar.py` desde `scripts/hacking/visual.js` y
+`visual.css` (base: `scripts/linux/visual.css`). Para cambiar un dibujo, editar la fuente y volver a correr el script.
+
 ## Reglas
 
 - Un tutorial = un solo archivo `.html` con su CSS y JS adentro; lo único externo permitido son
