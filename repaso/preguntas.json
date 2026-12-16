@@ -5188,5 +5188,142 @@
 ]
 }
 ]
+},
+"iot": {
+"titulo": "Automatización IoT: el laboratorio del balcón",
+"temas": [
+{
+"archivo": "iot/mapa-del-sistema.html",
+"titulo": "Mapa del sistema: sensores, cerebro y actuadores",
+"preguntas": [
+{
+"q": "La tierra está seca, es de mañana, pero el flotador marca tanque bajo. ¿Qué debe hacer el sistema?",
+"o": [
+"Regar igual, las plantas lo necesitan",
+"No regar y sonar la alarma",
+"Regar solo 10 segundos"
+],
+"c": 1,
+"e": "Sin agua, la bomba trabaja en seco y se daña. La regla de seguridad pesa más que la de riego."
+},
+{
+"q": "Las jardineras no se riegan aunque la tierra está muy seca. Los datos del sensor de humedad sí llegan bien a Home Assistant. ¿Dónde buscas primero la falla?",
+"o": [
+"En el sensor de humedad",
+"En la parte que decide o en la que actúa: la regla, el driver o la bomba",
+"En el WiFi"
+],
+"c": 1,
+"e": "Si el dato llega bien, el sentido funciona. El problema está en el cerebro (la regla) o en las manos (driver y bomba)."
+},
+{
+"q": "¿Por qué el ESP32 no conecta la bomba directamente a uno de sus pines?",
+"o": [
+"Porque el pin no entrega la corriente que necesita la bomba",
+"Porque la bomba usa WiFi",
+"Porque el ESP32 solo lee sensores"
+],
+"c": 0,
+"e": "Un pin entrega unos miliamperios; la bomba pide cientos. Por eso va el L9110S en medio."
+},
+{
+"q": "En el tubo NFT la bomba se detiene a las 9 a. m. y nadie se da cuenta. ¿Qué es lo más probable que pase?",
+"o": [
+"Nada, aguanta días como la tierra",
+"Las raíces se secan en pocas horas",
+"El agua se calienta y hierve"
+],
+"c": 1,
+"e": "En el NFT las raíces dependen del agua que corre. Por eso necesita alarma y aviso al celular."
+},
+{
+"q": "¿Qué sensor elegirías para saber si el agua del tanque NFT está demasiado caliente?",
+"o": [
+"DHT22",
+"DS18B20 sumergible",
+"LDR"
+],
+"c": 1,
+"e": "El DS18B20 sumergible va dentro del agua. El DHT22 mide el aire."
+},
+{
+"q": "Quieres que el riego no ocurra al mediodía, cuando el sol evapora el agua. ¿Qué agregas?",
+"o": [
+"Un sensor más",
+"Una condición de horario en la regla",
+"Una bomba más fuerte"
+],
+"c": 1,
+"e": "Es una decisión del cerebro: la regla incluye el horario permitido."
+}
+]
+},
+{
+"archivo": "iot/bomba-con-l9110s.html",
+"titulo": "Mover una bomba con el ESP32 y el L9110S",
+"preguntas": [
+{
+"q": "Conectas todo, el ESP32 manda la orden y la bomba no arranca. El VCC del L9110S está bien a 5 V. ¿Qué revisas primero?",
+"o": [
+"Que las tierras del ESP32, el driver y el adaptador estén unidas",
+"Que el WiFi esté conectado",
+"Que la bomba sea de 12 V"
+],
+"c": 0,
+"e": "Sin tierra común, el driver no entiende la señal del ESP32 aunque tenga energía."
+},
+{
+"q": "Cada vez que arranca la bomba, el ESP32 se reinicia. ¿Qué ayuda más?",
+"o": [
+"Un condensador grande entre 5 V y GND cerca del driver",
+"Cambiar el pin GPIO",
+"Subir el tiempo máximo"
+],
+"c": 0,
+"e": "El arranque del motor hace caer el voltaje un instante; el condensador lo amortigua."
+},
+{
+"q": "Una bomba de 5 W a 5 V. ¿El L9110S la aguanta?",
+"o": [
+"Sí, sobra",
+"No: pide 1 A y el canal aguanta unos 0,8 A",
+"Depende del WiFi"
+],
+"c": 1,
+"e": "5 W ÷ 5 V = 1 A. Para esa bomba hace falta un MOSFET o un relé."
+},
+{
+"q": "Con el adaptador de 2 A quieres prender las dos bombas de 3 W a la vez, más el ESP32 (0,25 A) y sensores (0,1 A). ¿Qué haces?",
+"o": [
+"Prenderlas juntas: 1,55 A cabe pero pasa del 75 %, así que conviene alternarlas",
+"Comprar otro ESP32",
+"Conectar una bomba al pin 3V3"
+],
+"c": 0,
+"e": "1,2 + 0,25 + 0,1 = 1,55 A, cerca del 80 % del adaptador. Alternarlas deja margen."
+},
+{
+"q": "¿Para qué sirve restore_mode: ALWAYS_OFF en la bomba?",
+"o": [
+"Para que gire al revés",
+"Para que tras un apagón arranque apagada",
+"Para ahorrar WiFi"
+],
+"c": 1,
+"e": "Así una bomba nunca queda prendida sola después de que vuelve la luz."
+},
+{
+"q": "Para practicar los dos sentidos de giro, ¿qué pieza de tu caja usarías en vez de la bomba?",
+"o": [
+"El sensor de gas MQ",
+"Un motor TT de las ruedas",
+"El buzzer"
+],
+"c": 1,
+"e": "El motor TT gira en ambos sentidos y no se daña si funciona sin agua."
+}
+]
+}
+]
 }
 }

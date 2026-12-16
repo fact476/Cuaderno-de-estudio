@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mover una bomba con el ESP32 y el L9110S</title>
+<meta name="description" content="Por qué un pin del ESP32 no puede mover una bomba, cómo funciona el driver L9110S, cómo se conecta, cuánta corriente aguanta y cómo se programa en ESPHome con un tiempo máximo de seguridad.">
+<meta name="tutorial:nivel" content="básico">
+<meta name="tutorial:fecha" content="2026-12-16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --papel:#edf0ea; --hoja:#f8faf6; --tinta:#17262e; --grafito:#56666b;
+  --regla:#c6d1ca; --cuadro:#dfe6e0; --marcador:#f2cf4a; --marcador-tinta:#2b2400;
+  --alza:#1c6e52; --baja:#b8432f; --azul:#1b62ad; --suave:#e7ece6;
+  --f-titulo:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-texto:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{--papel:#0f1a1d;--hoja:#15242a;--tinta:#e2eae6;--grafito:#93a5a6;--regla:#2b4144;--cuadro:#162a2e;--marcador:#e6c449;--marcador-tinta:#221c00;--alza:#4cc38f;--baja:#f07a63;--azul:#62a6ef;--suave:#1b2f35;color-scheme:dark}
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;color:var(--tinta);font:17px/1.6 var(--f-texto);background-color:var(--papel);
+  background-image:linear-gradient(var(--cuadro) 1px,transparent 1px),linear-gradient(90deg,var(--cuadro) 1px,transparent 1px);background-size:24px 24px;overflow-wrap:break-word}
+:focus-visible{outline:2.5px solid var(--tinta);outline-offset:3px}
+.hoja{max-width:880px;margin:0 auto;padding:16px 16px 64px}
+.volver a,.siguiente a{color:var(--tinta);font-weight:700;text-decoration:none;border-bottom:1.5px solid currentColor}
+h1{font-family:var(--f-titulo);font-weight:800;font-size:clamp(36px,7vw,68px);line-height:.98;letter-spacing:-.03em;margin:28px 0 12px}
+h2{font-family:var(--f-titulo);font-weight:700;font-size:clamp(23px,3vw,30px);line-height:1.15;margin:0 0 10px}
+h3{font-family:var(--f-titulo);font-weight:700;font-size:19px;margin:18px 0 6px}
+p,li{max-width:66ch}
+a{color:var(--tinta)}
+.leccion{background:var(--hoja);border:1px solid var(--regla);border-radius:6px;padding:20px;margin-top:22px}
+@media (max-width:480px){.leccion{padding:16px 14px}body{font-size:16px}}
+.clave{border-left:4px solid var(--marcador);padding-left:12px}
+.aviso{border-left:4px solid var(--baja);padding-left:12px}
+.mono{font-family:var(--f-mono);font-size:.9em}
+code{font-family:var(--f-mono);font-size:.88em;background:var(--suave);padding:1px 5px;border-radius:4px}
+pre{font-family:var(--f-mono);font-size:14px;line-height:1.5;background:var(--suave);border-radius:6px;padding:12px 14px;overflow-x:auto;margin:12px 0}
+pre code{background:none;padding:0;font-size:inherit}
+.caja{background:var(--suave);border-radius:6px;padding:12px 14px;margin:12px 0;overflow-x:auto}
+button{font:inherit;font-size:15px;color:var(--tinta);background:var(--hoja);border:1.5px solid var(--tinta);border-radius:6px;padding:6px 12px;cursor:pointer;touch-action:manipulation}
+button:hover{background:var(--suave)}
+button.on{background:var(--marcador);color:var(--marcador-tinta);border-color:var(--marcador-tinta)}
+select,input[type=number],input[type=text]{font:inherit;font-size:16px;color:var(--tinta);background:var(--hoja);border:1.5px solid var(--regla);border-radius:6px;padding:6px 8px;width:100%;min-width:0}
+input[type=range]{width:100%;accent-color:var(--tinta);margin:0}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--tinta);flex:none;margin-top:3px}
+.ctl{display:grid;grid-template-columns:minmax(110px,auto) minmax(0,1fr) 78px;gap:6px 12px;align-items:center;margin:10px 0;font-size:15px}
+.ctl b{font-family:var(--f-mono);text-align:right;white-space:nowrap}
+@media (max-width:520px){.ctl{grid-template-columns:minmax(0,1fr) 78px}.ctl>span:first-child{grid-column:1 / -1}.ctl input[type=range]{grid-column:1}}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px;margin:12px 0}
+.campos label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--grafito)}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:12px}
+@media (max-width:720px){.dos{grid-template-columns:minmax(0,1fr)}}
+.grafico{display:block;width:100%;height:auto;margin:10px 0}
+svg text{font-family:var(--f-texto)}
+.botones,.seg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.medidores{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.medidor{background:var(--suave);border-radius:6px;padding:8px 12px;min-width:0}
+.medidor span{display:block;font-size:13px;color:var(--grafito)}
+.medidor b{font-family:var(--f-mono);font-size:19px;overflow-wrap:anywhere}
+.medidor b.ok,.ok{color:var(--alza)}
+.medidor b.mal,.mal{color:var(--baja)}
+.ok,.mal{font-weight:700}
+.tabla-scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--regla);vertical-align:top}
+th{font-family:var(--f-titulo);font-weight:700}
+td.n,th.n{text-align:right;font-family:var(--f-mono);white-space:nowrap}
+tr.actual td{background:var(--marcador);color:var(--marcador-tinta)}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.tarjeta{background:var(--hoja);border:1px solid var(--regla);border-radius:6px;padding:12px 14px;min-width:0}
+.tarjeta h3{margin-top:0}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--grafito)}
+.sw{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.lista-chk{list-style:none;padding:0}
+.lista-chk li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--regla)}
+.etiqueta{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:6px;background:var(--suave)}
+.etiqueta.ok{background:var(--alza);color:var(--hoja)}
+.etiqueta.mal{background:var(--baja);color:var(--hoja)}
+.pregunta{margin:16px 0}
+.pregunta .opciones{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.pregunta .opciones button{text-align:left}
+.pregunta .opciones button.bien{background:var(--alza);color:var(--hoja);border-color:var(--alza)}
+.pregunta .opciones button.errada{border-color:var(--baja);color:var(--baja)}
+.retro{font-size:15px;margin-top:6px;min-height:1.6em}
+.siguiente{margin-top:28px;font-size:17px}
+footer{margin-top:28px;color:var(--grafito);font-size:14px}
+</style>
+<style>
+.mapa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.mapa .col{display:flex;flex-direction:column;gap:8px}
+.mapa .tit{font-family:var(--f-titulo);font-weight:700;font-size:14px;color:var(--grafito);text-align:center}
+.mapa button{width:100%;text-align:center;font-size:14px;padding:8px 6px}
+.mapa .ancho{grid-column:1 / -1}
+.p-sen{border-color:var(--alza)!important}.p-cer{border-color:var(--azul)!important}.p-act{border-color:var(--baja)!important}
+@media (max-width:520px){.mapa{grid-template-columns:minmax(0,1fr)}}
+.log{font-family:var(--f-mono);font-size:14px;line-height:1.55;background:var(--suave);border-radius:6px;padding:10px 12px;margin:10px 0;white-space:pre-wrap}
+.motor{display:flex;align-items:center;justify-content:center;gap:14px;font-family:var(--f-mono);font-size:18px;padding:16px;background:var(--suave);border-radius:6px;margin:10px 0;min-height:70px}
+.rueda{width:46px;height:46px;border-radius:50%;border:4px solid var(--tinta);border-top-color:var(--marcador)}
+@media (prefers-reduced-motion:no-preference){.gira{animation:g 0.8s linear infinite}.giraR{animation:g 0.8s linear infinite reverse}}
+@keyframes g{to{transform:rotate(360deg)}}
+.barra{height:16px;border-radius:4px;background:var(--regla);overflow:hidden;margin:4px 0 10px}
+.barra i{display:block;height:100%;background:var(--alza)}
+.barra i.mal{background:var(--baja)}
+</style>
+<script src="../progreso.js"></script>
+<script src="../practica.js"></script>
+</head>
+<body>
+<div class="hoja">
+<nav class="volver" aria-label="Navegación"><a href="../index.html">← Cuaderno de estudio</a></nav>
+<h1>Mover una bomba con el ESP32 y el L9110S</h1>
+<p>El ESP32 piensa, pero no tiene fuerza. Para prender una bomba necesita un ayudante: el driver <strong>L9110S</strong>. Al terminar vas a saber conectarlo, revisar que la corriente alcance y programarlo para que la bomba nunca se quede prendida por error.</p>
+
+<section class="leccion" aria-labelledby="l1">
+<h2 id="l1">1. Pensar no es empujar</h2>
+<p>Un pin del ESP32 da 3,3 V y apenas unos miliamperios. Una mini bomba de 3 W a 5 V pide unos 600 mA. Compara:</p>
+<div class="ctl"><span>Potencia de la bomba</span><input type="range" id="w" min="0.5" max="5" step="0.5" value="3"><b id="wv">3 W</b></div>
+<p style="margin:6px 0 0;font-size:15px">Lo que pide la bomba: <b class="mono" id="ia"></b></p>
+<div class="barra"><i id="bBomba"></i></div>
+<p style="margin:6px 0 0;font-size:15px">Lo que entrega un pin del ESP32 (unos 20 mA recomendados)</p>
+<div class="barra"><i id="bPin" class="mal"></i></div>
+<p style="margin:6px 0 0;font-size:15px">Lo que aguanta un canal del L9110S (unos 800 mA continuos)</p>
+<div class="barra"><i id="bDrv"></i></div>
+<p id="veredicto" class="retro" aria-live="polite"></p>
+<p class="clave">El ESP32 da la orden con una señal débil; el L9110S toma la energía del adaptador de 5 V y se la entrega a la bomba.</p>
+</section>
+
+<section class="leccion" aria-labelledby="l2">
+<h2 id="l2">2. Las dos entradas de cada canal</h2>
+<p>Cada canal tiene dos entradas (A-1A y A-1B). La combinación decide el giro. Pruébalas:</p>
+<div class="botones"><button id="ia1">A-1A: BAJO</button><button id="ib1">A-1B: BAJO</button></div>
+<div class="motor"><div class="rueda" id="rueda"></div><span id="estado">Apagado</span></div>
+<div class="tabla-scroll"><table><thead><tr><th>A-1A</th><th>A-1B</th><th>Motor</th></tr></thead><tbody id="tv">
+<tr data-s="00"><td>Bajo</td><td>Bajo</td><td>Apagado</td></tr><tr data-s="10"><td>Alto</td><td>Bajo</td><td>Gira hacia adelante</td></tr><tr data-s="01"><td>Bajo</td><td>Alto</td><td>Gira al revés</td></tr><tr data-s="11"><td>Alto</td><td>Alto</td><td>Apagado</td></tr></tbody></table></div>
+<p class="clave">Una bomba solo necesita un sentido: A-1B queda siempre en bajo y A-1A prende o apaga. Con un motor TT de las ruedas sí puedes practicar los dos giros.</p>
+</section>
+
+<section class="leccion" aria-labelledby="l3">
+<h2 id="l3">3. Cómo se conecta</h2>
+<svg class="grafico" viewBox="0 0 640 300" role="img" aria-labelledby="cx-t"><title id="cx-t">Conexión del ESP32, el L9110S, el adaptador de 5 V y la bomba</title>
+<rect x="20" y="40" width="150" height="190" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="95" y="65" text-anchor="middle" font-weight="700" fill="currentColor">ESP32</text>
+<text x="160" y="110" text-anchor="end" font-size="14" fill="currentColor">GPIO25</text><text x="160" y="150" text-anchor="end" font-size="14" fill="currentColor">GPIO26</text><text x="160" y="205" text-anchor="end" font-size="14" fill="currentColor">GND</text>
+<rect x="260" y="40" width="150" height="190" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="335" y="65" text-anchor="middle" font-weight="700" fill="currentColor">L9110S</text>
+<text x="270" y="110" font-size="14" fill="currentColor">A-1A</text><text x="270" y="150" font-size="14" fill="currentColor">A-1B</text><text x="270" y="205" font-size="14" fill="currentColor">GND</text><text x="270" y="180" font-size="14" fill="currentColor">VCC</text>
+<text x="400" y="110" text-anchor="end" font-size="14" fill="currentColor">Motor A</text>
+<line x1="170" y1="105" x2="260" y2="105" stroke="#1b62ad" stroke-width="3"/><line x1="170" y1="145" x2="260" y2="145" stroke="#1b62ad" stroke-width="3"/>
+<line x1="170" y1="200" x2="260" y2="200" stroke="#56666b" stroke-width="3"/>
+<rect x="250" y="250" width="170" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="335" y="275" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">Adaptador 5 V</text>
+<polyline points="250,270 225,270 225,175 260,175" fill="none" stroke="#b8432f" stroke-width="3"/>
+<polyline points="420,270 440,270 440,215 410,215" fill="none" stroke="#56666b" stroke-width="3"/>
+<rect x="490" y="70" width="130" height="80" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="555" y="105" text-anchor="middle" font-weight="700" fill="currentColor">Bomba</text><text x="555" y="128" text-anchor="middle" font-size="13" fill="currentColor">en el agua</text>
+<line x1="410" y1="95" x2="490" y2="95" stroke="#b8432f" stroke-width="3"/><line x1="410" y1="125" x2="490" y2="125" stroke="currentColor" stroke-width="3"/>
+</svg>
+<div class="leyenda"><span><i class="sw" style="background:#1b62ad"></i>Señales (3,3 V)</span><span><i class="sw" style="background:#b8432f"></i>5 V de potencia</span><span><i class="sw" style="background:#56666b"></i>Tierra (GND) común</span></div>
+<ul class="lista-chk">
+<li><input type="checkbox" class="chk" id="c1"><label for="c1">El VCC del L9110S va al adaptador de 5 V, <strong>no</strong> al pin 3V3 del ESP32.</label></li>
+<li><input type="checkbox" class="chk" id="c2"><label for="c2">Las tierras (GND) del ESP32, el L9110S y el adaptador están unidas. Sin tierra común la señal no se entiende.</label></li>
+<li><input type="checkbox" class="chk" id="c3"><label for="c3">Uso pines que no afectan el arranque: 25, 26, 27 o 14. Evito el 0, 2, 12 y 15.</label></li>
+<li><input type="checkbox" class="chk" id="c4"><label for="c4">Un condensador de 1000 µF entre 5 V y GND cerca del driver, para que el ESP32 no se reinicie cuando arranca la bomba.</label></li>
+<li><input type="checkbox" class="chk" id="c5"><label for="c5">La bomba está dentro del agua antes de prenderla.</label></li>
+</ul>
+<p id="chkRes" class="retro" aria-live="polite"></p>
+</section>
+
+<section class="leccion" aria-labelledby="l4">
+<h2 id="l4">4. ¿Alcanza el adaptador?</h2>
+<p>Suma lo que consume todo a la vez y compáralo con los 2 A del adaptador. Deja siempre margen: no más del 80 %.</p>
+<div class="campos">
+<label>Bombas de 3 W prendidas a la vez<select id="nb"><option>0</option><option selected>1</option><option>2</option></select></label>
+<label>ESP32 con WiFi (A)<input type="number" id="esp" value="0.25" step="0.05" min="0"></label>
+<label>Sensores y buzzer (A)<input type="number" id="sen" value="0.1" step="0.05" min="0"></label>
+</div>
+<div class="medidores"><div class="medidor"><span>Consumo total</span><b id="tot"></b></div><div class="medidor"><span>Uso del adaptador</span><b id="uso"></b></div></div>
+<p class="clave">Si prender las dos bombas juntas pasa del 80 %, el programa las alterna: primero una y luego la otra.</p>
+</section>
+
+<section class="leccion" aria-labelledby="l5">
+<h2 id="l5">5. Programarla en ESPHome con un seguro</h2>
+<p>Este fragmento crea el interruptor "Bomba de riego" en Home Assistant. Lo importante son las dos líneas de seguridad: arranca apagada y se apaga sola al minuto aunque alguien olvide apagarla.</p>
+<pre><code>switch:
+  - platform: gpio
+    pin: GPIO26          # A-1B: siempre en bajo
+    id: bomba_b
+    internal: true
+    restore_mode: ALWAYS_OFF
+  - platform: gpio
+    pin: GPIO25          # A-1A: prende y apaga
+    id: bomba_riego
+    name: "Bomba de riego"
+    restore_mode: ALWAYS_OFF   # tras un apagón, arranca apagada
+    on_turn_on:
+      - delay: 60s             # tiempo máximo
+      - switch.turn_off: bomba_riego</code></pre>
+<p>¿Qué pasa en cada caso? Elige una situación:</p>
+<div class="botones" id="casos"></div>
+<div id="casoRes" class="caja" aria-live="polite"><p style="margin:0">Toca una situación.</p></div>
+<p class="clave">Toda salida que mueve agua lleva tres seguros: arranca apagada, tiene tiempo máximo y no prende si el flotador dice que no hay agua.</p>
+</section>
+
+<section class="mj-sec mj-real" aria-labelledby="mj-pr"><h2 id="mj-pr">Práctica real</h2><p class="mj-chico">En la protoboard, con la corriente desconectada mientras cableas. Unos 30 minutos.</p>
+<ol class='mj-pasos'><li>Conecta un motor TT de las ruedas al canal A del L9110S y prueba los dos giros cambiando A-1A y A-1B.</li><li>Carga el fragmento de ESPHome con el motor y comprueba que se apaga solo a los 60 segundos.</li><li>Cambia el motor por la mini bomba dentro de un vaso con agua y mide con el multímetro la corriente que consume.</li></ol>
+</section>
+
+<section class="leccion" aria-labelledby="repaso"><h2 id="repaso">Comprueba que entendiste</h2><div id="quiz"></div></section>
+<nav class="siguiente" aria-label="Siguiente tema">Volver al tema anterior: <a href="mapa-del-sistema.html">Mapa del sistema</a></nav>
+<footer>Material de estudio personal con datos simulados. Trabaja siempre con voltaje bajo (5 V) y desconecta la corriente antes de cambiar cables.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function quiz(id,preguntas){
+  const qz=$(id);if(!qz)return;if(window.CUADERNO)CUADERNO.preguntas(preguntas);
+  preguntas.forEach((p,k)=>{
+    const d=document.createElement("div");d.className="pregunta";
+    const t=document.createElement("p");t.style.fontWeight="700";t.style.margin="0";t.textContent=(k+1)+". "+p.q;d.appendChild(t);
+    const op=document.createElement("div");op.className="opciones";
+    const r=document.createElement("div");r.className="retro";r.setAttribute("aria-live","polite");
+    p.o.forEach((txt,j)=>{const b=document.createElement("button");b.textContent=txt;
+      b.addEventListener("click",()=>{op.querySelectorAll("button").forEach(x=>x.classList.remove("bien","errada"));
+        if(window.CUADERNO)CUADERNO.respuesta(k,j===p.c);if(j===p.c){b.classList.add("bien");r.innerHTML="<span class='ok'>Correcto.</span> "+p.e}
+        else{b.classList.add("errada");r.innerHTML="<span class='mal'>Todavía no.</span> "+(p.pista||"Repasa la lección y vuelve a intentar.")}});
+      op.appendChild(b)});
+    d.appendChild(op);d.appendChild(r);qz.appendChild(d)});
+}
+
+
+function corr(){const w=+$("w").value,a=w/5;$("wv").textContent=w+" W";$("ia").textContent=Math.round(a*1000)+" mA";
+const max=1.2;$("bBomba").style.width=Math.min(100,a/max*100)+"%";$("bBomba").className=a>0.8?"mal":"";$("bPin").style.width=(0.02/max*100)+"%";$("bDrv").style.width=(0.8/max*100)+"%";
+$("veredicto").innerHTML=a>0.8?"<span class='mal'>Esta bomba pasa el límite del L9110S.</span> Necesitarías un MOSFET o un relé.":"<span class='ok'>El L9110S la mueve sin problema.</span> El pin solo, ni de cerca: le faltan "+Math.round(a/0.02)+" veces más corriente."}
+$("w").addEventListener("input",corr);corr();
+
+let A=0,B=0;const T={"00":"Apagado","10":"Gira hacia adelante","01":"Gira al revés","11":"Apagado"};
+function mot(){$("ia1").textContent="A-1A: "+(A?"ALTO":"BAJO");$("ib1").textContent="A-1B: "+(B?"ALTO":"BAJO");$("ia1").classList.toggle("on",!!A);$("ib1").classList.toggle("on",!!B);
+const s=""+A+B;$("estado").textContent=T[s];$("rueda").className="rueda"+(s==="10"?" gira":s==="01"?" giraR":"");document.querySelectorAll("#tv tr").forEach(r=>r.classList.toggle("actual",r.dataset.s===s))}
+$("ia1").addEventListener("click",()=>{A=1-A;mot()});$("ib1").addEventListener("click",()=>{B=1-B;mot()});mot();
+
+document.querySelectorAll(".chk").forEach(c=>c.addEventListener("change",()=>{const n=[...document.querySelectorAll(".chk")].filter(x=>x.checked).length;$("chkRes").innerHTML=n===5?"<span class='ok'>Lista de conexión completa.</span> Ya puedes conectar la corriente.":n+" de 5 revisados"}));
+
+function pres(){const t=+$("nb").value*0.6+(+$("esp").value||0)+(+$("sen").value||0),u=t/2*100;$("tot").textContent=t.toFixed(2)+" A";$("uso").textContent=Math.round(u)+" %";$("uso").className=u>80?"mal":"ok"}
+["nb","esp","sen"].forEach(i=>$(i).addEventListener("input",pres));pres();
+
+const C=[["Prendes la bomba desde el celular y te olvidas","Se apaga sola a los 60 segundos por el delay. Sin esa línea, vaciaría el tanque y luego trabajaría en seco."],
+["Se va la luz con la bomba prendida y vuelve","Por restore_mode: ALWAYS_OFF, el ESP32 arranca con la bomba apagada. No riega sin que una regla lo pida."],
+["Pones GPIO25 en alto y GPIO26 también","Las dos entradas en alto: el canal queda apagado. Por eso GPIO26 se deja siempre en bajo."],
+["Conectas VCC del driver al pin 3V3","El regulador del ESP32 no aguanta la corriente de la bomba: el ESP32 se reinicia o se daña. VCC va al adaptador de 5 V."]];
+C.forEach(c=>{const b=document.createElement("button");b.textContent=c[0];b.addEventListener("click",()=>{document.querySelectorAll("#casos button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("casoRes").innerHTML="<p style='margin:0'>"+c[1]+"</p>"});$("casos").appendChild(b)});
+
+quiz("quiz",[
+{q:"Conectas todo, el ESP32 manda la orden y la bomba no arranca. El VCC del L9110S está bien a 5 V. ¿Qué revisas primero?",o:["Que las tierras del ESP32, el driver y el adaptador estén unidas","Que el WiFi esté conectado","Que la bomba sea de 12 V"],c:0,e:"Sin tierra común, el driver no entiende la señal del ESP32 aunque tenga energía."},
+{q:"Cada vez que arranca la bomba, el ESP32 se reinicia. ¿Qué ayuda más?",o:["Un condensador grande entre 5 V y GND cerca del driver","Cambiar el pin GPIO","Subir el tiempo máximo"],c:0,e:"El arranque del motor hace caer el voltaje un instante; el condensador lo amortigua."},
+{q:"Una bomba de 5 W a 5 V. ¿El L9110S la aguanta?",o:["Sí, sobra","No: pide 1 A y el canal aguanta unos 0,8 A","Depende del WiFi"],c:1,e:"5 W ÷ 5 V = 1 A. Para esa bomba hace falta un MOSFET o un relé."},
+{q:"Con el adaptador de 2 A quieres prender las dos bombas de 3 W a la vez, más el ESP32 (0,25 A) y sensores (0,1 A). ¿Qué haces?",o:["Prenderlas juntas: 1,55 A cabe pero pasa del 75 %, así que conviene alternarlas","Comprar otro ESP32","Conectar una bomba al pin 3V3"],c:0,e:"1,2 + 0,25 + 0,1 = 1,55 A, cerca del 80 % del adaptador. Alternarlas deja margen."},
+{q:"¿Para qué sirve restore_mode: ALWAYS_OFF en la bomba?",o:["Para que gire al revés","Para que tras un apagón arranque apagada","Para ahorrar WiFi"],c:1,e:"Así una bomba nunca queda prendida sola después de que vuelve la luz."},
+{q:"Para practicar los dos sentidos de giro, ¿qué pieza de tu caja usarías en vez de la bomba?",o:["El sensor de gas MQ","Un motor TT de las ruedas","El buzzer"],c:1,e:"El motor TT gira en ambos sentidos y no se daña si funciona sin agua."}]);
+
+</script>
+</body>
+</html>

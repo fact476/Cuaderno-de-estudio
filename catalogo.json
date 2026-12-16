@@ -1,10 +1,10 @@
 {
   "titulo": "Cuaderno de estudio",
   "descripcion": "Plan de estudio personal con tutoriales interactivos, repaso espaciado y progreso que se sincroniza entre dispositivos. Por ahora: inglés, Linux en consola, trading, futuros, IA aplicada, seguridad informática, hacking ético y evaluación por competencias.",
-  "generado": "2026-12-15T01:33:25+00:00",
+  "generado": "2026-12-16T20:53:52+00:00",
   "totales": {
-    "temas": 84,
-    "listos": 73,
+    "temas": 92,
+    "listos": 75,
     "progreso": 0
   },
   "rutas": [
@@ -732,6 +732,65 @@
           "estado": "listo",
           "fecha": "2026-12-05",
           "descripcion": "Proyecto que junta las ocho semanas: dejar un Debian recién instalado como servidor web seguro, con usuario administrador, SSH con llaves, cortafuegos, una página propia en nginx, un monitor como servicio de systemd y respaldos con cron."
+        }
+      ]
+    },
+    {
+      "id": "iot",
+      "titulo": "Automatización IoT: el laboratorio del balcón",
+      "descripcion": "Un proyecto real de riego automático e hidroponía con ESP32, ESPHome y Home Assistant. Cada etapa explica una pieza, la practica en simuladores y termina con una práctica en la protoboard.",
+      "temas": [
+        {
+          "titulo": "Mapa del sistema: sensores, cerebro y actuadores",
+          "archivo": "iot/mapa-del-sistema.html",
+          "nivel": "básico",
+          "estado": "listo",
+          "fecha": "2026-12-16",
+          "descripcion": "Cómo se conectan las partes de un sistema de riego e hidroponía automático: qué mide cada sensor, qué decide el ESP32 y qué hacen las bombas. Con un simulador de decisiones."
+        },
+        {
+          "titulo": "Mover una bomba con el ESP32 y el L9110S",
+          "archivo": "iot/bomba-con-l9110s.html",
+          "nivel": "básico",
+          "estado": "listo",
+          "fecha": "2026-12-16",
+          "descripcion": "Por qué un pin del ESP32 no puede mover una bomba, cómo funciona el driver L9110S, cómo se conecta, cuánta corriente aguanta y cómo se programa en ESPHome con un tiempo máximo de seguridad."
+        },
+        {
+          "titulo": "Leer sensores: humedad del suelo, nivel y temperatura",
+          "archivo": "iot/leer-sensores.html",
+          "nivel": "básico",
+          "estado": "pendiente"
+        },
+        {
+          "titulo": "ESPHome: del archivo YAML al ESP32 por WiFi",
+          "archivo": "iot/esphome.html",
+          "nivel": "intermedio",
+          "estado": "pendiente"
+        },
+        {
+          "titulo": "Home Assistant: paneles, alertas y automatizaciones",
+          "archivo": "iot/home-assistant.html",
+          "nivel": "intermedio",
+          "estado": "pendiente"
+        },
+        {
+          "titulo": "Riego automático y tubo NFT: reglas, seguros y fallas",
+          "archivo": "iot/riego-y-nft.html",
+          "nivel": "intermedio",
+          "estado": "pendiente"
+        },
+        {
+          "titulo": "Datos: comparar tierra contra hidroponía",
+          "archivo": "iot/comparar-con-datos.html",
+          "nivel": "intermedio",
+          "estado": "pendiente"
+        },
+        {
+          "titulo": "Proyecto final: montar el balcón completo",
+          "archivo": "iot/proyecto-balcon.html",
+          "nivel": "avanzado",
+          "estado": "pendiente"
         }
       ]
     }
